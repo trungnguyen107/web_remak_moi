@@ -1,0 +1,896 @@
+// ============================================================================
+// PRISMA SCHEMA - REMAK.VN
+// Auto-generated schema from optimized database
+// Fix all errors: erp_name column, undefined prisma
+// ============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  // Ensure proper UTF-8 encoding for Vietnamese characters
+  directUrl = env("DIRECT_URL")
+}
+
+// ============================================================================
+// 🔑 AUTHENTICATION & RBAC
+// ============================================================================
+
+model Role {
+  id          Int    @id @default(autoincrement())
+  code        String @unique
+  name        String @db.Text // Changed to Text for proper UTF-8 support
+  description String? @db.Text // Changed to Text for proper UTF-8 support
+
+  users       User[]
+  createdAt   DateTime @default(now())
+
+  @@map("roles")
+}
+
+model User {
+  id             Int    @id @default(autoincrement())
+  username       String @unique
+  email          String @unique
+  passwordHash   String @map("password_hash")
+  fullName       String @map("full_name") @db.Text // Changed to Text for proper UTF-8 support
+  avatarUrl      String? @map("avatar_url")
+  phone          String?
+  
+  roleId         Int
+  role           Role   @relation(fields: [roleId], references: [id])
+  isActive       Boolean @default(true)
+  lastLoginAt    DateTime? @map("last_login_at")
+  
+  permissions    UserPermission[]
+  blogPosts      BlogPost[]
+  newsArticles   NewsArticle[]
+  tools          Tool[]
+  promotions     Promotion[]
+  flashSales     FlashSale[]
+  discountCodes  DiscountCode[]
+  contactReplies ContactMessage[] @relation("replied_by")
+  auditLogs      AuditLog[]
+  
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  
+  @@map("users")
+}
+
+model UserPermission {
+  id             Int    @id @default(autoincrement())
+  userId         Int    @map("user_id")
+  user           User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  permissionName String @map("permission_name")
+  grantedAt      DateTime @default(now()) @map("granted_at")
+  
+  @@unique([userId, permissionName])
+  @@map("user_permissions")
+}
+
+// ============================================================================
+// 📦 PRODUCTS & CATALOG
+// ============================================================================
+
+model Brand {
+  id          Int    @id @default(autoincrement())
+  name        String @db.Text // Changed to Text for proper UTF-8 support
+  slug        String @unique
+  logoUrl     String? @map("logo_url")
+  description String? @db.Text // Changed to Text for proper UTF-8 support
+  website     String?
+  isActive    Boolean @default(true)
+  
+  products    Product[]
+  createdAt   DateTime @default(now())
+  
+  @@map("brands")
+}
+
+model Category {
+  id              Int    @id @default(autoincrement())
+  name            String @db.Text // Changed to Text for proper UTF-8 support
+  slug            String @unique
+  iconUrl         String? @map("icon_url")
+  imageUrl        String? @map("image_url")
+  description     String? @db.Text // Changed to Text for proper UTF-8 support
+  parentId        Int? @map("parent_id")
+  parent          Category? @relation("parent_categories", fields: [parentId], references: [id])
+  subcategories   Category[] @relation("parent_categories")
+  displayOrder    Int @default(0)
+  isActive        Boolean @default(true)
+  metaTitle       String? @map("meta_title") @db.Text // Changed to Text for proper UTF-8 support
+  metaDescription String? @map("meta_description") @db.Text // Changed to Text for proper UTF-8 support
+  canonicalUrl    String? @map("canonical_url")
+  
+  products        Product[]
+  createdAt       DateTime @default(now())
+  
+  @@map("categories")
+}
+
+model Product {
+  id              Int    @id @default(autoincrement())
+  sku             String @unique
+  name            String @db.Text // Changed to Text for proper UTF-8 support
+  slug            String @unique
+  description     String @db.Text // Changed to Text for proper UTF-8 support
+  shortDescription String? @map("short_description") @db.Text // Changed to Text for proper UTF-8 support
+  
+  categoryId      Int @map("category_id")
+  category        Category @relation(fields: [categoryId], references: [id])
+  brandId         Int? @map("brand_id")
+  brand           Brand? @relation(fields: [brandId], references: [id])
+  
+  price           Decimal @db.Decimal(15, 2)
+  originalPrice   Decimal? @db.Decimal(15, 2) @map("original_price")
+  costPrice       Decimal? @db.Decimal(15, 2) @map("cost_price")
+  
+  stockQuantity   Int @default(0) @map("stock_quantity")
+  stockStatus     String? @db.Text // Changed to Text for proper UTF-8 support
+  
+  images          Json?
+  specifications  Json?
+  attributes      Json?
+  
+  viewCount       Int @default(0) @map("view_count")
+  avgRating       Decimal @default(0) @db.Decimal(3, 2) @map("avg_rating")
+  reviewCount     Int @default(0) @map("review_count")
+  
+  isFeatured      Boolean @default(false)
+  isActive        Boolean @default(true)
+  
+  metaTitle       String? @map("meta_title") @db.Text // Changed to Text for proper UTF-8 support
+  metaDescription String? @map("meta_description") @db.Text // Changed to Text for proper UTF-8 support
+  metaKeywords    String? @map("meta_keywords") @db.Text // Changed to Text for proper UTF-8 support
+  schemaJson      Json? @map("schema_json")
+  
+  variants        ProductVariant[]
+  images_rel      ProductImage[]
+  reviews         ProductReview[]
+  cartItems       CartItem[]
+  orderItems      OrderItem[]
+  wishlist        CustomerWishlist[]
+  flashSaleProducts FlashSaleProduct[]
+  faqs            Faq[]
+  analyticsEvents AnalyticsEvent[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@map("products")
+}
+
+model ProductVariant {
+  id              Int    @id @default(autoincrement())
+  productId       Int @map("product_id")
+  product         Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name            String? @db.Text // Changed to Text for proper UTF-8 support
+  sku             String @unique
+  variantAttributes Json? @map("variant_attributes")
+  price           Decimal? @db.Decimal(15, 2)
+  stockQuantity   Int? @map("stock_quantity")
+  imageUrl        String? @map("image_url")
+  isActive        Boolean @default(true)
+  
+  cartItems       CartItem[]
+  orderItems      OrderItem[]
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("product_variants")
+}
+
+model ProductImage {
+  id              Int    @id @default(autoincrement())
+  productId       Int @map("product_id")
+  product         Product @relation("images_rel", fields: [productId], references: [id], onDelete: Cascade)
+  imageUrl        String @map("image_url")
+  altText         String? @map("alt_text") @db.Text // Changed to Text for proper UTF-8 support
+  displayOrder    Int @default(0)
+  isFeatured      Boolean @default(false)
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("product_images")
+}
+
+model ProductReview {
+  id              Int    @id @default(autoincrement())
+  productId       Int @map("product_id")
+  product         Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  customerId      Int? @map("customer_id")
+  customer        Customer? @relation(fields: [customerId], references: [id])
+  reviewerName    String @map("reviewer_name") @db.Text // Changed to Text for proper UTF-8 support
+  reviewerEmail   String @map("reviewer_email")
+  rating          Int
+  title           String? @db.Text // Changed to Text for proper UTF-8 support
+  content         String @db.Text // Changed to Text for proper UTF-8 support
+  isVerifiedPurchase Boolean @default(false) @map("is_verified_purchase")
+  isApproved      Boolean @default(false)
+  helpfulCount    Int @default(0) @map("helpful_count")
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("product_reviews")
+}
+
+// ============================================================================
+// 🏷️ PROMOTIONS & FLASH SALES
+// ============================================================================
+
+model Promotion {
+  id              Int    @id @default(autoincrement())
+  name            String @db.Text // Changed to Text for proper UTF-8 support
+  slug            String @unique
+  description     String? @db.Text // Changed to Text for proper UTF-8 support
+  promotionType   String? @map("promotion_type") @db.Text // Changed to Text for proper UTF-8 support
+  discountType    String? @map("discount_type") @db.Text // Changed to Text for proper UTF-8 support
+  discountValue   Decimal? @db.Decimal(15, 2) @map("discount_value")
+  discountPercent Decimal? @db.Decimal(5, 2) @map("discount_percent")
+  minOrderValue   Decimal? @db.Decimal(15, 2) @map("min_order_value")
+  maxDiscountAmount Decimal? @db.Decimal(15, 2) @map("max_discount_amount")
+  usageLimit      Int? @map("usage_limit")
+  usageCount      Int @default(0) @map("usage_count")
+  startDate       DateTime @map("start_date")
+  endDate         DateTime @map("end_date")
+  isActive        Boolean @default(true)
+  createdBy       Int? @map("created_by")
+  user            User? @relation(fields: [createdBy], references: [id])
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("promotions")
+}
+
+model FlashSale {
+  id              Int    @id @default(autoincrement())
+  name            String @db.Text // Changed to Text for proper UTF-8 support
+  slug            String @unique
+  description     String? @db.Text // Changed to Text for proper UTF-8 support
+  bannerImageUrl  String? @map("banner_image_url")
+  
+  startTime       DateTime @map("start_time")
+  endTime         DateTime @map("end_time")
+  
+  discountType    String? @map("discount_type") @db.Text // Changed to Text for proper UTF-8 support
+  discountValue   Decimal? @db.Decimal(15, 2) @map("discount_value")
+  discountPercent Decimal? @db.Decimal(5, 2) @map("discount_percent")
+  
+  quantityLimit   Int? @map("quantity_limit")
+  quantitySold    Int @default(0) @map("quantity_sold")
+  
+  isFeatured      Boolean @default(false)
+  isActive        Boolean @default(true)
+  
+  createdBy       Int? @map("created_by")
+  user            User? @relation(fields: [createdBy], references: [id])
+  
+  products        FlashSaleProduct[]
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("flash_sales")
+}
+
+model FlashSaleProduct {
+  id              Int    @id @default(autoincrement())
+  flashSaleId     Int @map("flash_sale_id")
+  flashSale       FlashSale @relation(fields: [flashSaleId], references: [id], onDelete: Cascade)
+  productId       Int @map("product_id")
+  product         Product @relation(fields: [productId], references: [id])
+  flashPrice      Decimal? @db.Decimal(15, 2) @map("flash_price")
+  quantityLimit   Int? @map("quantity_limit")
+  quantitySold    Int @default(0) @map("quantity_sold")
+  displayOrder    Int? @map("display_order")
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("flash_sale_products")
+}
+
+model DiscountCode {
+  id              Int    @id @default(autoincrement())
+  code            String @unique
+  description     String? @db.Text // Changed to Text for proper UTF-8 support
+  discountType    String? @map("discount_type") @db.Text // Changed to Text for proper UTF-8 support
+  discountValue   Decimal? @db.Decimal(15, 2) @map("discount_value")
+  discountPercent Decimal? @db.Decimal(5, 2) @map("discount_percent")
+  minOrderValue   Decimal? @db.Decimal(15, 2) @map("min_order_value")
+  maxDiscountAmount Decimal? @db.Decimal(15, 2) @map("max_discount_amount")
+  usageLimit      Int? @map("usage_limit")
+  usedCount       Int @default(0) @map("used_count")
+  validFrom       DateTime? @map("valid_from")
+  validUntil      DateTime? @map("valid_until")
+  isActive        Boolean @default(true)
+  createdBy       Int? @map("created_by")
+  user            User? @relation(fields: [createdBy], references: [id])
+  
+  orders          Order[]
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("discount_codes")
+}
+
+// ============================================================================
+// 📝 CONTENT (Blog + News + FAQ)
+// ============================================================================
+
+model BlogCategory {
+  id              Int    @id @default(autoincrement())
+  name            String
+  slug            String @unique
+  description     String?
+  imageUrl        String? @map("image_url")
+  iconUrl         String? @map("icon_url")
+  displayOrder    Int @default(0)
+  isActive        Boolean @default(true)
+  metaTitle       String? @map("meta_title")
+  metaDescription String? @map("meta_description")
+  
+  posts           BlogPost[]
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("blog_categories")
+}
+
+model BlogPost {
+  id              Int    @id @default(autoincrement())
+  title           String @db.Text // Changed to Text for proper UTF-8 support
+  slug            String @unique
+  excerpt         String? @db.Text // Changed to Text for proper UTF-8 support
+  content         String @db.Text // Changed to Text for proper UTF-8 support
+  featuredImageUrl String? @map("featured_image_url")
+  
+  categoryId      Int? @map("category_id")
+  category        BlogCategory? @relation(fields: [categoryId], references: [id])
+  authorId        Int @map("author_id")
+  author          User @relation(fields: [authorId], references: [id])
+  
+  status          String @default("draft")
+  publishedAt     DateTime? @map("published_at")
+  
+  viewCount       Int @default(0) @map("view_count")
+  likeCount       Int @default(0) @map("like_count")
+  
+  metaTitle       String? @map("meta_title")
+  metaDescription String? @map("meta_description")
+  schemaJson      Json? @map("schema_json")
+  
+  comments        BlogComment[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@map("blog_posts")
+}
+
+model BlogComment {
+  id              Int    @id @default(autoincrement())
+  postId          Int @map("post_id")
+  post            BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  authorName      String @map("author_name") @db.Text // Changed to Text for proper UTF-8 support
+  authorEmail     String @map("author_email")
+  content         String
+  isApproved      Boolean @default(false)
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("blog_comments")
+}
+
+model NewsCategory {
+  id              Int    @id @default(autoincrement())
+  name            String
+  slug            String @unique
+  description     String?
+  iconUrl         String? @map("icon_url")
+  displayOrder    Int @default(0)
+  isActive        Boolean @default(true)
+  
+  articles        NewsArticle[]
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("news_categories")
+}
+
+model NewsArticle {
+  id              Int    @id @default(autoincrement())
+  title           String
+  slug            String @unique
+  excerpt         String?
+  content         String
+  featuredImageUrl String? @map("featured_image_url")
+  
+  categoryId      Int? @map("category_id")
+  category        NewsCategory? @relation(fields: [categoryId], references: [id])
+  authorId        Int? @map("author_id")
+  author          User? @relation(fields: [authorId], references: [id])
+  sourceUrl       String? @map("source_url")
+  
+  status          String @default("published")
+  publishedAt     DateTime @default(now()) @map("published_at")
+  
+  viewCount       Int @default(0) @map("view_count")
+  isFeatured      Boolean @default(false)
+  
+  metaTitle       String? @map("meta_title")
+  metaDescription String? @map("meta_description")
+  schemaJson      Json? @map("schema_json")
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@map("news_articles")
+}
+
+model Faq {
+  id              Int    @id @default(autoincrement())
+  category        String?
+  productId       Int? @map("product_id")
+  product         Product? @relation(fields: [productId], references: [id])
+  question        String @db.Text // Changed to Text for proper UTF-8 support
+  answer          String @db.Text // Changed to Text for proper UTF-8 support
+  isActive        Boolean @default(true)
+  helpfulCount    Int @default(0) @map("helpful_count")
+  displayOrder    Int @default(0)
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("faqs")
+}
+
+// ============================================================================
+// 💡 TOOLS & CALCULATORS
+// ============================================================================
+
+model Tool {
+  id              Int    @id @default(autoincrement())
+  name            String
+  slug            String @unique
+  description     String?
+  toolType        String? @map("tool_type")
+  iconUrl         String? @map("icon_url")
+  bannerImageUrl  String? @map("banner_image_url")
+  
+  configJson      Json? @map("config_json")
+  formulaJson     Json? @map("formula_json")
+  
+  isActive        Boolean @default(true)
+  viewCount       Int @default(0) @map("view_count")
+  
+  metaTitle       String? @map("meta_title")
+  metaDescription String? @map("meta_description")
+  schemaJson      Json? @map("schema_json")
+  
+  createdBy       Int? @map("created_by")
+  user            User? @relation(fields: [createdBy], references: [id])
+  
+  inputs          ToolInput[]
+  outputs         ToolOutput[]
+  calculations    ToolCalculation[]
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("tools")
+}
+
+model ToolInput {
+  id              Int    @id @default(autoincrement())
+  toolId          Int @map("tool_id")
+  tool            Tool @relation(fields: [toolId], references: [id], onDelete: Cascade)
+  inputKey        String @map("input_key")
+  inputLabel      String @map("input_label")
+  inputType       String? @map("input_type")
+  inputUnit       String? @map("input_unit")
+  defaultValue    String? @map("default_value")
+  minValue        Decimal? @db.Decimal(15, 2) @map("min_value")
+  maxValue        Decimal? @db.Decimal(15, 2) @map("max_value")
+  required        Boolean @default(true)
+  displayOrder    Int @default(0)
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("tool_inputs")
+}
+
+model ToolOutput {
+  id              Int    @id @default(autoincrement())
+  toolId          Int @map("tool_id")
+  tool            Tool @relation(fields: [toolId], references: [id], onDelete: Cascade)
+  outputKey       String @map("output_key")
+  outputLabel     String @map("output_label")
+  outputType      String? @map("output_type")
+  outputUnit      String? @map("output_unit")
+  formulaExpression String? @map("formula_expression")
+  displayOrder    Int @default(0)
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("tool_outputs")
+}
+
+model ToolCalculation {
+  id              Int    @id @default(autoincrement())
+  toolId          Int @map("tool_id")
+  tool            Tool @relation(fields: [toolId], references: [id])
+  customerId      Int? @map("customer_id")
+  customer        Customer? @relation(fields: [customerId], references: [id])
+  inputData       Json @map("input_data")
+  outputData      Json @map("output_data")
+  sessionId       String? @map("session_id")
+  ipAddress       String? @map("ip_address")
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("tool_calculations")
+}
+
+// ============================================================================
+// 👥 CUSTOMERS & CRM
+// ============================================================================
+
+model Customer {
+  id              Int    @id @default(autoincrement())
+  email           String @unique
+  phone           String? @unique
+  fullName        String @map("full_name") @db.Text // Changed to Text for proper UTF-8 support
+  passwordHash    String? @map("password_hash")
+  avatarUrl       String? @map("avatar_url")
+  
+  companyName     String? @map("company_name")
+  taxNumber       String? @map("tax_number")
+  
+  totalOrders     Int @default(0) @map("total_orders")
+  totalSpent      Decimal @default(0) @db.Decimal(15, 2) @map("total_spent")
+  loyaltyPoints   Int @default(0) @map("loyalty_points")
+  referralCode    String? @unique @map("referral_code")
+  referredBy      Int? @map("referred_by")
+  referrer        Customer? @relation("CustomerReferrals", fields: [referredBy], references: [id])
+  referrals       Customer[] @relation("CustomerReferrals")
+  
+  isActive        Boolean @default(true)
+  
+  addresses       CustomerAddress[]
+  wishlist        CustomerWishlist[]
+  wallet          CustomerWallet?
+  cartItems       CartItem[]
+  orders          Order[]
+  reviews         ProductReview[]
+  toolCalcs       ToolCalculation[]
+  contactMessages ContactMessage[]
+  analyticsEvents AnalyticsEvent[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@map("customers")
+}
+
+model CustomerAddress {
+  id              Int    @id @default(autoincrement())
+  customerId      Int @map("customer_id")
+  customer        Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  fullName        String @map("full_name")
+  phone           String
+  address         String
+  city            String
+  district        String?
+  ward            String?
+  zipCode         String? @map("zip_code")
+  addressType     String? @map("address_type")
+  isDefault       Boolean @default(false)
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("customer_addresses")
+}
+
+model CustomerWishlist {
+  id              Int    @id @default(autoincrement())
+  customerId      Int @map("customer_id")
+  customer        Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  productId       Int @map("product_id")
+  product         Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  
+  createdAt       DateTime @default(now())
+  
+  @@unique([customerId, productId])
+  @@map("customer_wishlist")
+}
+
+model CustomerWallet {
+  id              Int    @id @default(autoincrement())
+  customerId      Int @unique @map("customer_id")
+  customer        Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  balance         Decimal @default(0) @db.Decimal(15, 2)
+  lastUpdated     DateTime? @map("last_updated")
+  
+  transactions    WalletTransaction[]
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("customer_wallet")
+}
+
+model WalletTransaction {
+  id              Int    @id @default(autoincrement())
+  walletId        Int @map("wallet_id")
+  wallet          CustomerWallet @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  transactionType String? @map("transaction_type")
+  amount          Decimal @db.Decimal(15, 2)
+  description     String?
+  relatedOrderId  Int? @map("related_order_id")
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("wallet_transactions")
+}
+
+// ============================================================================
+// 🛒 SHOPPING & ORDERS
+// ============================================================================
+
+model ShoppingCart {
+  id              Int    @id @default(autoincrement())
+  sessionId       String? @unique @map("session_id")
+  customerId      Int? @map("customer_id")
+  customer        Customer? @relation(fields: [customerId], references: [id])
+  totalItems      Int @default(0) @map("total_items")
+  subtotal        Decimal @default(0) @db.Decimal(15, 2)
+  discountAmount  Decimal @default(0) @db.Decimal(15, 2) @map("discount_amount")
+  totalPrice      Decimal @default(0) @db.Decimal(15, 2) @map("total_price")
+  expiresAt       DateTime? @map("expires_at")
+  
+  items           CartItem[]
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("shopping_carts")
+}
+
+model CartItem {
+  id              Int    @id @default(autoincrement())
+  cartId          Int @map("cart_id")
+  cart            ShoppingCart @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId       Int @map("product_id")
+  product         Product @relation(fields: [productId], references: [id])
+  variantId       Int? @map("variant_id")
+  variant         ProductVariant? @relation(fields: [variantId], references: [id])
+  quantity        Int
+  unitPrice       Decimal @db.Decimal(15, 2) @map("unit_price")
+  lineTotal       Decimal? @db.Decimal(15, 2) @map("line_total")
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("cart_items")
+}
+
+model Order {
+  id              Int    @id @default(autoincrement())
+  orderNumber     String @unique @map("order_number")
+  customerId      Int @map("customer_id")
+  customer        Customer @relation(fields: [customerId], references: [id])
+  
+  customerName    String @map("customer_name") @db.Text // Changed to Text for proper UTF-8 support
+  customerEmail   String @map("customer_email")
+  customerPhone   String? @map("customer_phone")
+  
+  shippingAddress String @map("shipping_address")
+  shippingCity    String? @map("shipping_city")
+  shippingDistrict String? @map("shipping_district")
+  billingAddress  String? @map("billing_address")
+  
+  subtotal        Decimal @db.Decimal(15, 2)
+  discountAmount  Decimal @default(0) @db.Decimal(15, 2) @map("discount_amount")
+  taxAmount       Decimal @default(0) @db.Decimal(15, 2) @map("tax_amount")
+  shippingCost    Decimal @default(0) @db.Decimal(15, 2) @map("shipping_cost")
+  totalAmount     Decimal @db.Decimal(15, 2) @map("total_amount")
+  
+  status          String @default("pending")
+  paymentStatus   String @default("unpaid") @map("payment_status")
+  shippingStatus  String @default("not_shipped") @map("shipping_status")
+  
+  notes           String?
+  adminNotes      String? @map("admin_notes")
+  
+  discountCodeId  Int? @map("discount_code_id")
+  discountCode    DiscountCode? @relation(fields: [discountCodeId], references: [id])
+  assignedTo      Int? @map("assigned_to")
+  assignedUser    User? @relation(fields: [assignedTo], references: [id])
+  
+  items           OrderItem[]
+  payment         Payment?
+  shipment        Shipment?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@map("orders")
+}
+
+model OrderItem {
+  id              Int    @id @default(autoincrement())
+  orderId         Int @map("order_id")
+  order           Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId       Int @map("product_id")
+  product         Product @relation(fields: [productId], references: [id])
+  variantId       Int? @map("variant_id")
+  variant         ProductVariant? @relation(fields: [variantId], references: [id])
+  productSku      String? @map("product_sku")
+  productName     String @map("product_name") @db.Text // Changed to Text for proper UTF-8 support
+  quantity        Int
+  unitPrice       Decimal @db.Decimal(15, 2) @map("unit_price")
+  discountPercent Decimal @default(0) @db.Decimal(5, 2) @map("discount_percent")
+  lineTotal       Decimal? @db.Decimal(15, 2) @map("line_total")
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("order_items")
+}
+
+model Payment {
+  id              Int    @id @default(autoincrement())
+  orderId         Int @unique @map("order_id")
+  order           Order @relation(fields: [orderId], references: [id])
+  paymentMethod   String? @map("payment_method")
+  amount          Decimal @db.Decimal(15, 2)
+  currency        String @default("VND")
+  status          String @default("pending")
+  transactionId   String? @unique @map("transaction_id")
+  responseData    Json? @map("response_data")
+  paidAt          DateTime? @map("paid_at")
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("payments")
+}
+
+model Shipment {
+  id              Int    @id @default(autoincrement())
+  orderId         Int @unique @map("order_id")
+  order           Order @relation(fields: [orderId], references: [id])
+  trackingNumber  String? @unique @map("tracking_number")
+  carrier         String?
+  shippedAt       DateTime? @map("shipped_at")
+  deliveredAt     DateTime? @map("delivered_at")
+  estimatedDeliveryDate DateTime? @map("estimated_delivery_date")
+  status          String?
+  notes           String?
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("shipments")
+}
+
+// ============================================================================
+// 📊 ANALYTICS & SEO
+// ============================================================================
+
+model AnalyticsEvent {
+  id              Int    @id @default(autoincrement())
+  eventName       String @map("event_name")
+  eventCategory   String? @map("event_category")
+  pageUrl         String? @map("page_url")
+  productId       Int? @map("product_id")
+  product         Product? @relation(fields: [productId], references: [id])
+  customerId      Int? @map("customer_id")
+  customer        Customer? @relation(fields: [customerId], references: [id])
+  sessionId       String? @map("session_id")
+  ipAddress       String? @map("ip_address")
+  userAgent       String? @map("user_agent")
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("analytics_events")
+}
+
+model PageSeo {
+  id              Int    @id @default(autoincrement())
+  pageType        String @map("page_type")
+  pageId          Int? @map("page_id")
+  pageUrl         String? @map("page_url")
+  metaTitle       String? @map("meta_title")
+  metaDescription String? @map("meta_description")
+  metaKeywords    String? @map("meta_keywords")
+  ogImageUrl      String? @map("og_image_url")
+  canonicalUrl    String? @map("canonical_url")
+  h1Tag           String? @map("h1_tag")
+  schemaJson      Json? @map("schema_json")
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("page_seo")
+}
+
+model WebsiteStat {
+  id              Int    @id @default(autoincrement())
+  statDate        DateTime @unique @map("stat_date")
+  totalVisits     Int @default(0) @map("total_visits")
+  totalOrders     Int @default(0) @map("total_orders")
+  totalRevenue    Decimal @default(0) @db.Decimal(15, 2) @map("total_revenue")
+  newCustomers    Int @default(0) @map("new_customers")
+  conversionRate  Decimal? @db.Decimal(5, 2) @map("conversion_rate")
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("website_stats")
+}
+
+// ============================================================================
+// ⚙️ ADMIN & SYSTEM
+// ============================================================================
+
+model ContactMessage {
+  id              Int    @id @default(autoincrement())
+  name            String
+  email           String
+  phone           String?
+  subject         String?
+  message         String
+  status          String @default("new")
+  priority        String @default("normal")
+  replyMessage    String? @map("reply_message")
+  repliedBy       Int? @map("replied_by")
+  repliedByUser   User? @relation("replied_by", fields: [repliedBy], references: [id])
+  repliedAt       DateTime? @map("replied_at")
+  
+  customerId      Int? @map("customer_id")
+  customer        Customer? @relation(fields: [customerId], references: [id])
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("contact_messages")
+}
+
+model AuditLog {
+  id              Int    @id @default(autoincrement())
+  userId          Int? @map("user_id")
+  user            User? @relation(fields: [userId], references: [id])
+  action          String
+  entityType      String? @map("entity_type")
+  entityId        Int? @map("entity_id")
+  oldData         Json? @map("old_data")
+  newData         Json? @map("new_data")
+  ipAddress       String? @map("ip_address")
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("audit_logs")
+}
+
+model SystemSetting {
+  id              Int    @id @default(autoincrement())
+  settingKey      String @unique @map("setting_key")
+  settingValue    String? @map("setting_value")
+  settingType     String? @map("setting_type")
+  description     String?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@map("system_settings")
+}
+
+model SeoConfig {
+  id              Int    @id @default(autoincrement())
+  siteName        String? @map("site_name")
+  siteDescription String? @map("site_description")
+  googleAnalyticsId String? @map("google_analytics_id")
+  googleSearchConsoleId String? @map("google_search_console_id")
+  facebookPixelId String? @map("facebook_pixel_id")
+  ogImageUrl      String? @map("og_image_url")
+  twitterHandle   String? @map("twitter_handle")
+  robotsTxt       String? @map("robots_txt")
+  
+  updatedAt       DateTime @updatedAt
+  
+  @@map("seo_config")
+}

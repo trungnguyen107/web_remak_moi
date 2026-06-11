@@ -1,0 +1,204 @@
+'use server';
+
+import { cookies } from 'next/headers';
+
+const API = process.env.API_URL || 'http://localhost:4000';
+
+async function post<T>(path: string, body: unknown, token?: string): Promise<T> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+
+  const res = await fetch(`${API}${path}`, { method: 'POST', headers, body: JSON.stringify(body) });
+  const json = await res.json();
+
+  if (!res.ok) throw new Error(json.message || json.error || `HTTP ${res.status}`);
+  return json as T;
+}
+
+async function get<T>(path: string, token?: string): Promise<T> {
+  const headers: Record<string, string> = {};
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+  const res = await fetch(`${API}${path}`, { headers, cache: 'no-store' });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.message || json.error || `HTTP ${res.status}`);
+  return json as T;
+}
+
+async function patch<T>(path: string, body: unknown, token?: string): Promise<T> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+  const res = await fetch(`${API}${path}`, { method: 'PATCH', headers, body: JSON.stringify(body) });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.message || json.error || `HTTP ${res.status}`);
+  return json as T;
+}
+
+interface AuthResponse {
+  token?: string;
+  access_token?: string;
+  user: { id: number; email: string; fullName: string; phone?: string; role: string };
+}
+
+function extractToken(r: AuthResponse): string {
+  return r.access_token ?? r.token ?? '';
+}
+
+// ── customer ──────────────────────────────────────────────────────────────────
+
+export async function loginCustomer(data: { email: string; password?: string }) {
+  try {
+    const r = await post<AuthResponse>('/auth/login/customer', data);
+    const token = extractToken(r);
+    (await cookies()).set('customer_token', token, {
+      httpOnly: true, secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax', path: '/', maxAge: 86400 * 7,
+    });
+    return { success: true, user: r.user };
+  } catch (e: any) {
+    return { success: false, error: e.message || 'Đăng nhập thất bại' };
+  }
+}
+
+export async function registerCustomer(data: { email: string; password: string; fullName: string; phone?: string }) {
+  try {
+    const r = await post<AuthResponse>('/auth/register', data);
+    const token = extractToken(r);
+    (await cookies()).set('customer_token', token, {
+      httpOnly: true, secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax', path: '/', maxAge: 86400 * 7,
+    });
+    return { success: true, user: r.user };
+  } catch (e: any) {
+    return { success: false, error: e.message || 'Đăng ký thất bại' };
+  }
+}
+
+export async function logoutCustomer() {
+  (await cookies()).delete('customer_token');
+  return { success: true };
+}
+
+function decodeJwtPayload(token: string): Record<string, any> | null {
+  try {
+    const [, payload] = token.split('.');
+    const json = Buffer.from(payload, 'base64url').toString('utf-8');
+    const data = JSON.parse(json);
+    // reject expired tokens
+    if (data.exp && data.exp < Math.floor(Date.now() / 1000)) return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+export async function getCustomerSession() {
+  try {
+    const token = (await cookies()).get('customer_token')?.value;
+    if (!token) return null;
+    const payload = decodeJwtPayload(token);
+    if (!payload || payload.role !== 'customer') return null;
+    return { sub: payload.sub as number, email: payload.email as string, fullName: payload.fullName as string | undefined, role: 'customer' as const };
+  } catch {
+    return null;
+  }
+}
+
+// ── admin ─────────────────────────────────────────────────────────────────────
+
+export async function loginAdmin(data: { email: string; password?: string }) {
+  try {
+    const r = await post<AuthResponse>('/auth/login/admin', data);
+    const token = extractToken(r);
+    (await cookies()).set('admin_token', token, {
+      httpOnly: true, secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax', path: '/', maxAge: 86400,
+    });
+    return { success: true, user: r.user };
+  } catch (e: any) {
+    return { success: false, error: e.message || 'Đăng nhập thất bại' };
+  }
+}
+
+export async function logoutAdmin() {
+  (await cookies()).delete('admin_token');
+  return { success: true };
+}
+
+export async function getAdminSession() {
+  try {
+    const token = (await cookies()).get('admin_token')?.value;
+    if (!token) return null;
+    const user = await get<{ sub: number; email: string; role: string }>('/auth/me', token);
+    return user;
+  } catch {
+    return null;
+  }
+}
+
+// ── orders (customer) ─────────────────────────────────────────────────────────
+
+export async function checkoutAction(data: {
+  fullName: string; email: string; phone: string; address: string;
+  note?: string; paymentMethod: string;
+  items: Array<{ id: number; name: string; quantity: number; price: number }>;
+}) {
+  try {
+    const token = (await cookies()).get('customer_token')?.value;
+    const r = await post<{ orderNumber: string; orderId: number; paymentMethod: string }>(
+      '/orders/checkout', data, token,
+    );
+    return { success: true as const, orderNumber: r.orderNumber, orderId: r.orderId, paymentMethod: r.paymentMethod };
+  } catch (e: any) {
+    return { success: false, error: e.message || 'Lỗi hệ thống' };
+  }
+}
+
+export async function getCustomerOrders(email: string) {
+  try {
+    const token = (await cookies()).get('customer_token')?.value;
+    if (!token) throw new Error('Chưa đăng nhập');
+    const orders = await get<any[]>(`/orders/customer/${encodeURIComponent(email)}`, token);
+    return { success: true, orders };
+  } catch (e: any) {
+    return { success: false, orders: [], error: e.message };
+  }
+}
+
+export async function cancelOrderAction(orderId: number) {
+  try {
+    const token = (await cookies()).get('customer_token')?.value;
+    if (!token) return { success: false, error: 'Chưa đăng nhập' };
+    const r = await patch<any>(`/orders/${orderId}/cancel`, {}, token);
+    return { success: true, order: r };
+  } catch (e: any) {
+    return { success: false, error: e.message || 'Lỗi hệ thống' };
+  }
+}
+
+// ── orders (admin) ────────────────────────────────────────────────────────────
+
+export async function getAdminOrders(params?: { status?: string; page?: number }) {
+  try {
+    const token = (await cookies()).get('admin_token')?.value;
+    if (!token) throw new Error('Chưa đăng nhập');
+    const qs = new URLSearchParams();
+    if (params?.status && params.status !== 'all') qs.set('status', params.status);
+    if (params?.page) qs.set('page', String(params.page));
+    const q = qs.toString();
+    const orders = await get<any[]>(`/orders${q ? '?' + q : ''}`, token);
+    return { success: true, orders };
+  } catch (e: any) {
+    return { success: false, orders: [], error: e.message };
+  }
+}
+
+export async function updateOrderStatusAction(orderId: number, status: string) {
+  try {
+    const token = (await cookies()).get('admin_token')?.value;
+    if (!token) throw new Error('Chưa đăng nhập');
+    const r = await patch<any>(`/orders/${orderId}/status`, { status }, token);
+    return { success: true, order: r };
+  } catch (e: any) {
+    return { success: false, error: e.message || 'Lỗi cập nhật trạng thái' };
+  }
+}

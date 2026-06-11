@@ -1,0 +1,859 @@
+//// ------------------------------------------------------
+//// THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+//// ------------------------------------------------------
+
+Table analytics_events {
+  id Int [pk, increment]
+  event_name String [not null]
+  event_category String
+  page_url String
+  product_id Int
+  customer_id Int
+  session_id String
+  ip_address String
+  user_agent String
+  created_at DateTime [default: `now()`]
+  customers customers
+  products products
+}
+
+Table audit_logs {
+  id Int [pk, increment]
+  user_id Int
+  action String [not null]
+  entity_type String
+  entity_id Int
+  old_data Json
+  new_data Json
+  ip_address String
+  created_at DateTime [default: `now()`]
+  users users
+}
+
+Table blog_categories {
+  id Int [pk, increment]
+  name String [not null]
+  slug String [unique, not null]
+  description String
+  image_url String
+  icon_url String
+  display_order Int [default: 0]
+  is_active Boolean [default: true]
+  meta_title String
+  meta_description String
+  created_at DateTime [default: `now()`]
+  blog_posts blog_posts [not null]
+}
+
+Table blog_comments {
+  id Int [pk, increment]
+  post_id Int [not null]
+  author_name String [not null]
+  author_email String [not null]
+  content String [not null]
+  is_approved Boolean [default: false]
+  created_at DateTime [default: `now()`]
+  blog_posts blog_posts [not null]
+}
+
+Table blog_posts {
+  id Int [pk, increment]
+  title String [not null]
+  slug String [unique, not null]
+  excerpt String
+  content String [not null]
+  featured_image_url String
+  category_id Int
+  author_id Int [not null]
+  status String [default: 'draft']
+  published_at DateTime
+  view_count Int [default: 0]
+  like_count Int [default: 0]
+  meta_title String
+  meta_description String
+  schema_json Json
+  created_at DateTime [default: `now()`]
+  updated_at DateTime [default: `now()`]
+  blog_comments blog_comments [not null]
+  users users [not null]
+  blog_categories blog_categories
+}
+
+Table brands {
+  id Int [pk, increment]
+  name String [not null]
+  slug String [unique, not null]
+  logo_url String
+  description String
+  website String
+  is_active Boolean [default: true]
+  created_at DateTime [default: `now()`]
+  products products [not null]
+}
+
+Table cart_items {
+  id Int [pk, increment]
+  cart_id Int [not null]
+  product_id Int [not null]
+  variant_id Int
+  quantity Int [not null]
+  unit_price Decimal [not null]
+  line_total Decimal
+  created_at DateTime [default: `now()`]
+  shopping_carts shopping_carts [not null]
+  products products [not null]
+  product_variants product_variants
+}
+
+Table categories {
+  id Int [pk, increment]
+  name String [not null]
+  slug String [unique, not null]
+  icon_url String
+  image_url String
+  description String
+  parent_id Int
+  display_order Int [default: 0]
+  is_active Boolean [default: true]
+  meta_title String
+  meta_description String
+  canonical_url String
+  created_at DateTime [default: `now()`]
+  categories categories
+  other_categories categories [not null]
+  products products [not null]
+}
+
+Table contact_messages {
+  id Int [pk, increment]
+  name String [not null]
+  email String [not null]
+  phone String
+  subject String
+  message String [not null]
+  status String [default: 'new']
+  priority String [default: 'normal']
+  reply_message String
+  replied_by Int
+  replied_at DateTime
+  created_at DateTime [default: `now()`]
+  users users
+}
+
+Table customer_addresses {
+  id Int [pk, increment]
+  customer_id Int [not null]
+  full_name String [not null]
+  phone String [not null]
+  address String [not null]
+  city String [not null]
+  district String
+  ward String
+  zip_code String
+  address_type String
+  is_default Boolean [default: false]
+  created_at DateTime [default: `now()`]
+  customers customers [not null]
+}
+
+Table customer_wallet {
+  id Int [pk, increment]
+  customer_id Int [unique, not null]
+  balance Decimal [default: 0]
+  last_updated DateTime
+  created_at DateTime [default: `now()`]
+  customers customers [not null]
+  wallet_transactions wallet_transactions [not null]
+}
+
+Table customer_wishlist {
+  id Int [pk, increment]
+  customer_id Int [not null]
+  product_id Int [not null]
+  created_at DateTime [default: `now()`]
+  customers customers [not null]
+  products products [not null]
+
+  indexes {
+    (customer_id, product_id) [unique]
+  }
+}
+
+Table customers {
+  id Int [pk, increment]
+  email String [unique, not null]
+  phone String [unique]
+  full_name String [not null]
+  password_hash String
+  avatar_url String
+  company_name String
+  tax_number String
+  total_orders Int [default: 0]
+  total_spent Decimal [default: 0]
+  loyalty_points Int [default: 0]
+  referral_code String [unique]
+  referred_by Int
+  is_active Boolean [default: true]
+  email_verified_at DateTime
+  last_login_at DateTime
+  login_provider String [default: 'local']
+  created_at DateTime [default: `now()`]
+  updated_at DateTime [default: `now()`]
+  analytics_events analytics_events [not null]
+  customer_addresses customer_addresses [not null]
+  customer_wallet customer_wallet
+  customer_wishlist customer_wishlist [not null]
+  customers customers
+  other_customers customers [not null]
+  orders orders [not null]
+  shopping_carts shopping_carts [not null]
+  refresh_tokens refresh_tokens [not null]
+  order_status_history order_status_history [not null]
+}
+
+Table discount_codes {
+  id Int [pk, increment]
+  code String [unique, not null]
+  description String
+  discount_type String
+  discount_value Decimal
+  discount_percent Decimal
+  min_order_value Decimal
+  max_discount_amount Decimal
+  usage_limit Int
+  used_count Int [default: 0]
+  valid_from DateTime
+  valid_until DateTime
+  is_active Boolean [default: true]
+  created_by Int
+  created_at DateTime [default: `now()`]
+  users users
+  orders orders [not null]
+}
+
+Table faqs {
+  id Int [pk, increment]
+  category String
+  product_id Int
+  question String [not null]
+  answer String [not null]
+  is_active Boolean [default: true]
+  helpful_count Int [default: 0]
+  display_order Int [default: 0]
+  created_at DateTime [default: `now()`]
+  products products
+}
+
+Table flash_sale_products {
+  id Int [pk, increment]
+  flash_sale_id Int [not null]
+  product_id Int [not null]
+  flash_price Decimal
+  quantity_limit Int
+  quantity_sold Int [default: 0]
+  display_order Int
+  created_at DateTime [default: `now()`]
+  flash_sales flash_sales [not null]
+  products products [not null]
+}
+
+Table flash_sales {
+  id Int [pk, increment]
+  name String [not null]
+  slug String [unique, not null]
+  description String
+  banner_image_url String
+  start_time DateTime [not null]
+  end_time DateTime [not null]
+  discount_type String
+  discount_value Decimal
+  discount_percent Decimal
+  quantity_limit Int
+  quantity_sold Int [default: 0]
+  is_featured Boolean [default: false]
+  is_active Boolean [default: true]
+  created_by Int
+  created_at DateTime [default: `now()`]
+  flash_sale_products flash_sale_products [not null]
+  users users
+}
+
+Table news_articles {
+  id Int [pk, increment]
+  title String [not null]
+  slug String [unique, not null]
+  excerpt String
+  content String [not null]
+  featured_image_url String
+  category_id Int
+  author_id Int
+  source_url String
+  status String [default: 'published']
+  published_at DateTime [default: `now()`]
+  view_count Int [default: 0]
+  is_featured Boolean [default: false]
+  meta_title String
+  meta_description String
+  schema_json Json
+  created_at DateTime [default: `now()`]
+  updated_at DateTime [default: `now()`]
+  users users
+  news_categories news_categories
+}
+
+Table news_categories {
+  id Int [pk, increment]
+  name String [not null]
+  slug String [unique, not null]
+  description String
+  icon_url String
+  display_order Int [default: 0]
+  is_active Boolean [default: true]
+  created_at DateTime [default: `now()`]
+  news_articles news_articles [not null]
+}
+
+Table order_items {
+  id Int [pk, increment]
+  order_id Int [not null]
+  product_id Int [not null]
+  variant_id Int
+  product_sku String
+  product_name String [not null]
+  quantity Int [not null]
+  unit_price Decimal [not null]
+  discount_percent Decimal [default: 0]
+  line_total Decimal
+  created_at DateTime [default: `now()`]
+  orders orders [not null]
+  products products [not null]
+  product_variants product_variants
+}
+
+Table orders {
+  id Int [pk, increment]
+  order_number String [unique, not null]
+  customer_id Int [not null]
+  customer_name String [not null]
+  customer_email String [not null]
+  customer_phone String
+  shipping_address String [not null]
+  shipping_city String
+  shipping_district String
+  billing_address String
+  subtotal Decimal [not null]
+  discount_amount Decimal [default: 0]
+  tax_amount Decimal [default: 0]
+  shipping_cost Decimal [default: 0]
+  total_amount Decimal [not null]
+  status String [default: 'pending']
+  payment_status String [default: 'unpaid']
+  shipping_status String [default: 'not_shipped']
+  notes String
+  admin_notes String
+  discount_code_id Int
+  assigned_to Int
+  created_at DateTime [default: `now()`]
+  updated_at DateTime [default: `now()`]
+  order_items order_items [not null]
+  users users
+  customers customers [not null]
+  discount_codes discount_codes
+  payments payments
+  shipments shipments
+  order_status_history order_status_history [not null]
+}
+
+Table order_status_history {
+  id Int [pk, increment]
+  order_id Int [not null]
+  status String [not null]
+  notes String
+  created_by_user Int
+  created_by_cust Int
+  created_at DateTime [default: `now()`]
+  orders orders [not null]
+  users users
+  customers customers
+}
+
+Table page_seo {
+  id Int [pk, increment]
+  page_type String [not null]
+  page_id Int
+  page_url String
+  meta_title String
+  meta_description String
+  meta_keywords String
+  og_image_url String
+  canonical_url String
+  h1_tag String
+  schema_json Json
+  created_at DateTime [default: `now()`]
+}
+
+Table payments {
+  id Int [pk, increment]
+  order_id Int [unique, not null]
+  payment_method String
+  amount Decimal [not null]
+  currency String [default: 'VND']
+  status String [default: 'pending']
+  transaction_id String [unique]
+  response_data Json
+  paid_at DateTime
+  created_at DateTime [default: `now()`]
+  orders orders [not null]
+}
+
+Table product_images {
+  id Int [pk, increment]
+  product_id Int [not null]
+  image_url String [not null]
+  alt_text String
+  display_order Int [default: 0]
+  is_featured Boolean [default: false]
+  created_at DateTime [default: `now()`]
+  products products [not null]
+}
+
+Table product_reviews {
+  id Int [pk, increment]
+  product_id Int [not null]
+  customer_id Int
+  reviewer_name String [not null]
+  reviewer_email String [not null]
+  rating Int [not null]
+  title String
+  content String [not null]
+  is_verified_purchase Boolean [default: false]
+  is_approved Boolean [default: false]
+  helpful_count Int [default: 0]
+  created_at DateTime [default: `now()`]
+  products products [not null]
+
+  Note: 'This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.'
+}
+
+Table product_variants {
+  id Int [pk, increment]
+  product_id Int [not null]
+  name String
+  sku String [unique]
+  variant_attributes Json
+  price Decimal
+  stock_quantity Int
+  image_url String
+  is_active Boolean [default: true]
+  created_at DateTime [default: `now()`]
+  cart_items cart_items [not null]
+  order_items order_items [not null]
+  products products [not null]
+}
+
+Table products {
+  id Int [pk, increment]
+  sku String [unique, not null]
+  name String [not null]
+  slug String [unique, not null]
+  description String [not null]
+  short_description String
+  category_id Int [not null]
+  brand_id Int
+  price Decimal [not null]
+  original_price Decimal
+  cost_price Decimal
+  stock_quantity Int [default: 0]
+  stock_status String
+  images Json
+  specifications Json
+  attributes Json
+  view_count Int [default: 0]
+  avg_rating Decimal [default: 0]
+  review_count Int [default: 0]
+  is_featured Boolean [default: false]
+  is_active Boolean [default: true]
+  meta_title String
+  meta_description String
+  meta_keywords String
+  schema_json Json
+  created_at DateTime [default: `now()`]
+  updated_at DateTime [default: `now()`]
+  analytics_events analytics_events [not null]
+  cart_items cart_items [not null]
+  customer_wishlist customer_wishlist [not null]
+  faqs faqs [not null]
+  flash_sale_products flash_sale_products [not null]
+  order_items order_items [not null]
+  product_images product_images [not null]
+  product_reviews product_reviews [not null]
+  product_variants product_variants [not null]
+  brands brands
+  categories categories [not null]
+}
+
+Table promotions {
+  id Int [pk, increment]
+  name String [not null]
+  slug String [unique, not null]
+  description String
+  promotion_type String
+  discount_type String
+  discount_value Decimal
+  discount_percent Decimal
+  min_order_value Decimal
+  max_discount_amount Decimal
+  usage_limit Int
+  usage_count Int [default: 0]
+  start_date DateTime [not null]
+  end_date DateTime [not null]
+  is_active Boolean [default: true]
+  created_by Int
+  created_at DateTime [default: `now()`]
+  users users
+}
+
+Table roles {
+  id Int [pk, increment]
+  code String [unique, not null]
+  name String [not null]
+  description String
+  created_at DateTime [default: `now()`]
+  users users [not null]
+}
+
+Table seo_config {
+  id Int [pk, increment]
+  site_name String
+  site_description String
+  google_analytics_id String
+  google_search_console_id String
+  facebook_pixel_id String
+  og_image_url String
+  twitter_handle String
+  robots_txt String
+  updated_at DateTime [default: `now()`]
+}
+
+Table shipments {
+  id Int [pk, increment]
+  order_id Int [unique, not null]
+  tracking_number String [unique]
+  carrier String
+  shipped_at DateTime
+  delivered_at DateTime
+  estimated_delivery_date DateTime
+  status String
+  notes String
+  created_at DateTime [default: `now()`]
+  orders orders [not null]
+}
+
+Table shopping_carts {
+  id Int [pk, increment]
+  session_id String [unique]
+  customer_id Int
+  total_items Int [default: 0]
+  subtotal Decimal [default: 0]
+  discount_amount Decimal [default: 0]
+  total_price Decimal [default: 0]
+  expires_at DateTime
+  created_at DateTime [default: `now()`]
+  cart_items cart_items [not null]
+  customers customers
+}
+
+Table system_settings {
+  id Int [pk, increment]
+  setting_key String [unique, not null]
+  setting_value String
+  setting_type String
+  description String
+  created_at DateTime [default: `now()`]
+  updated_at DateTime [default: `now()`]
+}
+
+Table tool_calculations {
+  id Int [pk, increment]
+  tool_id Int [not null]
+  customer_id Int
+  input_data Json [not null]
+  output_data Json [not null]
+  session_id String
+  ip_address String
+  created_at DateTime [default: `now()`]
+  tools tools [not null]
+}
+
+Table tool_inputs {
+  id Int [pk, increment]
+  tool_id Int [not null]
+  input_key String [not null]
+  input_label String [not null]
+  input_type String
+  input_unit String
+  default_value String
+  min_value Decimal
+  max_value Decimal
+  required Boolean [default: true]
+  display_order Int [default: 0]
+  created_at DateTime [default: `now()`]
+  tools tools [not null]
+}
+
+Table tool_outputs {
+  id Int [pk, increment]
+  tool_id Int [not null]
+  output_key String [not null]
+  output_label String [not null]
+  output_type String
+  output_unit String
+  formula_expression String
+  display_order Int [default: 0]
+  created_at DateTime [default: `now()`]
+  tools tools [not null]
+}
+
+Table tools {
+  id Int [pk, increment]
+  name String [not null]
+  slug String [unique, not null]
+  description String
+  tool_type String
+  icon_url String
+  banner_image_url String
+  config_json Json
+  formula_json Json
+  is_active Boolean [default: true]
+  view_count Int [default: 0]
+  meta_title String
+  meta_description String
+  schema_json Json
+  created_by Int
+  created_at DateTime [default: `now()`]
+  tool_calculations tool_calculations [not null]
+  tool_inputs tool_inputs [not null]
+  tool_outputs tool_outputs [not null]
+  users users
+}
+
+Table user_permissions {
+  id Int [pk, increment]
+  user_id Int [not null]
+  permission_name String [not null]
+  granted_at DateTime [default: `now()`]
+  users users [not null]
+
+  indexes {
+    (user_id, permission_name) [unique]
+  }
+}
+
+Table users {
+  id Int [pk, increment]
+  username String [unique, not null]
+  email String [unique, not null]
+  password_hash String [not null]
+  full_name String [not null]
+  avatar_url String
+  phone String
+  role_id Int [not null]
+  is_active Boolean [default: true]
+  last_login_at DateTime
+  created_at DateTime [default: `now()`]
+  updated_at DateTime [default: `now()`]
+  audit_logs audit_logs [not null]
+  blog_posts blog_posts [not null]
+  contact_messages contact_messages [not null]
+  discount_codes discount_codes [not null]
+  flash_sales flash_sales [not null]
+  news_articles news_articles [not null]
+  orders orders [not null]
+  promotions promotions [not null]
+  tools tools [not null]
+  user_permissions user_permissions [not null]
+  refresh_tokens refresh_tokens [not null]
+  admin_two_factor admin_two_factor
+  order_status_history order_status_history [not null]
+  roles roles [not null]
+}
+
+Table wallet_transactions {
+  id Int [pk, increment]
+  wallet_id Int [not null]
+  transaction_type String
+  amount Decimal [not null]
+  description String
+  related_order_id Int
+  created_at DateTime [default: `now()`]
+  customer_wallet customer_wallet [not null]
+}
+
+Table website_stats {
+  id Int [pk, increment]
+  stat_date DateTime [unique, not null]
+  total_visits Int [default: 0]
+  total_orders Int [default: 0]
+  total_revenue Decimal [default: 0]
+  new_customers Int [default: 0]
+  conversion_rate Decimal
+  created_at DateTime [default: `now()`]
+}
+
+Table refresh_tokens {
+  id Int [pk, increment]
+  token_hash String [unique, not null]
+  user_type String [not null]
+  user_id Int
+  customer_id Int
+  device_info String
+  ip_address String
+  expires_at DateTime [not null]
+  revoked_at DateTime
+  created_at DateTime [default: `now()`]
+  users users
+  customers customers
+
+  Note: 'JWT refresh tokens — cho phép revoke token khi logout hoặc phát hiện bất thường'
+}
+
+Table login_attempts {
+  id Int [pk, increment]
+  email String [not null]
+  user_type String [not null]
+  ip_address String [not null]
+  success Boolean [not null, default: false]
+  failure_reason String
+  user_agent String
+  created_at DateTime [default: `now()`]
+
+  Note: 'Theo dõi lượt đăng nhập — chống brute-force, ghi lỗi'
+}
+
+Table admin_two_factor {
+  id Int [pk, increment]
+  user_id Int [unique, not null]
+  secret String [not null]
+  backup_codes Json [not null]
+  is_enabled Boolean [not null, default: false]
+  enabled_at DateTime
+  created_at DateTime [default: `now()`]
+  updated_at DateTime [default: `now()`]
+  users users [not null]
+
+  Note: '2FA cho admin — TOTP (Google Authenticator / Authy)'
+}
+
+Table material_formulas {
+  id Int [pk, increment]
+  material_name String [not null]
+  material_code String [unique, not null]
+  coefficient Float [not null]
+  unit String [not null]
+  description String
+  is_active Boolean [not null, default: true]
+  created_at DateTime [default: `now()`, not null]
+  updated_at DateTime [default: `now()`, not null]
+}
+
+Ref: analytics_events.customer_id > customers.id [delete: No Action]
+
+Ref: analytics_events.product_id > products.id [delete: No Action]
+
+Ref: audit_logs.user_id > users.id [delete: No Action]
+
+Ref: blog_comments.post_id > blog_posts.id [delete: Cascade]
+
+Ref: blog_posts.author_id > users.id [delete: No Action]
+
+Ref: blog_posts.category_id > blog_categories.id [delete: No Action]
+
+Ref: cart_items.cart_id > shopping_carts.id [delete: Cascade]
+
+Ref: cart_items.product_id > products.id [delete: No Action]
+
+Ref: cart_items.variant_id > product_variants.id [delete: No Action]
+
+Ref: categories.parent_id - categories.id [delete: No Action]
+
+Ref: contact_messages.replied_by > users.id [delete: No Action]
+
+Ref: customer_addresses.customer_id > customers.id [delete: Cascade]
+
+Ref: customer_wallet.customer_id - customers.id [delete: Cascade]
+
+Ref: customer_wishlist.customer_id > customers.id [delete: Cascade]
+
+Ref: customer_wishlist.product_id > products.id [delete: Cascade]
+
+Ref: customers.referred_by - customers.id [delete: No Action]
+
+Ref: discount_codes.created_by > users.id [delete: No Action]
+
+Ref: faqs.product_id > products.id [delete: No Action]
+
+Ref: flash_sale_products.flash_sale_id > flash_sales.id [delete: Cascade]
+
+Ref: flash_sale_products.product_id > products.id [delete: No Action]
+
+Ref: flash_sales.created_by > users.id [delete: No Action]
+
+Ref: news_articles.author_id > users.id [delete: No Action]
+
+Ref: news_articles.category_id > news_categories.id [delete: No Action]
+
+Ref: order_items.order_id > orders.id [delete: Cascade]
+
+Ref: order_items.product_id > products.id [delete: No Action]
+
+Ref: order_items.variant_id > product_variants.id [delete: No Action]
+
+Ref: orders.assigned_to > users.id [delete: No Action]
+
+Ref: orders.customer_id > customers.id [delete: No Action]
+
+Ref: orders.discount_code_id > discount_codes.id [delete: No Action]
+
+Ref: order_status_history.order_id > orders.id [delete: Cascade]
+
+Ref: order_status_history.created_by_user > users.id [delete: No Action]
+
+Ref: order_status_history.created_by_cust > customers.id [delete: No Action]
+
+Ref: payments.order_id - orders.id [delete: No Action]
+
+Ref: product_images.product_id > products.id [delete: Cascade]
+
+Ref: product_reviews.product_id > products.id [delete: Cascade]
+
+Ref: product_variants.product_id > products.id [delete: Cascade]
+
+Ref: products.brand_id > brands.id [delete: No Action]
+
+Ref: products.category_id > categories.id [delete: No Action]
+
+Ref: promotions.created_by > users.id [delete: No Action]
+
+Ref: shipments.order_id - orders.id [delete: No Action]
+
+Ref: shopping_carts.customer_id > customers.id [delete: No Action]
+
+Ref: tool_calculations.tool_id > tools.id [delete: No Action]
+
+Ref: tool_inputs.tool_id > tools.id [delete: Cascade]
+
+Ref: tool_outputs.tool_id > tools.id [delete: Cascade]
+
+Ref: tools.created_by > users.id [delete: No Action]
+
+Ref: user_permissions.user_id > users.id [delete: Cascade]
+
+Ref: users.role_id > roles.id [delete: No Action]
+
+Ref: wallet_transactions.wallet_id > customer_wallet.id [delete: Cascade]
+
+Ref: refresh_tokens.user_id > users.id [delete: Cascade]
+
+Ref: refresh_tokens.customer_id > customers.id [delete: Cascade]
+
+Ref: admin_two_factor.user_id - users.id [delete: Cascade]

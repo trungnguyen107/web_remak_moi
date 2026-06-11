@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  erp_postgres:
+    image: postgres:15-alpine
+    container_name: remak_erp_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "123456"
+      POSTGRES_DB: remak_erp
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped

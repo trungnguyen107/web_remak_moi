@@ -1,0 +1,469 @@
+====================================================================
+🚀 REMAK.VN DATABASE - SETUP & FIX GUIDE
+====================================================================
+
+Hướng dẫn thiết lập database, Prisma, và fix lỗi
+
+
+====================================================================
+❌ ERRORS FOUND IN PREVIOUS SETUP
+====================================================================
+
+ERROR 1: "Cannot read properties of undefined (reading 'findMany')"
+CAUSE: Prisma client not initialized properly
+SOLUTION: See STEP 1 below
+
+ERROR 2: "The column `products.erp_name` does not exist"
+CAUSE: Schema mismatch - erp_name column doesn't exist in optimized DB
+SOLUTION: Use REMAK_VN_OPTIMIZED.sql which has correct columns
+
+
+====================================================================
+✅ STEP 1: CREATE POSTGRESQL DATABASE
+====================================================================
+
+1.1 Install PostgreSQL (if not already installed):
+    sudo apt-get install postgresql postgresql-contrib
+
+1.2 Start PostgreSQL service:
+    sudo systemctl start postgresql
+
+1.3 Create database (2 options):
+
+    OPTION A: Use SQL file
+    ──────────────────────
+    psql -U postgres < REMAK_VN_OPTIMIZED.sql
+    
+    Expected output:
+    "Database created successfully!"
+    "total_tables | 40+"
+
+    OPTION B: Manual setup
+    ──────────────────────
+    psql -U postgres
+    postgres=# CREATE DATABASE remak_vn;
+    postgres=# \c remak_vn
+    
+    (Then copy-paste SQL file contents)
+
+1.4 Verify database created:
+    psql -U postgres -c "\l"
+    
+    Should show: remak_vn database listed
+
+
+====================================================================
+✅ STEP 2: SETUP PRISMA IN YOUR PROJECT
+====================================================================
+
+2.1 Install Prisma:
+    npm install @prisma/client
+    npm install -D prisma
+
+2.2 Create .env.local (or .env):
+    ────────────────────────────
+    # Database connection
+    DATABASE_URL="postgresql://postgres:password@localhost:5432/remak_vn"
+    
+    # Payment gateway (if needed)
+    VNPAY_API_KEY="your_key"
+    MOMO_API_KEY="your_key"
+    
+    # External services
+    GOOGLE_ANALYTICS_ID="your_id"
+    GOOGLE_SEARCH_CONSOLE_ID="your_id"
+    
+    Replace:
+    - password: Your PostgreSQL password
+    - localhost: Database server address
+    - 5432: PostgreSQL port (default)
+
+2.3 Copy Prisma schema:
+    ─────────────────────
+    Copy: prisma_schema.prisma
+    To: ./prisma/schema.prisma
+    
+    OR manually create:
+    mkdir -p prisma
+    touch prisma/schema.prisma
+    
+    Then copy the schema.prisma content
+
+2.4 Verify Prisma setup:
+    ──────────────────────
+    npx prisma validate
+    
+    Expected: ✔ Environment variables loaded from .env.local
+    ✔ Prisma schema is valid
+
+
+====================================================================
+✅ STEP 3: INITIALIZE PRISMA CLIENT
+====================================================================
+
+3.1 Generate Prisma client:
+    npx prisma generate
+    
+    Expected output:
+    ✔ Generated Prisma Client in ./node_modules/@prisma/client
+
+3.2 Create lib/prisma.ts (FIX FOR ERRORS):
+    ──────────────────────────────────────
+    
+    Create file: src/lib/prisma.ts OR lib/prisma.ts
+    
+    Content:
+    ────────
+    import { PrismaClient } from '@prisma/client';
+    
+    // Prevent multiple instances in development
+    const globalForPrisma = global as unknown as { prisma: PrismaClient };
+    
+    export const prisma =
+      globalForPrisma.prisma ||
+      new PrismaClient({
+        log: ['query', 'error', 'warn'],
+      });
+    
+    if (process.env.NODE_ENV !== 'production') {
+      globalForPrisma.prisma = prisma;
+    }
+    
+    export default prisma;
+
+3.3 Use in Next.js pages (FIX FOR ERRORS):
+    ────────────────────────────────────
+    
+    WRONG (will cause errors):
+    ──────────────────────────
+    // ❌ WRONG - This causes "Cannot read properties of undefined"
+    const prisma = require('../lib/prisma');
+    const posts = await prisma.blog_posts.findMany();
+    
+    RIGHT (correct way):
+    ──────────────────────
+    // ✅ RIGHT
+    import prisma from '@/lib/prisma';
+    
+    export default async function Home() {
+      try {
+        // ✅ Use correct table names (no snake_case in Prisma)
+        const posts = await prisma.blogPost.findMany({
+          take: 10,
+          orderBy: { publishedAt: 'desc' },
+        });
+        
+        const flashSales = await prisma.flashSale.findMany({
+          where: { isActive: true },
+          include: { products: true },
+        });
+        
+        return (
+          <div>
+            {posts.map(post => (
+              <article key={post.id}>{post.title}</article>
+            ))}
+          </div>
+        );
+      } catch (error) {
+        console.error('Failed to fetch:', error);
+        return <div>Error loading data</div>;
+      }
+    }
+
+
+====================================================================
+✅ STEP 4: PRISMA QUERIES - USAGE EXAMPLES
+====================================================================
+
+4.1 PRODUCTS:
+    ──────────
+    // Get all products
+    const products = await prisma.product.findMany();
+    
+    // Get featured products
+    const featured = await prisma.product.findMany({
+      where: { isFeatured: true, isActive: true },
+      include: { category: true, brand: true },
+    });
+    
+    // Get product by slug (URL)
+    const product = await prisma.product.findUnique({
+      where: { slug: 'canon-printer-lr2900' },
+      include: {
+        variants: true,
+        images_rel: true,
+        reviews: { where: { isApproved: true } },
+      },
+    });
+
+4.2 BLOG POSTS:
+    ────────────
+    // Get published blog posts
+    const blogs = await prisma.blogPost.findMany({
+      where: { status: 'published' },
+      orderBy: { publishedAt: 'desc' },
+      include: { author: true, category: true },
+    });
+    
+    // Get blog post by slug
+    const post = await prisma.blogPost.findUnique({
+      where: { slug: 'how-to-maintain-printer' },
+      include: { comments: { where: { isApproved: true } } },
+    });
+
+4.3 FLASH SALES (NEW):
+    ──────────────────
+    // Get active flash sales
+    const flashSales = await prisma.flashSale.findMany({
+      where: {
+        isActive: true,
+        startTime: { lte: new Date() },
+        endTime: { gte: new Date() },
+      },
+      include: { products: { include: { product: true } } },
+    });
+
+4.4 NEWS ARTICLES:
+    ───────────────
+    const news = await prisma.newsArticle.findMany({
+      where: { status: 'published' },
+      orderBy: { publishedAt: 'desc' },
+      include: { category: true },
+    });
+
+4.5 TOOLS/CALCULATORS:
+    ───────────────────
+    const tools = await prisma.tool.findMany({
+      where: { isActive: true },
+      include: { inputs: true, outputs: true },
+    });
+
+4.6 CUSTOMERS:
+    ───────────
+    // Get customer with orders
+    const customer = await prisma.customer.findUnique({
+      where: { email: 'user@example.com' },
+      include: {
+        addresses: true,
+        orders: { include: { items: true } },
+        wallet: { include: { transactions: true } },
+      },
+    });
+
+4.7 CREATE ORDER:
+    ──────────────
+    const order = await prisma.order.create({
+      data: {
+        orderNumber: `ORD-${Date.now()}`,
+        customerId: 1,
+        customerName: 'Nguyen Van A',
+        customerEmail: 'a@example.com',
+        shippingAddress: '123 Main St',
+        subtotal: new Prisma.Decimal('500000'),
+        totalAmount: new Prisma.Decimal('550000'),
+        items: {
+          create: [
+            {
+              productId: 1,
+              productName: 'Canon Printer',
+              quantity: 1,
+              unitPrice: new Prisma.Decimal('500000'),
+            },
+          ],
+        },
+      },
+      include: { items: true },
+    });
+
+
+====================================================================
+🔧 STEP 5: FIX COMMON ERRORS
+====================================================================
+
+ERROR: "The table 'X' does not exist in the current database"
+────────────────────────────────────────────────────────────
+CAUSE: Prisma schema doesn't match database
+SOLUTION:
+1. Make sure you ran: psql -U postgres < REMAK_VN_OPTIMIZED.sql
+2. Verify table exists: psql -U postgres -d remak_vn -c "\dt"
+3. Regenerate Prisma: npx prisma generate
+
+ERROR: "Cannot read properties of undefined (reading 'findMany')"
+────────────────────────────────────────────────────────────────
+CAUSE: Prisma client not initialized
+SOLUTION:
+1. Check: lib/prisma.ts exists and exports default
+2. Import correctly: import prisma from '@/lib/prisma'
+3. Don't use: require('../lib/prisma')
+
+ERROR: "Invalid column name 'erp_name'"
+──────────────────────────────────────
+CAUSE: Old schema using non-standard columns
+SOLUTION: Use REMAK_VN_OPTIMIZED.sql which has correct columns:
+- sku (not product_code)
+- name (not product_name)
+- slug (for URL)
+- description, shortDescription
+- price, originalPrice, costPrice
+- No erp_name column!
+
+ERROR: "Connection refused at 127.0.0.1:5432"
+──────────────────────────────────────────
+CAUSE: PostgreSQL not running
+SOLUTION:
+1. Start PostgreSQL: sudo systemctl start postgresql
+2. Check status: sudo systemctl status postgresql
+3. Verify connection: psql -U postgres
+
+
+====================================================================
+📋 ENVIRONMENT VARIABLES (.env.local)
+====================================================================
+
+Required:
+─────────
+DATABASE_URL="postgresql://postgres:password@localhost:5432/remak_vn"
+
+Optional (for features):
+────────────────────
+# Payment Gateway
+VNPAY_API_KEY="..."
+VNPAY_API_SECRET="..."
+MOMO_API_KEY="..."
+
+# Analytics
+GOOGLE_ANALYTICS_ID="GA-..."
+GOOGLE_SEARCH_CONSOLE_ID="..."
+
+# Email (if needed)
+SMTP_HOST="..."
+SMTP_PORT="..."
+SMTP_USER="..."
+SMTP_PASS="..."
+
+# Frontend
+NEXT_PUBLIC_API_URL="http://localhost:3000"
+
+
+====================================================================
+🗂️ PROJECT STRUCTURE
+====================================================================
+
+project-root/
+├── prisma/
+│   ├── schema.prisma          ← Copy from prisma_schema.prisma
+│   └── migrations/
+├── src/
+│   ├── lib/
+│   │   └── prisma.ts          ← Create this file (see STEP 3)
+│   ├── app/
+│   │   ├── page.tsx           ← Fix imports here
+│   │   └── (routes)/
+│   ├── components/
+│   └── types/
+├── .env.local                 ← Database URL
+├── package.json
+└── tsconfig.json
+
+
+====================================================================
+✅ QUICK VERIFICATION CHECKLIST
+====================================================================
+
+□ PostgreSQL running: sudo systemctl status postgresql
+□ Database created: psql -U postgres -c "\l" (see remak_vn)
+□ .env.local exists with DATABASE_URL
+□ prisma/schema.prisma copied from prisma_schema.prisma
+□ npx prisma generate succeeded
+□ lib/prisma.ts created and exports default
+□ Import in pages: import prisma from '@/lib/prisma'
+□ No require() statements for prisma
+□ TypeORM references removed (if migrating)
+□ Test query runs without "undefined" errors
+
+
+====================================================================
+📚 PRISMA MIGRATION (if schema changes)
+====================================================================
+
+If you modify prisma/schema.prisma:
+
+1. Create migration:
+   npx prisma migrate dev --name "describe_change"
+   
+   Example:
+   npx prisma migrate dev --name "add_flash_sales"
+
+2. Reset database (development only):
+   npx prisma migrate reset
+   
+   This will:
+   - Drop existing database
+   - Recreate from schema
+   - Seed sample data
+
+
+====================================================================
+🚀 DEPLOYMENT CHECKLIST
+====================================================================
+
+Before production:
+□ Update DATABASE_URL to production database
+□ Run migrations: npx prisma migrate deploy
+□ Verify all queries work
+□ Enable Prisma logs: PRISMA_LOG_LEVEL=warn
+□ Setup backup strategy for PostgreSQL
+□ Monitor slow queries
+□ Configure connection pooling (pgBouncer)
+
+
+====================================================================
+📞 TROUBLESHOOTING
+====================================================================
+
+Issue: "ECONNREFUSED 127.0.0.1:5432"
+→ PostgreSQL not running: sudo systemctl start postgresql
+
+Issue: "FATAL: password authentication failed"
+→ Wrong password in DATABASE_URL
+→ Reset: sudo -u postgres psql
+
+Issue: "does not exist" after running SQL
+→ Check file copied correctly
+→ Try: psql -U postgres -c "SELECT * FROM products LIMIT 1;"
+
+Issue: Prisma generates wrong types
+→ Delete: rm -rf node_modules/.prisma
+→ Regenerate: npx prisma generate
+
+Issue: "PrismaClientValidationError"
+→ Type mismatch in query
+→ Check: Decimal types should use new Prisma.Decimal()
+
+
+====================================================================
+✨ NEXT STEPS AFTER SETUP
+====================================================================
+
+1. Verify database connection works
+2. Create index pages (home, products, blog)
+3. Implement authentication (NextAuth)
+4. Build product detail page
+5. Build shopping cart
+6. Implement payment gateway integration
+7. Create admin dashboard
+8. Setup email notifications
+9. Deploy to production
+
+
+====================================================================
+🎯 DATABASE IS NOW READY!
+====================================================================
+
+Files provided:
+✅ REMAK_VN_OPTIMIZED_DBML.dbml  - Visual diagram
+✅ REMAK_VN_OPTIMIZED.sql        - PostgreSQL script
+✅ prisma_schema.prisma          - Prisma schema (fixed)
+
+Follow steps above and your database will be ready for production!

@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "es2020",
+    "module": "commonjs",
+    "lib": ["dom", "dom.iterable", "dom.asynciterable", "scripthost"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleResolution": "node",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "baseUrl": "./",
+    "ignoreDeprecations": "6.0",
+    "plugins": [
+      {
+        "name": "nest-typeorm-preset"
+      }
+    ],
+    "paths": {
+      "@remak/*": ["src/*"]
+    }
+  },
+  "exclude": ["node_modules", "dist"]
+}

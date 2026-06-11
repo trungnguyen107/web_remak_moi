@@ -1,0 +1,21 @@
+{
+  "name": "@remak/database",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "prisma": "^6.4.1",
+    "prisma-dbml-generator": "^0.12.0",
+    "typescript": "^5.0.0"
+  }
+}

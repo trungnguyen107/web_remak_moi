@@ -1,0 +1,2 @@
+Chạy giao diện Web: npm run dev:web
+Chạy hệ thống Backend/API: npm run dev:api

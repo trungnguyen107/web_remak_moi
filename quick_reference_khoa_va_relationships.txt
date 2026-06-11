@@ -1,0 +1,381 @@
+====================================================================
+QUICK REFERENCE CARD - CÁC KÝ HIỆU KHÓA & RELATIONSHIPS
+====================================================================
+
+🎯 DÙNG KHI NHÌN VÀO FILE DBML HOẶC SQL
+
+====================================================================
+BẢNG KÝ HIỆU
+====================================================================
+
+KÝ HIỆU             NGHĨA                           VÍ DỤ
+────────────────────────────────────────────────────────────────
+[pk]                Primary Key                    id int [pk]
+[uk]                Unique Key                     sku varchar [uk]
+[fk]                Foreign Key (internal)         category_id int [fk]
+[ref: > table.id]   Foreign Key (explicit)         [ref: > categories.id]
+
+[increment]         Auto-increment (thêm 1)        id int [pk, increment]
+[not null]          Bắt buộc phải có dữ liệu      name varchar [not null]
+[unique]            Không được trùng              sku varchar [unique]
+[default: value]    Giá trị mặc định             status varchar [default: 'new']
+
+
+====================================================================
+LOS TYPES (QUAN HỆ)
+====================================================================
+
+KHAI BÁO                 NGHĨA                           HÌNH VẼ
+────────────────────────────────────────────────────────────────
+[ref: > ]               1 sang 1 hoặc 1 sang Many       ─────→
+[ref: < ]               Many sang 1                      ←─────
+[ref: <> ]              Many sang Many                   ◇─────◇
+
+
+VÍ DỤ 1: One-to-Many (1 → Many)
+───────────────────────────────────
+
+categories.id ─────1─────→ products.category_id
+     (1)                        (Many)
+
+Bảng định nghĩa:
+  product_id int [ref: > categories.id]
+  Nghĩa: Mỗi product tham chiếu đến 1 category
+
+
+VÍ DỤ 2: Many-to-One (Many → 1)
+───────────────────────────────────
+
+quotations.lead_id ◄─────Many─────┤ leads.id
+                                   (1)
+
+Bảng định nghĩa:
+  lead_id int [ref: < leads.id]
+  Nghĩa: Nhiều quotations có thể tham chiếu đến 1 lead (nhưng syntax thường dùng >)
+
+
+VÍ DỤ 3: Many-to-Many (Many ◇ Many)
+──────────────────────────────────────
+
+products (Many) ◇──────────◇ product_tags (Many)
+                   |
+              product_tag_mappings
+              (junction table)
+              [pk: (product_id, tag_id)]
+              
+Bảng định nghĩa (trong file mappings):
+  product_id int [ref: > products.id]
+  tag_id int [ref: > product_tags.id]
+
+
+====================================================================
+BẢNG SO SÁNH - 3 LOẠI KHÓA
+====================================================================
+
+├─ PRIMARY KEY (PK)
+│  ├─ Định danh duy nhất
+│  ├─ Không NULL
+│  ├─ Không trùng lặp
+│  ├─ 1 bảng = 1 PK
+│  ├─ Ví dụ: id, user_id, product_id
+│  └─ Dùng cho: Xác định duy nhất 1 hàng
+│
+├─ UNIQUE KEY (UK)
+│  ├─ Không trùng lặp
+│  ├─ Có thể NULL (khác PK)
+│  ├─ 1 bảng có NHIỀU UK
+│  ├─ Ví dụ: sku, email, code
+│  └─ Dùng cho: Validate dữ liệu không được trùng
+│
+└─ FOREIGN KEY (FK)
+   ├─ Liên kết đến PK bảng khác
+   ├─ Giá trị phải tồn tại ở bảng khác
+   ├─ Có thể NULL
+   ├─ 1 bảng có THỂ NHIỀU FK
+   ├─ Ví dụ: category_id, lead_id, parent_id
+   └─ Dùng cho: Liên kết dữ liệu giữa các bảng
+
+
+====================================================================
+TRONG FILE REMAK - MAPPING THỰC TẾ
+====================================================================
+
+BẢNG: products
+
+products {
+  id int [pk, increment]
+    ↑ PRIMARY KEY - định danh duy nhất
+    └─ Auto-increment: 1, 2, 3, ...
+
+  sku varchar(100) [unique, not null]
+    ├─ UNIQUE KEY - không được trùng lặp (PRINTER-001 chỉ 1 lần)
+    └─ NOT NULL - bắt buộc phải có
+
+  title varchar(255) [not null]
+    └─ NOT NULL - bắt buộc phải có
+
+  category_id int [not null, ref: > product_categories.id]
+    ├─ FOREIGN KEY - tham chiếu đến categories table
+    ├─ [ref: > product_categories.id] - ">" = tham chiếu TỚI (từ 1 sang Many)
+    └─ NOT NULL - bắt buộc phải có (sản phẩm phải thuộc 1 category)
+
+  erp_id varchar(100) [unique]
+    ├─ UNIQUE KEY - không được trùng lặp
+    └─ Có thể NULL (nếu chưa sync với ERP)
+}
+
+
+BẢNG: product_tag_mappings (Junction/Bridge Table)
+
+product_tag_mappings {
+  product_id int [not null, ref: > products.id]
+    ├─ FOREIGN KEY → products
+    └─ Part of Composite PK
+
+  tag_id int [not null, ref: > product_tags.id]
+    ├─ FOREIGN KEY → product_tags
+    └─ Part of Composite PK
+
+  # Composite Primary Key (kết hợp 2 cột)
+  # PRIMARY KEY (product_id, tag_id)
+  # Nghĩa: Không được có (1, 2) 2 lần - 1 sản phẩm chỉ tag 1 tag một lần
+}
+
+
+====================================================================
+HƯỚNG DẪN ĐỌC DBML FILE
+====================================================================
+
+Khi nhìn thấy dòng này trong file:
+
+Table products {
+  id int [pk, increment]
+}
+
+↓ DIỄN GIẢI:
+- Bảng tên "products"
+- Cột "id" kiểu INT
+- Là PRIMARY KEY ([pk])
+- Tự động tăng 1 khi thêm hàng ([increment])
+- Giá trị: 1, 2, 3, 4, ... (mỗi hàng mới tự động +1)
+
+
+Khi nhìn thấy:
+
+products {
+  category_id int [ref: > product_categories.id]
+}
+
+↓ DIỄN GIẢI:
+- Cột "category_id" kiểu INT
+- Là FOREIGN KEY ([ref: > ...])
+- Tham chiếu TỚI bảng "product_categories", cột "id"
+- [ref: > ...] nghĩa "từ Many sang 1" (mỗi product → 1 category)
+
+
+Khi nhìn thấy:
+
+product_tag_mappings {
+  Indexes {
+    (product_id, tag_id) [pk]
+  }
+}
+
+↓ DIỄN GIẢI:
+- Composite Primary Key (kết hợp 2 cột)
+- (product_id, tag_id) = PRIMARY KEY
+- Không được có 2 hàng giống nhau
+
+
+====================================================================
+PRACTICAL EXAMPLES - TRONG REMAK
+====================================================================
+
+EXAMPLE 1: Sản phẩm + Danh mục
+──────────────────────────────
+
+product_categories
+├─ [PK] id = 1, 2, 3, ...
+└─ [UK] code = "MAY-IN", "MAY-PHOTO", ...
+
+products
+├─ [PK] id = 1, 2, 3, ...
+├─ [UK] sku = "PRINTER-001", "PRINTER-002", ...
+└─ [FK] category_id → categories.id
+
+QUAN HỆ:
+1 category (Máy In, id=1) → NHIỀU products (id=1, 2, 3)
+
+
+EXAMPLE 2: Khách hàng + Báo giá
+────────────────────────────────
+
+leads
+├─ [PK] id = 1, 2, 3, ...
+└─ [UK] email = "customer@email.com"
+
+quotations
+├─ [PK] id = 1, 2, 3, ...
+├─ [UK] quotation_number = "QT-001", "QT-002"
+└─ [FK] lead_id → leads.id
+
+QUAN HỆ:
+1 lead (customer@email.com, id=1) → NHIỀU quotations (id=1, 2, 3)
+
+
+EXAMPLE 3: Sản phẩm + Tags (Many-to-Many)
+──────────────────────────────────────────
+
+products
+└─ [PK] id = 1, 2, 3, ...
+
+product_tags
+└─ [PK] id = 1, 2, 3, ...
+
+product_tag_mappings (junction table)
+├─ [Composite PK] (product_id, tag_id)
+├─ [FK] product_id → products.id
+└─ [FK] tag_id → product_tags.id
+
+DỮ LIỆU:
+(1, 1) → Product 1 + Tag 1 (hot)
+(1, 2) → Product 1 + Tag 2 (new)
+(2, 1) → Product 2 + Tag 1 (hot)
+
+QUAN HỆ:
+- 1 product (id=1) → NHIỀU tags (1, 2)
+- 1 tag (id=1) → NHIỀU products (1, 2)
+
+
+====================================================================
+COMMON MISTAKES - LỖI THƯỜNG GẶP
+====================================================================
+
+❌ LỖI 1: Gán FK không tồn tại
+─────────────────────────────────
+
+products.category_id = 999
+(nhưng categories.id chỉ có 1, 2, 3)
+
+→ ERROR! Không được, database sẽ reject
+
+
+✅ FIX:
+- Check categories table có tồn tại id=999 không
+- Nếu không, phải tạo category trước rồi mới tạo product
+
+
+❌ LỖI 2: Duplicate PK
+──────────────────────
+
+INSERT INTO products (id, sku, title)
+VALUES (1, 'PRINTER-001', 'Máy In A4')
+VALUES (1, 'PRINTER-002', 'Máy In A3')  ← id trùng!
+
+→ ERROR! Không được, id phải duy nhất
+
+
+✅ FIX:
+- Dùng [pk, increment] → database tự động gán id
+
+
+❌ LỖI 3: Duplicate UK (Unique Key)
+────────────────────────────────────
+
+INSERT INTO products (sku, title)
+VALUES ('PRINTER-001', 'Máy In A4')
+VALUES ('PRINTER-001', 'Máy In Khác')  ← sku trùng!
+
+→ ERROR! sku phải duy nhất (không được 2 sản phẩm có sku giống)
+
+
+✅ FIX:
+- Kiểm tra sku đã tồn tại chưa trước khi INSERT
+- Nếu update, đổi thành sku khác
+
+
+❌ LỖI 4: Many-to-Many duplicate
+─────────────────────────────────
+
+INSERT INTO product_tag_mappings
+VALUES (1, 1)  ← product 1, tag 1
+VALUES (1, 1)  ← trùng!
+
+→ ERROR! Không được 2 hàng giống nhau (composite PK)
+
+
+✅ FIX:
+- Check đã mapping chưa trước khi INSERT
+- Nếu muốn xóa mapping: DELETE FROM product_tag_mappings WHERE product_id=1 AND tag_id=1
+
+
+====================================================================
+DIAGRAM KÝ HIỆU
+====================================================================
+
+Khi xem diagram:
+
+CATEGORIES ────1───────→ PRODUCTS
+    (1)                    (Many)
+    └─ 1 category
+       ├─ product 1
+       ├─ product 2
+       └─ product 3
+
+Mũi tên: 1 ─→ Many (từ categories → products)
+Cột category_id trong PRODUCTS tham chiếu đến id trong CATEGORIES
+
+
+PRODUCTS ◇─────────◇ PRODUCT_TAGS
+ (Many)              (Many)
+   ↑                  ↑
+   └──── product_tag_mappings ────┘
+        (junction table)
+
+Quan hệ: Many-to-Many
+- 1 product có Many tags
+- 1 tag có Many products
+- Liên kết qua bảng trung gian
+
+
+====================================================================
+CHECKLIST KHI ĐỌC FILE DBML
+====================================================================
+
+Khi nhìn vào một bảng:
+
+☐ Có [pk] không? → Cột nào là PRIMARY KEY
+☐ Có [uk] không? → Cột nào không được trùng
+☐ Có [ref: > ] không? → Cột nào là FOREIGN KEY, tham chiếu bảng nào
+☐ Có [not null] không? → Cột nào bắt buộc có dữ liệu
+☐ Có Composite Key không? → Kết hợp những cột nào?
+
+VÍ DỤ:
+
+Đọc products table:
+✓ [pk] id - PRIMARY KEY
+✓ [uk] sku - UNIQUE (không trùng)
+✓ [uk] erp_id - UNIQUE (không trùng)
+✓ [ref: > product_categories.id] - Foreign Key đến categories
+✓ [not null] title - bắt buộc
+
+
+====================================================================
+TỤC KẾT - NHÁP NHANH
+====================================================================
+
+PK  = ID duy nhất           (CCCD)
+UK  = Không trùng nhưng yếu (Email, SKU)
+FK  = Link đến bảng khác   (Danh mục, Khách hàng)
+
+1-to-Many  = 1 danh mục → nhiều sản phẩm
+Many-to-1  = Nhiều sản phẩm → 1 danh mục
+Many-to-Many = Nhiều sản phẩm ◇ Nhiều tags
+
+
+====================================================================
+✅ READY!
+====================================================================
+
+Giờ bạn có thể đọc file DBML và SQL mà không confusing!
+Dùng file này làm reference card khi cần tra cứu!

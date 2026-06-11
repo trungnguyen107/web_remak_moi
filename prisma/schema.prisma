@@ -1,0 +1,343 @@
+// ============================================================================
+// 🌐 GLOBAL CONFIG
+// ============================================================================
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["fullTextSearch", "postgresqlExtensions"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  extensions = [pg_trgm, pgcrypto]
+}
+
+// ============================================================================
+// 🔑 MODULE 1: AUTHENTICATION & RBAC
+// ============================================================================
+
+model User {
+  id            Int      @id @default(autoincrement())
+  username      String   @unique @db.VarChar(100)
+  email         String   @unique @db.VarChar(255)
+  passwordHash  String   @db.VarChar(255)
+  fullName      String   @db.Text  // Changed to Text for proper UTF-8 support
+  avatarUrl     String?  @db.VarChar(500)
+  phone         String?  @db.VarChar(20)
+  roleId        Int
+  role          Role     @relation(fields: [roleId], references: [id])
+  isActive      Boolean  @default(true)
+  lastLoginAt   DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  // Relations
+  createdFlashSales FlashSale[]
+  productReviews  ProductReview[]  // Renamed from 'reviews' to be more specific
+  blogPosts       BlogPost[]       // Added the reverse relation for authors
+}
+
+model Role {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique @db.VarChar(50)
+  name        String   @db.Text  // Changed to Text for proper UTF-8 support
+  description String?  @db.Text  // Changed to Text for proper UTF-8 support
+  users       User[]
+  createdAt   DateTime @default(now())
+}
+
+// ============================================================================
+// 📦 MODULE 2: PRODUCTS & CATALOG
+// ============================================================================
+
+model Brand {
+  id          Int      @id @default(autoincrement())
+  name        String   @db.Text  // Changed to Text for proper UTF-8 support
+  slug        String   @unique @db.VarChar(255)
+  logoUrl     String?  @db.VarChar(500)
+  description String?  @db.Text  // Changed to Text for proper UTF-8 support
+  website     String?  @db.VarChar(500)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  
+  products Product[]
+}
+
+model Category {
+  id               Int       @id @default(autoincrement())
+  name             String    @db.Text  // Changed to Text for proper UTF-8 support
+  slug             String    @unique @db.VarChar(255)
+  iconUrl          String?   @db.VarChar(500)
+  imageUrl         String?   @db.VarChar(500)
+  description      String?   @db.Text  // Changed to Text for proper UTF-8 support
+  parentId         Int?      
+  parent           Category? @relation("CategoryToCategory", fields: [parentId], references: [id])
+  children         Category[] @relation("CategoryToCategory")
+  displayOrder     Int       @default(0)
+  isActive         Boolean   @default(true)
+  metaTitle        String?   @db.Text  // Changed to Text for proper UTF-8 support
+  metaDescription  String?   @db.Text  // Changed to Text for proper UTF-8 support
+  canonicalUrl     String?   @db.VarChar(500)
+  createdAt        DateTime  @default(now())
+  
+  products Product[]
+}
+
+model Product {
+  id               Int              @id @default(autoincrement())
+  sku              String           @unique @db.VarChar(100)
+  name             String           @db.Text  // Changed to Text for proper UTF-8 support
+  slug             String           @unique @db.VarChar(255)
+  description      String           @db.Text  // Changed to Text for proper UTF-8 support
+  shortDescription String?          @db.Text  // Changed to Text for proper UTF-8 support
+  
+  category    Category @relation(fields: [categoryId], references: [id])
+  categoryId  Int
+  brand       Brand?   @relation(fields: [brandId], references: [id])
+  brandId     Int?
+  
+  price         Decimal @db.Decimal(15, 2)
+  originalPrice Decimal? @db.Decimal(15, 2)
+  costPrice     Decimal? @db.Decimal(15, 2)
+  
+  stockQuantity Int?
+  stockStatus   String?  @db.Text  // Changed to Text for proper UTF-8 support
+  
+  images        Json?
+  specifications  Json?
+  attributes      Json?
+  
+  viewCount   Int     @default(0)
+  avgRating   Decimal @default(0) @db.Decimal(3, 2)
+  reviewCount Int     @default(0)
+  
+  isFeatured Boolean @default(false)
+  isActive   Boolean @default(true)
+  
+  metaTitle       String? @db.Text  // Changed to Text for proper UTF-8 support
+  metaDescription String? @db.Text  // Changed to Text for proper UTF-8 support
+  metaKeywords    String? @db.Text  // Changed to Text for proper UTF-8 support
+  schemaJson      Json?
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relations
+  images_rel  ProductImage[]
+  reviews     ProductReview[]
+  flashSaleProducts FlashSaleProduct[]
+  cartItems   CartItem[]
+  orderItems  OrderItem[]
+}
+
+model ProductImage {
+  id           Int      @id @default(autoincrement())
+  product      Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId    Int
+  imageUrl     String   @db.VarChar(500)
+  altText      String?  @db.Text  // Changed to Text for proper UTF-8 support
+  displayOrder Int      @default(0)
+  isFeatured   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+}
+
+model ProductReview {
+  id                Int      @id @default(autoincrement())
+  product           Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId         Int
+  user              User?    @relation(fields: [userId], references: [id])
+  userId            Int?
+  customer          Customer? @relation(fields: [customerId], references: [id])
+  customerId        Int?
+  reviewerName      String   @db.Text  // Changed to Text for proper UTF-8 support
+  reviewerEmail     String   @db.VarChar(255)
+  rating            Int      @default(5) // 1-5 stars
+  title             String?  @db.Text  // Changed to Text for proper UTF-8 support
+  content           String   @db.Text  // Changed to Text for proper UTF-8 support
+  isVerifiedPurchase Boolean @default(false)
+  isApproved        Boolean @default(false)
+  helpfulCount      Int     @default(0)
+  createdAt         DateTime @default(now())
+}
+
+// ============================================================================
+// 🏷️ MODULE 3: PROMOTIONS & FLASH SALES
+// ============================================================================
+
+model FlashSale {
+  id              Int      @id @default(autoincrement())
+  name            String   @db.Text  // Changed to Text for proper UTF-8 support
+  slug            String   @unique @db.VarChar(255)
+  description     String?  @db.Text  // Changed to Text for proper UTF-8 support
+  bannerImageUrl  String?  @db.VarChar(500)
+  
+  startTime       DateTime @db.Timestamptz
+  endTime         DateTime @db.Timestamptz
+  
+  discountType    String?  @db.Text  // Changed to Text for proper UTF-8 support
+  discountValue   Decimal? @db.Decimal(15, 2)
+  discountPercent Decimal? @db.Decimal(5, 2)
+  
+  quantityLimit   Int?
+  quantitySold    Int      @default(0)
+  
+  isFeatured      Boolean  @default(false)
+  isActive        Boolean  @default(true)
+  
+  createdUser     User     @relation(fields: [createdById], references: [id])
+  createdById     Int
+  createdAt       DateTime @default(now())
+  
+  // Relations
+  products FlashSaleProduct[]
+}
+
+model FlashSaleProduct {
+  id            Int      @id @default(autoincrement())
+  flashSale     FlashSale @relation(fields: [flashSaleId], references: [id], onDelete: Cascade)
+  flashSaleId   Int
+  product       Product @relation(fields: [productId], references: [id])
+  productId     Int
+  flashPrice    Decimal? @db.Decimal(15, 2)
+  quantityLimit Int?
+  quantitySold  Int      @default(0)
+  displayOrder  Int?
+  createdAt     DateTime @default(now())
+  
+  @@unique([flashSaleId, productId])
+}
+
+// ============================================================================
+// 📝 MODULE 4: CONTENT (Blog + News + Tutorial)
+// ============================================================================
+
+model BlogCategory {
+  id              Int      @id @default(autoincrement())
+  name            String   @db.Text  // Changed to Text for proper UTF-8 support
+  slug            String   @unique @db.VarChar(255)
+  description     String?  @db.Text  // Changed to Text for proper UTF-8 support
+  imageUrl        String?  @db.VarChar(500)
+  iconUrl         String?  @db.VarChar(500)
+  displayOrder    Int      @default(0)
+  isActive        Boolean  @default(true)
+  metaTitle       String?  @db.Text  // Changed to Text for proper UTF-8 support
+  metaDescription String?  @db.Text  // Changed to Text for proper UTF-8 support
+  createdAt       DateTime @default(now())
+  
+  posts BlogPost[]
+}
+
+model BlogPost {
+  id               Int      @id @default(autoincrement())
+  title            String   @db.Text  // Changed to Text for proper UTF-8 support
+  slug             String   @unique @db.VarChar(255)
+  excerpt          String?  @db.Text  // Changed to Text for proper UTF-8 support
+  content          String   @db.Text  // Changed to Text for proper UTF-8 support
+  featuredImageUrl String?  @db.VarChar(500)
+  
+  category   BlogCategory? @relation(fields: [categoryId], references: [id])
+  categoryId Int?
+  author     User          @relation(fields: [authorId], references: [id])
+  authorId   Int
+  
+  status      String   @default("draft") @db.VarChar(50) // draft, published, archived
+  publishedAt DateTime?
+  
+  viewCount  Int @default(0)
+  likeCount  Int @default(0)
+  
+  metaTitle       String? @db.Text  // Changed to Text for proper UTF-8 support
+  metaDescription String? @db.Text  // Changed to Text for proper UTF-8 support
+  schemaJson      Json?
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ============================================================================
+// 🛒 MODULE 5: E-COMMERCE
+// ============================================================================
+
+model Customer {
+  id            Int      @id @default(autoincrement())
+  name          String   @db.Text  // Changed to Text for proper UTF-8 support
+  email         String?  @unique @db.VarChar(255)
+  phone         String?  @db.VarChar(20)
+  passwordHash  String?  @db.VarChar(255) // Optional for guest checkout
+  address       String?  @db.Text  // Changed to Text for proper UTF-8 support
+  city          String?  @db.VarChar(100)
+  country       String?  @db.VarChar(100)
+  isActive      Boolean  @default(true)
+  lastLoginAt   DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  // Relations
+  orders          Order[]
+  productReviews  ProductReview[]  // Renamed from 'reviews' to be more specific
+  shoppingCart    ShoppingCart?
+}
+
+model ShoppingCart {
+  id         Int      @id @default(autoincrement())
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  customerId Int      @unique  // Made unique to ensure one cart per customer
+  totalItems Int      @default(0)
+  totalValue Decimal  @db.Decimal(15, 2) @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  
+  items CartItem[]
+}
+
+model CartItem {
+  id          Int      @id @default(autoincrement())
+  cart        ShoppingCart @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  cartId      Int
+  product     Product @relation(fields: [productId], references: [id])
+  productId   Int
+  quantity    Int     @default(1)
+  price       Decimal @db.Decimal(15, 2) // Price at time of adding to cart
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@unique([cartId, productId])
+}
+
+model Order {
+  id            Int      @id @default(autoincrement())
+  orderNumber   String   @unique @db.VarChar(50)
+  customer      Customer @relation(fields: [customerId], references: [id])
+  customerId    Int
+  status        String   @default("pending") @db.VarChar(50) // pending, confirmed, shipped, delivered, cancelled
+  paymentMethod String?  @db.VarChar(50)
+  paymentStatus String   @default("pending") @db.VarChar(50) // pending, paid, refunded, failed
+  totalAmount   Decimal  @db.Decimal(15, 2)
+  taxAmount     Decimal  @db.Decimal(15, 2) @default(0)
+  shippingCost  Decimal  @db.Decimal(15, 2) @default(0)
+  discountAmount Decimal @db.Decimal(15, 2) @default(0)
+  
+  shippingAddress Json?
+  billingAddress  Json?
+  
+  notes         String? @db.Text  // Changed to Text for proper UTF-8 support
+  shippedAt     DateTime?
+  deliveredAt   DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  items OrderItem[]
+}
+
+model OrderItem {
+  id         Int      @id @default(autoincrement())
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId    Int
+  product    Product  @relation(fields: [productId], references: [id])
+  productId  Int
+  quantity   Int      @default(1)
+  unitPrice  Decimal  @db.Decimal(15, 2)
+  totalPrice Decimal  @db.Decimal(15, 2)
+  createdAt  DateTime @default(now())
+}

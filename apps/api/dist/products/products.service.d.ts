@@ -1,0 +1,144 @@
+export declare class ProductsService {
+    private cache;
+    constructor(cache: any);
+    findAll(opts: {
+        q?: string;
+        category?: string;
+        page?: number;
+        limit?: number;
+        featured?: boolean;
+    }): Promise<any>;
+    findBySlug(slug: string): Promise<any>;
+    findFlashSale(limit?: number): Promise<any>;
+    adminFindAll(opts: {
+        page?: number;
+        limit?: number;
+        q?: string;
+    }): Promise<{
+        data: any;
+        meta: {
+            total: any;
+            page: number;
+            limit: number;
+            totalPages: number;
+        };
+    }>;
+    adminFindById(id: number): Promise<{
+        id: any;
+        sku: any;
+        name: any;
+        slug: any;
+        price: number;
+        originalPrice: number | null;
+        images: string[];
+        category: any;
+        brand: any;
+        description: any;
+        shortDescription: any;
+        specifications: any;
+        isFeatured: any;
+        isActive: any;
+        avgRating: number;
+        reviewCount: any;
+        viewCount: any;
+        stockQuantity: any;
+        variants: any;
+        reviews: any;
+        metaTitle: any;
+        metaDescription: any;
+        attributes: any;
+        unit: any;
+    }>;
+    adminUpdate(id: number, data: any): Promise<{
+        id: any;
+        sku: any;
+        name: any;
+        slug: any;
+        price: number;
+        originalPrice: number | null;
+        images: string[];
+        category: any;
+        brand: any;
+        description: any;
+        shortDescription: any;
+        specifications: any;
+        isFeatured: any;
+        isActive: any;
+        avgRating: number;
+        reviewCount: any;
+        viewCount: any;
+        stockQuantity: any;
+        variants: any;
+        reviews: any;
+        metaTitle: any;
+        metaDescription: any;
+        attributes: any;
+        unit: any;
+    }>;
+    adminUpdateImages(id: number, images: string[]): Promise<{
+        id: any;
+        sku: any;
+        name: any;
+        slug: any;
+        price: number;
+        originalPrice: number | null;
+        images: string[];
+        category: any;
+        brand: any;
+        description: any;
+        shortDescription: any;
+        specifications: any;
+        isFeatured: any;
+        isActive: any;
+        avgRating: number;
+        reviewCount: any;
+        viewCount: any;
+        stockQuantity: any;
+        variants: any;
+        reviews: any;
+        metaTitle: any;
+        metaDescription: any;
+        attributes: any;
+        unit: any;
+    }>;
+    adminCreate(data: any): Promise<{
+        id: any;
+        sku: any;
+        name: any;
+        slug: any;
+        price: number;
+        originalPrice: number | null;
+        images: string[];
+        category: any;
+        brand: any;
+        description: any;
+        shortDescription: any;
+        specifications: any;
+        isFeatured: any;
+        isActive: any;
+        avgRating: number;
+        reviewCount: any;
+        viewCount: any;
+        stockQuantity: any;
+        variants: any;
+        reviews: any;
+        metaTitle: any;
+        metaDescription: any;
+        attributes: any;
+        unit: any;
+    }>;
+    adminDelete(id: number): Promise<{
+        success: boolean;
+        id: number;
+    }>;
+    erpSync(itemCode: string): {
+        found: boolean;
+        message: string;
+        data?: undefined;
+    } | {
+        found: boolean;
+        data: any;
+        message?: undefined;
+    };
+    private format;
+}

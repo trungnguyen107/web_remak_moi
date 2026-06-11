@@ -1,0 +1,33 @@
+FROM node:20-alpine AS base
+WORKDIR /app
+
+# Install dependencies needed for node-gyp, prisma and sharp
+RUN apk add --no-cache python3 make g++ openssl libc6-compat
+
+FROM base AS deps
+COPY package.json package-lock.json ./
+COPY apps/api/package.json ./apps/api/
+COPY apps/web/package.json ./apps/web/
+COPY packages/database/package.json ./packages/database/
+RUN npm ci
+
+FROM base AS builder
+COPY . .
+COPY --from=deps /app/node_modules ./node_modules
+# Generate Prisma Client
+RUN npx prisma generate --schema=packages/database/prisma/schema.prisma
+# Build API
+RUN npm run build:api
+
+FROM base AS runner
+ENV NODE_ENV=production
+ENV PORT=4000
+
+COPY --from=builder /app/package.json ./
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/packages/database ./packages/database
+COPY --from=builder /app/apps/api/package.json ./apps/api/
+COPY --from=builder /app/apps/api/dist ./apps/api/dist
+
+EXPOSE 4000
+CMD ["npm", "run", "start:prod", "--workspace=apps/api"]

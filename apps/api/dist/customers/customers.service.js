@@ -1,0 +1,95 @@
+"use strict";
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.CustomersService = void 0;
+const common_1 = require("@nestjs/common");
+const database_1 = require("@remak/database");
+let CustomersService = class CustomersService {
+    async findAll(opts) {
+        const { page = 1, limit = 20, q } = opts;
+        const where = {};
+        if (q) {
+            where.OR = [
+                { full_name: { contains: q, mode: 'insensitive' } },
+                { email: { contains: q, mode: 'insensitive' } },
+                { phone: { contains: q, mode: 'insensitive' } },
+                { company_name: { contains: q, mode: 'insensitive' } },
+            ];
+        }
+        const [items, total] = await Promise.all([
+            database_1.prisma.customers.findMany({
+                where,
+                select: {
+                    id: true, email: true, phone: true, full_name: true, company_name: true,
+                    tax_number: true, total_orders: true, total_spent: true,
+                    loyalty_points: true, is_active: true, created_at: true,
+                },
+                orderBy: { created_at: 'desc' },
+                skip: (page - 1) * limit,
+                take: limit,
+            }),
+            database_1.prisma.customers.count({ where }),
+        ]);
+        return {
+            data: items.map((c) => ({
+                id: c.id,
+                email: c.email,
+                phone: c.phone,
+                fullName: c.full_name,
+                companyName: c.company_name,
+                taxNumber: c.tax_number,
+                totalOrders: c.total_orders ?? 0,
+                totalSpent: Number(c.total_spent ?? 0),
+                loyaltyPoints: c.loyalty_points ?? 0,
+                isActive: c.is_active,
+                createdAt: c.created_at,
+            })),
+            meta: { total, page, limit, totalPages: Math.ceil(total / limit) },
+        };
+    }
+    async create(data) {
+        const existing = await database_1.prisma.customers.findFirst({
+            where: { email: data.email }
+        });
+        if (existing)
+            throw new common_1.ConflictException('Email khách hàng đã tồn tại');
+        const customer = await database_1.prisma.customers.create({
+            data: {
+                email: data.email,
+                phone: data.phone ?? null,
+                full_name: data.fullName,
+                company_name: data.companyName ?? null,
+                tax_number: data.taxNumber ?? null,
+                is_active: true,
+            },
+        });
+        return {
+            id: customer.id,
+            email: customer.email,
+            phone: customer.phone,
+            fullName: customer.full_name,
+            companyName: customer.company_name,
+            isActive: customer.is_active,
+            createdAt: customer.created_at,
+        };
+    }
+    async toggleActive(id) {
+        const customer = await database_1.prisma.customers.findUnique({ where: { id } });
+        if (!customer)
+            throw new common_1.NotFoundException('Khách hàng không tồn tại');
+        return database_1.prisma.customers.update({
+            where: { id },
+            data: { is_active: !customer.is_active }
+        });
+    }
+};
+exports.CustomersService = CustomersService;
+exports.CustomersService = CustomersService = __decorate([
+    (0, common_1.Injectable)()
+], CustomersService);
+//# sourceMappingURL=customers.service.js.map
