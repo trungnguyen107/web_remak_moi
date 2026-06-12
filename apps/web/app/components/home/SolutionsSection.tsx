@@ -1,34 +1,37 @@
 import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Thermometer, Home, Music, Layers } from 'lucide-react';
 
 const SOLUTIONS = [
   {
     title: 'Chống nóng mái tôn',
     desc: 'Giảm 5–8°C trong nhà mái hè. Phù hợp nhà xưởng, kho, nhà ở mái tôn.',
     price: 'Từ 89.000₫/m²',
-    image: 'https://remak.vn/images/solutions/chong-nong-mai-ton.jpg',
+    gradient: 'from-orange-400 to-red-500',
+    icon: Thermometer,
     category: 'cach-nhiet',
   },
   {
     title: 'Lắp trần giả cách nhiệt',
     desc: 'Tạo khoảng đệm giữa mái và phòng, giảm lượng nhiệt đi trực tiếp vào không gian.',
     price: 'Từ 125.000₫/m²',
-    image: 'https://remak.vn/images/solutions/tran-gia-cach-nhiet.jpg',
+    gradient: 'from-sky-400 to-blue-600',
+    icon: Home,
     category: 'cach-nhiet',
   },
   {
     title: 'Cách âm phòng thu, Studio',
     desc: 'Tiêu chuẩn NRC 0.95. Đảm bảo âm thanh trung thực không dội tiếng.',
     price: 'Giải pháp trọn gói',
-    image: 'https://remak.vn/images/solutions/cach-am-studio.jpg',
+    gradient: 'from-violet-500 to-purple-700',
+    icon: Music,
     category: 'tieu-am',
   },
   {
     title: 'Xốp XPS lót sàn',
     desc: 'Giảm truyền nhiệt qua sàn, phù hợp sàn sân thượng hoặc sàn tầng áp mái.',
     price: 'Từ 65.000₫/m²',
-    image: 'https://remak.vn/images/solutions/xop-xps-lot-san.jpg',
+    gradient: 'from-emerald-400 to-teal-600',
+    icon: Layers,
     category: 'cach-nhiet',
   }
 ];
@@ -56,14 +59,8 @@ export default function SolutionsSection({ texts }: { texts: any }) {
               href={`/san-pham?category=${sol.category}`} 
               className="group flex flex-col sm:flex-row bg-white dark:bg-[#1a1a1a] overflow-hidden border border-slate-200 dark:border-white/10 hover:border-brand-green dark:hover:border-brand-green transition-all duration-300 hover:shadow-2xl"
             >
-              <div className="w-full sm:w-[45%] h-56 sm:h-auto relative overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
-                <Image
-                  src={sol.image}
-                  alt={sol.title}
-                  fill
-                  className="object-cover group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
+              <div className={`w-full sm:w-[45%] h-56 sm:h-auto relative overflow-hidden shrink-0 bg-gradient-to-br ${sol.gradient} flex items-center justify-center`}>
+                <sol.icon className="w-16 h-16 text-white/30 group-hover:scale-110 transition-transform duration-700" />
               </div>
               <div className="w-full md:w-1/2 p-6 flex flex-col h-full bg-white dark:bg-slate-800">
                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600 mb-2">
