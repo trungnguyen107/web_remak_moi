@@ -64,7 +64,7 @@ let AuthService = class AuthService {
         const ok = await bcrypt.compare(password, c.password_hash);
         if (!ok)
             throw new common_1.UnauthorizedException('Email hoặc mật khẩu không đúng');
-        const token = await this.sign(c.id, c.email, 'customer', '7d', { fullName: c.full_name });
+        const token = await this.sign(c.id, c.email, 'customer', '7d', { fullName: c.full_name, phone: c.phone ?? '' });
         return {
             token,
             access_token: token,
@@ -88,7 +88,7 @@ let AuthService = class AuthService {
                 data: { email: data.email, password_hash: hash, full_name: data.fullName, phone: data.phone ?? null, is_active: true },
             });
         }
-        const token = await this.sign(customer.id, customer.email, 'customer', '7d', { fullName: customer.full_name });
+        const token = await this.sign(customer.id, customer.email, 'customer', '7d', { fullName: customer.full_name, phone: customer.phone ?? '' });
         return {
             token,
             access_token: token,

@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { LayoutDashboard, ShoppingBag, FileText, Settings, Users, Package, Shield } from "lucide-react";
+import { LayoutDashboard, ShoppingBag, FileText, Users, Package, Shield } from "lucide-react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import LogoutButton from "./LogoutButton";
+import OrderNotificationProvider from "../../components/admin/OrderNotificationProvider";
 
 export default async function AdminLayout({
   children,
@@ -82,6 +83,9 @@ export default async function AdminLayout({
           {children}
         </div>
       </main>
+
+      {/* Real-time order notifications */}
+      <OrderNotificationProvider />
     </div>
   );
 }

@@ -2,8 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { FileText, Search, Eye, AlertCircle, RefreshCw, X, ChevronDown, MapPin, MessageSquare, Package, CreditCard, Pencil, Trash2 } from "lucide-react";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+import { getAdminOrders, updateOrderStatusAction, updateOrderAction, deleteOrderAction } from "../../../actions/auth";
 
 const STATUS_FLOW = ['pending', 'confirmed', 'processing', 'shipped', 'delivered'] as const;
 
@@ -291,10 +290,9 @@ export default function AdminQuotesPage() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`${API_URL}/orders`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      setOrders(data);
+      const res = await getAdminOrders();
+      if (!res.success) throw new Error(res.error || 'Lỗi tải dữ liệu');
+      setOrders(res.orders ?? []);
     } catch (err: any) {
       setError(err.message || "Không thể tải danh sách đơn hàng");
     } finally {
@@ -306,15 +304,10 @@ export default function AdminQuotesPage() {
 
   const handleStatusChange = async (orderId: number, status: string) => {
     try {
-      const res = await fetch(`${API_URL}/orders/${orderId}/status`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status }),
-      });
-      if (!res.ok) throw new Error('Cập nhật thất bại');
-      const updated = await res.json();
-      setOrders(prev => prev.map(o => o.id === orderId ? updated : o));
-      if (selectedOrder?.id === orderId) setSelectedOrder(updated);
+      const res = await updateOrderStatusAction(orderId, status);
+      if (!res.success) throw new Error(res.error || 'Cập nhật thất bại');
+      setOrders(prev => prev.map(o => o.id === orderId ? res.order : o));
+      if (selectedOrder?.id === orderId) setSelectedOrder(res.order);
     } catch (err: any) {
       alert(err.message);
     }
@@ -322,15 +315,10 @@ export default function AdminQuotesPage() {
 
   const handleEditSave = async (orderId: number, data: any) => {
     try {
-      const res = await fetch(`${API_URL}/orders/${orderId}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error('Cập nhật thất bại');
-      const updated = await res.json();
-      setOrders(prev => prev.map(o => o.id === orderId ? updated : o));
-      if (selectedOrder?.id === orderId) setSelectedOrder(updated);
+      const res = await updateOrderAction(orderId, data);
+      if (!res.success) throw new Error(res.error || 'Cập nhật thất bại');
+      setOrders(prev => prev.map(o => o.id === orderId ? res.order : o));
+      if (selectedOrder?.id === orderId) setSelectedOrder(res.order);
     } catch (err: any) {
       alert(err.message);
     }
@@ -338,8 +326,8 @@ export default function AdminQuotesPage() {
 
   const handleDelete = async (orderId: number) => {
     try {
-      const res = await fetch(`${API_URL}/orders/${orderId}`, { method: 'DELETE' });
-      if (!res.ok) throw new Error('Xóa thất bại');
+      const res = await deleteOrderAction(orderId);
+      if (!res.success) throw new Error(res.error || 'Xóa thất bại');
       setOrders(prev => prev.filter(o => o.id !== orderId));
       setSelectedOrder(null);
     } catch (err: any) {

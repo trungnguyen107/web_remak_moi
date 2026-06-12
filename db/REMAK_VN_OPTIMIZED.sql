@@ -576,9 +576,9 @@ CREATE TABLE orders (
   order_number VARCHAR(100) UNIQUE NOT NULL,
   customer_id INTEGER NOT NULL REFERENCES customers(id),
   
-  customer_name TEXT NOT NULL,  -- Changed to TEXT for proper UTF-8 support
+  customer_name VARCHAR(255) NOT NULL,
   customer_email VARCHAR(255) NOT NULL,
-  customer_phone TEXT,          -- Changed to TEXT for proper UTF-8 support
+  customer_phone VARCHAR(15) NOT NULL,
   
   shipping_address TEXT NOT NULL,
   shipping_city TEXT,           -- Changed to TEXT for proper UTF-8 support

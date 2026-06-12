@@ -202,3 +202,37 @@ export async function updateOrderStatusAction(orderId: number, status: string) {
     return { success: false, error: e.message || 'Lỗi cập nhật trạng thái' };
   }
 }
+
+export async function updateOrderAction(orderId: number, data: Record<string, unknown>) {
+  try {
+    const token = (await cookies()).get('admin_token')?.value;
+    if (!token) throw new Error('Chưa đăng nhập');
+    const API = process.env.API_URL || 'http://localhost:4000';
+    const res = await fetch(`${API}/api/orders/${orderId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const r = await res.json();
+    return { success: true, order: r };
+  } catch (e: any) {
+    return { success: false, error: e.message || 'Lỗi cập nhật đơn hàng' };
+  }
+}
+
+export async function deleteOrderAction(orderId: number) {
+  try {
+    const token = (await cookies()).get('admin_token')?.value;
+    if (!token) throw new Error('Chưa đăng nhập');
+    const API = process.env.API_URL || 'http://localhost:4000';
+    const res = await fetch(`${API}/api/orders/${orderId}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return { success: true };
+  } catch (e: any) {
+    return { success: false, error: e.message || 'Lỗi xóa đơn hàng' };
+  }
+}

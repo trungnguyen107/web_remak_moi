@@ -6,7 +6,7 @@
 
 Project remak_vn {
   database_type: 'PostgreSQL'
-  Note: 'Remak Vietnam — B2B Industrial Materials Platform'
+  Note: 'Remak Vietnam - B2B Industrial Materials Platform'
 }
 
 // ============================================================================
@@ -63,15 +63,15 @@ Table refresh_tokens {
   id          int          [pk, increment]
   token_hash  varchar(128) [unique, not null, note: 'SHA-256(raw_token)']
   user_type   varchar(20)  [not null, note: 'user | customer']
-  user_id     int          [note: 'FK → users (admin)']
-  customer_id int          [note: 'FK → customers (B2B)']
+  user_id     int          [note: 'FK -> users (admin)']
+  customer_id int          [note: 'FK -> customers (B2B)']
   device_info varchar(500)
   ip_address  varchar(45)
   expires_at  timestamp    [not null]
   revoked_at  timestamp    [note: 'NULL = còn hiệu lực']
   created_at  timestamp    [default: `now()`]
 
-  Note: 'JWT refresh token — 7d customer / 1d admin'
+  Note: 'JWT refresh token - 7d customer / 1d admin'
 }
 
 
@@ -85,7 +85,7 @@ Table login_attempts {
   user_agent     varchar(500)
   created_at     timestamp    [default: `now()`]
 
-  Note: 'Brute-force: ≥5 lần fail/15min → 429'
+  Note: 'Brute-force: >=5 fail/15min -> HTTP 429'
 }
 
 Table admin_two_factor {
@@ -146,7 +146,7 @@ Table categories {
   icon_url         varchar(500)
   image_url        varchar(500)
   description      text
-  parent_id        int          [note: 'Self-ref — danh mục cha']
+  parent_id        int          [note: 'Self-ref - parent category']
   display_order    int          [default: 0]
   is_active        boolean      [default: true]
   meta_title       varchar(160)
@@ -216,7 +216,7 @@ Table product_reviews {
   customer_id          int
   reviewer_name        varchar(255) [not null]
   reviewer_email       varchar(255) [not null]
-  rating               int          [not null, note: '1–5']
+  rating               int          [not null, note: '1-5']
   title                varchar(255)
   content              text         [not null]
   is_verified_purchase boolean      [default: false]
@@ -254,7 +254,7 @@ Table customers {
   email             varchar(255)  [unique, not null]
   phone             varchar(15)   [unique, note: 'Đúng 10 số VN: 0XXXXXXXXX']
   full_name         varchar(255)  [not null]
-  password_hash     varchar(255) [note: 'bcrypt 10 rounds — min 8 ký tự, chữ hoa+thường+số+ký tự đặc biệt']
+  password_hash     varchar(255) [note: 'bcrypt 10 rounds - min 8 chars: upper+lower+num+special']
   avatar_url        varchar(500)
   company_name      varchar(255)
   tax_number        varchar(50)
@@ -270,7 +270,7 @@ Table customers {
   created_at        timestamp     [default: `now()`]
   updated_at        timestamp     [default: `now()`]
 
-  Note: 'B2B customer — company + tax info'
+  Note: 'B2B customer - company + tax info'
 }
 
 Table customer_addresses {
@@ -437,10 +437,10 @@ Table orders {
   id                int           [pk, increment]
   order_number      varchar(100)  [unique, not null]
   customer_id       int           [not null]
-  customer_name     varchar(255)  [not null, note: 'min 2 ký tự — validate frontend + backend']
-  customer_email    varchar(255)  [not null, note: 'format email hợp lệ nếu có — optional khi guest']
-  customer_phone    varchar(15)   [not null, note: 'Đúng 10 số VN: 0XXXXXXXXX — validate frontend + backend']
-  shipping_address  text          [not null, note: 'min 10 ký tự — địa chỉ đầy đủ']
+  customer_name     varchar(255)  [not null, note: 'min 2 chars - validate frontend + backend']
+  customer_email    varchar(255)  [not null, note: 'valid email format - optional for guest']
+  customer_phone    varchar(15)   [not null, note: '10-digit VN phone: 0XXXXXXXXX - validate frontend + backend']
+  shipping_address  text          [not null, note: 'min 10 chars - full address']
   shipping_city     varchar(100)
   shipping_district varchar(100)
   billing_address   text

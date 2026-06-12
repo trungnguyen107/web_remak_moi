@@ -24,6 +24,7 @@ const customers_module_1 = require("./customers/customers.module");
 const erp_module_1 = require("./erp/erp.module");
 const orders_module_1 = require("./orders/orders.module");
 const calculator_module_1 = require("./calculator/calculator.module");
+const cart_module_1 = require("./cart/cart.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -50,6 +51,7 @@ exports.AppModule = AppModule = __decorate([
             erp_module_1.ErpModule,
             orders_module_1.OrdersModule,
             calculator_module_1.CalculatorModule,
+            cart_module_1.CartModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],
