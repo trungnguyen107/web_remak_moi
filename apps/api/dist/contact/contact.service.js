@@ -69,7 +69,7 @@ let ContactService = class ContactService {
         const [items, total] = await Promise.all([
             database_1.prisma.contact_messages.findMany({
                 where,
-                orderBy: [{ priority: 'desc' }, { created_at: 'desc' }],
+                orderBy: { created_at: 'desc' },
                 skip: (page - 1) * limit,
                 take: limit,
             }),
@@ -108,10 +108,10 @@ let ContactService = class ContactService {
             if (item.productId) {
                 const product = await database_1.prisma.products.findUnique({
                     where: { id: item.productId },
-                    select: { erp_item_code: true, sku: true, price: true, attributes: true },
+                    select: { sku: true, price: true, attributes: true },
                 });
                 if (product) {
-                    itemCode = product.erp_item_code || product.sku || item.productName;
+                    itemCode = product.sku || item.productName;
                     rate = product.price ? Number(product.price) : 0;
                     const attrs = product.attributes;
                     if (attrs?.unit)

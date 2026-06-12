@@ -123,6 +123,9 @@ let CustomersService = class CustomersService {
         const customer = await database_1.prisma.customers.findUnique({ where: { id } });
         if (!customer)
             throw new common_1.NotFoundException('Khách hàng không tồn tại');
+        const orderCount = await database_1.prisma.orders.count({ where: { customer_id: id } });
+        if (orderCount > 0)
+            throw new common_1.BadRequestException(`Không thể xóa: khách hàng có ${orderCount} đơn hàng. Hãy vô hiệu hóa thay vì xóa.`);
         await database_1.prisma.customers.delete({ where: { id } });
         return { success: true };
     }

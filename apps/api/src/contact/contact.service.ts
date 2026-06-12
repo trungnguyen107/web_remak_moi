@@ -70,7 +70,7 @@ export class ContactService {
     const [items, total] = await Promise.all([
       prisma.contact_messages.findMany({
         where,
-        orderBy: [{ priority: 'desc' }, { created_at: 'desc' }],
+        orderBy: { created_at: 'desc' },
         skip: (page - 1) * limit,
         take: limit,
       }),
@@ -116,10 +116,10 @@ export class ContactService {
         if (item.productId) {
           const product = await prisma.products.findUnique({
             where: { id: item.productId },
-            select: { erp_item_code: true, sku: true, price: true, attributes: true },
+            select: { sku: true, price: true, attributes: true },
           });
           if (product) {
-            itemCode = product.erp_item_code || product.sku || item.productName;
+            itemCode = product.sku || item.productName;
             rate = product.price ? Number(product.price) : 0;
             // Đọc unit từ attributes nếu có
             const attrs = product.attributes as any;

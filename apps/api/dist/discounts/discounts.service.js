@@ -103,6 +103,9 @@ let DiscountsService = class DiscountsService {
         const existing = await database_1.prisma.discount_codes.findUnique({ where: { id } });
         if (!existing)
             throw new common_1.NotFoundException('Không tìm thấy mã giảm giá');
+        const orderCount = await database_1.prisma.orders.count({ where: { discount_code_id: id } });
+        if (orderCount > 0)
+            throw new common_1.ForbiddenException(`Không thể xóa: mã đã được dùng trong ${orderCount} đơn hàng. Hãy vô hiệu hóa thay vì xóa.`);
         await database_1.prisma.discount_codes.delete({ where: { id } });
         return { success: true };
     }

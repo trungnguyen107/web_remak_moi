@@ -1,4 +1,4 @@
-import { Injectable, ConflictException, NotFoundException } from '@nestjs/common';
+import { Injectable, ConflictException, NotFoundException, BadRequestException } from '@nestjs/common';
 import { prisma } from '@remak/database';
 
 @Injectable()
@@ -131,6 +131,11 @@ export class CustomersService {
   async deleteCustomer(id: number) {
     const customer = await prisma.customers.findUnique({ where: { id } });
     if (!customer) throw new NotFoundException('Khách hàng không tồn tại');
+
+    const orderCount = await prisma.orders.count({ where: { customer_id: id } });
+    if (orderCount > 0)
+      throw new BadRequestException(`Không thể xóa: khách hàng có ${orderCount} đơn hàng. Hãy vô hiệu hóa thay vì xóa.`);
+
     await prisma.customers.delete({ where: { id } });
     return { success: true };
   }

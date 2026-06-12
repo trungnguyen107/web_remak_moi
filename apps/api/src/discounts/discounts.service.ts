@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, ConflictException, BadRequestException } from '@nestjs/common';
+import { Injectable, NotFoundException, ConflictException, BadRequestException, ForbiddenException } from '@nestjs/common';
 import { prisma } from '@remak/database';
 
 @Injectable()
@@ -101,6 +101,11 @@ export class DiscountsService {
   async remove(id: number) {
     const existing = await prisma.discount_codes.findUnique({ where: { id } });
     if (!existing) throw new NotFoundException('Không tìm thấy mã giảm giá');
+
+    const orderCount = await prisma.orders.count({ where: { discount_code_id: id } });
+    if (orderCount > 0)
+      throw new ForbiddenException(`Không thể xóa: mã đã được dùng trong ${orderCount} đơn hàng. Hãy vô hiệu hóa thay vì xóa.`);
+
     await prisma.discount_codes.delete({ where: { id } });
     return { success: true };
   }
