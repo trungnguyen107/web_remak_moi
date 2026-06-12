@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Patch, Param, Body, Query, UseGuards, ParseIntPipe, DefaultValuePipe } from '@nestjs/common';
+import { Controller, Get, Post, Patch, Delete, Param, Body, Query, UseGuards, ParseIntPipe, DefaultValuePipe } from '@nestjs/common';
 import { CustomersService } from './customers.service';
 import { JwtGuard } from '../auth/jwt.guard';
 
@@ -30,5 +30,10 @@ export class CustomersController {
   @Patch('admin/:id/toggle')
   toggleActive(@Param('id', ParseIntPipe) id: number) {
     return this.customersService.toggleActive(id);
+  }
+
+  @Delete('admin/:id')
+  deleteCustomer(@Param('id', ParseIntPipe) id: number) {
+    return this.customersService.deleteCustomer(id);
   }
 }

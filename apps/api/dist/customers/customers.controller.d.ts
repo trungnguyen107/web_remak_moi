@@ -26,5 +26,13 @@ export declare class CustomersController {
         isActive: any;
         createdAt: any;
     }>;
-    toggleActive(id: number): Promise<any>;
+    toggleActive(id: number): Promise<{
+        id: any;
+        isActive: any;
+        fullName: any;
+        email: any;
+    }>;
+    deleteCustomer(id: number): Promise<{
+        success: boolean;
+    }>;
 }

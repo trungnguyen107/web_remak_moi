@@ -85,9 +85,22 @@ export class CustomersService {
   async toggleActive(id: number) {
     const customer = await prisma.customers.findUnique({ where: { id } });
     if (!customer) throw new NotFoundException('Khách hàng không tồn tại');
-    return prisma.customers.update({
+    const updated = await prisma.customers.update({
       where: { id },
-      data: { is_active: !customer.is_active }
+      data: { is_active: !customer.is_active },
     });
+    return {
+      id: updated.id,
+      isActive: updated.is_active,
+      fullName: updated.full_name,
+      email: updated.email,
+    };
+  }
+
+  async deleteCustomer(id: number) {
+    const customer = await prisma.customers.findUnique({ where: { id } });
+    if (!customer) throw new NotFoundException('Khách hàng không tồn tại');
+    await prisma.customers.delete({ where: { id } });
+    return { success: true };
   }
 }

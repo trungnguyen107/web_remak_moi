@@ -30,6 +30,9 @@ let CustomersController = class CustomersController {
     toggleActive(id) {
         return this.customersService.toggleActive(id);
     }
+    deleteCustomer(id) {
+        return this.customersService.deleteCustomer(id);
+    }
 };
 exports.CustomersController = CustomersController;
 __decorate([
@@ -55,6 +58,13 @@ __decorate([
     __metadata("design:paramtypes", [Number]),
     __metadata("design:returntype", void 0)
 ], CustomersController.prototype, "toggleActive", null);
+__decorate([
+    (0, common_1.Delete)('admin/:id'),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number]),
+    __metadata("design:returntype", void 0)
+], CustomersController.prototype, "deleteCustomer", null);
 exports.CustomersController = CustomersController = __decorate([
     (0, common_1.Controller)('customers'),
     (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),

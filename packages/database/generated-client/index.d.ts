@@ -5125,6 +5125,7 @@ export namespace Prisma {
     customer_wishlist: number
     other_customers: number
     orders: number
+    product_reviews: number
     shopping_carts: number
     refresh_tokens: number
     order_status_history: number
@@ -5136,6 +5137,7 @@ export namespace Prisma {
     customer_wishlist?: boolean | CustomersCountOutputTypeCountCustomer_wishlistArgs
     other_customers?: boolean | CustomersCountOutputTypeCountOther_customersArgs
     orders?: boolean | CustomersCountOutputTypeCountOrdersArgs
+    product_reviews?: boolean | CustomersCountOutputTypeCountProduct_reviewsArgs
     shopping_carts?: boolean | CustomersCountOutputTypeCountShopping_cartsArgs
     refresh_tokens?: boolean | CustomersCountOutputTypeCountRefresh_tokensArgs
     order_status_history?: boolean | CustomersCountOutputTypeCountOrder_status_historyArgs
@@ -5185,6 +5187,13 @@ export namespace Prisma {
    */
   export type CustomersCountOutputTypeCountOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ordersWhereInput
+  }
+
+  /**
+   * CustomersCountOutputType without action
+   */
+  export type CustomersCountOutputTypeCountProduct_reviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: product_reviewsWhereInput
   }
 
   /**
@@ -20294,6 +20303,7 @@ export namespace Prisma {
     customers?: boolean | customers$customersArgs<ExtArgs>
     other_customers?: boolean | customers$other_customersArgs<ExtArgs>
     orders?: boolean | customers$ordersArgs<ExtArgs>
+    product_reviews?: boolean | customers$product_reviewsArgs<ExtArgs>
     shopping_carts?: boolean | customers$shopping_cartsArgs<ExtArgs>
     refresh_tokens?: boolean | customers$refresh_tokensArgs<ExtArgs>
     order_status_history?: boolean | customers$order_status_historyArgs<ExtArgs>
@@ -20377,6 +20387,7 @@ export namespace Prisma {
     customers?: boolean | customers$customersArgs<ExtArgs>
     other_customers?: boolean | customers$other_customersArgs<ExtArgs>
     orders?: boolean | customers$ordersArgs<ExtArgs>
+    product_reviews?: boolean | customers$product_reviewsArgs<ExtArgs>
     shopping_carts?: boolean | customers$shopping_cartsArgs<ExtArgs>
     refresh_tokens?: boolean | customers$refresh_tokensArgs<ExtArgs>
     order_status_history?: boolean | customers$order_status_historyArgs<ExtArgs>
@@ -20399,6 +20410,7 @@ export namespace Prisma {
       customers: Prisma.$customersPayload<ExtArgs> | null
       other_customers: Prisma.$customersPayload<ExtArgs>[]
       orders: Prisma.$ordersPayload<ExtArgs>[]
+      product_reviews: Prisma.$product_reviewsPayload<ExtArgs>[]
       shopping_carts: Prisma.$shopping_cartsPayload<ExtArgs>[]
       refresh_tokens: Prisma.$refresh_tokensPayload<ExtArgs>[]
       order_status_history: Prisma.$order_status_historyPayload<ExtArgs>[]
@@ -20824,6 +20836,7 @@ export namespace Prisma {
     customers<T extends customers$customersArgs<ExtArgs> = {}>(args?: Subset<T, customers$customersArgs<ExtArgs>>): Prisma__customersClient<$Result.GetResult<Prisma.$customersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     other_customers<T extends customers$other_customersArgs<ExtArgs> = {}>(args?: Subset<T, customers$other_customersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$customersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     orders<T extends customers$ordersArgs<ExtArgs> = {}>(args?: Subset<T, customers$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ordersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    product_reviews<T extends customers$product_reviewsArgs<ExtArgs> = {}>(args?: Subset<T, customers$product_reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$product_reviewsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     shopping_carts<T extends customers$shopping_cartsArgs<ExtArgs> = {}>(args?: Subset<T, customers$shopping_cartsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$shopping_cartsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     refresh_tokens<T extends customers$refresh_tokensArgs<ExtArgs> = {}>(args?: Subset<T, customers$refresh_tokensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$refresh_tokensPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     order_status_history<T extends customers$order_status_historyArgs<ExtArgs> = {}>(args?: Subset<T, customers$order_status_historyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$order_status_historyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -21426,6 +21439,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrdersScalarFieldEnum | OrdersScalarFieldEnum[]
+  }
+
+  /**
+   * customers.product_reviews
+   */
+  export type customers$product_reviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the product_reviews
+     */
+    select?: product_reviewsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the product_reviews
+     */
+    omit?: product_reviewsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: product_reviewsInclude<ExtArgs> | null
+    where?: product_reviewsWhereInput
+    orderBy?: product_reviewsOrderByWithRelationInput | product_reviewsOrderByWithRelationInput[]
+    cursor?: product_reviewsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: Product_reviewsScalarFieldEnum | Product_reviewsScalarFieldEnum[]
   }
 
   /**
@@ -36546,6 +36583,7 @@ export namespace Prisma {
     helpful_count?: boolean
     created_at?: boolean
     products?: boolean | productsDefaultArgs<ExtArgs>
+    customers?: boolean | product_reviews$customersArgs<ExtArgs>
   }, ExtArgs["result"]["product_reviews"]>
 
   export type product_reviewsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -36562,6 +36600,7 @@ export namespace Prisma {
     helpful_count?: boolean
     created_at?: boolean
     products?: boolean | productsDefaultArgs<ExtArgs>
+    customers?: boolean | product_reviews$customersArgs<ExtArgs>
   }, ExtArgs["result"]["product_reviews"]>
 
   export type product_reviewsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -36578,6 +36617,7 @@ export namespace Prisma {
     helpful_count?: boolean
     created_at?: boolean
     products?: boolean | productsDefaultArgs<ExtArgs>
+    customers?: boolean | product_reviews$customersArgs<ExtArgs>
   }, ExtArgs["result"]["product_reviews"]>
 
   export type product_reviewsSelectScalar = {
@@ -36598,18 +36638,22 @@ export namespace Prisma {
   export type product_reviewsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "product_id" | "customer_id" | "reviewer_name" | "reviewer_email" | "rating" | "title" | "content" | "is_verified_purchase" | "is_approved" | "helpful_count" | "created_at", ExtArgs["result"]["product_reviews"]>
   export type product_reviewsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     products?: boolean | productsDefaultArgs<ExtArgs>
+    customers?: boolean | product_reviews$customersArgs<ExtArgs>
   }
   export type product_reviewsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     products?: boolean | productsDefaultArgs<ExtArgs>
+    customers?: boolean | product_reviews$customersArgs<ExtArgs>
   }
   export type product_reviewsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     products?: boolean | productsDefaultArgs<ExtArgs>
+    customers?: boolean | product_reviews$customersArgs<ExtArgs>
   }
 
   export type $product_reviewsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "product_reviews"
     objects: {
       products: Prisma.$productsPayload<ExtArgs>
+      customers: Prisma.$customersPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -37019,6 +37063,7 @@ export namespace Prisma {
   export interface Prisma__product_reviewsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     products<T extends productsDefaultArgs<ExtArgs> = {}>(args?: Subset<T, productsDefaultArgs<ExtArgs>>): Prisma__productsClient<$Result.GetResult<Prisma.$productsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    customers<T extends product_reviews$customersArgs<ExtArgs> = {}>(args?: Subset<T, product_reviews$customersArgs<ExtArgs>>): Prisma__customersClient<$Result.GetResult<Prisma.$customersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -37453,6 +37498,25 @@ export namespace Prisma {
      * Limit how many product_reviews to delete.
      */
     limit?: number
+  }
+
+  /**
+   * product_reviews.customers
+   */
+  export type product_reviews$customersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the customers
+     */
+    select?: customersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the customers
+     */
+    omit?: customersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: customersInclude<ExtArgs> | null
+    where?: customersWhereInput
   }
 
   /**
@@ -63417,6 +63481,7 @@ export namespace Prisma {
     customers?: XOR<CustomersNullableScalarRelationFilter, customersWhereInput> | null
     other_customers?: CustomersListRelationFilter
     orders?: OrdersListRelationFilter
+    product_reviews?: Product_reviewsListRelationFilter
     shopping_carts?: Shopping_cartsListRelationFilter
     refresh_tokens?: Refresh_tokensListRelationFilter
     order_status_history?: Order_status_historyListRelationFilter
@@ -63449,6 +63514,7 @@ export namespace Prisma {
     customers?: customersOrderByWithRelationInput
     other_customers?: customersOrderByRelationAggregateInput
     orders?: ordersOrderByRelationAggregateInput
+    product_reviews?: product_reviewsOrderByRelationAggregateInput
     shopping_carts?: shopping_cartsOrderByRelationAggregateInput
     refresh_tokens?: refresh_tokensOrderByRelationAggregateInput
     order_status_history?: order_status_historyOrderByRelationAggregateInput
@@ -63484,6 +63550,7 @@ export namespace Prisma {
     customers?: XOR<CustomersNullableScalarRelationFilter, customersWhereInput> | null
     other_customers?: CustomersListRelationFilter
     orders?: OrdersListRelationFilter
+    product_reviews?: Product_reviewsListRelationFilter
     shopping_carts?: Shopping_cartsListRelationFilter
     refresh_tokens?: Refresh_tokensListRelationFilter
     order_status_history?: Order_status_historyListRelationFilter
@@ -64706,6 +64773,7 @@ export namespace Prisma {
     helpful_count?: IntNullableFilter<"product_reviews"> | number | null
     created_at?: DateTimeNullableFilter<"product_reviews"> | Date | string | null
     products?: XOR<ProductsScalarRelationFilter, productsWhereInput>
+    customers?: XOR<CustomersNullableScalarRelationFilter, customersWhereInput> | null
   }
 
   export type product_reviewsOrderByWithRelationInput = {
@@ -64722,6 +64790,7 @@ export namespace Prisma {
     helpful_count?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
     products?: productsOrderByWithRelationInput
+    customers?: customersOrderByWithRelationInput
   }
 
   export type product_reviewsWhereUniqueInput = Prisma.AtLeast<{
@@ -64741,6 +64810,7 @@ export namespace Prisma {
     helpful_count?: IntNullableFilter<"product_reviews"> | number | null
     created_at?: DateTimeNullableFilter<"product_reviews"> | Date | string | null
     products?: XOR<ProductsScalarRelationFilter, productsWhereInput>
+    customers?: XOR<CustomersNullableScalarRelationFilter, customersWhereInput> | null
   }, "id">
 
   export type product_reviewsOrderByWithAggregationInput = {
@@ -67589,6 +67659,7 @@ export namespace Prisma {
     customers?: customersCreateNestedOneWithoutOther_customersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
     orders?: ordersCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
@@ -67620,6 +67691,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
     orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
@@ -67650,6 +67722,7 @@ export namespace Prisma {
     customers?: customersUpdateOneWithoutOther_customersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
     orders?: ordersUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
@@ -67681,6 +67754,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
@@ -68992,7 +69066,6 @@ export namespace Prisma {
   }
 
   export type product_reviewsCreateInput = {
-    customer_id?: number | null
     reviewer_name: string
     reviewer_email: string
     rating: number
@@ -69003,6 +69076,7 @@ export namespace Prisma {
     helpful_count?: number | null
     created_at?: Date | string | null
     products: productsCreateNestedOneWithoutProduct_reviewsInput
+    customers?: customersCreateNestedOneWithoutProduct_reviewsInput
   }
 
   export type product_reviewsUncheckedCreateInput = {
@@ -69021,7 +69095,6 @@ export namespace Prisma {
   }
 
   export type product_reviewsUpdateInput = {
-    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
     reviewer_name?: StringFieldUpdateOperationsInput | string
     reviewer_email?: StringFieldUpdateOperationsInput | string
     rating?: IntFieldUpdateOperationsInput | number
@@ -69032,6 +69105,7 @@ export namespace Prisma {
     helpful_count?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     products?: productsUpdateOneRequiredWithoutProduct_reviewsNestedInput
+    customers?: customersUpdateOneWithoutProduct_reviewsNestedInput
   }
 
   export type product_reviewsUncheckedUpdateInput = {
@@ -69065,7 +69139,6 @@ export namespace Prisma {
   }
 
   export type product_reviewsUpdateManyMutationInput = {
-    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
     reviewer_name?: StringFieldUpdateOperationsInput | string
     reviewer_email?: StringFieldUpdateOperationsInput | string
     rating?: IntFieldUpdateOperationsInput | number
@@ -71999,6 +72072,12 @@ export namespace Prisma {
     none?: ordersWhereInput
   }
 
+  export type Product_reviewsListRelationFilter = {
+    every?: product_reviewsWhereInput
+    some?: product_reviewsWhereInput
+    none?: product_reviewsWhereInput
+  }
+
   export type Shopping_cartsListRelationFilter = {
     every?: shopping_cartsWhereInput
     some?: shopping_cartsWhereInput
@@ -72034,6 +72113,10 @@ export namespace Prisma {
   }
 
   export type ordersOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type product_reviewsOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -73079,12 +73162,6 @@ export namespace Prisma {
     none?: product_imagesWhereInput
   }
 
-  export type Product_reviewsListRelationFilter = {
-    every?: product_reviewsWhereInput
-    some?: product_reviewsWhereInput
-    none?: product_reviewsWhereInput
-  }
-
   export type Product_variantsListRelationFilter = {
     every?: product_variantsWhereInput
     some?: product_variantsWhereInput
@@ -73106,10 +73183,6 @@ export namespace Prisma {
   }
 
   export type product_imagesOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type product_reviewsOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -74895,6 +74968,13 @@ export namespace Prisma {
     connect?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
   }
 
+  export type product_reviewsCreateNestedManyWithoutCustomersInput = {
+    create?: XOR<product_reviewsCreateWithoutCustomersInput, product_reviewsUncheckedCreateWithoutCustomersInput> | product_reviewsCreateWithoutCustomersInput[] | product_reviewsUncheckedCreateWithoutCustomersInput[]
+    connectOrCreate?: product_reviewsCreateOrConnectWithoutCustomersInput | product_reviewsCreateOrConnectWithoutCustomersInput[]
+    createMany?: product_reviewsCreateManyCustomersInputEnvelope
+    connect?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
+  }
+
   export type shopping_cartsCreateNestedManyWithoutCustomersInput = {
     create?: XOR<shopping_cartsCreateWithoutCustomersInput, shopping_cartsUncheckedCreateWithoutCustomersInput> | shopping_cartsCreateWithoutCustomersInput[] | shopping_cartsUncheckedCreateWithoutCustomersInput[]
     connectOrCreate?: shopping_cartsCreateOrConnectWithoutCustomersInput | shopping_cartsCreateOrConnectWithoutCustomersInput[]
@@ -74955,6 +75035,13 @@ export namespace Prisma {
     connectOrCreate?: ordersCreateOrConnectWithoutCustomersInput | ordersCreateOrConnectWithoutCustomersInput[]
     createMany?: ordersCreateManyCustomersInputEnvelope
     connect?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+  }
+
+  export type product_reviewsUncheckedCreateNestedManyWithoutCustomersInput = {
+    create?: XOR<product_reviewsCreateWithoutCustomersInput, product_reviewsUncheckedCreateWithoutCustomersInput> | product_reviewsCreateWithoutCustomersInput[] | product_reviewsUncheckedCreateWithoutCustomersInput[]
+    connectOrCreate?: product_reviewsCreateOrConnectWithoutCustomersInput | product_reviewsCreateOrConnectWithoutCustomersInput[]
+    createMany?: product_reviewsCreateManyCustomersInputEnvelope
+    connect?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
   }
 
   export type shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput = {
@@ -75066,6 +75153,20 @@ export namespace Prisma {
     update?: ordersUpdateWithWhereUniqueWithoutCustomersInput | ordersUpdateWithWhereUniqueWithoutCustomersInput[]
     updateMany?: ordersUpdateManyWithWhereWithoutCustomersInput | ordersUpdateManyWithWhereWithoutCustomersInput[]
     deleteMany?: ordersScalarWhereInput | ordersScalarWhereInput[]
+  }
+
+  export type product_reviewsUpdateManyWithoutCustomersNestedInput = {
+    create?: XOR<product_reviewsCreateWithoutCustomersInput, product_reviewsUncheckedCreateWithoutCustomersInput> | product_reviewsCreateWithoutCustomersInput[] | product_reviewsUncheckedCreateWithoutCustomersInput[]
+    connectOrCreate?: product_reviewsCreateOrConnectWithoutCustomersInput | product_reviewsCreateOrConnectWithoutCustomersInput[]
+    upsert?: product_reviewsUpsertWithWhereUniqueWithoutCustomersInput | product_reviewsUpsertWithWhereUniqueWithoutCustomersInput[]
+    createMany?: product_reviewsCreateManyCustomersInputEnvelope
+    set?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
+    disconnect?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
+    delete?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
+    connect?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
+    update?: product_reviewsUpdateWithWhereUniqueWithoutCustomersInput | product_reviewsUpdateWithWhereUniqueWithoutCustomersInput[]
+    updateMany?: product_reviewsUpdateManyWithWhereWithoutCustomersInput | product_reviewsUpdateManyWithWhereWithoutCustomersInput[]
+    deleteMany?: product_reviewsScalarWhereInput | product_reviewsScalarWhereInput[]
   }
 
   export type shopping_cartsUpdateManyWithoutCustomersNestedInput = {
@@ -75188,6 +75289,20 @@ export namespace Prisma {
     update?: ordersUpdateWithWhereUniqueWithoutCustomersInput | ordersUpdateWithWhereUniqueWithoutCustomersInput[]
     updateMany?: ordersUpdateManyWithWhereWithoutCustomersInput | ordersUpdateManyWithWhereWithoutCustomersInput[]
     deleteMany?: ordersScalarWhereInput | ordersScalarWhereInput[]
+  }
+
+  export type product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput = {
+    create?: XOR<product_reviewsCreateWithoutCustomersInput, product_reviewsUncheckedCreateWithoutCustomersInput> | product_reviewsCreateWithoutCustomersInput[] | product_reviewsUncheckedCreateWithoutCustomersInput[]
+    connectOrCreate?: product_reviewsCreateOrConnectWithoutCustomersInput | product_reviewsCreateOrConnectWithoutCustomersInput[]
+    upsert?: product_reviewsUpsertWithWhereUniqueWithoutCustomersInput | product_reviewsUpsertWithWhereUniqueWithoutCustomersInput[]
+    createMany?: product_reviewsCreateManyCustomersInputEnvelope
+    set?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
+    disconnect?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
+    delete?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
+    connect?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
+    update?: product_reviewsUpdateWithWhereUniqueWithoutCustomersInput | product_reviewsUpdateWithWhereUniqueWithoutCustomersInput[]
+    updateMany?: product_reviewsUpdateManyWithWhereWithoutCustomersInput | product_reviewsUpdateManyWithWhereWithoutCustomersInput[]
+    deleteMany?: product_reviewsScalarWhereInput | product_reviewsScalarWhereInput[]
   }
 
   export type shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput = {
@@ -75788,12 +75903,28 @@ export namespace Prisma {
     connect?: productsWhereUniqueInput
   }
 
+  export type customersCreateNestedOneWithoutProduct_reviewsInput = {
+    create?: XOR<customersCreateWithoutProduct_reviewsInput, customersUncheckedCreateWithoutProduct_reviewsInput>
+    connectOrCreate?: customersCreateOrConnectWithoutProduct_reviewsInput
+    connect?: customersWhereUniqueInput
+  }
+
   export type productsUpdateOneRequiredWithoutProduct_reviewsNestedInput = {
     create?: XOR<productsCreateWithoutProduct_reviewsInput, productsUncheckedCreateWithoutProduct_reviewsInput>
     connectOrCreate?: productsCreateOrConnectWithoutProduct_reviewsInput
     upsert?: productsUpsertWithoutProduct_reviewsInput
     connect?: productsWhereUniqueInput
     update?: XOR<XOR<productsUpdateToOneWithWhereWithoutProduct_reviewsInput, productsUpdateWithoutProduct_reviewsInput>, productsUncheckedUpdateWithoutProduct_reviewsInput>
+  }
+
+  export type customersUpdateOneWithoutProduct_reviewsNestedInput = {
+    create?: XOR<customersCreateWithoutProduct_reviewsInput, customersUncheckedCreateWithoutProduct_reviewsInput>
+    connectOrCreate?: customersCreateOrConnectWithoutProduct_reviewsInput
+    upsert?: customersUpsertWithoutProduct_reviewsInput
+    disconnect?: customersWhereInput | boolean
+    delete?: customersWhereInput | boolean
+    connect?: customersWhereUniqueInput
+    update?: XOR<XOR<customersUpdateToOneWithWhereWithoutProduct_reviewsInput, customersUpdateWithoutProduct_reviewsInput>, customersUncheckedUpdateWithoutProduct_reviewsInput>
   }
 
   export type cart_itemsCreateNestedManyWithoutProduct_variantsInput = {
@@ -77606,6 +77737,7 @@ export namespace Prisma {
     customers?: customersCreateNestedOneWithoutOther_customersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
     orders?: ordersCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
@@ -77636,6 +77768,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
     orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
@@ -77761,6 +77894,7 @@ export namespace Prisma {
     customers?: customersUpdateOneWithoutOther_customersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
     orders?: ordersUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
@@ -77791,6 +77925,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
@@ -79273,6 +79408,7 @@ export namespace Prisma {
     customers?: customersCreateNestedOneWithoutOther_customersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
     orders?: ordersCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
@@ -79303,6 +79439,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
     orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
@@ -79348,6 +79485,7 @@ export namespace Prisma {
     customers?: customersUpdateOneWithoutOther_customersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
     orders?: ordersUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
@@ -79378,6 +79516,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
@@ -79407,6 +79546,7 @@ export namespace Prisma {
     customers?: customersCreateNestedOneWithoutOther_customersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
     orders?: ordersCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
@@ -79437,6 +79577,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
     orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
@@ -79509,6 +79650,7 @@ export namespace Prisma {
     customers?: customersUpdateOneWithoutOther_customersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
     orders?: ordersUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
@@ -79539,6 +79681,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
@@ -79597,6 +79740,7 @@ export namespace Prisma {
     customers?: customersCreateNestedOneWithoutOther_customersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
     orders?: ordersCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
@@ -79627,6 +79771,7 @@ export namespace Prisma {
     customer_wallet?: customer_walletUncheckedCreateNestedOneWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
     orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
@@ -79752,6 +79897,7 @@ export namespace Prisma {
     customers?: customersUpdateOneWithoutOther_customersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
     orders?: ordersUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
@@ -79782,6 +79928,7 @@ export namespace Prisma {
     customer_wallet?: customer_walletUncheckedUpdateOneWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
@@ -80008,6 +80155,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistCreateNestedManyWithoutCustomersInput
     customers?: customersCreateNestedOneWithoutOther_customersInput
     orders?: ordersCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
@@ -80038,6 +80186,7 @@ export namespace Prisma {
     customer_wallet?: customer_walletUncheckedCreateNestedOneWithoutCustomersInput
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
     orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
@@ -80072,6 +80221,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistCreateNestedManyWithoutCustomersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
     orders?: ordersCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
@@ -80102,6 +80252,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
     orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
@@ -80183,6 +80334,43 @@ export namespace Prisma {
 
   export type ordersCreateManyCustomersInputEnvelope = {
     data: ordersCreateManyCustomersInput | ordersCreateManyCustomersInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type product_reviewsCreateWithoutCustomersInput = {
+    reviewer_name: string
+    reviewer_email: string
+    rating: number
+    title?: string | null
+    content: string
+    is_verified_purchase?: boolean | null
+    is_approved?: boolean | null
+    helpful_count?: number | null
+    created_at?: Date | string | null
+    products: productsCreateNestedOneWithoutProduct_reviewsInput
+  }
+
+  export type product_reviewsUncheckedCreateWithoutCustomersInput = {
+    id?: number
+    product_id: number
+    reviewer_name: string
+    reviewer_email: string
+    rating: number
+    title?: string | null
+    content: string
+    is_verified_purchase?: boolean | null
+    is_approved?: boolean | null
+    helpful_count?: number | null
+    created_at?: Date | string | null
+  }
+
+  export type product_reviewsCreateOrConnectWithoutCustomersInput = {
+    where: product_reviewsWhereUniqueInput
+    create: XOR<product_reviewsCreateWithoutCustomersInput, product_reviewsUncheckedCreateWithoutCustomersInput>
+  }
+
+  export type product_reviewsCreateManyCustomersInputEnvelope = {
+    data: product_reviewsCreateManyCustomersInput | product_reviewsCreateManyCustomersInput[]
     skipDuplicates?: boolean
   }
 
@@ -80432,6 +80620,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUpdateManyWithoutCustomersNestedInput
     customers?: customersUpdateOneWithoutOther_customersNestedInput
     orders?: ordersUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
@@ -80462,6 +80651,7 @@ export namespace Prisma {
     customer_wallet?: customer_walletUncheckedUpdateOneWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
@@ -80552,6 +80742,40 @@ export namespace Prisma {
     assigned_to?: IntNullableFilter<"orders"> | number | null
     created_at?: DateTimeNullableFilter<"orders"> | Date | string | null
     updated_at?: DateTimeNullableFilter<"orders"> | Date | string | null
+  }
+
+  export type product_reviewsUpsertWithWhereUniqueWithoutCustomersInput = {
+    where: product_reviewsWhereUniqueInput
+    update: XOR<product_reviewsUpdateWithoutCustomersInput, product_reviewsUncheckedUpdateWithoutCustomersInput>
+    create: XOR<product_reviewsCreateWithoutCustomersInput, product_reviewsUncheckedCreateWithoutCustomersInput>
+  }
+
+  export type product_reviewsUpdateWithWhereUniqueWithoutCustomersInput = {
+    where: product_reviewsWhereUniqueInput
+    data: XOR<product_reviewsUpdateWithoutCustomersInput, product_reviewsUncheckedUpdateWithoutCustomersInput>
+  }
+
+  export type product_reviewsUpdateManyWithWhereWithoutCustomersInput = {
+    where: product_reviewsScalarWhereInput
+    data: XOR<product_reviewsUpdateManyMutationInput, product_reviewsUncheckedUpdateManyWithoutCustomersInput>
+  }
+
+  export type product_reviewsScalarWhereInput = {
+    AND?: product_reviewsScalarWhereInput | product_reviewsScalarWhereInput[]
+    OR?: product_reviewsScalarWhereInput[]
+    NOT?: product_reviewsScalarWhereInput | product_reviewsScalarWhereInput[]
+    id?: IntFilter<"product_reviews"> | number
+    product_id?: IntFilter<"product_reviews"> | number
+    customer_id?: IntNullableFilter<"product_reviews"> | number | null
+    reviewer_name?: StringFilter<"product_reviews"> | string
+    reviewer_email?: StringFilter<"product_reviews"> | string
+    rating?: IntFilter<"product_reviews"> | number
+    title?: StringNullableFilter<"product_reviews"> | string | null
+    content?: StringFilter<"product_reviews"> | string
+    is_verified_purchase?: BoolNullableFilter<"product_reviews"> | boolean | null
+    is_approved?: BoolNullableFilter<"product_reviews"> | boolean | null
+    helpful_count?: IntNullableFilter<"product_reviews"> | number | null
+    created_at?: DateTimeNullableFilter<"product_reviews"> | Date | string | null
   }
 
   export type shopping_cartsUpsertWithWhereUniqueWithoutCustomersInput = {
@@ -82212,6 +82436,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistCreateNestedManyWithoutCustomersInput
     customers?: customersCreateNestedOneWithoutOther_customersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
@@ -82242,6 +82467,7 @@ export namespace Prisma {
     customer_wallet?: customer_walletUncheckedCreateNestedOneWithoutCustomersInput
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
@@ -82507,6 +82733,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUpdateManyWithoutCustomersNestedInput
     customers?: customersUpdateOneWithoutOther_customersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
@@ -82537,6 +82764,7 @@ export namespace Prisma {
     customer_wallet?: customer_walletUncheckedUpdateOneWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
@@ -82819,6 +83047,7 @@ export namespace Prisma {
     customers?: customersCreateNestedOneWithoutOther_customersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
     orders?: ordersCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
   }
@@ -82849,6 +83078,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
     orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
   }
@@ -83028,6 +83258,7 @@ export namespace Prisma {
     customers?: customersUpdateOneWithoutOther_customersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
     orders?: ordersUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
   }
@@ -83058,6 +83289,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
   }
@@ -83442,6 +83674,72 @@ export namespace Prisma {
     create: XOR<productsCreateWithoutProduct_reviewsInput, productsUncheckedCreateWithoutProduct_reviewsInput>
   }
 
+  export type customersCreateWithoutProduct_reviewsInput = {
+    email: string
+    phone?: string | null
+    full_name: string
+    password_hash?: string | null
+    avatar_url?: string | null
+    company_name?: string | null
+    tax_number?: string | null
+    total_orders?: number | null
+    total_spent?: Decimal | DecimalJsLike | number | string | null
+    loyalty_points?: number | null
+    referral_code?: string | null
+    is_active?: boolean | null
+    email_verified_at?: Date | string | null
+    last_login_at?: Date | string | null
+    login_provider?: string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+    analytics_events?: analytics_eventsCreateNestedManyWithoutCustomersInput
+    customer_addresses?: customer_addressesCreateNestedManyWithoutCustomersInput
+    customer_wallet?: customer_walletCreateNestedOneWithoutCustomersInput
+    customer_wishlist?: customer_wishlistCreateNestedManyWithoutCustomersInput
+    customers?: customersCreateNestedOneWithoutOther_customersInput
+    other_customers?: customersCreateNestedManyWithoutCustomersInput
+    orders?: ordersCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
+  }
+
+  export type customersUncheckedCreateWithoutProduct_reviewsInput = {
+    id?: number
+    email: string
+    phone?: string | null
+    full_name: string
+    password_hash?: string | null
+    avatar_url?: string | null
+    company_name?: string | null
+    tax_number?: string | null
+    total_orders?: number | null
+    total_spent?: Decimal | DecimalJsLike | number | string | null
+    loyalty_points?: number | null
+    referral_code?: string | null
+    referred_by?: number | null
+    is_active?: boolean | null
+    email_verified_at?: Date | string | null
+    last_login_at?: Date | string | null
+    login_provider?: string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+    analytics_events?: analytics_eventsUncheckedCreateNestedManyWithoutCustomersInput
+    customer_addresses?: customer_addressesUncheckedCreateNestedManyWithoutCustomersInput
+    customer_wallet?: customer_walletUncheckedCreateNestedOneWithoutCustomersInput
+    customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
+    other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
+    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
+  }
+
+  export type customersCreateOrConnectWithoutProduct_reviewsInput = {
+    where: customersWhereUniqueInput
+    create: XOR<customersCreateWithoutProduct_reviewsInput, customersUncheckedCreateWithoutProduct_reviewsInput>
+  }
+
   export type productsUpsertWithoutProduct_reviewsInput = {
     update: XOR<productsUpdateWithoutProduct_reviewsInput, productsUncheckedUpdateWithoutProduct_reviewsInput>
     create: XOR<productsCreateWithoutProduct_reviewsInput, productsUncheckedCreateWithoutProduct_reviewsInput>
@@ -83526,6 +83824,78 @@ export namespace Prisma {
     order_items?: order_itemsUncheckedUpdateManyWithoutProductsNestedInput
     product_images?: product_imagesUncheckedUpdateManyWithoutProductsNestedInput
     product_variants?: product_variantsUncheckedUpdateManyWithoutProductsNestedInput
+  }
+
+  export type customersUpsertWithoutProduct_reviewsInput = {
+    update: XOR<customersUpdateWithoutProduct_reviewsInput, customersUncheckedUpdateWithoutProduct_reviewsInput>
+    create: XOR<customersCreateWithoutProduct_reviewsInput, customersUncheckedCreateWithoutProduct_reviewsInput>
+    where?: customersWhereInput
+  }
+
+  export type customersUpdateToOneWithWhereWithoutProduct_reviewsInput = {
+    where?: customersWhereInput
+    data: XOR<customersUpdateWithoutProduct_reviewsInput, customersUncheckedUpdateWithoutProduct_reviewsInput>
+  }
+
+  export type customersUpdateWithoutProduct_reviewsInput = {
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
+    company_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tax_number?: NullableStringFieldUpdateOperationsInput | string | null
+    total_orders?: NullableIntFieldUpdateOperationsInput | number | null
+    total_spent?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
+    referral_code?: NullableStringFieldUpdateOperationsInput | string | null
+    is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    analytics_events?: analytics_eventsUpdateManyWithoutCustomersNestedInput
+    customer_addresses?: customer_addressesUpdateManyWithoutCustomersNestedInput
+    customer_wallet?: customer_walletUpdateOneWithoutCustomersNestedInput
+    customer_wishlist?: customer_wishlistUpdateManyWithoutCustomersNestedInput
+    customers?: customersUpdateOneWithoutOther_customersNestedInput
+    other_customers?: customersUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
+  }
+
+  export type customersUncheckedUpdateWithoutProduct_reviewsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
+    company_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tax_number?: NullableStringFieldUpdateOperationsInput | string | null
+    total_orders?: NullableIntFieldUpdateOperationsInput | number | null
+    total_spent?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
+    referral_code?: NullableStringFieldUpdateOperationsInput | string | null
+    referred_by?: NullableIntFieldUpdateOperationsInput | number | null
+    is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    analytics_events?: analytics_eventsUncheckedUpdateManyWithoutCustomersNestedInput
+    customer_addresses?: customer_addressesUncheckedUpdateManyWithoutCustomersNestedInput
+    customer_wallet?: customer_walletUncheckedUpdateOneWithoutCustomersNestedInput
+    customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
+    other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
   }
 
   export type cart_itemsCreateWithoutProduct_variantsInput = {
@@ -84010,7 +84380,6 @@ export namespace Prisma {
   }
 
   export type product_reviewsCreateWithoutProductsInput = {
-    customer_id?: number | null
     reviewer_name: string
     reviewer_email: string
     rating: number
@@ -84020,6 +84389,7 @@ export namespace Prisma {
     is_approved?: boolean | null
     helpful_count?: number | null
     created_at?: Date | string | null
+    customers?: customersCreateNestedOneWithoutProduct_reviewsInput
   }
 
   export type product_reviewsUncheckedCreateWithoutProductsInput = {
@@ -84301,24 +84671,6 @@ export namespace Prisma {
   export type product_reviewsUpdateManyWithWhereWithoutProductsInput = {
     where: product_reviewsScalarWhereInput
     data: XOR<product_reviewsUpdateManyMutationInput, product_reviewsUncheckedUpdateManyWithoutProductsInput>
-  }
-
-  export type product_reviewsScalarWhereInput = {
-    AND?: product_reviewsScalarWhereInput | product_reviewsScalarWhereInput[]
-    OR?: product_reviewsScalarWhereInput[]
-    NOT?: product_reviewsScalarWhereInput | product_reviewsScalarWhereInput[]
-    id?: IntFilter<"product_reviews"> | number
-    product_id?: IntFilter<"product_reviews"> | number
-    customer_id?: IntNullableFilter<"product_reviews"> | number | null
-    reviewer_name?: StringFilter<"product_reviews"> | string
-    reviewer_email?: StringFilter<"product_reviews"> | string
-    rating?: IntFilter<"product_reviews"> | number
-    title?: StringNullableFilter<"product_reviews"> | string | null
-    content?: StringFilter<"product_reviews"> | string
-    is_verified_purchase?: BoolNullableFilter<"product_reviews"> | boolean | null
-    is_approved?: BoolNullableFilter<"product_reviews"> | boolean | null
-    helpful_count?: IntNullableFilter<"product_reviews"> | number | null
-    created_at?: DateTimeNullableFilter<"product_reviews"> | Date | string | null
   }
 
   export type product_variantsUpsertWithWhereUniqueWithoutProductsInput = {
@@ -84836,6 +85188,7 @@ export namespace Prisma {
     customers?: customersCreateNestedOneWithoutOther_customersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
     orders?: ordersCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
   }
@@ -84866,6 +85219,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
     orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
     refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
   }
@@ -84927,6 +85281,7 @@ export namespace Prisma {
     customers?: customersUpdateOneWithoutOther_customersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
     orders?: ordersUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
   }
@@ -84957,6 +85312,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
   }
@@ -86749,6 +87105,7 @@ export namespace Prisma {
     customers?: customersCreateNestedOneWithoutOther_customersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
     orders?: ordersCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
   }
@@ -86779,6 +87136,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
     orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
     shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
   }
@@ -86888,6 +87246,7 @@ export namespace Prisma {
     customers?: customersUpdateOneWithoutOther_customersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
     orders?: ordersUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
   }
@@ -86918,6 +87277,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
   }
@@ -87599,6 +87959,20 @@ export namespace Prisma {
     updated_at?: Date | string | null
   }
 
+  export type product_reviewsCreateManyCustomersInput = {
+    id?: number
+    product_id: number
+    reviewer_name: string
+    reviewer_email: string
+    rating: number
+    title?: string | null
+    content: string
+    is_verified_purchase?: boolean | null
+    is_approved?: boolean | null
+    helpful_count?: number | null
+    created_at?: Date | string | null
+  }
+
   export type shopping_cartsCreateManyCustomersInput = {
     id?: number
     session_id?: string | null
@@ -87748,6 +88122,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
     orders?: ordersUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
@@ -87778,6 +88153,7 @@ export namespace Prisma {
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
     shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
     refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
@@ -87887,6 +88263,47 @@ export namespace Prisma {
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type product_reviewsUpdateWithoutCustomersInput = {
+    reviewer_name?: StringFieldUpdateOperationsInput | string
+    reviewer_email?: StringFieldUpdateOperationsInput | string
+    rating?: IntFieldUpdateOperationsInput | number
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    is_verified_purchase?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    is_approved?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    helpful_count?: NullableIntFieldUpdateOperationsInput | number | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    products?: productsUpdateOneRequiredWithoutProduct_reviewsNestedInput
+  }
+
+  export type product_reviewsUncheckedUpdateWithoutCustomersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    product_id?: IntFieldUpdateOperationsInput | number
+    reviewer_name?: StringFieldUpdateOperationsInput | string
+    reviewer_email?: StringFieldUpdateOperationsInput | string
+    rating?: IntFieldUpdateOperationsInput | number
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    is_verified_purchase?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    is_approved?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    helpful_count?: NullableIntFieldUpdateOperationsInput | number | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type product_reviewsUncheckedUpdateManyWithoutCustomersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    product_id?: IntFieldUpdateOperationsInput | number
+    reviewer_name?: StringFieldUpdateOperationsInput | string
+    reviewer_email?: StringFieldUpdateOperationsInput | string
+    rating?: IntFieldUpdateOperationsInput | number
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    is_verified_purchase?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    is_approved?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    helpful_count?: NullableIntFieldUpdateOperationsInput | number | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type shopping_cartsUpdateWithoutCustomersInput = {
@@ -88693,7 +89110,6 @@ export namespace Prisma {
   }
 
   export type product_reviewsUpdateWithoutProductsInput = {
-    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
     reviewer_name?: StringFieldUpdateOperationsInput | string
     reviewer_email?: StringFieldUpdateOperationsInput | string
     rating?: IntFieldUpdateOperationsInput | number
@@ -88703,6 +89119,7 @@ export namespace Prisma {
     is_approved?: NullableBoolFieldUpdateOperationsInput | boolean | null
     helpful_count?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    customers?: customersUpdateOneWithoutProduct_reviewsNestedInput
   }
 
   export type product_reviewsUncheckedUpdateWithoutProductsInput = {

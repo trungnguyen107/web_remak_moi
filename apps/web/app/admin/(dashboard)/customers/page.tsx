@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import { Search, UserPlus, Building2, Loader2, X, Phone, Mail, CheckCircle, XCircle } from 'lucide-react';
+import { useState, useEffect, useCallback } from 'react';
+import { Search, UserPlus, Building2, Loader2, X, Phone, Mail, CheckCircle, XCircle, ChevronLeft, ChevronRight } from 'lucide-react';
+import { getAdminCustomers, toggleCustomerActiveAction, createCustomerAction } from '../../../actions/auth';
 
 interface Customer {
   id: number;
@@ -16,12 +17,11 @@ interface Customer {
   createdAt: string;
 }
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
-
-async function getToken() {
-  const res = await fetch('/api/admin-token');
-  if (!res.ok) return '';
-  return (await res.json()).token ?? '';
+interface Meta {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
 }
 
 function AddCustomerModal({ onClose, onSuccess }: { onClose: () => void; onSuccess: (c: Customer) => void }) {
@@ -34,15 +34,9 @@ function AddCustomerModal({ onClose, onSuccess }: { onClose: () => void; onSucce
     setError('');
     setLoading(true);
     try {
-      const token = await getToken();
-      const res = await fetch(`${API_BASE}/customers/admin/create`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify(form),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || 'Lỗi tạo khách hàng');
-      onSuccess(data);
+      const res = await createCustomerAction(form);
+      if (!res.success) throw new Error(res.error);
+      onSuccess(res.customer);
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -101,31 +95,47 @@ function AddCustomerModal({ onClose, onSuccess }: { onClose: () => void; onSucce
 
 export default function AdminCustomersPage() {
   const [customers, setCustomers] = useState<Customer[]>([]);
+  const [meta, setMeta] = useState<Meta>({ total: 0, page: 1, limit: 20, totalPages: 1 });
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [showAdd, setShowAdd] = useState(false);
+  const [toggling, setToggling] = useState<number | null>(null);
 
-  const loadCustomers = async (q?: string) => {
+  const loadCustomers = useCallback(async (page = 1, q?: string) => {
     setLoading(true);
     try {
-      const token = await getToken();
-      const params = new URLSearchParams({ limit: '50', ...(q ? { q } : {}) });
-      const res = await fetch(`${API_BASE}/customers/admin/list?${params}`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
-      if (!res.ok) throw new Error();
-      const data = await res.json();
-      setCustomers(data.data || []);
+      const res = await getAdminCustomers(page, 20, q);
+      if (!res.success) throw new Error(res.error);
+      setCustomers(res.customers ?? []);
+      setMeta(res.meta ?? { total: 0, page: 1, limit: 20, totalPages: 1 });
     } catch (e) {
-      console.error("Lỗi lấy danh sách khách hàng:", e);
+      console.error('Lỗi lấy danh sách khách hàng:', e);
     } finally {
       setLoading(false);
     }
+  }, []);
+
+  useEffect(() => { loadCustomers(1); }, [loadCustomers]);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    loadCustomers(1, searchTerm || undefined);
   };
 
-  useEffect(() => { loadCustomers(); }, []);
-
-  const handleSearch = (e: React.FormEvent) => { e.preventDefault(); loadCustomers(searchTerm); };
+  const handleToggle = async (id: number) => {
+    setToggling(id);
+    try {
+      const res = await toggleCustomerActiveAction(id);
+      if (!res.success) throw new Error(res.error);
+      setCustomers(prev => prev.map(c =>
+        c.id === id ? { ...c, isActive: !c.isActive } : c
+      ));
+    } catch (e) {
+      console.error('Lỗi toggle trạng thái:', e);
+    } finally {
+      setToggling(null);
+    }
+  };
 
   return (
     <div>
@@ -139,7 +149,9 @@ export default function AdminCustomersPage() {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold text-slate-800 font-heading tracking-tight leading-normal py-1">Quản lý Khách hàng</h1>
-          <p className="text-sm text-slate-500 mt-1">Danh sách khách hàng B2B của Remak.</p>
+          <p className="text-sm text-slate-500 mt-1">
+            {meta.total > 0 ? `${meta.total} khách hàng B2B` : 'Danh sách khách hàng B2B của Remak.'}
+          </p>
         </div>
         <button onClick={() => setShowAdd(true)} className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2.5 rounded-lg text-sm font-semibold shadow-sm transition-colors">
           <UserPlus className="w-4 h-4"/> Thêm khách hàng
@@ -178,7 +190,7 @@ export default function AdminCustomersPage() {
                 <tr key={c.id} className="hover:bg-slate-50/80 transition-colors">
                   <td className="p-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-cyan-600 text-white flex items-center justify-center font-bold text-sm">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-cyan-600 text-white flex items-center justify-center font-bold text-sm shrink-0">
                         {c.fullName?.charAt(0) || 'K'}
                       </div>
                       <div>
@@ -206,10 +218,24 @@ export default function AdminCustomersPage() {
                     {c.totalSpent > 0 ? `${c.totalSpent.toLocaleString('vi-VN')} ₫` : '—'}
                   </td>
                   <td className="p-4 text-center">
-                    {c.isActive
-                      ? <span className="inline-flex items-center gap-1 text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded-full border border-green-200"><CheckCircle className="w-3 h-3"/>Hoạt động</span>
-                      : <span className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 bg-red-50 px-2 py-1 rounded-full border border-red-200"><XCircle className="w-3 h-3"/>Đã khóa</span>
-                    }
+                    <button
+                      onClick={() => handleToggle(c.id)}
+                      disabled={toggling === c.id}
+                      title={c.isActive ? 'Nhấn để khoá tài khoản' : 'Nhấn để mở khoá'}
+                      className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-full border transition-colors disabled:opacity-60 cursor-pointer hover:opacity-80"
+                      style={c.isActive
+                        ? { color: '#16a34a', background: '#f0fdf4', borderColor: '#bbf7d0' }
+                        : { color: '#dc2626', background: '#fef2f2', borderColor: '#fecaca' }
+                      }
+                    >
+                      {toggling === c.id
+                        ? <Loader2 className="w-3 h-3 animate-spin"/>
+                        : c.isActive
+                          ? <CheckCircle className="w-3 h-3"/>
+                          : <XCircle className="w-3 h-3"/>
+                      }
+                      {c.isActive ? 'Hoạt động' : 'Đã khoá'}
+                    </button>
                   </td>
                   <td className="p-4 text-right text-slate-500">
                     {new Date(c.createdAt).toLocaleDateString('vi-VN')}
@@ -222,6 +248,51 @@ export default function AdminCustomersPage() {
             </tbody>
           </table>
         </div>
+
+        {meta.totalPages > 1 && (
+          <div className="px-5 py-4 border-t border-slate-100 flex items-center justify-between bg-slate-50/50">
+            <span className="text-xs text-slate-500">
+              Trang {meta.page}/{meta.totalPages} &mdash; {meta.total} khách hàng
+            </span>
+            <div className="flex items-center gap-1">
+              <button
+                onClick={() => loadCustomers(meta.page - 1, searchTerm || undefined)}
+                disabled={meta.page <= 1 || loading}
+                className="p-2 rounded-lg border border-slate-200 hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              >
+                <ChevronLeft className="w-4 h-4 text-slate-600"/>
+              </button>
+              {Array.from({ length: Math.min(meta.totalPages, 5) }, (_, i) => {
+                const page = meta.totalPages <= 5
+                  ? i + 1
+                  : meta.page <= 3 ? i + 1
+                  : meta.page >= meta.totalPages - 2 ? meta.totalPages - 4 + i
+                  : meta.page - 2 + i;
+                return (
+                  <button
+                    key={page}
+                    onClick={() => loadCustomers(page, searchTerm || undefined)}
+                    disabled={loading}
+                    className={`w-8 h-8 rounded-lg text-xs font-semibold transition-colors ${
+                      page === meta.page
+                        ? 'bg-green-600 text-white border border-green-600'
+                        : 'border border-slate-200 text-slate-600 hover:bg-white'
+                    }`}
+                  >
+                    {page}
+                  </button>
+                );
+              })}
+              <button
+                onClick={() => loadCustomers(meta.page + 1, searchTerm || undefined)}
+                disabled={meta.page >= meta.totalPages || loading}
+                className="p-2 rounded-lg border border-slate-200 hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              >
+                <ChevronRight className="w-4 h-4 text-slate-600"/>
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

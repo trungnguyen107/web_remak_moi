@@ -206,6 +206,7 @@ Table customers {
   customers customers
   other_customers customers [not null]
   orders orders [not null]
+  product_reviews product_reviews [not null]
   shopping_carts shopping_carts [not null]
   refresh_tokens refresh_tokens [not null]
   order_status_history order_status_history [not null]
@@ -431,6 +432,7 @@ Table product_reviews {
   helpful_count Int [default: 0]
   created_at DateTime [default: `now()`]
   products products [not null]
+  customers customers
 
   Note: 'This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.'
 }
@@ -825,6 +827,8 @@ Ref: payments.order_id - orders.id [delete: No Action]
 Ref: product_images.product_id > products.id [delete: Cascade]
 
 Ref: product_reviews.product_id > products.id [delete: Cascade]
+
+Ref: product_reviews.customer_id > customers.id [delete: No Action]
 
 Ref: product_variants.product_id > products.id [delete: Cascade]
 

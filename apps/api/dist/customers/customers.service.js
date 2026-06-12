@@ -82,10 +82,23 @@ let CustomersService = class CustomersService {
         const customer = await database_1.prisma.customers.findUnique({ where: { id } });
         if (!customer)
             throw new common_1.NotFoundException('Khách hàng không tồn tại');
-        return database_1.prisma.customers.update({
+        const updated = await database_1.prisma.customers.update({
             where: { id },
-            data: { is_active: !customer.is_active }
+            data: { is_active: !customer.is_active },
         });
+        return {
+            id: updated.id,
+            isActive: updated.is_active,
+            fullName: updated.full_name,
+            email: updated.email,
+        };
+    }
+    async deleteCustomer(id) {
+        const customer = await database_1.prisma.customers.findUnique({ where: { id } });
+        if (!customer)
+            throw new common_1.NotFoundException('Khách hàng không tồn tại');
+        await database_1.prisma.customers.delete({ where: { id } });
+        return { success: true };
     }
 };
 exports.CustomersService = CustomersService;

@@ -207,14 +207,7 @@ export async function updateOrderAction(orderId: number, data: Record<string, un
   try {
     const token = (await cookies()).get('admin_token')?.value;
     if (!token) throw new Error('Chưa đăng nhập');
-    const API = process.env.API_URL || 'http://localhost:4000';
-    const res = await fetch(`${API}/api/orders/${orderId}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify(data),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const r = await res.json();
+    const r = await patch<any>(`/orders/${orderId}`, data, token);
     return { success: true, order: r };
   } catch (e: any) {
     return { success: false, error: e.message || 'Lỗi cập nhật đơn hàng' };
@@ -225,14 +218,52 @@ export async function deleteOrderAction(orderId: number) {
   try {
     const token = (await cookies()).get('admin_token')?.value;
     if (!token) throw new Error('Chưa đăng nhập');
-    const API = process.env.API_URL || 'http://localhost:4000';
-    const res = await fetch(`${API}/api/orders/${orderId}`, {
-      method: 'DELETE',
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    const headers: Record<string, string> = { Authorization: `Bearer ${token}` };
+    const res = await fetch(`${API}/orders/${orderId}`, { method: 'DELETE', headers });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return { success: true };
   } catch (e: any) {
     return { success: false, error: e.message || 'Lỗi xóa đơn hàng' };
+  }
+}
+
+// ── customers (admin) ─────────────────────────────────────────────────────────
+
+export async function getAdminCustomers(page = 1, limit = 20, q?: string) {
+  try {
+    const token = (await cookies()).get('admin_token')?.value;
+    if (!token) throw new Error('Chưa đăng nhập');
+    const qs = new URLSearchParams({ page: String(page), limit: String(limit) });
+    if (q) qs.set('q', q);
+    const data = await get<{ data: any[]; meta: { total: number; page: number; limit: number; totalPages: number } }>(
+      `/customers/admin/list?${qs}`, token,
+    );
+    return { success: true, customers: data.data, meta: data.meta };
+  } catch (e: any) {
+    return { success: false, customers: [], meta: { total: 0, page: 1, limit, totalPages: 1 }, error: e.message };
+  }
+}
+
+export async function toggleCustomerActiveAction(customerId: number) {
+  try {
+    const token = (await cookies()).get('admin_token')?.value;
+    if (!token) throw new Error('Chưa đăng nhập');
+    const r = await patch<any>(`/customers/admin/${customerId}/toggle`, {}, token);
+    return { success: true, customer: r };
+  } catch (e: any) {
+    return { success: false, error: e.message || 'Lỗi cập nhật trạng thái' };
+  }
+}
+
+export async function createCustomerAction(data: {
+  email: string; phone?: string; fullName: string; companyName?: string; taxNumber?: string;
+}) {
+  try {
+    const token = (await cookies()).get('admin_token')?.value;
+    if (!token) throw new Error('Chưa đăng nhập');
+    const r = await post<any>('/customers/admin/create', data, token);
+    return { success: true, customer: r };
+  } catch (e: any) {
+    return { success: false, error: e.message || 'Lỗi tạo khách hàng' };
   }
 }
