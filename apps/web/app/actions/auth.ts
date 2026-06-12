@@ -244,6 +244,37 @@ export async function getAdminCustomers(page = 1, limit = 20, q?: string) {
   }
 }
 
+export async function updateCustomerAction(id: number, data: {
+  email?: string; phone?: string; fullName?: string; companyName?: string; taxNumber?: string;
+}) {
+  try {
+    const token = (await cookies()).get('admin_token')?.value;
+    if (!token) throw new Error('Chưa đăng nhập');
+    const r = await patch<any>(`/customers/admin/${id}`, data, token);
+    return { success: true, customer: r };
+  } catch (e: any) {
+    return { success: false, error: e.message || 'Lỗi cập nhật khách hàng' };
+  }
+}
+
+export async function deleteCustomerAction(id: number) {
+  try {
+    const token = (await cookies()).get('admin_token')?.value;
+    if (!token) throw new Error('Chưa đăng nhập');
+    const res = await fetch(`${API}/customers/admin/${id}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) {
+      const json = await res.json().catch(() => ({}));
+      throw new Error(json.message || `HTTP ${res.status}`);
+    }
+    return { success: true };
+  } catch (e: any) {
+    return { success: false, error: e.message || 'Lỗi xóa khách hàng' };
+  }
+}
+
 export async function toggleCustomerActiveAction(customerId: number) {
   try {
     const token = (await cookies()).get('admin_token')?.value;

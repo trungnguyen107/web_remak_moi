@@ -27,6 +27,9 @@ let CustomersController = class CustomersController {
     adminCreate(body) {
         return this.customersService.create(body);
     }
+    updateCustomer(id, body) {
+        return this.customersService.updateCustomer(id, body);
+    }
     toggleActive(id) {
         return this.customersService.toggleActive(id);
     }
@@ -51,6 +54,14 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", void 0)
 ], CustomersController.prototype, "adminCreate", null);
+__decorate([
+    (0, common_1.Patch)('admin/:id'),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number, Object]),
+    __metadata("design:returntype", void 0)
+], CustomersController.prototype, "updateCustomer", null);
 __decorate([
     (0, common_1.Patch)('admin/:id/toggle'),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),

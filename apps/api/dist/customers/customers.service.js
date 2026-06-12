@@ -93,6 +93,32 @@ let CustomersService = class CustomersService {
             email: updated.email,
         };
     }
+    async updateCustomer(id, data) {
+        const customer = await database_1.prisma.customers.findUnique({ where: { id } });
+        if (!customer)
+            throw new common_1.NotFoundException('Khách hàng không tồn tại');
+        if (data.email && data.email !== customer.email) {
+            const dup = await database_1.prisma.customers.findFirst({ where: { email: data.email } });
+            if (dup)
+                throw new common_1.ConflictException('Email đã được sử dụng');
+        }
+        const updated = await database_1.prisma.customers.update({
+            where: { id },
+            data: {
+                ...(data.email !== undefined && { email: data.email }),
+                ...(data.phone !== undefined && { phone: data.phone || null }),
+                ...(data.fullName !== undefined && { full_name: data.fullName }),
+                ...(data.companyName !== undefined && { company_name: data.companyName || null }),
+                ...(data.taxNumber !== undefined && { tax_number: data.taxNumber || null }),
+            },
+        });
+        return {
+            id: updated.id, email: updated.email, phone: updated.phone,
+            fullName: updated.full_name, companyName: updated.company_name,
+            taxNumber: updated.tax_number, isActive: updated.is_active,
+            createdAt: updated.created_at,
+        };
+    }
     async deleteCustomer(id) {
         const customer = await database_1.prisma.customers.findUnique({ where: { id } });
         if (!customer)

@@ -97,6 +97,37 @@ export class CustomersService {
     };
   }
 
+  async updateCustomer(id: number, data: {
+    email?: string; phone?: string; fullName?: string;
+    companyName?: string; taxNumber?: string;
+  }) {
+    const customer = await prisma.customers.findUnique({ where: { id } });
+    if (!customer) throw new NotFoundException('Khách hàng không tồn tại');
+
+    if (data.email && data.email !== customer.email) {
+      const dup = await prisma.customers.findFirst({ where: { email: data.email } });
+      if (dup) throw new ConflictException('Email đã được sử dụng');
+    }
+
+    const updated = await prisma.customers.update({
+      where: { id },
+      data: {
+        ...(data.email !== undefined && { email: data.email }),
+        ...(data.phone !== undefined && { phone: data.phone || null }),
+        ...(data.fullName !== undefined && { full_name: data.fullName }),
+        ...(data.companyName !== undefined && { company_name: data.companyName || null }),
+        ...(data.taxNumber !== undefined && { tax_number: data.taxNumber || null }),
+      },
+    });
+
+    return {
+      id: updated.id, email: updated.email, phone: updated.phone,
+      fullName: updated.full_name, companyName: updated.company_name,
+      taxNumber: updated.tax_number, isActive: updated.is_active,
+      createdAt: updated.created_at,
+    };
+  }
+
   async deleteCustomer(id: number) {
     const customer = await prisma.customers.findUnique({ where: { id } });
     if (!customer) throw new NotFoundException('Khách hàng không tồn tại');

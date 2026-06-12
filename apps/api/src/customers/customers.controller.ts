@@ -27,6 +27,14 @@ export class CustomersController {
     return this.customersService.create(body);
   }
 
+  @Patch('admin/:id')
+  updateCustomer(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() body: { email?: string; phone?: string; fullName?: string; companyName?: string; taxNumber?: string },
+  ) {
+    return this.customersService.updateCustomer(id, body);
+  }
+
   @Patch('admin/:id/toggle')
   toggleActive(@Param('id', ParseIntPipe) id: number) {
     return this.customersService.toggleActive(id);

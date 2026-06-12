@@ -26,6 +26,22 @@ export declare class CustomersController {
         isActive: any;
         createdAt: any;
     }>;
+    updateCustomer(id: number, body: {
+        email?: string;
+        phone?: string;
+        fullName?: string;
+        companyName?: string;
+        taxNumber?: string;
+    }): Promise<{
+        id: any;
+        email: any;
+        phone: any;
+        fullName: any;
+        companyName: any;
+        taxNumber: any;
+        isActive: any;
+        createdAt: any;
+    }>;
     toggleActive(id: number): Promise<{
         id: any;
         isActive: any;

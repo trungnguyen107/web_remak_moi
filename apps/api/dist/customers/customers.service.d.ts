@@ -33,6 +33,22 @@ export declare class CustomersService {
         fullName: any;
         email: any;
     }>;
+    updateCustomer(id: number, data: {
+        email?: string;
+        phone?: string;
+        fullName?: string;
+        companyName?: string;
+        taxNumber?: string;
+    }): Promise<{
+        id: any;
+        email: any;
+        phone: any;
+        fullName: any;
+        companyName: any;
+        taxNumber: any;
+        isActive: any;
+        createdAt: any;
+    }>;
     deleteCustomer(id: number): Promise<{
         success: boolean;
     }>;
