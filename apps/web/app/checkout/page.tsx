@@ -411,59 +411,113 @@ export default function CheckoutPage() {
                     Tiếp tục chọn sản phẩm
                   </Link>
                 </div>
-              ) : (
-                <>
-                  <ul className="space-y-4 max-h-[400px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-slate-200">
-                    {items.map((item) => (
-                      <li key={item.id} className="flex gap-4 p-3 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-100 transition-colors">
-                        <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0 border border-slate-200">
-                          <Image src={item.image} alt={item.name} fill className="object-cover" />
-                        </div>
-                        <div className="flex-1 min-w-0 flex flex-col justify-center">
-                          <h3 className="font-bold text-slate-800 text-sm line-clamp-2 leading-snug">{item.name}</h3>
-                          <div className="flex items-center justify-between mt-1.5">
-                            <div className="flex items-center border border-slate-200 rounded-md bg-white">
-                              <button
-                                type="button"
-                                onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                                className="p-1 text-slate-500 hover:text-slate-700 hover:bg-slate-50"
-                              >
-                                <Minus className="w-3 h-3" />
-                              </button>
-                              <span className="w-8 text-center text-xs font-medium text-slate-900">{item.quantity}</span>
-                              <button
-                                type="button"
-                                onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                                className="p-1 text-slate-500 hover:text-slate-700 hover:bg-slate-50"
-                              >
-                                <Plus className="w-3 h-3" />
-                              </button>
+              ) : (() => {
+                const subtotal = items.reduce((acc, item) => {
+                  const p = typeof item.price === 'number' ? item.price : 0;
+                  return acc + p * item.quantity;
+                }, 0);
+                const hasContactItems = items.some(i => typeof i.price !== 'number');
+                return (
+                  <>
+                    <ul className="space-y-4 max-h-[400px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-slate-200">
+                      {items.map((item) => {
+                        const unitPrice = typeof item.price === 'number' ? item.price : null;
+                        const lineTotal = unitPrice !== null ? unitPrice * item.quantity : null;
+                        return (
+                          <li key={item.id} className="flex gap-4 p-3 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-100 transition-colors">
+                            <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0 border border-slate-200">
+                              <Image src={item.image} alt={item.name} fill className="object-cover" />
                             </div>
-                            <div className="flex items-center gap-3">
-                              <span className="text-sm font-bold text-brand-orange">
-                                {formatPrice(item.price)}
-                              </span>
-                              <button
-                                type="button"
-                                onClick={() => removeItem(item.id)}
-                                className="text-slate-400 hover:text-red-500 hover:bg-red-50 p-1.5 rounded transition-colors"
-                                title="Xóa sản phẩm"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
+                            <div className="flex-1 min-w-0 flex flex-col justify-center">
+                              <h3 className="font-bold text-slate-800 text-sm line-clamp-2 leading-snug">{item.name}</h3>
+                              <div className="flex items-center justify-between mt-1.5">
+                                <div className="flex items-center border border-slate-200 rounded-md bg-white">
+                                  <button
+                                    type="button"
+                                    onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                                    className="p-1 text-slate-500 hover:text-slate-700 hover:bg-slate-50"
+                                  >
+                                    <Minus className="w-3 h-3" />
+                                  </button>
+                                  <span className="w-8 text-center text-xs font-medium text-slate-900">{item.quantity}</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                                    className="p-1 text-slate-500 hover:text-slate-700 hover:bg-slate-50"
+                                  >
+                                    <Plus className="w-3 h-3" />
+                                  </button>
+                                </div>
+                                <div className="flex items-center gap-3">
+                                  <div className="text-right">
+                                    {lineTotal !== null ? (
+                                      <>
+                                        <p className="text-sm font-bold text-brand-orange">{formatPrice(lineTotal)}</p>
+                                        {item.quantity > 1 && (
+                                          <p className="text-xs text-slate-400">{formatPrice(item.price)} × {item.quantity}</p>
+                                        )}
+                                      </>
+                                    ) : (
+                                      <p className="text-sm font-bold text-slate-500">Liên hệ</p>
+                                    )}
+                                  </div>
+                                  <button
+                                    type="button"
+                                    onClick={() => removeItem(item.id)}
+                                    className="text-slate-400 hover:text-red-500 hover:bg-red-50 p-1.5 rounded transition-colors"
+                                    title="Xóa sản phẩm"
+                                  >
+                                    <Trash2 className="w-4 h-4" />
+                                  </button>
+                                </div>
+                              </div>
                             </div>
-                          </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
+
+                    <div className="mt-4 pt-4 border-t border-slate-100 flex justify-center">
+                      <Link href="/" className="text-sm font-semibold text-brand-green hover:text-green-700 flex items-center gap-1 transition-colors bg-green-50 px-4 py-2 rounded-lg hover:bg-green-100">
+                        + Thêm sản phẩm khác
+                      </Link>
+                    </div>
+
+                    {/* Tổng tiền */}
+                    <div className="mt-4 pt-4 border-t border-slate-200 space-y-2">
+                      {hasContactItems && (
+                        <p className="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                          Một số sản phẩm cần liên hệ để báo giá — nhân viên sẽ xác nhận sau khi đặt hàng.
+                        </p>
+                      )}
+                      <div className="flex justify-between text-sm text-slate-500">
+                        <span>Tạm tính ({items.reduce((a, i) => a + i.quantity, 0)} sản phẩm)</span>
+                        <span className="font-medium text-slate-700">
+                          {subtotal > 0 ? formatPrice(subtotal) : '—'}
+                          {hasContactItems && subtotal > 0 && <span className="text-xs ml-1">(+ Liên hệ)</span>}
+                        </span>
+                      </div>
+                      <div className="flex justify-between text-sm text-slate-500">
+                        <span>Phí vận chuyển</span>
+                        <span className="text-brand-green font-medium">Miễn phí</span>
+                      </div>
+                      <div className="flex justify-between items-center pt-2 border-t border-slate-200">
+                        <span className="font-bold text-slate-900 text-base">Tổng cộng</span>
+                        <div className="text-right">
+                          {subtotal > 0 ? (
+                            <p className="text-xl font-black text-brand-green">{formatPrice(subtotal)}</p>
+                          ) : (
+                            <p className="text-base font-bold text-slate-500">Theo báo giá</p>
+                          )}
+                          {hasContactItems && subtotal > 0 && (
+                            <p className="text-xs text-amber-600">+ Sản phẩm liên hệ</p>
+                          )}
                         </div>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-4 pt-4 border-t border-slate-100 flex justify-center">
-                    <Link href="/" className="text-sm font-semibold text-brand-green hover:text-green-700 flex items-center gap-1 transition-colors bg-green-50 px-4 py-2 rounded-lg hover:bg-green-100">
-                      + Thêm sản phẩm khác
-                    </Link>
-                  </div>
-                </>
-              )}
+                      </div>
+                    </div>
+                  </>
+                );
+              })()}
 
               <div className="mt-8 bg-brand-green/5 rounded-xl p-5 border border-brand-green/10">
                 <h4 className="font-bold text-brand-green mb-3 flex items-center gap-2">
