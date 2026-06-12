@@ -56,9 +56,9 @@ export class OrdersService {
       customerId = customer.id;
     }
 
-    // 2. Validate discount code nếu có
+    // 2. Validate discount code (chỉ validate, chưa tính amount)
     let discountCodeId: number | null = null;
-    let discountAmount = 0;
+    let discountRecord: any = null;
     if (dto.discountCode) {
       const dc = await prisma.discount_codes.findFirst({
         where: { code: { equals: dto.discountCode, mode: 'insensitive' }, is_active: true },
@@ -70,13 +70,7 @@ export class OrdersService {
                       (!dc.usage_limit || (dc.used_count ?? 0) < dc.usage_limit);
         if (valid) {
           discountCodeId = dc.id;
-          const rawSubtotal = dto.items.reduce((a, i) => a + ((i.price || 0) * (i.quantity || 1)), 0);
-          if (dc.discount_type === 'percent' && dc.discount_percent) {
-            discountAmount = Math.round(rawSubtotal * Number(dc.discount_percent) / 100);
-            if (dc.max_discount_amount) discountAmount = Math.min(discountAmount, Number(dc.max_discount_amount));
-          } else if (dc.discount_value) {
-            discountAmount = Number(dc.discount_value);
-          }
+          discountRecord = dc;
         }
       }
     }
@@ -92,9 +86,12 @@ export class OrdersService {
       },
       select: { product_id: true, flash_price: true },
     });
-    const flashPriceMap = new Map<number, number>(
-      flashSaleProducts.map((fsp: { product_id: number; flash_price: any }) => [fsp.product_id, Number(fsp.flash_price)]),
-    );
+    const flashPriceMap = new Map<number, number>();
+    for (const fsp of flashSaleProducts) {
+      if (fsp.flash_price !== null && fsp.flash_price !== undefined) {
+        flashPriceMap.set(fsp.product_id, Number(fsp.flash_price));
+      }
+    }
 
     const items: Array<{ id: number; name: string; quantity: number; price: number }> = rawItems.map(item => {
       const pid = parseInt(item.id as any, 10);
@@ -102,8 +99,17 @@ export class OrdersService {
       return { id: item.id, name: item.name, quantity: item.quantity, price: flash !== undefined ? flash : (item.price || 0) };
     });
 
-    // 4. Calculate totals
+    // 4. Calculate totals (discount trên subtotal sau khi áp flash price)
     const subtotal = items.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+    let discountAmount = 0;
+    if (discountRecord) {
+      if (discountRecord.discount_type === 'percent' && discountRecord.discount_percent) {
+        discountAmount = Math.round(subtotal * Number(discountRecord.discount_percent) / 100);
+        if (discountRecord.max_discount_amount) discountAmount = Math.min(discountAmount, Number(discountRecord.max_discount_amount));
+      } else if (discountRecord.discount_value) {
+        discountAmount = Number(discountRecord.discount_value);
+      }
+    }
     const totalAmount = Math.max(0, subtotal - discountAmount);
     const orderNumber = `ORD-${Date.now()}`;
 
