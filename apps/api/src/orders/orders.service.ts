@@ -81,9 +81,29 @@ export class OrdersService {
       }
     }
 
-    // 3. Calculate totals
-    const items = dto.items || [];
-    const subtotal = items.reduce((acc, item) => acc + ((item.price || 0) * (item.quantity || 1)), 0);
+    // 3. Apply flash sale prices (server-side override)
+    const rawItems = dto.items || [];
+    const productIds = rawItems.map(i => parseInt(i.id as any, 10));
+    const now2 = new Date();
+    const flashSaleProducts = await prisma.flash_sale_products.findMany({
+      where: {
+        product_id: { in: productIds },
+        flash_sales: { is_active: true, start_time: { lte: now2 }, end_time: { gte: now2 } },
+      },
+      select: { product_id: true, flash_price: true },
+    });
+    const flashPriceMap = new Map<number, number>(
+      flashSaleProducts.map((fsp: { product_id: number; flash_price: any }) => [fsp.product_id, Number(fsp.flash_price)]),
+    );
+
+    const items: Array<{ id: number; name: string; quantity: number; price: number }> = rawItems.map(item => {
+      const pid = parseInt(item.id as any, 10);
+      const flash = flashPriceMap.get(pid);
+      return { id: item.id, name: item.name, quantity: item.quantity, price: flash !== undefined ? flash : (item.price || 0) };
+    });
+
+    // 4. Calculate totals
+    const subtotal = items.reduce((acc, item) => acc + (item.price * item.quantity), 0);
     const totalAmount = Math.max(0, subtotal - discountAmount);
     const orderNumber = `ORD-${Date.now()}`;
 
@@ -137,7 +157,7 @@ export class OrdersService {
       );
 
       // 6. Fetch full product info for ERP Sync (need SKU/item_code)
-      const productIds = items.map(i => parseInt(i.id as any, 10));
+
       const products = await prisma.products.findMany({
         where: { id: { in: productIds } },
         select: { id: true, sku: true }
@@ -149,7 +169,7 @@ export class OrdersService {
           item_code: dbProduct?.sku || item.id.toString(),
           qty: item.quantity,
           uom: 'Cái', // Default UOM
-          rate: item.price,
+          rate: Number(item.price) || 0,
           discount_percentage: 0
         };
       });

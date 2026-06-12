@@ -4,6 +4,7 @@ import { AuthService } from './auth.service';
 import { JwtGuard } from './jwt.guard';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
+import { Throttle, SkipThrottle } from '@nestjs/throttler';
 
 @Controller('auth')
 export class AuthController {
@@ -11,21 +12,23 @@ export class AuthController {
 
   // ── customer login — 2 paths cho tương thích cũ + mới ────────────────
 
+  // 5 login attempts per minute per IP
   @Post('login')
   @HttpCode(HttpStatus.OK)
+  @Throttle({ short: { ttl: 60000, limit: 5 }, medium: { ttl: 60000, limit: 5 } })
   login(@Body() body: LoginDto) {
     return this.authService.loginCustomer(body.email, body.password);
   }
 
   @Post('login/customer')
   @HttpCode(HttpStatus.OK)
+  @Throttle({ short: { ttl: 60000, limit: 5 }, medium: { ttl: 60000, limit: 5 } })
   loginCustomer(@Body() body: LoginDto) {
     return this.authService.loginCustomer(body.email, body.password);
   }
 
-  // ── customer register ─────────────────────────────────────────────────
-
   @Post('register')
+  @Throttle({ short: { ttl: 60000, limit: 5 }, medium: { ttl: 60000, limit: 5 } })
   register(@Body() body: RegisterDto) {
     return this.authService.registerCustomer({
       email: body.email,
@@ -35,18 +38,16 @@ export class AuthController {
     });
   }
 
-  // ── admin login ───────────────────────────────────────────────────────
-
   @Post('login/admin')
   @HttpCode(HttpStatus.OK)
+  @Throttle({ short: { ttl: 60000, limit: 5 }, medium: { ttl: 60000, limit: 5 } })
   loginAdmin(@Body() body: LoginDto) {
     return this.authService.loginAdmin(body.email, body.password);
   }
 
-  // ── current user info ─────────────────────────────────────────────────
-
   @Get('me')
   @UseGuards(JwtGuard)
+  @SkipThrottle()
   me(@Req() req: any) {
     return req.user;
   }

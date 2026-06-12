@@ -12,11 +12,10 @@ export default async function AdminProductsPage() {
       name: p.name,
       slug: p.slug,
       price: p.price,
-      images: p.images,          // array from API (already parsed)
+      images: p.images,
       category: p.category?.name || 'Chưa phân loại',
       sku: p.sku,
       inStock: p.stockQuantity > 0,
-      sku: p.sku,
     }));
   } catch (error) {
     console.error('AdminProductsPage: failed to fetch products', error);

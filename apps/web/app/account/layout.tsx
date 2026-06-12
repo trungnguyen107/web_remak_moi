@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { User, FileText, Settings, LogOut, ArrowLeft, Package } from 'lucide-react';
+import { User, FileText, Settings, LogOut, ArrowLeft, Package, Heart } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { apiGet } from '../../lib/api/client';
 import { logoutCustomer } from '../actions/auth';
@@ -60,6 +60,10 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
                 <Link href="/account/quotes" className="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-brand-green dark:hover:text-brand-green transition-colors font-medium">
                   <FileText className="w-5 h-5" />
                   Lịch sử báo giá
+                </Link>
+                <Link href="/account/wishlist" className="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-brand-green dark:hover:text-brand-green transition-colors font-medium">
+                  <Heart className="w-5 h-5" />
+                  Sản phẩm yêu thích
                 </Link>
                 <Link href="/account/profile" className="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-brand-green dark:hover:text-brand-green transition-colors font-medium">
                   <Settings className="w-5 h-5" />

@@ -4,9 +4,9 @@ import { useCartStore } from '../store/cartStore';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, CheckCircle2, MessageCircle, ShoppingCart, Trash2, Plus, Minus, Banknote, Building2, UserPlus, LogIn, Wallet, CreditCard, AlertCircle } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, MessageCircle, ShoppingCart, Trash2, Plus, Minus, Banknote, Building2, UserPlus, LogIn, Wallet, CreditCard, AlertCircle, Tag, X } from 'lucide-react';
 import { useI18n } from '../components/I18nProvider';
-import { getCustomerSession, checkoutAction } from '../actions/auth';
+import { getCustomerSession, checkoutAction, validateDiscountAction } from '../actions/auth';
 
 type AuthStatus = 'loading' | 'guest' | 'customer';
 
@@ -64,6 +64,13 @@ export default function CheckoutPage() {
     paymentMethod: 'cod',
   });
 
+  const [discountInput, setDiscountInput] = useState('');
+  const [discountLoading, setDiscountLoading] = useState(false);
+  const [discountError, setDiscountError] = useState('');
+  const [appliedDiscount, setAppliedDiscount] = useState<{
+    code: string; discountAmount: number; description?: string;
+  } | null>(null);
+
   useEffect(() => {
     getCustomerSession().then(user => {
       if (user) {
@@ -87,6 +94,22 @@ export default function CheckoutPage() {
   const showErr = (f: keyof FormErrors) => (submitted || !!touched[f]) && !!formErrors[f];
   const blur = (f: keyof typeof touched) => () => setTouched(t => ({ ...t, [f]: true }));
 
+  const subtotalForDiscount = items.reduce((acc, i) => acc + (typeof i.price === 'number' ? i.price * i.quantity : 0), 0);
+
+  const handleApplyDiscount = async () => {
+    if (!discountInput.trim()) return;
+    setDiscountLoading(true);
+    setDiscountError('');
+    const r = await validateDiscountAction(discountInput.trim(), subtotalForDiscount);
+    setDiscountLoading(false);
+    if (r.valid) {
+      setAppliedDiscount({ code: r.code, discountAmount: r.discountAmount, description: r.description });
+      setDiscountInput('');
+    } else {
+      setDiscountError(r.error || 'Mã không hợp lệ');
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
@@ -100,6 +123,7 @@ export default function CheckoutPage() {
       address: formData.company,
       note: formData.note,
       paymentMethod: formData.paymentMethod,
+      discountCode: appliedDiscount?.code,
       items: items.map(i => ({
         id: Number(i.id),
         name: i.name,
@@ -315,6 +339,45 @@ export default function CheckoutPage() {
                   />
                 </div>
 
+                {/* Mã giảm giá */}
+                <div className="space-y-2">
+                  <label className="text-sm font-semibold text-slate-700 flex items-center gap-1.5">
+                    <Tag className="w-4 h-4 text-brand-green" /> Mã giảm giá (Tùy chọn)
+                  </label>
+                  {appliedDiscount ? (
+                    <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
+                      <div>
+                        <span className="text-sm font-bold text-green-700">{appliedDiscount.code}</span>
+                        {appliedDiscount.description && <span className="text-xs text-green-600 ml-2">{appliedDiscount.description}</span>}
+                        <p className="text-xs text-green-600 mt-0.5">Giảm {appliedDiscount.discountAmount.toLocaleString('vi-VN')}đ</p>
+                      </div>
+                      <button type="button" onClick={() => setAppliedDiscount(null)} className="text-slate-400 hover:text-red-500 p-1">
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        className="flex-1 px-4 py-2.5 rounded-lg border border-slate-200 focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green outline-none transition-all uppercase text-sm"
+                        placeholder="Nhập mã giảm giá..."
+                        value={discountInput}
+                        onChange={e => { setDiscountInput(e.target.value.toUpperCase()); setDiscountError(''); }}
+                        onKeyDown={e => e.key === 'Enter' && (e.preventDefault(), handleApplyDiscount())}
+                      />
+                      <button
+                        type="button"
+                        onClick={handleApplyDiscount}
+                        disabled={discountLoading || !discountInput.trim()}
+                        className="px-4 py-2.5 bg-brand-green hover:bg-green-700 text-white text-sm font-semibold rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap"
+                      >
+                        {discountLoading ? '...' : 'Áp dụng'}
+                      </button>
+                    </div>
+                  )}
+                  {discountError && <p className="text-red-500 text-xs flex items-center gap-1"><AlertCircle className="w-3 h-3" />{discountError}</p>}
+                </div>
+
                 {/* Phương thức thanh toán */}
                 <div className="space-y-3">
                   <label className="text-sm font-semibold text-slate-700 block">
@@ -497,6 +560,12 @@ export default function CheckoutPage() {
                           {hasContactItems && subtotal > 0 && <span className="text-xs ml-1">(+ Liên hệ)</span>}
                         </span>
                       </div>
+                      {appliedDiscount && appliedDiscount.discountAmount > 0 && (
+                        <div className="flex justify-between text-sm text-green-600">
+                          <span className="flex items-center gap-1"><Tag className="w-3.5 h-3.5" /> {appliedDiscount.code}</span>
+                          <span className="font-semibold">-{formatPrice(appliedDiscount.discountAmount)}</span>
+                        </div>
+                      )}
                       <div className="flex justify-between text-sm text-slate-500">
                         <span>Phí vận chuyển</span>
                         <span className="text-brand-green font-medium">Miễn phí</span>
@@ -505,7 +574,7 @@ export default function CheckoutPage() {
                         <span className="font-bold text-slate-900 text-base">Tổng cộng</span>
                         <div className="text-right">
                           {subtotal > 0 ? (
-                            <p className="text-xl font-black text-brand-green">{formatPrice(subtotal)}</p>
+                            <p className="text-xl font-black text-brand-green">{formatPrice(Math.max(0, subtotal - (appliedDiscount?.discountAmount || 0)))}</p>
                           ) : (
                             <p className="text-base font-bold text-slate-500">Theo báo giá</p>
                           )}

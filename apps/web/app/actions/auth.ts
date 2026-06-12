@@ -137,9 +137,29 @@ export async function getAdminSession() {
 
 // ── orders (customer) ─────────────────────────────────────────────────────────
 
+export async function validateDiscountAction(code: string, subtotal: number) {
+  try {
+    const r = await get<{
+      id: number; code: string; discountType: string;
+      discountValue?: number | null; discountPercent?: number | null;
+      maxDiscountAmount?: number | null; description?: string | null;
+    }>(`/discounts/validate/${encodeURIComponent(code)}`);
+    let discountAmount = 0;
+    if (r.discountType === 'percent' && r.discountPercent) {
+      discountAmount = Math.round(subtotal * r.discountPercent / 100);
+      if (r.maxDiscountAmount) discountAmount = Math.min(discountAmount, r.maxDiscountAmount);
+    } else if (r.discountValue) {
+      discountAmount = Math.min(r.discountValue, subtotal);
+    }
+    return { valid: true as const, code: r.code, discountAmount, description: r.description ?? undefined };
+  } catch (e: any) {
+    return { valid: false as const, error: e.message || 'Mã không hợp lệ' };
+  }
+}
+
 export async function checkoutAction(data: {
   fullName: string; email: string; phone: string; address: string;
-  note?: string; paymentMethod: string;
+  note?: string; paymentMethod: string; discountCode?: string;
   items: Array<{ id: number; name: string; quantity: number; price: number }>;
 }) {
   try {

@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { CacheModule } from '@nestjs/cache-manager';
+import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
+import { APP_GUARD } from '@nestjs/core';
 import { createKeyv } from '@keyv/redis';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -19,10 +21,15 @@ import { CartModule } from './cart/cart.module';
 import { DiscountsModule } from './discounts/discounts.module';
 import { AnalyticsModule } from './analytics/analytics.module';
 import { FlashSalesModule } from './flash-sales/flash-sales.module';
+import { WishlistModule } from './wishlist/wishlist.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
+    ThrottlerModule.forRoot([
+      { name: 'short', ttl: 1000, limit: 10 },   // 10 req/s
+      { name: 'medium', ttl: 60000, limit: 200 }, // 200 req/min
+    ]),
     CacheModule.registerAsync({
       isGlobal: true,
       inject: [ConfigService],
@@ -46,8 +53,12 @@ import { FlashSalesModule } from './flash-sales/flash-sales.module';
     DiscountsModule,
     AnalyticsModule,
     FlashSalesModule,
+    WishlistModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+  ],
 })
 export class AppModule {}

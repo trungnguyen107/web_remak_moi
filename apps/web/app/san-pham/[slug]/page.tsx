@@ -4,6 +4,7 @@ import { Check, ChevronRight, Home, Star } from 'lucide-react';
 import { Metadata, ResolvingMetadata } from 'next';
 import { getTranslation } from '../../i18n/server';
 import DetailAddToCartButton from '../../components/ui/DetailAddToCartButton';
+import WishlistButton from '../../components/ui/WishlistButton';
 import { getProductBySlug } from '../../../lib/api/products';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -210,12 +211,17 @@ export default async function ProductDetailPage({ params }: Props) {
                 </div>
               </div>
 
-              <DetailAddToCartButton product={{
-                id: product.id,
-                name: product.name,
-                price: product.price || t('price_contact'),
-                image: images[0],
-              }} />
+              <div className="flex gap-3">
+                <div className="flex-1">
+                  <DetailAddToCartButton product={{
+                    id: product.id,
+                    name: product.name,
+                    price: product.price || t('price_contact'),
+                    image: images[0],
+                  }} />
+                </div>
+                <WishlistButton productId={product.id} />
+              </div>
             </div>
           </div>
         </div>
