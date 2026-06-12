@@ -2,6 +2,7 @@
 -- REMAK.VN DATABASE SCHEMA - PostgreSQL DDL
 -- Compatible: dbdiagram.io Import + direct PostgreSQL execution
 -- Updated: 2026-06-12
+-- Tables ordered so all REFERENCES are inline (no ALTER TABLE needed)
 -- ============================================================================
 
 -- MODULE 1: AUTHENTICATION & RBAC
@@ -42,12 +43,43 @@ CREATE TABLE user_permissions (
   UNIQUE(user_id, permission_name)
 );
 
+-- MODULE 3: CUSTOMERS (defined early - needed by refresh_tokens)
+-- ============================================================================
+
+CREATE TABLE customers (
+  id SERIAL PRIMARY KEY,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  phone VARCHAR(15) UNIQUE,
+  full_name TEXT NOT NULL,
+  password_hash VARCHAR(255),
+  avatar_url VARCHAR(500),
+  company_name TEXT,
+  tax_number VARCHAR(50),
+  total_orders INTEGER DEFAULT 0,
+  total_spent DECIMAL(15,2) DEFAULT 0,
+  loyalty_points INTEGER DEFAULT 0,
+  referral_code VARCHAR(50) UNIQUE,
+  referred_by INTEGER REFERENCES customers(id),
+  is_active BOOLEAN DEFAULT true,
+  email_verified_at TIMESTAMP,
+  last_login_at TIMESTAMP,
+  login_provider VARCHAR(30) DEFAULT 'local',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_customers_email ON customers(email);
+CREATE INDEX idx_customers_phone ON customers(phone);
+
+-- AUTH tables that reference both users and customers
+-- ============================================================================
+
 CREATE TABLE refresh_tokens (
   id SERIAL PRIMARY KEY,
   token_hash VARCHAR(128) UNIQUE NOT NULL,
   user_type VARCHAR(20) NOT NULL,
   user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
-  customer_id INTEGER,
+  customer_id INTEGER REFERENCES customers(id) ON DELETE CASCADE,
   device_info VARCHAR(500),
   ip_address VARCHAR(45),
   expires_at TIMESTAMP NOT NULL,
@@ -198,7 +230,7 @@ CREATE INDEX idx_product_images_product_id ON product_images(product_id);
 CREATE TABLE product_reviews (
   id SERIAL PRIMARY KEY,
   product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
-  customer_id INTEGER,
+  customer_id INTEGER REFERENCES customers(id),
   reviewer_name TEXT NOT NULL,
   reviewer_email VARCHAR(255) NOT NULL,
   rating INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
@@ -227,37 +259,8 @@ CREATE TABLE faqs (
 
 CREATE INDEX idx_faqs_category ON faqs(category);
 
--- MODULE 3: CUSTOMERS & CRM
+-- CRM tables (customers already defined above)
 -- ============================================================================
-
-CREATE TABLE customers (
-  id SERIAL PRIMARY KEY,
-  email VARCHAR(255) UNIQUE NOT NULL,
-  phone VARCHAR(15) UNIQUE,
-  full_name TEXT NOT NULL,
-  password_hash VARCHAR(255),
-  avatar_url VARCHAR(500),
-  company_name TEXT,
-  tax_number VARCHAR(50),
-  total_orders INTEGER DEFAULT 0,
-  total_spent DECIMAL(15,2) DEFAULT 0,
-  loyalty_points INTEGER DEFAULT 0,
-  referral_code VARCHAR(50) UNIQUE,
-  referred_by INTEGER REFERENCES customers(id),
-  is_active BOOLEAN DEFAULT true,
-  email_verified_at TIMESTAMP,
-  last_login_at TIMESTAMP,
-  login_provider VARCHAR(30) DEFAULT 'local',
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE INDEX idx_customers_email ON customers(email);
-CREATE INDEX idx_customers_phone ON customers(phone);
-
-ALTER TABLE refresh_tokens
-  ADD CONSTRAINT fk_refresh_tokens_customer
-  FOREIGN KEY (customer_id) REFERENCES customers(id) ON DELETE CASCADE;
 
 CREATE TABLE customer_addresses (
   id SERIAL PRIMARY KEY,
@@ -291,18 +294,6 @@ CREATE TABLE customer_wallet (
   last_updated TIMESTAMP,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-
-CREATE TABLE wallet_transactions (
-  id SERIAL PRIMARY KEY,
-  wallet_id INTEGER NOT NULL REFERENCES customer_wallet(id) ON DELETE CASCADE,
-  transaction_type VARCHAR(50),
-  amount DECIMAL(15,2) NOT NULL,
-  description TEXT,
-  related_order_id INTEGER,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE INDEX idx_wallet_transactions_wallet_id ON wallet_transactions(wallet_id);
 
 -- MODULE 4: PROMOTIONS & FLASH SALES
 -- ============================================================================
@@ -446,9 +437,18 @@ CREATE INDEX idx_orders_order_number ON orders(order_number);
 CREATE INDEX idx_orders_customer_id ON orders(customer_id);
 CREATE INDEX idx_orders_status ON orders(status);
 
-ALTER TABLE wallet_transactions
-  ADD CONSTRAINT fk_wallet_txn_order
-  FOREIGN KEY (related_order_id) REFERENCES orders(id);
+-- wallet_transactions defined after orders (references orders)
+CREATE TABLE wallet_transactions (
+  id SERIAL PRIMARY KEY,
+  wallet_id INTEGER NOT NULL REFERENCES customer_wallet(id) ON DELETE CASCADE,
+  transaction_type VARCHAR(50),
+  amount DECIMAL(15,2) NOT NULL,
+  description TEXT,
+  related_order_id INTEGER REFERENCES orders(id),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_wallet_transactions_wallet_id ON wallet_transactions(wallet_id);
 
 CREATE TABLE order_items (
   id SERIAL PRIMARY KEY,

@@ -1,7 +1,7 @@
 // ============================================================================
-// REMAK.VN — COMPLETE DATABASE SCHEMA
-// dbdiagram.io — paste tại: https://dbdiagram.io/d
-// Cập nhật: 2026-06-11 — thêm 3 bảng Auth (refresh_tokens, login_attempts, admin_two_factor)
+// REMAK.VN - COMPLETE DATABASE SCHEMA
+// dbdiagram.io - paste tại: https://dbdiagram.io/d
+// Cập nhật: 2026-06-11 - thêm 3 bảng Auth (refresh_tokens, login_attempts, admin_two_factor)
 // ============================================================================
 
 Project remak_vn {
@@ -10,7 +10,7 @@ Project remak_vn {
 }
 
 // ============================================================================
-// MODULE 1 — AUTHENTICATION & RBAC
+// MODULE 1 - AUTHENTICATION & RBAC
 // ============================================================================
 
 TableGroup auth {
@@ -102,7 +102,7 @@ Table admin_two_factor {
 }
 
 // ============================================================================
-// MODULE 2 — PRODUCTS & CATALOG
+// MODULE 2 - PRODUCTS & CATALOG
 // ============================================================================
 
 TableGroup catalog {
@@ -238,7 +238,7 @@ Table faqs {
 }
 
 // ============================================================================
-// MODULE 3 — CUSTOMERS & CRM
+// MODULE 3 - CUSTOMERS & CRM
 // ============================================================================
 
 TableGroup customers_crm {
@@ -318,7 +318,7 @@ Table wallet_transactions {
 }
 
 // ============================================================================
-// MODULE 4 — PROMOTIONS & FLASH SALES
+// MODULE 4 - PROMOTIONS & FLASH SALES
 // ============================================================================
 
 TableGroup promotions_sales {
@@ -397,7 +397,7 @@ Table discount_codes {
 }
 
 // ============================================================================
-// MODULE 5 — SHOPPING & ORDERS
+// MODULE 5 - SHOPPING & ORDERS
 // ============================================================================
 
 TableGroup orders_module {
@@ -511,7 +511,7 @@ Table shipments {
 }
 
 // ============================================================================
-// MODULE 6 — CONTENT (Blog + News)
+// MODULE 6 - CONTENT (Blog + News)
 // ============================================================================
 
 TableGroup content {
@@ -599,7 +599,7 @@ Table news_articles {
 }
 
 // ============================================================================
-// MODULE 7 — TOOLS & CALCULATORS
+// MODULE 7 - TOOLS & CALCULATORS
 // ============================================================================
 
 TableGroup tools_module {
@@ -669,7 +669,7 @@ Table tool_calculations {
 }
 
 // ============================================================================
-// MODULE 8 — ANALYTICS, SEO & SYSTEM
+// MODULE 8 - ANALYTICS, SEO & SYSTEM
 // ============================================================================
 
 TableGroup system_module {
@@ -772,7 +772,7 @@ Table seo_config {
 }
 
 // ============================================================================
-// REFS — tất cả quan hệ khai báo ở đây để tránh forward reference
+// REFS - tất cả quan hệ khai báo ở đây để tránh forward reference
 // ============================================================================
 
 // AUTH
