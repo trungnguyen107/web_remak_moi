@@ -79,7 +79,7 @@ export default async function ProductsPage({
     { label: 'Cách Âm', slug: 'cach-am', image: 'https://www.tieuam.com/images/products/webp/rockwool-slab-thumb_1509763245.jpg', emoji: '🔇' },
     { label: 'Cách Nhiệt', slug: 'cach-nhiet', image: 'https://www.tieuam.com/images/products/2021/04/18/resized/cement-xps-thumb_1618748259.jpg', emoji: '🌡️' },
     { label: 'Tiêu Âm', slug: 'tieu-am', image: 'https://www.tieuam.com/images/products/2021/05/01/resized/pop_thumb_1619883493.jpg', emoji: '🎵' },
-    { label: 'Bảo Ôn Lạnh', slug: 'bao-on', image: 'https://www.tieuam.com/images/products/2016/06/24/resized/mut-phang_thumb_1466732490.jpg', emoji: '❄️' },
+    { label: 'Bảo Ôn Lạnh', slug: 'bao-on-lanh', image: 'https://www.tieuam.com/images/products/2016/06/24/resized/mut-phang_thumb_1466732490.jpg', emoji: '❄️' },
   ];
 
   return (
