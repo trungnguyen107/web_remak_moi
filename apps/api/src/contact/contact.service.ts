@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { prisma } from '@remak/database';
 import { ContactDto, QuotationDto } from './dto/contact.dto';
 import { ErpService } from '../erp/erp.service';
@@ -60,6 +60,46 @@ export class ContactService {
     this.pushToErpAsync(dto, refCode).catch(() => {/* lỗi đã log trong ErpService */});
 
     return { success: true, id: record.id, refCode };
+  }
+
+  async adminList(opts: { page: number; limit: number; status?: string }) {
+    const { page, limit, status } = opts;
+    const where: any = {};
+    if (status && status !== 'all') where.status = status;
+
+    const [items, total] = await Promise.all([
+      prisma.contact_messages.findMany({
+        where,
+        orderBy: [{ priority: 'desc' }, { created_at: 'desc' }],
+        skip: (page - 1) * limit,
+        take: limit,
+      }),
+      prisma.contact_messages.count({ where }),
+    ]);
+
+    return {
+      data: items.map((m: any) => ({
+        id: m.id, name: m.name, email: m.email, phone: m.phone,
+        subject: m.subject, message: m.message, status: m.status,
+        priority: m.priority, replyMessage: m.reply_message,
+        createdAt: m.created_at, repliedAt: m.replied_at,
+      })),
+      meta: { total, page, limit, totalPages: Math.ceil(total / limit) },
+    };
+  }
+
+  async updateStatus(id: number, data: { status: string; replyMessage?: string }) {
+    const msg = await prisma.contact_messages.findUnique({ where: { id } });
+    if (!msg) throw new NotFoundException('Không tìm thấy tin nhắn');
+    const updated = await prisma.contact_messages.update({
+      where: { id },
+      data: {
+        status: data.status as any,
+        ...(data.replyMessage !== undefined && { reply_message: data.replyMessage }),
+        ...(data.status === 'replied' && { replied_at: new Date() }),
+      },
+    });
+    return { id: updated.id, status: updated.status };
   }
 
   // Xây dựng payload ERPNext và gọi push

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LayoutDashboard, ShoppingBag, FileText, Users, Package, Shield } from "lucide-react";
+import { LayoutDashboard, ShoppingBag, FileText, Users, Package, Shield, BarChart2, MessageSquare, Tag, Zap } from "lucide-react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import LogoutButton from "./LogoutButton";
@@ -57,6 +57,26 @@ export default async function AdminLayout({
           </Link>
           <Link href="/admin/users" className="flex items-center px-4 py-3 hover:bg-slate-800 hover:text-white rounded-lg transition-colors">
             <Shield className="w-5 h-5 mr-3" /> Người dùng (Admin)
+          </Link>
+
+          <div className="pt-2 pb-1 px-4">
+            <span className="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Marketing</span>
+          </div>
+          <Link href="/admin/discounts" className="flex items-center px-4 py-3 hover:bg-slate-800 hover:text-white rounded-lg transition-colors">
+            <Tag className="w-5 h-5 mr-3" /> Mã giảm giá
+          </Link>
+          <Link href="/admin/flash-sales" className="flex items-center px-4 py-3 hover:bg-slate-800 hover:text-white rounded-lg transition-colors">
+            <Zap className="w-5 h-5 mr-3" /> Flash Sales
+          </Link>
+
+          <div className="pt-2 pb-1 px-4">
+            <span className="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Hệ thống</span>
+          </div>
+          <Link href="/admin/analytics" className="flex items-center px-4 py-3 hover:bg-slate-800 hover:text-white rounded-lg transition-colors">
+            <BarChart2 className="w-5 h-5 mr-3" /> Analytics
+          </Link>
+          <Link href="/admin/contacts" className="flex items-center px-4 py-3 hover:bg-slate-800 hover:text-white rounded-lg transition-colors">
+            <MessageSquare className="w-5 h-5 mr-3" /> Tin nhắn liên hệ
           </Link>
         </nav>
         

@@ -16,6 +16,9 @@ import { ErpModule } from './erp/erp.module';
 import { OrdersModule } from './orders/orders.module';
 import { CalculatorModule } from './calculator/calculator.module';
 import { CartModule } from './cart/cart.module';
+import { DiscountsModule } from './discounts/discounts.module';
+import { AnalyticsModule } from './analytics/analytics.module';
+import { FlashSalesModule } from './flash-sales/flash-sales.module';
 
 @Module({
   imports: [
@@ -40,6 +43,9 @@ import { CartModule } from './cart/cart.module';
     OrdersModule,
     CalculatorModule,
     CartModule,
+    DiscountsModule,
+    AnalyticsModule,
+    FlashSalesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

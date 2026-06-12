@@ -12,5 +12,25 @@ export declare class ContactService {
         id: any;
         refCode: string;
     }>;
+    adminList(opts: {
+        page: number;
+        limit: number;
+        status?: string;
+    }): Promise<{
+        data: any;
+        meta: {
+            total: any;
+            page: number;
+            limit: number;
+            totalPages: number;
+        };
+    }>;
+    updateStatus(id: number, data: {
+        status: string;
+        replyMessage?: string;
+    }): Promise<{
+        id: any;
+        status: any;
+    }>;
     private pushToErpAsync;
 }

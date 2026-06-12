@@ -12,4 +12,20 @@ export declare class ContactController {
         id: any;
         refCode: string;
     }>;
+    adminList(page: number, limit: number, status?: string): Promise<{
+        data: any;
+        meta: {
+            total: any;
+            page: number;
+            limit: number;
+            totalPages: number;
+        };
+    }>;
+    updateStatus(id: number, body: {
+        status: string;
+        replyMessage?: string;
+    }): Promise<{
+        id: any;
+        status: any;
+    }>;
 }

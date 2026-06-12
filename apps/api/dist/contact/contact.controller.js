@@ -16,6 +16,7 @@ exports.ContactController = void 0;
 const common_1 = require("@nestjs/common");
 const contact_service_1 = require("./contact.service");
 const contact_dto_1 = require("./dto/contact.dto");
+const jwt_guard_1 = require("../auth/jwt.guard");
 let ContactController = class ContactController {
     contactService;
     constructor(contactService) {
@@ -26,6 +27,12 @@ let ContactController = class ContactController {
     }
     submitQuotation(body) {
         return this.contactService.submitQuotation(body);
+    }
+    adminList(page, limit, status) {
+        return this.contactService.adminList({ page, limit, status });
+    }
+    updateStatus(id, body) {
+        return this.contactService.updateStatus(id, body);
     }
 };
 exports.ContactController = ContactController;
@@ -45,6 +52,25 @@ __decorate([
     __metadata("design:paramtypes", [contact_dto_1.QuotationDto]),
     __metadata("design:returntype", void 0)
 ], ContactController.prototype, "submitQuotation", null);
+__decorate([
+    (0, common_1.Get)('admin/list'),
+    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    __param(0, (0, common_1.Query)('page', new common_1.DefaultValuePipe(1), common_1.ParseIntPipe)),
+    __param(1, (0, common_1.Query)('limit', new common_1.DefaultValuePipe(20), common_1.ParseIntPipe)),
+    __param(2, (0, common_1.Query)('status')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number, Number, String]),
+    __metadata("design:returntype", void 0)
+], ContactController.prototype, "adminList", null);
+__decorate([
+    (0, common_1.Patch)('admin/:id/status'),
+    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number, Object]),
+    __metadata("design:returntype", void 0)
+], ContactController.prototype, "updateStatus", null);
 exports.ContactController = ContactController = __decorate([
     (0, common_1.Controller)('contact'),
     __metadata("design:paramtypes", [contact_service_1.ContactService])
