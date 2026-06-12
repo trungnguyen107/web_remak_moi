@@ -6,6 +6,7 @@ export declare class CheckoutDto {
     address: string;
     note?: string;
     paymentMethod: string;
+    discountCode?: string;
     items: Array<{
         id: number;
         name: string;

@@ -21,6 +21,7 @@ class CheckoutDto {
     address;
     note;
     paymentMethod;
+    discountCode;
     items;
 }
 exports.CheckoutDto = CheckoutDto;
@@ -56,9 +57,34 @@ let OrdersService = OrdersService_1 = class OrdersService {
             }
             customerId = customer.id;
         }
+        let discountCodeId = null;
+        let discountAmount = 0;
+        if (dto.discountCode) {
+            const dc = await database_1.prisma.discount_codes.findFirst({
+                where: { code: { equals: dto.discountCode, mode: 'insensitive' }, is_active: true },
+            });
+            if (dc) {
+                const now = new Date();
+                const valid = (!dc.valid_from || dc.valid_from <= now) &&
+                    (!dc.valid_until || dc.valid_until >= now) &&
+                    (!dc.usage_limit || (dc.used_count ?? 0) < dc.usage_limit);
+                if (valid) {
+                    discountCodeId = dc.id;
+                    const rawSubtotal = dto.items.reduce((a, i) => a + ((i.price || 0) * (i.quantity || 1)), 0);
+                    if (dc.discount_type === 'percent' && dc.discount_percent) {
+                        discountAmount = Math.round(rawSubtotal * Number(dc.discount_percent) / 100);
+                        if (dc.max_discount_amount)
+                            discountAmount = Math.min(discountAmount, Number(dc.max_discount_amount));
+                    }
+                    else if (dc.discount_value) {
+                        discountAmount = Number(dc.discount_value);
+                    }
+                }
+            }
+        }
         const items = dto.items || [];
         const subtotal = items.reduce((acc, item) => acc + ((item.price || 0) * (item.quantity || 1)), 0);
-        const totalAmount = subtotal;
+        const totalAmount = Math.max(0, subtotal - discountAmount);
         const orderNumber = `ORD-${Date.now()}`;
         try {
             const order = await database_1.prisma.orders.create({
@@ -70,10 +96,12 @@ let OrdersService = OrdersService_1 = class OrdersService {
                     customer_phone: dto.phone,
                     shipping_address: dto.address,
                     subtotal,
+                    discount_amount: discountAmount,
                     total_amount: totalAmount,
                     notes: dto.note,
                     payment_status: 'unpaid',
                     status: 'pending',
+                    ...(discountCodeId && { discount_code_id: discountCodeId }),
                     order_items: {
                         create: items.map(item => ({
                             product_id: parseInt(item.id, 10),
@@ -97,7 +125,7 @@ let OrdersService = OrdersService_1 = class OrdersService {
                 }
             });
             this.logger.log(`Tạo đơn hàng thành công: ${orderNumber}`);
-            this.postCheckout(customerId, items, totalAmount).catch(e => this.logger.error('post-checkout error', e));
+            this.postCheckout(customerId, items, totalAmount, discountCodeId).catch(e => this.logger.error('post-checkout error', e));
             const productIds = items.map(i => parseInt(i.id, 10));
             const products = await database_1.prisma.products.findMany({
                 where: { id: { in: productIds } },
@@ -141,7 +169,13 @@ let OrdersService = OrdersService_1 = class OrdersService {
             throw new common_1.BadRequestException(e.message || 'Lỗi hệ thống');
         }
     }
-    async postCheckout(customerId, items, totalAmount) {
+    async postCheckout(customerId, items, totalAmount, discountCodeId) {
+        if (discountCodeId) {
+            await database_1.prisma.discount_codes.update({
+                where: { id: discountCodeId },
+                data: { used_count: { increment: 1 } },
+            }).catch(() => { });
+        }
         await Promise.all(items.map(item => database_1.prisma.products.updateMany({
             where: { id: parseInt(item.id, 10) },
             data: { stock_quantity: { decrement: parseInt(item.quantity, 10) } },

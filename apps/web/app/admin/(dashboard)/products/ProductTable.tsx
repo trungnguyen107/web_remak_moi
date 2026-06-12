@@ -135,7 +135,7 @@ export default function ProductTable({ initialProducts }: { initialProducts: any
       : typeof p.images === 'string'
       ? JSON.parse(p.images || '[]')
       : [];
-    const isSynced = p.erp_item_code;
+    const isSynced = p.sku && !String(p.sku).startsWith('SKU-');
                 
                 return (
                 <tr key={p.id} className={`hover:bg-slate-50/50 transition-colors ${selectedIds.includes(p.id) ? 'bg-brand-green/5' : ''}`}>

@@ -16,7 +16,7 @@ export default async function AdminProductsPage() {
       category: p.category?.name || 'Chưa phân loại',
       sku: p.sku,
       inStock: p.stockQuantity > 0,
-      erp_item_code: p.erp_item_code ?? null,
+      sku: p.sku,
     }));
   } catch (error) {
     console.error('AdminProductsPage: failed to fetch products', error);

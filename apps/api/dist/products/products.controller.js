@@ -15,7 +15,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ProductsController = void 0;
 const common_1 = require("@nestjs/common");
 const products_service_1 = require("./products.service");
-const jwt_guard_1 = require("../auth/jwt.guard");
+const admin_guard_1 = require("../auth/admin.guard");
 let ProductsController = class ProductsController {
     productsService;
     constructor(productsService) {
@@ -89,7 +89,7 @@ __decorate([
 ], ProductsController.prototype, "findOne", null);
 __decorate([
     (0, common_1.Get)('admin/list'),
-    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Query)('page', new common_1.DefaultValuePipe(1), common_1.ParseIntPipe)),
     __param(1, (0, common_1.Query)('limit', new common_1.DefaultValuePipe(20), common_1.ParseIntPipe)),
     __param(2, (0, common_1.Query)('q')),
@@ -99,7 +99,7 @@ __decorate([
 ], ProductsController.prototype, "adminList", null);
 __decorate([
     (0, common_1.Get)('admin/detail/:id'),
-    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Number]),
@@ -107,7 +107,7 @@ __decorate([
 ], ProductsController.prototype, "adminFindOne", null);
 __decorate([
     (0, common_1.Patch)('admin/:id'),
-    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
@@ -116,7 +116,7 @@ __decorate([
 ], ProductsController.prototype, "adminUpdate", null);
 __decorate([
     (0, common_1.Put)('admin/:id/images'),
-    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __param(1, (0, common_1.Body)('images')),
     __metadata("design:type", Function),
@@ -125,7 +125,7 @@ __decorate([
 ], ProductsController.prototype, "adminUpdateImages", null);
 __decorate([
     (0, common_1.Post)('admin/create'),
-    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
@@ -133,7 +133,7 @@ __decorate([
 ], ProductsController.prototype, "adminCreate", null);
 __decorate([
     (0, common_1.Delete)('admin/:id'),
-    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Number]),
@@ -141,7 +141,7 @@ __decorate([
 ], ProductsController.prototype, "adminDelete", null);
 __decorate([
     (0, common_1.Get)('admin/erp-sync/:itemCode'),
-    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Param)('itemCode')),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),

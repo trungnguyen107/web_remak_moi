@@ -9,6 +9,7 @@ export class CheckoutDto {
   address: string;
   note?: string;
   paymentMethod: string;
+  discountCode?: string;
   items: Array<{
     id: number;
     name: string;
@@ -55,10 +56,35 @@ export class OrdersService {
       customerId = customer.id;
     }
 
-    // 2. Calculate totals
+    // 2. Validate discount code nếu có
+    let discountCodeId: number | null = null;
+    let discountAmount = 0;
+    if (dto.discountCode) {
+      const dc = await prisma.discount_codes.findFirst({
+        where: { code: { equals: dto.discountCode, mode: 'insensitive' }, is_active: true },
+      });
+      if (dc) {
+        const now = new Date();
+        const valid = (!dc.valid_from || dc.valid_from <= now) &&
+                      (!dc.valid_until || dc.valid_until >= now) &&
+                      (!dc.usage_limit || (dc.used_count ?? 0) < dc.usage_limit);
+        if (valid) {
+          discountCodeId = dc.id;
+          const rawSubtotal = dto.items.reduce((a, i) => a + ((i.price || 0) * (i.quantity || 1)), 0);
+          if (dc.discount_type === 'percent' && dc.discount_percent) {
+            discountAmount = Math.round(rawSubtotal * Number(dc.discount_percent) / 100);
+            if (dc.max_discount_amount) discountAmount = Math.min(discountAmount, Number(dc.max_discount_amount));
+          } else if (dc.discount_value) {
+            discountAmount = Number(dc.discount_value);
+          }
+        }
+      }
+    }
+
+    // 3. Calculate totals
     const items = dto.items || [];
     const subtotal = items.reduce((acc, item) => acc + ((item.price || 0) * (item.quantity || 1)), 0);
-    const totalAmount = subtotal;
+    const totalAmount = Math.max(0, subtotal - discountAmount);
     const orderNumber = `ORD-${Date.now()}`;
 
     try {
@@ -72,10 +98,12 @@ export class OrdersService {
           customer_phone: dto.phone,
           shipping_address: dto.address,
           subtotal,
+          discount_amount: discountAmount,
           total_amount: totalAmount,
           notes: dto.note,
           payment_status: 'unpaid',
           status: 'pending',
+          ...(discountCodeId && { discount_code_id: discountCodeId }),
           order_items: {
             create: items.map(item => ({
               product_id: parseInt(item.id as any, 10),
@@ -104,7 +132,7 @@ export class OrdersService {
       this.logger.log(`Tạo đơn hàng thành công: ${orderNumber}`);
 
       // 5. Post-processing: cập nhật stock + customer stats (fire-and-forget)
-      this.postCheckout(customerId!, items, totalAmount).catch(e =>
+      this.postCheckout(customerId!, items, totalAmount, discountCodeId).catch(e =>
         this.logger.error('post-checkout error', e),
       );
 
@@ -156,7 +184,13 @@ export class OrdersService {
     }
   }
 
-  private async postCheckout(customerId: number, items: any[], totalAmount: number) {
+  private async postCheckout(customerId: number, items: any[], totalAmount: number, discountCodeId?: number | null) {
+    if (discountCodeId) {
+      await prisma.discount_codes.update({
+        where: { id: discountCodeId },
+        data: { used_count: { increment: 1 } },
+      }).catch(() => {});
+    }
     // Trừ stock
     await Promise.all(
       items.map(item =>

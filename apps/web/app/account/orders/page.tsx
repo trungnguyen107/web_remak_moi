@@ -6,7 +6,7 @@ import { useState, useEffect } from 'react';
 import { cancelOrderAction } from '../../actions/auth';
 import { getCustomerSession, getCustomerOrders } from '../../actions/auth';
 
-const API_URL = 'http://localhost:4000';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
 
 const STATUS_FLOW = [
   { key: 'pending', label: 'Chờ xử lý', desc: 'Đơn hàng vừa được tạo' },

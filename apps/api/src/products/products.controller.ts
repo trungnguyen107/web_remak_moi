@@ -14,7 +14,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ProductsService } from './products.service';
-import { JwtGuard } from '../auth/jwt.guard';
+import { AdminGuard } from '../auth/admin.guard';
 
 @Controller('products')
 export class ProductsController {
@@ -54,7 +54,7 @@ export class ProductsController {
 
   // ─── Admin routes (protected) ───────────────────────────────────────────
   @Get('admin/list')
-  @UseGuards(JwtGuard)
+  @UseGuards(AdminGuard)
   adminList(
     @Query('page', new DefaultValuePipe(1), ParseIntPipe) page?: number,
     @Query('limit', new DefaultValuePipe(20), ParseIntPipe) limit?: number,
@@ -64,19 +64,19 @@ export class ProductsController {
   }
 
   @Get('admin/detail/:id')
-  @UseGuards(JwtGuard)
+  @UseGuards(AdminGuard)
   adminFindOne(@Param('id', ParseIntPipe) id: number) {
     return this.productsService.adminFindById(id);
   }
 
   @Patch('admin/:id')
-  @UseGuards(JwtGuard)
+  @UseGuards(AdminGuard)
   adminUpdate(@Param('id', ParseIntPipe) id: number, @Body() body: any) {
     return this.productsService.adminUpdate(id, body);
   }
 
   @Put('admin/:id/images')
-  @UseGuards(JwtGuard)
+  @UseGuards(AdminGuard)
   adminUpdateImages(
     @Param('id', ParseIntPipe) id: number,
     @Body('images') images: string[],
@@ -85,19 +85,19 @@ export class ProductsController {
   }
 
   @Post('admin/create')
-  @UseGuards(JwtGuard)
+  @UseGuards(AdminGuard)
   adminCreate(@Body() body: any) {
     return this.productsService.adminCreate(body);
   }
 
   @Delete('admin/:id')
-  @UseGuards(JwtGuard)
+  @UseGuards(AdminGuard)
   adminDelete(@Param('id', ParseIntPipe) id: number) {
     return this.productsService.adminDelete(id);
   }
 
   @Get('admin/erp-sync/:itemCode')
-  @UseGuards(JwtGuard)
+  @UseGuards(AdminGuard)
   erpSync(@Param('itemCode') itemCode: string) {
     return this.productsService.erpSync(itemCode);
   }

@@ -3,10 +3,10 @@ import {
   Param, Body, UseGuards, ParseIntPipe, HttpCode, HttpStatus
 } from '@nestjs/common';
 import { UsersService } from './users.service';
-import { JwtGuard } from '../auth/jwt.guard';
+import { AdminGuard } from '../auth/admin.guard';
 
 @Controller('users')
-@UseGuards(JwtGuard)
+@UseGuards(AdminGuard)
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
