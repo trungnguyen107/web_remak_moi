@@ -15,6 +15,7 @@ import { CustomersModule } from './customers/customers.module';
 import { ErpModule } from './erp/erp.module';
 import { OrdersModule } from './orders/orders.module';
 import { CalculatorModule } from './calculator/calculator.module';
+import { CartModule } from './cart/cart.module';
 
 @Module({
   imports: [
@@ -38,6 +39,7 @@ import { CalculatorModule } from './calculator/calculator.module';
     ErpModule,
     OrdersModule,
     CalculatorModule,
+    CartModule,
   ],
   controllers: [AppController],
   providers: [AppService],

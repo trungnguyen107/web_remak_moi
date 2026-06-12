@@ -34,10 +34,10 @@ Table users {
   id            int          [pk, increment]
   username      varchar(100) [unique, not null]
   email         varchar(255) [unique, not null]
-  password_hash varchar(255) [not null]
+  password_hash varchar(255) [not null, note: 'bcrypt 10 rounds']
   full_name     varchar(255) [not null]
   avatar_url    varchar(500)
-  phone         varchar(20)
+  phone         varchar(15)  [note: 'Đúng 10 số VN: 0XXXXXXXXX']
   role_id       int          [not null]
   is_active     boolean      [default: true]
   last_login_at timestamp
@@ -252,9 +252,9 @@ TableGroup customers_crm {
 Table customers {
   id                int           [pk, increment]
   email             varchar(255)  [unique, not null]
-  phone             varchar(20)   [unique]
+  phone             varchar(15)   [unique, note: 'Đúng 10 số VN: 0XXXXXXXXX']
   full_name         varchar(255)  [not null]
-  password_hash     varchar(255)
+  password_hash     varchar(255) [note: 'bcrypt 10 rounds — min 8 ký tự, chữ hoa+thường+số+ký tự đặc biệt']
   avatar_url        varchar(500)
   company_name      varchar(255)
   tax_number        varchar(50)

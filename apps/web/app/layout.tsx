@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Be_Vietnam_Pro } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
@@ -8,6 +7,7 @@ import CartDrawer from "./components/cart/CartDrawer";
 import AIChatAssistant from "./components/ui/AIChatAssistant";
 import ZaloWidget from "./components/ui/ZaloWidget";
 import { I18nProvider } from "./components/I18nProvider";
+import CartSyncProvider from "./components/CartSyncProvider";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -113,24 +113,22 @@ export default async function RootLayout({
       data-scroll-behavior="smooth"
     >
       <head>
-        <Script 
-          id="theme-script" 
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ 
-            __html: `(function(){var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme:dark)').matches;if(t==='dark'||(t===null&&d)){document.documentElement.classList.add('dark')}})()` 
-          }} 
+        <script
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme:dark)').matches;if(t==='dark'||(t===null&&d)){document.documentElement.classList.add('dark')}})()`,
+          }}
         />
-        <Script
-          id="org-jsonld"
+        <script
           type="application/ld+json"
-          strategy="beforeInteractive"
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }}
         />
-        <Script id="auth-script" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: `window.INITIAL_AUTH = ${isAuthenticated};` }} />
       </head>
       <body className="min-h-full flex flex-col font-sans bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors">
         <I18nProvider>
           <Header isAuthenticated={isAuthenticated} isAdmin={isAdmin} customerName={customerName} />
+          <CartSyncProvider isAuthenticated={isAuthenticated} />
           {children}
           <Footer />
           <CartDrawer isAuthenticated={isAuthenticated} />

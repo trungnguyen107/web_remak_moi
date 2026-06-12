@@ -7,7 +7,6 @@ import { useState, useEffect } from 'react';
 import { useI18n } from '../I18nProvider';
 import ThemeToggle from '../ui/ThemeToggle';
 
-import Image from 'next/image';
 
 function RemakLogo() {
   return (
@@ -31,13 +30,9 @@ function RemakLogo() {
 
 export default function Header({ isAuthenticated, isAdmin, customerName }: { isAuthenticated: boolean; isAdmin: boolean; customerName?: string | null }) {
   const pathname = usePathname();
-  const isAuthPage = ['/login', '/register', '/admin/login'].includes(pathname || '');
-
-  if (isAuthPage) return null;
   const { setIsOpen, items } = useCartStore();
   const { lang, setLang, t } = useI18n();
   const cartItemCount = items.reduce((acc, item) => acc + item.quantity, 0);
-
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(isAuthenticated);
@@ -46,7 +41,14 @@ export default function Header({ isAuthenticated, isAdmin, customerName }: { isA
     setIsLoggedIn(isAuthenticated);
   }, [isAuthenticated]);
 
+  const isAuthPage = ['/login', '/register', '/admin/login'].includes(pathname || '');
+  if (isAuthPage) return null;
   if (pathname?.startsWith('/admin')) return null;
+
+  const nameParts = customerName ? customerName.trim().split(/\s+/) : [];
+  const initials = nameParts.length >= 2
+    ? (nameParts[0][0] + nameParts[nameParts.length - 1][0]).toUpperCase()
+    : nameParts.length === 1 ? nameParts[0][0].toUpperCase() : 'K';
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 dark:bg-[#020617]/95 backdrop-blur-md border-b border-slate-200/60 dark:border-white/5 shadow-sm transition-colors">
@@ -96,14 +98,23 @@ export default function Header({ isAuthenticated, isAdmin, customerName }: { isA
           <Link href={isLoggedIn ? (isAdmin ? "/admin/dashboard" : "/account") : "/login"} className="text-gray-600 dark:text-slate-400 hover:text-brand-green hidden sm:flex items-center gap-1.5">
             {isLoggedIn ? (
               <div className="flex items-center gap-1.5">
-                <div className="w-7 h-7 rounded-full bg-brand-green flex items-center justify-center shrink-0">
-                  <span className="text-white text-xs font-bold">
-                    {isAdmin ? 'AD' : (customerName ? customerName.charAt(0).toUpperCase() : 'K')}
-                  </span>
-                </div>
-                <span className="text-sm font-bold text-slate-700 dark:text-slate-300 max-w-[80px] truncate">
-                  {isAdmin ? 'Admin' : (customerName ? customerName.split(' ').pop() : 'Tài khoản')}
-                </span>
+                {isAdmin ? (
+                  <>
+                    <div className="w-7 h-7 rounded-full bg-orange-500 flex items-center justify-center shrink-0">
+                      <span className="text-white text-xs font-bold">AD</span>
+                    </div>
+                    <span className="text-sm font-bold text-orange-600 dark:text-orange-400">Admin</span>
+                  </>
+                ) : (
+                  <>
+                    <div className="w-7 h-7 rounded-full bg-brand-green flex items-center justify-center shrink-0">
+                      <span className="text-white text-xs font-bold">{initials}</span>
+                    </div>
+                    <span className="text-sm font-bold text-slate-700 dark:text-slate-300 max-w-[96px] truncate">
+                      {customerName ?? 'Tài khoản'}
+                    </span>
+                  </>
+                )}
               </div>
             ) : (
               <>

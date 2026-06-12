@@ -5,6 +5,7 @@ import { User, FileText, Settings, LogOut, ArrowLeft, Package } from 'lucide-rea
 import React, { useEffect, useState } from 'react';
 import { apiGet } from '../../lib/api/client';
 import { logoutCustomer } from '../actions/auth';
+import { useCartStore } from '../store/cartStore';
 
 export default function AccountLayout({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<{ fullName?: string; email?: string } | null>(null);
@@ -65,8 +66,9 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
                   Hồ sơ công ty
                 </Link>
                 <div className="h-px bg-slate-100 dark:bg-slate-800 my-2" />
-                <button 
+                <button
                   onClick={async () => {
+                    useCartStore.getState().clearCart();
                     await logoutCustomer();
                     window.location.href = "/";
                   }}

@@ -9,6 +9,14 @@ export interface CartItem {
   image: string;
 }
 
+export type CartSyncHandlers = {
+  onAdd?: (id: number, qty: number, price: number) => void;
+  onRemove?: (id: number) => void;
+  onUpdate?: (id: number, qty: number) => void;
+  onClear?: () => void;
+};
+export const cartSync: CartSyncHandlers = {};
+
 interface CartStore {
   items: CartItem[];
   isOpen: boolean;
@@ -21,6 +29,7 @@ interface CartStore {
   setIsOpen: (isOpen: boolean) => void;
   getTotalItems: () => number;
   getTotalPrice: () => number;
+  initFromServer: (items: CartItem[]) => void;
 }
 
 export const useCartStore = create<CartStore>()(
@@ -30,48 +39,60 @@ export const useCartStore = create<CartStore>()(
       isOpen: false,
       isAuthenticated: false,
       setIsAuthenticated: (auth) => set({ isAuthenticated: auth }),
-      addItem: (item) => set((state) => {
-        const existingItem = state.items.find((i) => i.id === item.id);
-        const currentTotal = state.items.reduce((total, i) => total + i.quantity, 0);
-        
-        const limit = state.isAuthenticated ? 100 : 20;
-        if (currentTotal + item.quantity > limit) {
-          if (typeof window !== 'undefined') alert(`Giới hạn mua sắm: Khách vãng lai tối đa 20 sản phẩm, khách hàng đăng nhập tối đa 100 sản phẩm. Bạn đang vượt quá giới hạn. Nếu có nhu cầu lớn hơn, vui lòng chuyển sang Báo giá sỉ hoặc liên hệ trực tiếp với Remak.`);
-          return state;
-        }
+      addItem: (item) => {
+        set((state) => {
+          const existingItem = state.items.find((i) => i.id === item.id);
+          const currentTotal = state.items.reduce((total, i) => total + i.quantity, 0);
 
-        if (existingItem) {
+          const limit = state.isAuthenticated ? 100 : 20;
+          if (currentTotal + item.quantity > limit) {
+            if (typeof window !== 'undefined') alert(`Giới hạn mua sắm: Khách vãng lai tối đa 20 sản phẩm, khách hàng đăng nhập tối đa 100 sản phẩm. Bạn đang vượt quá giới hạn. Nếu có nhu cầu lớn hơn, vui lòng chuyển sang Báo giá sỉ hoặc liên hệ trực tiếp với Remak.`);
+            return state;
+          }
+
+          if (existingItem) {
+            return {
+              items: state.items.map((i) =>
+                i.id === item.id ? { ...i, quantity: i.quantity + item.quantity } : i
+              )
+            };
+          }
+          return { items: [...state.items, item] };
+        });
+        cartSync.onAdd?.(parseInt(item.id) || 0, item.quantity, typeof item.price === 'number' ? item.price : 0);
+      },
+      removeItem: (id) => {
+        set((state) => ({
+          items: state.items.filter((i) => i.id !== id)
+        }));
+        cartSync.onRemove?.(parseInt(id) || 0);
+      },
+      updateQuantity: (id, quantity) => {
+        set((state) => {
+          const item = state.items.find(i => i.id === id);
+          if (!item) return state;
+
+          const currentTotal = state.items.reduce((total, i) => total + i.quantity, 0);
+          const newTotal = currentTotal - item.quantity + quantity;
+
+          const limit = state.isAuthenticated ? 100 : 20;
+          if (newTotal > limit && quantity > item.quantity) {
+            if (typeof window !== 'undefined') alert(`Giới hạn mua sắm: Khách vãng lai tối đa 20 sản phẩm, khách hàng đăng nhập tối đa 100 sản phẩm. Bạn đang vượt quá giới hạn. Nếu có nhu cầu lớn hơn, vui lòng chuyển sang Báo giá sỉ hoặc liên hệ trực tiếp với Remak.`);
+            return state;
+          }
+
           return {
             items: state.items.map((i) =>
-              i.id === item.id ? { ...i, quantity: i.quantity + item.quantity } : i
+              i.id === id ? { ...i, quantity: Math.max(1, quantity) } : i
             )
           };
-        }
-        return { items: [...state.items, item] };
-      }),
-      removeItem: (id) => set((state) => ({
-        items: state.items.filter((i) => i.id !== id)
-      })),
-      updateQuantity: (id, quantity) => set((state) => {
-        const item = state.items.find(i => i.id === id);
-        if (!item) return state;
-        
-        const currentTotal = state.items.reduce((total, i) => total + i.quantity, 0);
-        const newTotal = currentTotal - item.quantity + quantity;
-        
-        const limit = state.isAuthenticated ? 100 : 20;
-        if (newTotal > limit && quantity > item.quantity) {
-          if (typeof window !== 'undefined') alert(`Giới hạn mua sắm: Khách vãng lai tối đa 20 sản phẩm, khách hàng đăng nhập tối đa 100 sản phẩm. Bạn đang vượt quá giới hạn. Nếu có nhu cầu lớn hơn, vui lòng chuyển sang Báo giá sỉ hoặc liên hệ trực tiếp với Remak.`);
-          return state;
-        }
-
-        return {
-          items: state.items.map((i) =>
-            i.id === id ? { ...i, quantity: Math.max(1, quantity) } : i
-          )
-        };
-      }),
-      clearCart: () => set({ items: [] }),
+        });
+        cartSync.onUpdate?.(parseInt(id) || 0, quantity);
+      },
+      clearCart: () => {
+        set({ items: [] });
+        cartSync.onClear?.();
+      },
       setIsOpen: (isOpen) => set({ isOpen }),
       getTotalItems: () => get().items.reduce((total, item) => total + item.quantity, 0),
       getTotalPrice: () => get().items.reduce((total, item) => {
@@ -80,6 +101,7 @@ export const useCartStore = create<CartStore>()(
         }
         return total;
       }, 0),
+      initFromServer: (items) => set({ items }),
     }),
     {
       name: 'remak-cart-storage',

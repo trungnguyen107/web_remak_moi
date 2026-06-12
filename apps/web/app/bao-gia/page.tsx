@@ -8,6 +8,8 @@ import { ArrowLeft, CheckCircle2, Paperclip, X, MessageCircle, ShoppingCart, Tra
 import { useI18n } from '../components/I18nProvider';
 
 import { submitQuotation } from '../actions/forms';
+import { useEffect } from 'react';
+import { getCustomerSession } from '../actions/auth';
 
 export default function QuotePage() {
   const { items, clearCart, removeItem, updateQuantity } = useCartStore();
@@ -15,7 +17,7 @@ export default function QuotePage() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [attachedFile, setAttachedFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  
+
   const [formData, setFormData] = useState({
     fullName: '',
     phone: '',
@@ -23,6 +25,19 @@ export default function QuotePage() {
     company: '',
     note: ''
   });
+
+  useEffect(() => {
+    getCustomerSession().then(user => {
+      if (user) {
+        setFormData(f => ({
+          ...f,
+          fullName: f.fullName || user.fullName || '',
+          email: f.email || user.email || '',
+          phone: f.phone || user.phone || '',
+        }));
+      }
+    });
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

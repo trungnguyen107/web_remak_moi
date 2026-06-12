@@ -5,9 +5,19 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Mail, Lock, User, Phone, Eye, EyeOff, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { registerCustomer } from '../actions/auth';
+import { useCartStore } from '../store/cartStore';
 
 interface Fields { fullName: string; email: string; phone: string; password: string; confirm: string; }
 interface Errs { fullName?: string; email?: string; phone?: string; password?: string; confirm?: string; }
+
+function validatePassword(pw: string): string | undefined {
+  if (!pw) return 'Vui lòng nhập mật khẩu';
+  if (pw.length < 8) return 'Mật khẩu phải có ít nhất 8 ký tự';
+  if (!/[A-Z]/.test(pw)) return 'Mật khẩu phải có ít nhất 1 chữ hoa (A-Z)';
+  if (!/[a-z]/.test(pw)) return 'Mật khẩu phải có ít nhất 1 chữ thường (a-z)';
+  if (!/[0-9]/.test(pw)) return 'Mật khẩu phải có ít nhất 1 chữ số (0-9)';
+  if (!/[^A-Za-z0-9]/.test(pw)) return 'Mật khẩu phải có ít nhất 1 ký tự đặc biệt (!@#$...)';
+}
 
 function validate(f: Fields): Errs {
   const e: Errs = {};
@@ -17,11 +27,11 @@ function validate(f: Fields): Errs {
   if (!f.email) e.email = 'Vui lòng nhập email';
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) e.email = 'Email không đúng định dạng';
 
-  if (f.phone && !/^(0|\+84)[0-9]{8,10}$/.test(f.phone.replace(/\s/g, '')))
-    e.phone = 'Số điện thoại không hợp lệ (VD: 0912345678)';
+  if (f.phone && !/^(0[0-9]{9}|\+84[0-9]{9})$/.test(f.phone.replace(/\s/g, '')))
+    e.phone = 'Số điện thoại phải đúng 10 số (VD: 0912345678)';
 
-  if (!f.password) e.password = 'Vui lòng nhập mật khẩu';
-  else if (f.password.length < 6) e.password = 'Mật khẩu phải có ít nhất 6 ký tự';
+  const pwErr = validatePassword(f.password);
+  if (pwErr) e.password = pwErr;
 
   if (!f.confirm) e.confirm = 'Vui lòng xác nhận mật khẩu';
   else if (f.confirm !== f.password) e.confirm = 'Mật khẩu xác nhận không khớp';
@@ -32,8 +42,8 @@ function validate(f: Fields): Errs {
 const pwStrength = (pw: string) => {
   if (!pw) return 0;
   let s = 0;
-  if (pw.length >= 6) s++;
-  if (pw.length >= 10) s++;
+  if (pw.length >= 8) s++;
+  if (pw.length >= 12) s++;
   if (/[A-Z]/.test(pw)) s++;
   if (/[0-9]/.test(pw)) s++;
   if (/[^A-Za-z0-9]/.test(pw)) s++;
@@ -66,7 +76,11 @@ export default function RegisterPage() {
     setLoading(true);
     setServerError('');
     const res = await registerCustomer({ email: fields.email, password: fields.password, fullName: fields.fullName, phone: fields.phone || undefined });
-    if (res.success) { router.push('/account'); router.refresh(); }
+    if (res.success) {
+      const hasCart = useCartStore.getState().items.length > 0;
+      router.push(hasCart ? '/checkout' : '/account');
+      router.refresh();
+    }
     else { setServerError(res.error || 'Đăng ký thất bại, vui lòng thử lại'); setLoading(false); }
   };
 
@@ -175,7 +189,7 @@ export default function RegisterPage() {
                 <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-warm-muted dark:text-slate-500 pointer-events-none" />
                 <input type={showPw ? 'text' : 'password'} value={fields.password} onChange={set('password')} onBlur={blur('password')}
                   className={`w-full pl-10 pr-12 py-3 border bg-white dark:bg-slate-800 dark:text-slate-100 outline-none text-sm transition-all ${showErr('password') ? 'border-red-400 focus:ring-2 focus:ring-red-200' : 'border-warm-border dark:border-slate-600 focus:border-brand-green focus:ring-2 focus:ring-brand-green/15'}`}
-                  placeholder="Ít nhất 6 ký tự" autoComplete="new-password" />
+                  placeholder="Ít nhất 8 ký tự, chữ hoa, số, ký tự đặc biệt" autoComplete="new-password" />
                 <button type="button" onClick={() => setShowPw(v => !v)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-warm-muted hover:text-ink dark:text-slate-500 dark:hover:text-slate-300 transition-colors">
                   {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>

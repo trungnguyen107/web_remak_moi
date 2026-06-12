@@ -97,7 +97,7 @@ export async function getCustomerSession() {
     if (!token) return null;
     const payload = decodeJwtPayload(token);
     if (!payload || payload.role !== 'customer') return null;
-    return { sub: payload.sub as number, email: payload.email as string, fullName: payload.fullName as string | undefined, role: 'customer' as const };
+    return { sub: payload.sub as number, email: payload.email as string, fullName: payload.fullName as string | undefined, phone: payload.phone as string | undefined, role: 'customer' as const };
   } catch {
     return null;
   }
