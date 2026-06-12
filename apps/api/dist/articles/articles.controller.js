@@ -15,7 +15,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ArticlesController = void 0;
 const common_1 = require("@nestjs/common");
 const articles_service_1 = require("./articles.service");
-const jwt_guard_1 = require("../auth/jwt.guard");
+const admin_guard_1 = require("../auth/admin.guard");
 let ArticlesController = class ArticlesController {
     articlesService;
     constructor(articlesService) {
@@ -62,7 +62,7 @@ __decorate([
 ], ArticlesController.prototype, "findOne", null);
 __decorate([
     (0, common_1.Get)('admin/list'),
-    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Query)('page', new common_1.DefaultValuePipe(1), common_1.ParseIntPipe)),
     __param(1, (0, common_1.Query)('limit', new common_1.DefaultValuePipe(20), common_1.ParseIntPipe)),
     __param(2, (0, common_1.Query)('status')),
@@ -72,7 +72,7 @@ __decorate([
 ], ArticlesController.prototype, "adminList", null);
 __decorate([
     (0, common_1.Get)('admin/:id'),
-    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Number]),
@@ -80,7 +80,7 @@ __decorate([
 ], ArticlesController.prototype, "adminFindOne", null);
 __decorate([
     (0, common_1.Post)('admin'),
-    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
@@ -88,7 +88,7 @@ __decorate([
 ], ArticlesController.prototype, "adminCreate", null);
 __decorate([
     (0, common_1.Patch)('admin/:id'),
-    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
@@ -97,7 +97,7 @@ __decorate([
 ], ArticlesController.prototype, "adminUpdate", null);
 __decorate([
     (0, common_1.Delete)('admin/:id'),
-    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     (0, common_1.HttpCode)(common_1.HttpStatus.NO_CONTENT),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __metadata("design:type", Function),

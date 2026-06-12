@@ -24,6 +24,7 @@ export declare class OrdersService {
         paymentMethod: string;
         message: string;
     }>;
+    private postCheckout;
     getOrders(): Promise<any>;
     getOrdersByEmail(email: string): Promise<any>;
     getOrderById(id: number): Promise<any>;

@@ -1,7 +1,7 @@
 import { Controller, Post, Get, Patch, Body, Param, Query, HttpCode, HttpStatus, UseGuards, ParseIntPipe, DefaultValuePipe } from '@nestjs/common';
 import { ContactService } from './contact.service';
 import { ContactDto, QuotationDto } from './dto/contact.dto';
-import { JwtGuard } from '../auth/jwt.guard';
+import { AdminGuard } from '../auth/admin.guard';
 
 @Controller('contact')
 export class ContactController {
@@ -21,7 +21,7 @@ export class ContactController {
 
   // ── Admin endpoints ────────────────────────────────────────────────────────
   @Get('admin/list')
-  @UseGuards(JwtGuard)
+  @UseGuards(AdminGuard)
   adminList(
     @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
     @Query('limit', new DefaultValuePipe(20), ParseIntPipe) limit: number,
@@ -31,7 +31,7 @@ export class ContactController {
   }
 
   @Patch('admin/:id/status')
-  @UseGuards(JwtGuard)
+  @UseGuards(AdminGuard)
   updateStatus(
     @Param('id', ParseIntPipe) id: number,
     @Body() body: { status: string; replyMessage?: string },

@@ -97,6 +97,7 @@ let OrdersService = OrdersService_1 = class OrdersService {
                 }
             });
             this.logger.log(`Tạo đơn hàng thành công: ${orderNumber}`);
+            this.postCheckout(customerId, items, totalAmount).catch(e => this.logger.error('post-checkout error', e));
             const productIds = items.map(i => parseInt(i.id, 10));
             const products = await database_1.prisma.products.findMany({
                 where: { id: { in: productIds } },
@@ -139,6 +140,16 @@ let OrdersService = OrdersService_1 = class OrdersService {
             this.logger.error('Checkout error', e);
             throw new common_1.BadRequestException(e.message || 'Lỗi hệ thống');
         }
+    }
+    async postCheckout(customerId, items, totalAmount) {
+        await Promise.all(items.map(item => database_1.prisma.products.updateMany({
+            where: { id: parseInt(item.id, 10) },
+            data: { stock_quantity: { decrement: parseInt(item.quantity, 10) } },
+        }).catch(() => { })));
+        await database_1.prisma.customers.update({
+            where: { id: customerId },
+            data: { total_orders: { increment: 1 }, total_spent: { increment: totalAmount } },
+        }).catch(() => { });
     }
     async getOrders() {
         return database_1.prisma.orders.findMany({

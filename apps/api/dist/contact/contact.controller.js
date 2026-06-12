@@ -16,7 +16,7 @@ exports.ContactController = void 0;
 const common_1 = require("@nestjs/common");
 const contact_service_1 = require("./contact.service");
 const contact_dto_1 = require("./dto/contact.dto");
-const jwt_guard_1 = require("../auth/jwt.guard");
+const admin_guard_1 = require("../auth/admin.guard");
 let ContactController = class ContactController {
     contactService;
     constructor(contactService) {
@@ -54,7 +54,7 @@ __decorate([
 ], ContactController.prototype, "submitQuotation", null);
 __decorate([
     (0, common_1.Get)('admin/list'),
-    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Query)('page', new common_1.DefaultValuePipe(1), common_1.ParseIntPipe)),
     __param(1, (0, common_1.Query)('limit', new common_1.DefaultValuePipe(20), common_1.ParseIntPipe)),
     __param(2, (0, common_1.Query)('status')),
@@ -64,7 +64,7 @@ __decorate([
 ], ContactController.prototype, "adminList", null);
 __decorate([
     (0, common_1.Patch)('admin/:id/status'),
-    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),

@@ -286,6 +286,32 @@ export async function toggleCustomerActiveAction(customerId: number) {
   }
 }
 
+// ── customer self-profile ─────────────────────────────────────────────────────
+
+export async function getCustomerProfile() {
+  try {
+    const token = (await cookies()).get('customer_token')?.value;
+    if (!token) return null;
+    const data = await get<any>('/customers/me', token);
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+export async function updateCustomerProfileAction(data: {
+  fullName?: string; phone?: string; companyName?: string; taxNumber?: string;
+}) {
+  try {
+    const token = (await cookies()).get('customer_token')?.value;
+    if (!token) throw new Error('Chưa đăng nhập');
+    const r = await patch<any>('/customers/me', data, token);
+    return { success: true, profile: r };
+  } catch (e: any) {
+    return { success: false, error: e.message || 'Lỗi cập nhật hồ sơ' };
+  }
+}
+
 export async function createCustomerAction(data: {
   email: string; phone?: string; fullName: string; companyName?: string; taxNumber?: string;
 }) {

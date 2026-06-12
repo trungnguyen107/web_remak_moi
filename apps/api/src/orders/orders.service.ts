@@ -103,7 +103,12 @@ export class OrdersService {
 
       this.logger.log(`Tạo đơn hàng thành công: ${orderNumber}`);
 
-      // 5. Fetch full product info for ERP Sync (need SKU/item_code)
+      // 5. Post-processing: cập nhật stock + customer stats (fire-and-forget)
+      this.postCheckout(customerId!, items, totalAmount).catch(e =>
+        this.logger.error('post-checkout error', e),
+      );
+
+      // 6. Fetch full product info for ERP Sync (need SKU/item_code)
       const productIds = items.map(i => parseInt(i.id as any, 10));
       const products = await prisma.products.findMany({
         where: { id: { in: productIds } },
@@ -149,6 +154,23 @@ export class OrdersService {
       this.logger.error('Checkout error', e);
       throw new BadRequestException(e.message || 'Lỗi hệ thống');
     }
+  }
+
+  private async postCheckout(customerId: number, items: any[], totalAmount: number) {
+    // Trừ stock
+    await Promise.all(
+      items.map(item =>
+        prisma.products.updateMany({
+          where: { id: parseInt(item.id as any, 10) },
+          data: { stock_quantity: { decrement: parseInt(item.quantity as any, 10) } },
+        }).catch(() => {}),
+      ),
+    );
+    // Cập nhật stats khách hàng
+    await prisma.customers.update({
+      where: { id: customerId },
+      data: { total_orders: { increment: 1 }, total_spent: { increment: totalAmount } },
+    }).catch(() => {});
   }
 
   async getOrders() {

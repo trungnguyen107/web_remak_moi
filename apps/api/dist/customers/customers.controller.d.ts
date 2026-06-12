@@ -2,6 +2,34 @@ import { CustomersService } from './customers.service';
 export declare class CustomersController {
     private readonly customersService;
     constructor(customersService: CustomersService);
+    getMyProfile(req: any): Promise<{
+        id: any;
+        email: any;
+        phone: any;
+        fullName: any;
+        companyName: any;
+        taxNumber: any;
+        avatarUrl: any;
+        totalOrders: any;
+        totalSpent: number;
+        loyaltyPoints: any;
+        isActive: any;
+        createdAt: any;
+    }>;
+    updateMyProfile(req: any, body: {
+        fullName?: string;
+        phone?: string;
+        companyName?: string;
+        taxNumber?: string;
+    }): Promise<{
+        id: any;
+        email: any;
+        phone: any;
+        fullName: any;
+        companyName: any;
+        taxNumber: any;
+        isActive: any;
+    }>;
     adminList(page: number, limit: number, q?: string): Promise<{
         data: any;
         meta: {

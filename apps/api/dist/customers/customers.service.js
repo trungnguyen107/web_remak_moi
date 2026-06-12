@@ -119,6 +119,49 @@ let CustomersService = class CustomersService {
             createdAt: updated.created_at,
         };
     }
+    async getProfile(id) {
+        const c = await database_1.prisma.customers.findUnique({
+            where: { id },
+            select: {
+                id: true, email: true, phone: true, full_name: true, company_name: true,
+                tax_number: true, avatar_url: true, total_orders: true, total_spent: true,
+                loyalty_points: true, is_active: true, created_at: true,
+            },
+        });
+        if (!c)
+            throw new common_1.NotFoundException('Không tìm thấy tài khoản');
+        return {
+            id: c.id, email: c.email, phone: c.phone, fullName: c.full_name,
+            companyName: c.company_name, taxNumber: c.tax_number, avatarUrl: c.avatar_url,
+            totalOrders: c.total_orders ?? 0, totalSpent: Number(c.total_spent ?? 0),
+            loyaltyPoints: c.loyalty_points ?? 0, isActive: c.is_active, createdAt: c.created_at,
+        };
+    }
+    async updateProfile(id, data) {
+        const c = await database_1.prisma.customers.findUnique({ where: { id } });
+        if (!c)
+            throw new common_1.NotFoundException('Không tìm thấy tài khoản');
+        if (data.phone && data.phone !== c.phone) {
+            const dup = await database_1.prisma.customers.findFirst({ where: { phone: data.phone } });
+            if (dup)
+                throw new common_1.ConflictException('Số điện thoại đã được sử dụng');
+        }
+        const updated = await database_1.prisma.customers.update({
+            where: { id },
+            data: {
+                ...(data.fullName !== undefined && { full_name: data.fullName }),
+                ...(data.phone !== undefined && { phone: data.phone || null }),
+                ...(data.companyName !== undefined && { company_name: data.companyName || null }),
+                ...(data.taxNumber !== undefined && { tax_number: data.taxNumber || null }),
+                updated_at: new Date(),
+            },
+        });
+        return {
+            id: updated.id, email: updated.email, phone: updated.phone,
+            fullName: updated.full_name, companyName: updated.company_name,
+            taxNumber: updated.tax_number, isActive: updated.is_active,
+        };
+    }
     async deleteCustomer(id) {
         const customer = await database_1.prisma.customers.findUnique({ where: { id } });
         if (!customer)

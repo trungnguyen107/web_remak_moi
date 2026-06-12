@@ -16,10 +16,21 @@ exports.CustomersController = void 0;
 const common_1 = require("@nestjs/common");
 const customers_service_1 = require("./customers.service");
 const jwt_guard_1 = require("../auth/jwt.guard");
+const admin_guard_1 = require("../auth/admin.guard");
 let CustomersController = class CustomersController {
     customersService;
     constructor(customersService) {
         this.customersService = customersService;
+    }
+    getMyProfile(req) {
+        if (req.user?.role !== 'customer')
+            throw new common_1.ForbiddenException('Chỉ dành cho khách hàng');
+        return this.customersService.getProfile(req.user.sub);
+    }
+    updateMyProfile(req, body) {
+        if (req.user?.role !== 'customer')
+            throw new common_1.ForbiddenException('Chỉ dành cho khách hàng');
+        return this.customersService.updateProfile(req.user.sub, body);
     }
     adminList(page, limit, q) {
         return this.customersService.findAll({ page, limit, q });
@@ -39,7 +50,25 @@ let CustomersController = class CustomersController {
 };
 exports.CustomersController = CustomersController;
 __decorate([
+    (0, common_1.Get)('me'),
+    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    __param(0, (0, common_1.Req)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", void 0)
+], CustomersController.prototype, "getMyProfile", null);
+__decorate([
+    (0, common_1.Patch)('me'),
+    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:returntype", void 0)
+], CustomersController.prototype, "updateMyProfile", null);
+__decorate([
     (0, common_1.Get)('admin/list'),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Query)('page', new common_1.DefaultValuePipe(1), common_1.ParseIntPipe)),
     __param(1, (0, common_1.Query)('limit', new common_1.DefaultValuePipe(20), common_1.ParseIntPipe)),
     __param(2, (0, common_1.Query)('q')),
@@ -49,6 +78,7 @@ __decorate([
 ], CustomersController.prototype, "adminList", null);
 __decorate([
     (0, common_1.Post)('admin/create'),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
@@ -56,6 +86,7 @@ __decorate([
 ], CustomersController.prototype, "adminCreate", null);
 __decorate([
     (0, common_1.Patch)('admin/:id'),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
@@ -64,6 +95,7 @@ __decorate([
 ], CustomersController.prototype, "updateCustomer", null);
 __decorate([
     (0, common_1.Patch)('admin/:id/toggle'),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Number]),
@@ -71,6 +103,7 @@ __decorate([
 ], CustomersController.prototype, "toggleActive", null);
 __decorate([
     (0, common_1.Delete)('admin/:id'),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Number]),
@@ -78,7 +111,6 @@ __decorate([
 ], CustomersController.prototype, "deleteCustomer", null);
 exports.CustomersController = CustomersController = __decorate([
     (0, common_1.Controller)('customers'),
-    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
     __metadata("design:paramtypes", [customers_service_1.CustomersService])
 ], CustomersController);
 //# sourceMappingURL=customers.controller.js.map

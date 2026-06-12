@@ -14,7 +14,7 @@ import {
   HttpStatus,
 } from '@nestjs/common';
 import { ArticlesService } from './articles.service';
-import { JwtGuard } from '../auth/jwt.guard';
+import { AdminGuard } from '../auth/admin.guard';
 
 @Controller('articles')
 export class ArticlesController {
@@ -37,7 +37,7 @@ export class ArticlesController {
 
   // ─── Admin routes (protected) ─────────────────────────────────────────
   @Get('admin/list')
-  @UseGuards(JwtGuard)
+  @UseGuards(AdminGuard)
   adminList(
     @Query('page', new DefaultValuePipe(1), ParseIntPipe) page?: number,
     @Query('limit', new DefaultValuePipe(20), ParseIntPipe) limit?: number,
@@ -47,25 +47,25 @@ export class ArticlesController {
   }
 
   @Get('admin/:id')
-  @UseGuards(JwtGuard)
+  @UseGuards(AdminGuard)
   adminFindOne(@Param('id', ParseIntPipe) id: number) {
     return this.articlesService.adminFindById(id);
   }
 
   @Post('admin')
-  @UseGuards(JwtGuard)
+  @UseGuards(AdminGuard)
   adminCreate(@Body() body: any) {
     return this.articlesService.adminCreate(body);
   }
 
   @Patch('admin/:id')
-  @UseGuards(JwtGuard)
+  @UseGuards(AdminGuard)
   adminUpdate(@Param('id', ParseIntPipe) id: number, @Body() body: any) {
     return this.articlesService.adminUpdate(id, body);
   }
 
   @Delete('admin/:id')
-  @UseGuards(JwtGuard)
+  @UseGuards(AdminGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
   adminDelete(@Param('id', ParseIntPipe) id: number) {
     return this.articlesService.adminDelete(id);

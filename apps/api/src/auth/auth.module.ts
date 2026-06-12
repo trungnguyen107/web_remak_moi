@@ -4,6 +4,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { JwtGuard } from './jwt.guard';
+import { AdminGuard } from './admin.guard';
 import { RolesGuard } from './roles.guard';
 
 @Global()
@@ -19,7 +20,7 @@ import { RolesGuard } from './roles.guard';
     }),
   ],
   controllers: [AuthController],
-  providers:   [AuthService, JwtGuard, RolesGuard],
-  exports:     [JwtModule, JwtGuard, RolesGuard, AuthService],
+  providers:   [AuthService, JwtGuard, AdminGuard, RolesGuard],
+  exports:     [JwtModule, JwtGuard, AdminGuard, RolesGuard, AuthService],
 })
 export class AuthModule {}

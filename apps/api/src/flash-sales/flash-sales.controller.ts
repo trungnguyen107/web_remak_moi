@@ -1,9 +1,9 @@
 import { Controller, Get, Post, Patch, Delete, Param, Body, Query, UseGuards, ParseIntPipe, DefaultValuePipe } from '@nestjs/common';
 import { FlashSalesService } from './flash-sales.service';
-import { JwtGuard } from '../auth/jwt.guard';
+import { AdminGuard } from '../auth/admin.guard';
 
 @Controller('flash-sales')
-@UseGuards(JwtGuard)
+@UseGuards(AdminGuard)
 export class FlashSalesController {
   constructor(private readonly flashSalesService: FlashSalesService) {}
 
