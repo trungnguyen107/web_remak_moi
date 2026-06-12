@@ -1,14 +1,34 @@
 "use client";
 
 import { useCartStore } from '../store/cartStore';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, CheckCircle2, MessageCircle, ShoppingCart, Trash2, Plus, Minus, Banknote, Building2, UserPlus, LogIn, Wallet, CreditCard } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, MessageCircle, ShoppingCart, Trash2, Plus, Minus, Banknote, Building2, UserPlus, LogIn, Wallet, CreditCard, AlertCircle } from 'lucide-react';
 import { useI18n } from '../components/I18nProvider';
 import { getCustomerSession, checkoutAction } from '../actions/auth';
 
 type AuthStatus = 'loading' | 'guest' | 'customer';
+
+interface FormErrors { fullName?: string; phone?: string; email?: string; address?: string; }
+
+function validateCheckout(data: { fullName: string; phone: string; email: string; company: string }): FormErrors {
+  const e: FormErrors = {};
+  if (!data.fullName.trim()) e.fullName = 'Vui lòng nhập họ và tên';
+  else if (data.fullName.trim().length < 2) e.fullName = 'Họ tên phải có ít nhất 2 ký tự';
+
+  if (!data.phone.trim()) e.phone = 'Vui lòng nhập số điện thoại';
+  else if (!/^(0[0-9]{9}|\+84[0-9]{9})$/.test(data.phone.replace(/\s/g, '')))
+    e.phone = 'Số điện thoại phải đúng 10 số (VD: 0912345678)';
+
+  if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))
+    e.email = 'Email không đúng định dạng';
+
+  if (!data.company.trim()) e.address = 'Vui lòng nhập địa chỉ giao hàng';
+  else if (data.company.trim().length < 10) e.address = 'Địa chỉ phải có ít nhất 10 ký tự';
+
+  return e;
+}
 
 const GUEST_PAYMENT_METHODS = [
   { id: 'cod', icon: Banknote, label: 'Thanh toán khi nhận hàng', sub: 'COD — Trả tiền mặt khi nhận hàng' },
@@ -32,6 +52,8 @@ export default function CheckoutPage() {
   const [userInfo, setUserInfo] = useState<{ id: number; email: string; fullName: string; phone: string } | null>(null);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [orderResult, setOrderResult] = useState<{ orderNumber?: string; paymentMethod?: string } | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+  const [touched, setTouched] = useState<Partial<Record<'fullName'|'phone'|'email'|'address', boolean>>>({});
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -60,9 +82,15 @@ export default function CheckoutPage() {
   }, []);
 
   const paymentMethods = authStatus === 'customer' ? CUSTOMER_PAYMENT_METHODS : GUEST_PAYMENT_METHODS;
+  const formErrors = validateCheckout(formData);
+  const hasErrors = Object.keys(formErrors).length > 0;
+  const showErr = (f: keyof FormErrors) => (submitted || !!touched[f]) && !!formErrors[f];
+  const blur = (f: keyof typeof touched) => () => setTouched(t => ({ ...t, [f]: true }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitted(true);
+    if (hasErrors) return;
     setStatus('loading');
 
     const result = await checkoutAction({
@@ -223,51 +251,56 @@ export default function CheckoutPage() {
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-slate-700">Họ và tên *</label>
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-semibold text-slate-700">Họ và tên <span className="text-red-500">*</span></label>
                     <input
-                      required
                       type="text"
-                      className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green outline-none transition-all"
+                      className={`w-full px-4 py-3 rounded-lg border outline-none transition-all ${showErr('fullName') ? 'border-red-400 focus:ring-2 focus:ring-red-200' : 'border-slate-200 focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green'}`}
                       placeholder="Nguyễn Văn A"
                       value={formData.fullName}
                       onChange={e => setFormData({...formData, fullName: e.target.value})}
+                      onBlur={blur('fullName')}
                     />
+                    {showErr('fullName') && <p className="flex items-center gap-1 text-red-500 text-xs"><AlertCircle className="w-3 h-3" />{formErrors.fullName}</p>}
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-slate-700">Số điện thoại *</label>
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-semibold text-slate-700">Số điện thoại <span className="text-red-500">*</span></label>
                     <input
-                      required
                       type="tel"
-                      className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green outline-none transition-all"
-                      placeholder="0912 345 678"
+                      className={`w-full px-4 py-3 rounded-lg border outline-none transition-all ${showErr('phone') ? 'border-red-400 focus:ring-2 focus:ring-red-200' : 'border-slate-200 focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green'}`}
+                      placeholder="0912345678"
                       value={formData.phone}
                       onChange={e => setFormData({...formData, phone: e.target.value})}
+                      onBlur={blur('phone')}
                     />
+                    {showErr('phone') && <p className="flex items-center gap-1 text-red-500 text-xs"><AlertCircle className="w-3 h-3" />{formErrors.phone}</p>}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <div className="space-y-2">
+                  <div className="space-y-1.5">
                     <label className="text-sm font-semibold text-slate-700">Email</label>
                     <input
                       type="email"
-                      className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green outline-none transition-all"
+                      className={`w-full px-4 py-3 rounded-lg border outline-none transition-all ${showErr('email') ? 'border-red-400 focus:ring-2 focus:ring-red-200' : 'border-slate-200 focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green'}`}
                       placeholder="email@domain.com"
                       value={formData.email}
                       onChange={e => setFormData({...formData, email: e.target.value})}
+                      onBlur={blur('email')}
                     />
+                    {showErr('email') && <p className="flex items-center gap-1 text-red-500 text-xs"><AlertCircle className="w-3 h-3" />{formErrors.email}</p>}
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-slate-700">Địa chỉ giao hàng *</label>
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-semibold text-slate-700">Địa chỉ giao hàng <span className="text-red-500">*</span></label>
                     <input
-                      required
                       type="text"
-                      className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green outline-none transition-all"
+                      className={`w-full px-4 py-3 rounded-lg border outline-none transition-all ${showErr('address') ? 'border-red-400 focus:ring-2 focus:ring-red-200' : 'border-slate-200 focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green'}`}
                       placeholder="Số nhà, tên đường, phường/xã..."
                       value={formData.company}
                       onChange={e => setFormData({...formData, company: e.target.value})}
+                      onBlur={blur('address')}
                     />
+                    {showErr('address') && <p className="flex items-center gap-1 text-red-500 text-xs"><AlertCircle className="w-3 h-3" />{formErrors.address}</p>}
                   </div>
                 </div>
 
@@ -349,7 +382,7 @@ export default function CheckoutPage() {
                 <button
                   type="submit"
                   disabled={status === 'loading' || items.length === 0 || authStatus === 'loading'}
-                  className="w-full py-4 px-6 bg-brand-green hover:bg-green-700 text-white font-bold text-lg rounded-xl transition-all shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed mt-4 flex items-center justify-center"
+                  className="w-full py-4 px-6 bg-brand-green hover:bg-green-700 text-white font-bold text-lg rounded-xl transition-all shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed mt-2 flex items-center justify-center"
                 >
                   {status === 'loading' ? (
                     <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>

@@ -437,10 +437,10 @@ Table orders {
   id                int           [pk, increment]
   order_number      varchar(100)  [unique, not null]
   customer_id       int           [not null]
-  customer_name     varchar(255)  [not null]
-  customer_email    varchar(255)  [not null]
-  customer_phone    varchar(20)
-  shipping_address  text          [not null]
+  customer_name     varchar(255)  [not null, note: 'min 2 ký tự — validate frontend + backend']
+  customer_email    varchar(255)  [not null, note: 'format email hợp lệ nếu có — optional khi guest']
+  customer_phone    varchar(15)   [not null, note: 'Đúng 10 số VN: 0XXXXXXXXX — validate frontend + backend']
+  shipping_address  text          [not null, note: 'min 10 ký tự — địa chỉ đầy đủ']
   shipping_city     varchar(100)
   shipping_district varchar(100)
   billing_address   text
