@@ -252,7 +252,7 @@ export default function AIChatAssistant() {
 
         {/* Zalo handoff */}
         <div className="px-3 pb-2 bg-white shrink-0">
-          <a href="https://zalo.me/remak" target="_blank" rel="noopener noreferrer"
+          <a href="https://zalo.me/84938993665" target="_blank" rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 w-full py-2 bg-blue-500 hover:bg-blue-600 text-white text-xs font-bold rounded-xl transition-colors">
             <svg viewBox="0 0 48 48" className="w-4 h-4 fill-white"><path d="M24 4C13 4 4 12.1 4 22.2c0 5.8 3 11 7.7 14.4L10 44l7.8-3.4C19.8 41.5 21.9 42 24 42c11 0 20-8.1 20-18.2C44 13.1 35 4 24 4z"/></svg>
             Chat Zalo với Kỹ sư
