@@ -288,11 +288,11 @@ exports.Prisma.CustomersScalarFieldEnum = {
   referral_code: 'referral_code',
   referred_by: 'referred_by',
   is_active: 'is_active',
+  created_at: 'created_at',
+  updated_at: 'updated_at',
   email_verified_at: 'email_verified_at',
   last_login_at: 'last_login_at',
-  login_provider: 'login_provider',
-  created_at: 'created_at',
-  updated_at: 'updated_at'
+  login_provider: 'login_provider'
 };
 
 exports.Prisma.Discount_codesScalarFieldEnum = {
@@ -757,6 +757,19 @@ exports.Prisma.Material_formulasScalarFieldEnum = {
   updated_at: 'updated_at'
 };
 
+exports.Prisma.PagesScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  slug: 'slug',
+  puck_data: 'puck_data',
+  status: 'status',
+  meta_title: 'meta_title',
+  meta_description: 'meta_description',
+  author_id: 'author_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -834,7 +847,8 @@ exports.Prisma.ModelName = {
   refresh_tokens: 'refresh_tokens',
   login_attempts: 'login_attempts',
   admin_two_factor: 'admin_two_factor',
-  material_formulas: 'material_formulas'
+  material_formulas: 'material_formulas',
+  pages: 'pages'
 };
 
 /**

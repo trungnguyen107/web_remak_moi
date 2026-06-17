@@ -194,22 +194,21 @@ Table customers {
   referral_code String [unique]
   referred_by Int
   is_active Boolean [default: true]
+  created_at DateTime [default: `now()`]
+  updated_at DateTime [default: `now()`]
   email_verified_at DateTime
   last_login_at DateTime
   login_provider String [default: 'local']
-  created_at DateTime [default: `now()`]
-  updated_at DateTime [default: `now()`]
   analytics_events analytics_events [not null]
   customer_addresses customer_addresses [not null]
   customer_wallet customer_wallet
   customer_wishlist customer_wishlist [not null]
   customers customers
   other_customers customers [not null]
-  orders orders [not null]
-  product_reviews product_reviews [not null]
-  shopping_carts shopping_carts [not null]
-  refresh_tokens refresh_tokens [not null]
   order_status_history order_status_history [not null]
+  orders orders [not null]
+  refresh_tokens refresh_tokens [not null]
+  shopping_carts shopping_carts [not null]
 }
 
 Table discount_codes {
@@ -357,12 +356,12 @@ Table orders {
   created_at DateTime [default: `now()`]
   updated_at DateTime [default: `now()`]
   order_items order_items [not null]
+  order_status_history order_status_history [not null]
   users users
   customers customers [not null]
   discount_codes discount_codes
   payments payments
   shipments shipments
-  order_status_history order_status_history [not null]
 }
 
 Table order_status_history {
@@ -373,9 +372,9 @@ Table order_status_history {
   created_by_user Int
   created_by_cust Int
   created_at DateTime [default: `now()`]
-  orders orders [not null]
-  users users
   customers customers
+  users users
+  orders orders [not null]
 }
 
 Table page_seo {
@@ -432,7 +431,6 @@ Table product_reviews {
   helpful_count Int [default: 0]
   created_at DateTime [default: `now()`]
   products products [not null]
-  customers customers
 
   Note: 'This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.'
 }
@@ -664,19 +662,20 @@ Table users {
   last_login_at DateTime
   created_at DateTime [default: `now()`]
   updated_at DateTime [default: `now()`]
+  admin_two_factor admin_two_factor
   audit_logs audit_logs [not null]
   blog_posts blog_posts [not null]
   contact_messages contact_messages [not null]
   discount_codes discount_codes [not null]
   flash_sales flash_sales [not null]
   news_articles news_articles [not null]
+  order_status_history order_status_history [not null]
   orders orders [not null]
   promotions promotions [not null]
+  refresh_tokens refresh_tokens [not null]
   tools tools [not null]
   user_permissions user_permissions [not null]
-  refresh_tokens refresh_tokens [not null]
-  admin_two_factor admin_two_factor
-  order_status_history order_status_history [not null]
+  pages pages [not null]
   roles roles [not null]
 }
 
@@ -713,8 +712,8 @@ Table refresh_tokens {
   expires_at DateTime [not null]
   revoked_at DateTime
   created_at DateTime [default: `now()`]
-  users users
   customers customers
+  users users
 
   Note: 'JWT refresh tokens — cho phép revoke token khi logout hoặc phát hiện bất thường'
 }
@@ -756,6 +755,20 @@ Table material_formulas {
   is_active Boolean [not null, default: true]
   created_at DateTime [default: `now()`, not null]
   updated_at DateTime [default: `now()`, not null]
+}
+
+Table pages {
+  id Int [pk, increment]
+  title String [not null]
+  slug String [unique, not null]
+  puck_data Json
+  status String [default: 'draft']
+  meta_title String
+  meta_description String
+  author_id Int
+  created_at DateTime [default: `now()`]
+  updated_at DateTime [default: `now()`]
+  users users
 }
 
 Ref: analytics_events.customer_id > customers.id [delete: No Action]
@@ -816,19 +829,17 @@ Ref: orders.customer_id > customers.id [delete: No Action]
 
 Ref: orders.discount_code_id > discount_codes.id [delete: No Action]
 
-Ref: order_status_history.order_id > orders.id [delete: Cascade]
+Ref: order_status_history.created_by_cust > customers.id [delete: No Action]
 
 Ref: order_status_history.created_by_user > users.id [delete: No Action]
 
-Ref: order_status_history.created_by_cust > customers.id [delete: No Action]
+Ref: order_status_history.order_id > orders.id [delete: Cascade]
 
 Ref: payments.order_id - orders.id [delete: No Action]
 
 Ref: product_images.product_id > products.id [delete: Cascade]
 
 Ref: product_reviews.product_id > products.id [delete: Cascade]
-
-Ref: product_reviews.customer_id > customers.id [delete: No Action]
 
 Ref: product_variants.product_id > products.id [delete: Cascade]
 
@@ -856,8 +867,10 @@ Ref: users.role_id > roles.id [delete: No Action]
 
 Ref: wallet_transactions.wallet_id > customer_wallet.id [delete: Cascade]
 
-Ref: refresh_tokens.user_id > users.id [delete: Cascade]
-
 Ref: refresh_tokens.customer_id > customers.id [delete: Cascade]
 
+Ref: refresh_tokens.user_id > users.id [delete: Cascade]
+
 Ref: admin_two_factor.user_id - users.id [delete: Cascade]
+
+Ref: pages.author_id > users.id [delete: No Action]

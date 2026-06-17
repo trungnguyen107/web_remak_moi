@@ -55,6 +55,9 @@ export default async function AdminLayout({
           <Link href="/admin/articles" className="flex items-center px-4 py-3 hover:bg-slate-800 hover:text-white rounded-lg transition-colors">
             <FileText className="w-5 h-5 mr-3" /> Bài viết (Tin tức)
           </Link>
+          <Link href="/admin/pages" className="flex items-center px-4 py-3 hover:bg-slate-800 hover:text-white rounded-lg transition-colors text-amber-300">
+            <LayoutTemplate className="w-5 h-5 mr-3" /> Trang tĩnh (Pages)
+          </Link>
           <a href="/?edit=true" target="_blank" className="flex items-center px-4 py-3 hover:bg-slate-800 hover:text-white rounded-lg transition-colors text-brand-green font-bold">
             <LayoutTemplate className="w-5 h-5 mr-3" /> Page Builder (Live)
           </a>

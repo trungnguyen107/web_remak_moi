@@ -764,6 +764,7 @@ model users {
   refresh_tokens       refresh_tokens[]       @relation("UserRefreshTokens")
   tools                tools[]
   user_permissions     user_permissions[]
+  pages                pages[]
   roles                roles                  @relation(fields: [role_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
   @@index([email], map: "idx_users_email")
@@ -854,4 +855,20 @@ model material_formulas {
   is_active     Boolean  @default(true)
   created_at    DateTime @default(now()) @db.Timestamp(6)
   updated_at    DateTime @default(now()) @db.Timestamp(6)
+}
+
+model pages {
+  id               Int       @id @default(autoincrement())
+  title            String    @db.VarChar(255)
+  slug             String    @unique @db.VarChar(255)
+  puck_data        Json?
+  status           String?   @default("draft") @db.VarChar(50)
+  meta_title       String?   @db.VarChar(160)
+  meta_description String?   @db.VarChar(160)
+  author_id        Int?
+  created_at       DateTime? @default(now()) @db.Timestamp(6)
+  updated_at       DateTime? @default(now()) @db.Timestamp(6)
+  users            users?    @relation(fields: [author_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([slug], map: "idx_pages_slug")
 }

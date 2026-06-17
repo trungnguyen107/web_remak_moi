@@ -23,6 +23,7 @@ import { AnalyticsModule } from './analytics/analytics.module';
 import { FlashSalesModule } from './flash-sales/flash-sales.module';
 import { WishlistModule } from './wishlist/wishlist.module';
 import { SettingsModule } from './settings/settings.module';
+import { PagesModule } from './pages/pages.module';
 
 @Module({
   imports: [
@@ -56,6 +57,7 @@ import { SettingsModule } from './settings/settings.module';
     FlashSalesModule,
     WishlistModule,
     SettingsModule,
+    PagesModule,
   ],
   controllers: [AppController],
   providers: [

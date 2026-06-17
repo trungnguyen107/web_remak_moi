@@ -8,7 +8,7 @@ import { X, Check } from "lucide-react";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
 
-export default function LiveEditor({ initialData, products, token }: { initialData: any, products: any[], token: string }) {
+export default function LiveEditor({ initialData, products, token, pageSlug }: { initialData: any, products: any[], token: string, pageSlug?: string }) {
   // Override ProductGrid to inject real products
   const frontendConfig = {
     ...config,
@@ -26,21 +26,34 @@ export default function LiveEditor({ initialData, products, token }: { initialDa
 
   const save = async (data: any) => {
     try {
-      await fetch(`${API_BASE}/settings`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ home_builder_data: JSON.stringify(data) }),
-      });
-      alert('Đã lưu giao diện Trang chủ thành công!');
-      // Reload to see live changes without edit mode
-      window.location.href = '/';
+      if (pageSlug) {
+        await fetch(`${API_BASE}/pages/${pageSlug}/builder`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ data }),
+        });
+        alert('Đã lưu trang thành công!');
+        window.location.href = `/${pageSlug}`;
+      } else {
+        await fetch(`${API_BASE}/settings`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ home_builder_data: JSON.stringify(data) }),
+        });
+        alert('Đã lưu giao diện Trang chủ thành công!');
+        window.location.href = '/';
+      }
     } catch (e) {
       alert('Lỗi khi lưu giao diện');
     }
   };
 
   const cancel = () => {
-    window.location.href = '/';
+    if (pageSlug) {
+      window.location.href = `/${pageSlug}`;
+    } else {
+      window.location.href = '/';
+    }
   };
 
   return (
