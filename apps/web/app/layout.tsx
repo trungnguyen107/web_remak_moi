@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Be_Vietnam_Pro } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
@@ -105,6 +106,26 @@ export default async function RootLayout({
   const isAuthenticated = isAdmin || !!customerPayload;
   const customerName = (customerPayload?.fullName as string | undefined) || null;
 
+  let settings: Record<string, string> = {};
+  try {
+    const res = await fetch('http://localhost:4000/api/settings', { cache: 'no-store' });
+    if (res.ok) settings = await res.json();
+  } catch (e) {
+    console.error('Failed to fetch settings', e);
+  }
+
+  let headerProps = {};
+  let footerProps = {};
+  if (settings.home_builder_data) {
+    try {
+      const data = JSON.parse(settings.home_builder_data);
+      const headerBlock = data?.content?.find((b: any) => b.type === 'HeaderBlock');
+      if (headerBlock?.props) headerProps = headerBlock.props;
+      const footerBlock = data?.content?.find((b: any) => b.type === 'FooterBlock');
+      if (footerBlock?.props) footerProps = footerBlock.props;
+    } catch {}
+  }
+
   return (
     <html
       lang="vi"
@@ -113,24 +134,42 @@ export default async function RootLayout({
       data-scroll-behavior="smooth"
     >
       <head>
-        <script
-          suppressHydrationWarning
+        <Script
+          id="theme-script"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `(function(){var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme:dark)').matches;if(t==='dark'||(t===null&&d)){document.documentElement.classList.add('dark')}})()`,
           }}
         />
-        <script
+        <Script
+          id="org-jsonld"
           type="application/ld+json"
-          suppressHydrationWarning
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }}
         />
       </head>
       <body className="min-h-full flex flex-col font-sans bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors">
         <I18nProvider>
-          <Header isAuthenticated={isAuthenticated} isAdmin={isAdmin} customerName={customerName} />
+          {isAdmin && (
+            <div className="bg-slate-900 text-white text-xs px-4 py-2 flex items-center justify-between z-[60]">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                <span>Bạn đang đăng nhập dưới quyền Quản trị viên</span>
+              </div>
+              <div className="flex items-center gap-4">
+                <a href="/admin/dashboard" className="hover:text-green-400 flex items-center gap-1 font-bold">
+                  Dashboard
+                </a>
+                <a href="/?edit=true" className="hover:text-green-400 flex items-center gap-1 font-bold bg-green-600 px-3 py-1 rounded-sm text-white">
+                  Kích hoạt Kéo Thả (Live Edit)
+                </a>
+              </div>
+            </div>
+          )}
+          <Header isAuthenticated={isAuthenticated} isAdmin={isAdmin} customerName={customerName} settings={settings} {...headerProps} />
           <CartSyncProvider isAuthenticated={isAuthenticated} />
           {children}
-          <Footer />
+          <Footer settings={settings} {...footerProps} />
           <CartDrawer isAuthenticated={isAuthenticated} />
           <ZaloWidget />
           <AIChatAssistant />

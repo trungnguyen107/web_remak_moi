@@ -4,6 +4,7 @@ import { useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Save, Upload, Image as ImageIcon, X, AlertCircle } from 'lucide-react';
+import RichTextEditor from '../../../../components/admin/RichTextEditor';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
 
@@ -155,10 +156,11 @@ export default function NewArticlePage() {
               </div>
               <div>
                 <label className="block text-sm font-semibold text-slate-700 mb-1">Nội dung bài viết *</label>
-                <textarea required rows={16} value={formData.content}
-                  onChange={e => setFormData({...formData, content: e.target.value})}
-                  placeholder="Nhập nội dung bài viết (hỗ trợ HTML)..."
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:ring-2 focus:ring-green-500/20 focus:border-green-500 outline-none font-mono text-sm"/>
+                <RichTextEditor
+                  value={formData.content}
+                  onChange={content => setFormData({...formData, content})}
+                  placeholder="Nhập nội dung bài viết đầy đủ (hỗ trợ định dạng)..."
+                />
               </div>
             </div>
           </div>

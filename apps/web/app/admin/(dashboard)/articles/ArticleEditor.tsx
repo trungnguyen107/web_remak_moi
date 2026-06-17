@@ -7,6 +7,7 @@ import {
   AlignLeft, Tag, Image as ImageIcon, Loader2, CheckCircle, XCircle,
 } from 'lucide-react';
 import Link from 'next/link';
+import RichTextEditor from '../../../components/admin/RichTextEditor';
 
 interface Article {
   id: number;
@@ -259,13 +260,10 @@ export default function ArticleEditor({ articleId }: ArticleEditorProps) {
             <label className="block text-sm font-semibold text-slate-700 mb-3">
               Nội dung bài viết <span className="text-red-500">*</span>
             </label>
-            <textarea
+            <RichTextEditor
               value={content}
-              onChange={e => setContent(e.target.value)}
-              placeholder="Viết nội dung bài viết đầy đủ bằng tiếng Việt có dấu ở đây...&#10;&#10;Hỗ trợ HTML cơ bản: <b>đậm</b>, <i>nghiêng</i>, <p>đoạn văn</p>, <h2>tiêu đề</h2>..."
-              rows={18}
-              className="w-full px-4 py-3 border border-slate-200 rounded-lg text-sm font-mono leading-relaxed focus:ring-2 focus:ring-green-500/20 focus:border-green-500 outline-none transition-all resize-y"
-              style={{ minHeight: '350px' }}
+              onChange={setContent}
+              placeholder="Viết nội dung bài viết đầy đủ bằng tiếng Việt..."
             />
             <p className="text-xs text-slate-400 mt-2">
               {content.length.toLocaleString('vi-VN')} ký tự

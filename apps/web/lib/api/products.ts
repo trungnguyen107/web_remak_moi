@@ -24,6 +24,7 @@ export interface Product {
   reviews: any[];
   metaTitle: string | null;
   metaDescription: string | null;
+  metaKeywords?: string | null;
   attributes?: any;
   unit?: string | null;
 }

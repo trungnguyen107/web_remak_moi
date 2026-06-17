@@ -37,6 +37,7 @@ export declare class ProductsController {
         reviews: any;
         metaTitle: any;
         metaDescription: any;
+        metaKeywords: any;
         attributes: any;
         unit: any;
     }>;
@@ -63,6 +64,7 @@ export declare class ProductsController {
         reviews: any;
         metaTitle: any;
         metaDescription: any;
+        metaKeywords: any;
         attributes: any;
         unit: any;
     }>;
@@ -89,6 +91,7 @@ export declare class ProductsController {
         reviews: any;
         metaTitle: any;
         metaDescription: any;
+        metaKeywords: any;
         attributes: any;
         unit: any;
     }>;
@@ -115,6 +118,7 @@ export declare class ProductsController {
         reviews: any;
         metaTitle: any;
         metaDescription: any;
+        metaKeywords: any;
         attributes: any;
         unit: any;
     }>;

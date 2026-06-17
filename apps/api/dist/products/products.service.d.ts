@@ -46,6 +46,7 @@ export declare class ProductsService {
         reviews: any;
         metaTitle: any;
         metaDescription: any;
+        metaKeywords: any;
         attributes: any;
         unit: any;
     }>;
@@ -72,6 +73,7 @@ export declare class ProductsService {
         reviews: any;
         metaTitle: any;
         metaDescription: any;
+        metaKeywords: any;
         attributes: any;
         unit: any;
     }>;
@@ -98,6 +100,7 @@ export declare class ProductsService {
         reviews: any;
         metaTitle: any;
         metaDescription: any;
+        metaKeywords: any;
         attributes: any;
         unit: any;
     }>;
@@ -124,6 +127,7 @@ export declare class ProductsService {
         reviews: any;
         metaTitle: any;
         metaDescription: any;
+        metaKeywords: any;
         attributes: any;
         unit: any;
     }>;

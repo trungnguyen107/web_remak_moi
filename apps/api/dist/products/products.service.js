@@ -179,6 +179,9 @@ let ProductsService = class ProductsService {
                 ...(data.isFeatured !== undefined && { is_featured: data.isFeatured }),
                 ...(data.metaTitle !== undefined && { meta_title: data.metaTitle }),
                 ...(data.metaDescription !== undefined && { meta_description: data.metaDescription }),
+                ...(data.metaKeywords !== undefined && { meta_keywords: data.metaKeywords }),
+                ...(data.attributes !== undefined && { attributes: data.attributes }),
+                ...(data.stockQuantity !== undefined && { stock_quantity: data.stockQuantity }),
                 updated_at: new Date(),
             },
         });
@@ -199,6 +202,23 @@ let ProductsService = class ProductsService {
                 where: { id },
                 data: { images: data.images },
             });
+        }
+        if (Array.isArray(data.variants)) {
+            await database_1.prisma.product_variants.deleteMany({ where: { product_id: id } });
+            if (data.variants.length > 0) {
+                await database_1.prisma.product_variants.createMany({
+                    data: data.variants.map((v) => ({
+                        product_id: id,
+                        sku: v.sku,
+                        name: v.name || v.variant_name || null,
+                        price: v.price ? Number(v.price) : Number(existing.price),
+                        stock_quantity: v.stock_quantity ? Number(v.stock_quantity) : 0,
+                        image_url: v.image_url || v.imageUrl || null,
+                        is_active: v.is_active !== undefined ? Boolean(v.is_active) : true,
+                        variant_attributes: v.attributes ? (typeof v.attributes === 'string' ? v.attributes : JSON.stringify(v.attributes)) : null,
+                    })),
+                });
+            }
         }
         await this.cache.del(`products:slug:${existing.slug}`);
         if (data.slug && data.slug !== existing.slug) {
@@ -246,8 +266,11 @@ let ProductsService = class ProductsService {
                 short_description: data.shortDescription || null,
                 category_id: data.categoryId ? Number(data.categoryId) : 1,
                 price: data.price ? Number(data.price) : 0,
+                stock_quantity: data.stockQuantity ? Number(data.stockQuantity) : 0,
                 meta_title: data.metaTitle || null,
                 meta_description: data.metaDescription || null,
+                meta_keywords: data.metaKeywords || null,
+                attributes: data.attributes ? (typeof data.attributes === 'string' ? data.attributes : JSON.stringify(data.attributes)) : null,
                 is_active: true,
                 is_featured: false,
             },
@@ -263,8 +286,26 @@ let ProductsService = class ProductsService {
                     is_featured: idx === 0,
                 })),
             });
+            await database_1.prisma.products.update({
+                where: { id: product.id },
+                data: { images: data.images },
+            });
         }
-        return this.format(product);
+        if (data.variants && data.variants.length > 0) {
+            await database_1.prisma.product_variants.createMany({
+                data: data.variants.map((v) => ({
+                    product_id: product.id,
+                    sku: v.sku,
+                    name: v.name || v.variant_name || null,
+                    price: v.price ? Number(v.price) : Number(product.price),
+                    stock_quantity: v.stock_quantity ? Number(v.stock_quantity) : 0,
+                    image_url: v.image_url || v.imageUrl || null,
+                    is_active: v.is_active !== undefined ? Boolean(v.is_active) : true,
+                    variant_attributes: v.attributes ? (typeof v.attributes === 'string' ? v.attributes : JSON.stringify(v.attributes)) : null,
+                })),
+            });
+        }
+        return this.adminFindById(product.id);
     }
     async adminDelete(id) {
         const existing = await database_1.prisma.products.findUnique({ where: { id } });
@@ -352,6 +393,7 @@ let ProductsService = class ProductsService {
             })),
             metaTitle: p.meta_title ?? null,
             metaDescription: p.meta_description ?? null,
+            metaKeywords: p.meta_keywords ?? null,
             attributes: parsedAttributes,
             unit: parsedAttributes?.unit ?? null,
         };

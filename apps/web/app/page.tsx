@@ -4,7 +4,7 @@ import { ArrowRight, ShieldCheck, Truck, Clock, Star, Package, ChevronRight } fr
 import { getProducts, type Product } from '../lib/api/products';
 
 import HeroAccordion from './components/home/HeroAccordion';
-import QuickAddOverlay from './components/ui/QuickAddOverlay';
+import HomeProductCard from './components/ui/HomeProductCard';
 import { getTranslation } from './i18n/server';
 
 export const revalidate = 60;
@@ -33,14 +33,152 @@ const CATEGORIES = [
 
 // ─── page ───────────────────────────────────────────────────────────────────
 
-export default async function Home() {
+import { Render } from "@measured/puck";
+import { config } from "./components/puck/config";
+import "@measured/puck/puck.css";
+import LiveEditor from "./components/puck/LiveEditor";
+import { cookies } from "next/headers";
+
+export default async function Home({ searchParams }: { searchParams: Promise<{ edit?: string }> }) {
   const t = await getTranslation();
   let products: Product[] = [];
+  let settings: Record<string, string> = {};
+  
   try {
-    const r = await getProducts({ featured: true, limit: 8 });
+    const [r, sRes] = await Promise.all([
+      getProducts({ featured: true, limit: 8 }),
+      fetch('http://localhost:4000/api/settings', { cache: 'no-store' })
+    ]);
     products = r?.data ?? [];
+    if (sRes.ok) settings = await sRes.json();
   } catch { /* silent */ }
 
+  const alignClass = (align: string = 'left') => align === 'center' ? 'text-center items-center mx-auto' : align === 'right' ? 'text-right items-end ml-auto' : 'text-left items-start mr-auto';
+  const flexJustifyClass = (align: string = 'left') => align === 'center' ? 'justify-center' : align === 'right' ? 'justify-end' : 'justify-start';
+
+  const params = await searchParams;
+  const isEditMode = params?.edit === 'true';
+  const cookieStore = await cookies();
+  const isAdmin = !!cookieStore.get('admin_token')?.value;
+  const token = cookieStore.get('admin_token')?.value || '';
+
+  // Render Puck Live Editor if edit=true and user is admin
+  if (isEditMode && isAdmin) {
+    let initialData = { 
+      content: [
+        {
+          type: "HeaderBlock",
+          props: { bgColor: "bg-white/95 dark:bg-[#020617]/95", textColor: "text-gray-700 dark:text-slate-300", menuAlign: "center", id: "default-header" }
+        },
+        {
+          type: "HeroAccordion",
+          props: {
+            title: "BẢO VỆ CÔNG TRÌNH",
+            subtitle: "Cách Nhiệt Toàn Diện",
+            text: "Bảo vệ công trình khỏi sự khắc nghiệt của thời tiết với xốp XPS, PE Foam...",
+            bgImage: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1920",
+            overlayOpacity: 60,
+            id: "default-hero"
+          }
+        },
+        {
+          type: "ProductGrid",
+          props: {
+            subtitle: "BỘ SƯU TẬP NỔI BẬT",
+            title: "Sản Phẩm Của Chúng Tôi",
+            align: "center",
+            bgColor: "bg-zinc-50 dark:bg-[#111]",
+            id: "default-products"
+          }
+        },
+        {
+          type: "FooterBlock",
+          props: { bgColor: "bg-slate-900", textColor: "text-slate-300", id: "default-footer" }
+        }
+      ], 
+      root: {} 
+    };
+    if (settings.home_builder_data) {
+      try { 
+        const parsed = JSON.parse(settings.home_builder_data); 
+        if (parsed?.content?.length > 0) {
+          initialData = parsed;
+        }
+      } catch {}
+    }
+    return <LiveEditor initialData={initialData} products={products} token={token} />;
+  }
+
+  // Render Puck Builder Data if available
+  if (settings.home_builder_data) {
+    try {
+      const data = JSON.parse(settings.home_builder_data);
+      if (data && data.content && data.content.length > 0) {
+        // Create a custom config that injects our real products into ProductGrid
+        const frontendConfig = {
+          ...config,
+          components: {
+            ...config.components,
+            ProductGrid: {
+              ...config.components.ProductGrid,
+              render: ({ subtitle, title, align }: any) => {
+                const alignClass = align === 'center' ? 'text-center items-center mx-auto' : align === 'right' ? 'text-right items-end ml-auto' : 'text-left items-start mr-auto';
+                const flexJustifyClass = align === 'center' ? 'justify-center' : align === 'right' ? 'justify-end' : 'justify-start';
+
+                return (
+                  <section className="py-24 bg-zinc-50 dark:bg-[#111]">
+                    <div className="container mx-auto px-6 max-w-[1400px]">
+                      <div className={`flex flex-col mb-16 gap-6 ${flexJustifyClass}`}>
+                        <div className={`max-w-2xl flex flex-col ${alignClass}`}>
+                          <h2 className="text-sm font-bold tracking-[0.2em] text-brand-green uppercase mb-3">{subtitle}</h2>
+                          <h3 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white">{title}</h3>
+                        </div>
+                      </div>
+                      
+                      {products.length > 0 ? (
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                          {products.map((p: Product) => {
+                            const img = p.images?.[0] ?? 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=600';
+                            const price = p.price ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(p.price) : null;
+                            const origPrice = p.originalPrice && p.originalPrice > p.price ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(p.originalPrice) : null;
+                            const disc = p.discountPercent ?? (origPrice ? Math.round((1 - p.price / (p.originalPrice ?? 1)) * 100) : null);
+                            
+                            return (
+                              <HomeProductCard 
+                                key={p.id} 
+                                p={p} 
+                                img={img} 
+                                price={price} 
+                                origPrice={origPrice} 
+                                disc={disc} 
+                                unit={p.unit || p.attributes?.unit} 
+                              />
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <div className="text-center py-20">
+                          <p className="text-slate-500 uppercase tracking-widest text-sm">{t('updating')}</p>
+                        </div>
+                      )}
+                    </div>
+                  </section>
+                );
+              }
+            }
+          }
+        };
+
+        return (
+          <main className="bg-white dark:bg-[#0a0a0a] text-slate-900 dark:text-slate-100 selection:bg-brand-green selection:text-white min-h-screen">
+            <Render config={frontendConfig as any} data={data} />
+          </main>
+        );
+      }
+    } catch {}
+  }
+
+  // Fallback to legacy homepage template
   return (
     <main className="bg-white dark:bg-[#0a0a0a] text-slate-900 dark:text-slate-100 selection:bg-brand-green selection:text-white">
 
@@ -65,10 +203,10 @@ export default async function Home() {
       ════════════════════════════════════════════════ */}
       <section className="py-24 bg-zinc-50 dark:bg-[#111]">
         <div className="container mx-auto px-6 max-w-[1400px]">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-            <div className="max-w-2xl">
+          <div className={`flex flex-col mb-16 gap-6 ${flexJustifyClass(settings.home_product_align)}`}>
+            <div className={`max-w-2xl flex flex-col ${alignClass(settings.home_product_align)}`}>
               <h2 className="text-sm font-bold tracking-[0.2em] text-brand-green uppercase mb-3">{t('feat_collection')}</h2>
-              <h3 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white">{t('feat_heading')}</h3>
+              <h3 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white">{settings.home_product_title || t('feat_heading')}</h3>
             </div>
           </div>
 
@@ -81,45 +219,15 @@ export default async function Home() {
                 const disc = p.discountPercent ?? (origPrice ? Math.round((1 - p.price / (p.originalPrice ?? 1)) * 100) : null);
                 
                 return (
-                  <div key={p.id} className="group block relative">
-                    <div className="relative aspect-[3/4] overflow-hidden mb-6 bg-slate-200 dark:bg-slate-800 rounded-sm">
-                      <Link href={`/san-pham/${p.slug}`} className="block relative w-full h-full">
-                        <Image 
-                          src={img} 
-                          alt={p.name} 
-                          fill 
-                          className="object-cover transition-transform duration-700 group-hover:scale-110" 
-                          sizes="(max-width:768px) 100vw, (max-width:1200px) 50vw, 25vw"
-                        />
-                      </Link>
-                      {/* Sale Badge overlay */}
-                      {disc && (
-                        <div className="absolute top-4 right-4 bg-red-600 text-white text-xs font-black px-3 py-1 uppercase tracking-widest shadow-lg pointer-events-none">
-                          Sale {disc}%
-                        </div>
-                      )}
-                      {/* Category overlay */}
-                      {p.category?.name && (
-                        <div className="absolute bottom-4 left-4 bg-white/90 dark:bg-black/80 backdrop-blur-md px-3 py-1 text-[10px] uppercase tracking-widest font-bold text-slate-900 dark:text-white pointer-events-none">
-                          {p.category.name}
-                        </div>
-                      )}
-                      <QuickAddOverlay product={p} image={img} />
-                    </div>
-
-                    <Link href={`/san-pham/${p.slug}`} className="block">
-                      <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2 group-hover:text-brand-green transition-colors line-clamp-1">
-                        {p.name}
-                      </h4>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-sm font-bold text-slate-900 dark:text-white">{price}</span>
-                        {(p.unit || p.attributes?.unit) && (
-                          <span className="text-xs text-slate-500 font-medium whitespace-nowrap">/ {p.unit || p.attributes?.unit}</span>
-                        )}
-                        {origPrice && <span className="text-xs text-slate-400 line-through whitespace-nowrap">{origPrice}</span>}
-                      </div>
-                    </Link>
-                  </div>
+                  <HomeProductCard 
+                    key={p.id} 
+                    p={p} 
+                    img={img} 
+                    price={price} 
+                    origPrice={origPrice} 
+                    disc={disc} 
+                    unit={p.unit || p.attributes?.unit} 
+                  />
                 );
               })}
             </div>

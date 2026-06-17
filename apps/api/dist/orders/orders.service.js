@@ -58,7 +58,7 @@ let OrdersService = OrdersService_1 = class OrdersService {
             customerId = customer.id;
         }
         let discountCodeId = null;
-        let discountAmount = 0;
+        let discountRecord = null;
         if (dto.discountCode) {
             const dc = await database_1.prisma.discount_codes.findFirst({
                 where: { code: { equals: dto.discountCode, mode: 'insensitive' }, is_active: true },
@@ -70,20 +70,43 @@ let OrdersService = OrdersService_1 = class OrdersService {
                     (!dc.usage_limit || (dc.used_count ?? 0) < dc.usage_limit);
                 if (valid) {
                     discountCodeId = dc.id;
-                    const rawSubtotal = dto.items.reduce((a, i) => a + ((i.price || 0) * (i.quantity || 1)), 0);
-                    if (dc.discount_type === 'percent' && dc.discount_percent) {
-                        discountAmount = Math.round(rawSubtotal * Number(dc.discount_percent) / 100);
-                        if (dc.max_discount_amount)
-                            discountAmount = Math.min(discountAmount, Number(dc.max_discount_amount));
-                    }
-                    else if (dc.discount_value) {
-                        discountAmount = Number(dc.discount_value);
-                    }
+                    discountRecord = dc;
                 }
             }
         }
-        const items = dto.items || [];
-        const subtotal = items.reduce((acc, item) => acc + ((item.price || 0) * (item.quantity || 1)), 0);
+        const rawItems = dto.items || [];
+        const productIds = rawItems.map(i => parseInt(i.id, 10));
+        const now2 = new Date();
+        const flashSaleProducts = await database_1.prisma.flash_sale_products.findMany({
+            where: {
+                product_id: { in: productIds },
+                flash_sales: { is_active: true, start_time: { lte: now2 }, end_time: { gte: now2 } },
+            },
+            select: { product_id: true, flash_price: true },
+        });
+        const flashPriceMap = new Map();
+        for (const fsp of flashSaleProducts) {
+            if (fsp.flash_price !== null && fsp.flash_price !== undefined) {
+                flashPriceMap.set(fsp.product_id, Number(fsp.flash_price));
+            }
+        }
+        const items = rawItems.map(item => {
+            const pid = parseInt(item.id, 10);
+            const flash = flashPriceMap.get(pid);
+            return { id: item.id, name: item.name, quantity: item.quantity, price: flash !== undefined ? flash : (item.price || 0) };
+        });
+        const subtotal = items.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+        let discountAmount = 0;
+        if (discountRecord) {
+            if (discountRecord.discount_type === 'percent' && discountRecord.discount_percent) {
+                discountAmount = Math.round(subtotal * Number(discountRecord.discount_percent) / 100);
+                if (discountRecord.max_discount_amount)
+                    discountAmount = Math.min(discountAmount, Number(discountRecord.max_discount_amount));
+            }
+            else if (discountRecord.discount_value) {
+                discountAmount = Number(discountRecord.discount_value);
+            }
+        }
         const totalAmount = Math.max(0, subtotal - discountAmount);
         const orderNumber = `ORD-${Date.now()}`;
         try {
@@ -126,7 +149,6 @@ let OrdersService = OrdersService_1 = class OrdersService {
             });
             this.logger.log(`Tạo đơn hàng thành công: ${orderNumber}`);
             this.postCheckout(customerId, items, totalAmount, discountCodeId).catch(e => this.logger.error('post-checkout error', e));
-            const productIds = items.map(i => parseInt(i.id, 10));
             const products = await database_1.prisma.products.findMany({
                 where: { id: { in: productIds } },
                 select: { id: true, sku: true }
@@ -137,7 +159,7 @@ let OrdersService = OrdersService_1 = class OrdersService {
                     item_code: dbProduct?.sku || item.id.toString(),
                     qty: item.quantity,
                     uom: 'Cái',
-                    rate: item.price,
+                    rate: Number(item.price) || 0,
                     discount_percentage: 0
                 };
             });

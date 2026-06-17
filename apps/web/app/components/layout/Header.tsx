@@ -8,7 +8,14 @@ import { useI18n } from '../I18nProvider';
 import ThemeToggle from '../ui/ThemeToggle';
 
 
-function RemakLogo() {
+function RemakLogo({ settings }: { settings?: Record<string, string> }) {
+  if (settings?.site_logo) {
+    return (
+      <div className="relative w-36 h-10 md:w-44 md:h-12 flex items-center">
+        <img src={settings.site_logo} alt={settings.site_name || "Logo"} className="object-contain object-left w-full h-full" />
+      </div>
+    );
+  }
   return (
     <div className="relative w-36 h-10 md:w-44 md:h-12 flex items-center">
       <img
@@ -28,7 +35,25 @@ function RemakLogo() {
   );
 }
 
-export default function Header({ isAuthenticated, isAdmin, customerName }: { isAuthenticated: boolean; isAdmin: boolean; customerName?: string | null }) {
+export default function Header({ 
+  isAuthenticated, 
+  isAdmin, 
+  customerName, 
+  settings,
+  bgColor,
+  textColor,
+  menuAlign,
+  menuItems: propMenuItems
+}: { 
+  isAuthenticated: boolean; 
+  isAdmin: boolean; 
+  customerName?: string | null; 
+  settings?: Record<string, string>;
+  bgColor?: string;
+  textColor?: string;
+  menuAlign?: string;
+  menuItems?: any[];
+}) {
   const pathname = usePathname();
   const { setIsOpen, items } = useCartStore();
   const { lang, setLang, t } = useI18n();
@@ -50,24 +75,62 @@ export default function Header({ isAuthenticated, isAdmin, customerName }: { isA
     ? (nameParts[0][0] + nameParts[nameParts.length - 1][0]).toUpperCase()
     : nameParts.length === 1 ? nameParts[0][0].toUpperCase() : 'K';
 
+  const defaultMenu = [
+    { id: 1, label: t('home'), url: '/' },
+    { id: 2, label: t('products'), url: '/san-pham' },
+    { id: 3, label: t('contact'), url: '/lien-he' }
+  ];
+  
+  let menuItems = propMenuItems || defaultMenu;
+  if (!propMenuItems && settings?.header_menu) {
+    try {
+      menuItems = typeof settings.header_menu === 'string' ? JSON.parse(settings.header_menu) : settings.header_menu;
+    } catch {}
+  }
+
+  const headerBgStyle = bgColor && bgColor.startsWith('#') ? { backgroundColor: bgColor } : {};
+  const headerBgClass = bgColor && !bgColor.startsWith('#') ? bgColor : 'bg-white/95 dark:bg-[#020617]/95';
+  
+  const headerTextStyle = textColor && textColor.startsWith('#') ? { color: textColor } : {};
+  const headerTextClass = textColor && !textColor.startsWith('#') ? textColor : 'text-gray-700 dark:text-slate-300';
+  
+  const alignClass = menuAlign === 'center' ? 'mx-auto' : menuAlign === 'right' ? 'ml-auto mr-4' : 'mr-auto ml-10';
+
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 dark:bg-[#020617]/95 backdrop-blur-md border-b border-slate-200/60 dark:border-white/5 shadow-sm transition-colors">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-4">
+    <>
+      {/* Top Bar for header text & phone */}
+      {(settings?.header_text || settings?.header_phone) && (
+        <div className="w-full bg-slate-900 text-slate-200 text-xs py-1.5 hidden md:block">
+          <div className="container mx-auto px-4 flex justify-between items-center">
+            {settings?.header_text ? (
+              <div dangerouslySetInnerHTML={{ __html: settings.header_text }} className="prose prose-sm prose-invert max-w-none [&_p]:m-0 [&_a]:text-brand-green hover:[&_a]:text-brand-green-hover" />
+            ) : null}
+            {settings?.header_phone && (
+              <div className="flex items-center gap-1 font-semibold">
+                Hotline: <a href={`tel:${settings.header_phone.replace(/\D/g, '')}`} className="text-brand-green hover:text-white transition-colors">{settings.header_phone}</a>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+      <header className={`sticky top-0 z-50 w-full backdrop-blur-md border-b border-slate-200/60 dark:border-white/5 shadow-sm transition-colors ${headerBgClass}`} style={headerBgStyle}>
+        <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-4">
         {/* Logo */}
         <Link href="/" className="flex items-center z-50 shrink-0">
-          <RemakLogo />
+          <RemakLogo settings={settings} />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-6 font-heading">
-          <Link href="/" className="text-sm font-bold text-gray-700 dark:text-slate-300 hover:text-brand-green uppercase tracking-wide">{t('home')}</Link>
-          <Link href="/san-pham" className="text-sm font-bold text-gray-700 dark:text-slate-300 hover:text-brand-green uppercase tracking-wide">{t('products')}</Link>
-
-          <Link href="/lien-he" className="text-sm font-bold text-gray-700 dark:text-slate-300 hover:text-brand-green uppercase tracking-wide">{t('contact')}</Link>
+        <nav className={`hidden lg:flex items-center gap-6 font-heading ${alignClass}`}>
+          {menuItems.map((item: any) => (
+            <Link key={item.id || item.url} href={item.url} className={`text-sm font-bold hover:text-brand-green uppercase tracking-wide ${headerTextClass}`} style={headerTextStyle}>
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
-        {/* Actions */}
-        <div className="flex items-center gap-3 z-50">
+        {/* Right side icons */}
+        <div className="flex items-center gap-1 sm:gap-3 shrink-0 ml-auto lg:ml-0">
           <form
             action="/tim-kiem"
             className="hidden md:flex items-center bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-full px-3 py-1.5 focus-within:ring-2 focus-within:ring-brand-green/20 focus-within:border-brand-green transition-all"
@@ -95,32 +158,25 @@ export default function Header({ isAuthenticated, isAdmin, customerName }: { isA
           </button>
 
           {/* Account */}
-          <Link href={isLoggedIn ? (isAdmin ? "/admin/dashboard" : "/account") : "/login"} className="text-gray-600 dark:text-slate-400 hover:text-brand-green hidden sm:flex items-center gap-1.5">
+          <Link href={isLoggedIn ? "/account" : "/login"} className="text-gray-600 dark:text-slate-400 hover:text-brand-green hidden sm:flex items-center gap-1.5">
             {isLoggedIn ? (
               <div className="flex items-center gap-1.5">
-                {isAdmin ? (
-                  <>
-                    <div className="w-7 h-7 rounded-full bg-orange-500 flex items-center justify-center shrink-0">
-                      <span className="text-white text-xs font-bold">AD</span>
-                    </div>
-                    <span className="text-sm font-bold text-orange-600 dark:text-orange-400">Admin</span>
-                  </>
-                ) : (
-                  <>
-                    <div className="w-7 h-7 rounded-full bg-brand-green flex items-center justify-center shrink-0">
-                      <span className="text-white text-xs font-bold">{initials}</span>
-                    </div>
-                    <span className="text-sm font-bold text-slate-700 dark:text-slate-300 max-w-[96px] truncate">
-                      {customerName ?? 'Tài khoản'}
-                    </span>
-                  </>
-                )}
+                <div className="w-7 h-7 rounded-full bg-brand-green flex items-center justify-center shrink-0">
+                  <span className="text-white text-xs font-bold">{initials}</span>
+                </div>
+                <span className="text-sm font-semibold max-w-[100px] truncate text-slate-700 dark:text-slate-300">
+                  {customerName ?? 'Tài khoản'}
+                </span>
               </div>
             ) : (
-              <>
-                <User className="w-5 h-5" />
-                <span className="text-sm font-medium text-slate-600 dark:text-slate-400">Đăng nhập</span>
-              </>
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                  <User className="w-4 h-4 text-slate-500" />
+                </div>
+                <span className="text-sm font-bold uppercase tracking-wide hidden lg:inline-block text-slate-700 dark:text-slate-300">
+                  Tài khoản
+                </span>
+              </div>
             )}
           </Link>
 
@@ -175,9 +231,11 @@ export default function Header({ isAuthenticated, isAdmin, customerName }: { isA
       {/* Mobile Navigation */}
       {isMobileMenuOpen && (
         <div className="lg:hidden absolute top-16 left-0 w-full bg-white dark:bg-[#020617] border-b border-slate-100 dark:border-white/5 shadow-lg py-4 px-4 flex flex-col gap-4 font-heading z-40">
-          <Link href="/" className="text-base font-bold text-gray-800 dark:text-slate-200 hover:text-brand-green uppercase" onClick={() => setIsMobileMenuOpen(false)}>{t('home')}</Link>
-          <Link href="/san-pham" className="text-base font-bold text-gray-800 dark:text-slate-200 hover:text-brand-green uppercase" onClick={() => setIsMobileMenuOpen(false)}>{t('products')}</Link>
-          <Link href="/lien-he" className="text-base font-bold text-gray-800 dark:text-slate-200 hover:text-brand-green uppercase" onClick={() => setIsMobileMenuOpen(false)}>{t('contact')}</Link>
+          {menuItems.map((item: any) => (
+            <Link key={item.id || item.url} href={item.url} className="text-base font-bold text-gray-800 dark:text-slate-200 hover:text-brand-green uppercase" onClick={() => setIsMobileMenuOpen(false)}>
+              {item.label}
+            </Link>
+          ))}
           <div className="h-px bg-slate-100 dark:bg-slate-700" />
           <div className="flex items-center gap-4">
             {[['VN','Tiếng Việt'],['EN','English'],['ZH','中文']].map(([code, label]) => (
@@ -190,5 +248,6 @@ export default function Header({ isAuthenticated, isAdmin, customerName }: { isA
         </div>
       )}
     </header>
+    </>
   );
 }

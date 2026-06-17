@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LayoutDashboard, ShoppingBag, FileText, Users, Package, Shield, BarChart2, MessageSquare, Tag, Zap } from "lucide-react";
+import { LayoutDashboard, ShoppingBag, FileText, Users, Package, Shield, BarChart2, MessageSquare, Tag, Zap, Folder, LayoutTemplate } from "lucide-react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import LogoutButton from "./LogoutButton";
@@ -43,14 +43,23 @@ export default async function AdminLayout({
           <Link href="/admin/products" className="flex items-center px-4 py-3 hover:bg-slate-800 hover:text-white rounded-lg transition-colors">
             <Package className="w-5 h-5 mr-3" /> Sản phẩm
           </Link>
-          <Link href="/admin/orders" className="flex items-center px-4 py-3 hover:bg-slate-800 hover:text-white rounded-lg transition-colors">
-            <Package className="w-5 h-5 mr-3" /> Đơn hàng
+          <Link href="/admin/products/attributes" className="flex items-center pl-12 pr-4 py-1.5 hover:bg-slate-800 hover:text-white rounded-lg text-sm text-slate-400 transition-colors">
+            <span className="mr-2">•</span> Thuộc tính sản phẩm
           </Link>
-          <Link href="/admin/quotes" className="flex items-center px-4 py-3 hover:bg-slate-800 hover:text-white rounded-lg transition-colors">
-            <ShoppingBag className="w-5 h-5 mr-3" /> Báo giá
+          <Link href="/admin/categories" className="flex items-center px-4 py-3 hover:bg-slate-800 hover:text-white rounded-lg transition-colors">
+            <Folder className="w-5 h-5 mr-3" /> Danh mục (Categories)
+          </Link>
+          <Link href="/admin/orders" className="flex items-center px-4 py-3 hover:bg-slate-800 hover:text-white rounded-lg transition-colors">
+            <ShoppingBag className="w-5 h-5 mr-3" /> Đơn hàng
           </Link>
           <Link href="/admin/articles" className="flex items-center px-4 py-3 hover:bg-slate-800 hover:text-white rounded-lg transition-colors">
             <FileText className="w-5 h-5 mr-3" /> Bài viết (Tin tức)
+          </Link>
+          <a href="/?edit=true" target="_blank" className="flex items-center px-4 py-3 hover:bg-slate-800 hover:text-white rounded-lg transition-colors text-brand-green font-bold">
+            <LayoutTemplate className="w-5 h-5 mr-3" /> Page Builder (Live)
+          </a>
+          <Link href="/admin/appearance" className="flex items-center px-4 py-3 hover:bg-slate-800 hover:text-white rounded-lg transition-colors">
+            <Tag className="w-5 h-5 mr-3" /> Giao diện
           </Link>
           <Link href="/admin/customers" className="flex items-center px-4 py-3 hover:bg-slate-800 hover:text-white rounded-lg transition-colors">
             <Users className="w-5 h-5 mr-3" /> Khách hàng
