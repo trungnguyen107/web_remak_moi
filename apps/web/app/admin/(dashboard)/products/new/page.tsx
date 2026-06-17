@@ -588,11 +588,13 @@ export default function NewProductPage() {
                           </div>
                         ))}
                       </div>
-                    </div>
+                    )}
                   </div>
-                )}
+                </div>
+              </div>
+            )}
 
-                {activeTab === 'seo' && (
+            {activeTab === 'seo' && (
                   <div className="space-y-4 max-w-2xl">
                     <div>
                       <div className="flex justify-between items-end mb-1">
