@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ArrowLeft, Save, X, Image as ImageIcon, AlertCircle, CheckCircle2, RefreshCw } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import Select from 'react-select';
+import CreatableSelect from 'react-select/creatable';
 import { PREDEFINED_ATTRIBUTES } from '../attributes';
 
 const RichTextEditor = dynamic(() => import('../../../../components/admin/RichTextEditor'), {
@@ -138,60 +139,78 @@ export default function NewProductPage() {
     }
   };
 
-  const addAttribute = () => {
-    if (!newAttrName.trim()) return;
-    const values = newAttrValues.split('|').map(v => v.trim()).filter(v => v);
-    if (values.length === 0) return;
+  const syncVariants = (currentAttrs: typeof attributes) => {
+    const variationAttrs = currentAttrs.filter(a => a.usedForVariations && a.values.length > 0);
     
-    const existingIndex = attributes.findIndex(a => a.name === newAttrName);
-    if (existingIndex >= 0) {
-      const updated = [...attributes];
-      updated[existingIndex].values = Array.from(new Set([...updated[existingIndex].values, ...values]));
-      setAttributes(updated);
-    } else {
-      setAttributes([...attributes, { name: newAttrName, values, usedForVariations: true }]);
-    }
-    setNewAttrName('');
-    setNewAttrValues('');
-  };
+    setVariants(prevVariants => {
+      if (variationAttrs.length === 0) {
+        return [];
+      }
 
-  const removeAttribute = (index: number) => {
-    setAttributes(attributes.filter((_, i) => i !== index));
-  };
+      const cartesian = (arrays: any[][]) => arrays.reduce((a, b) => a.flatMap(d => b.map(e => [d, e].flat())));
+      const attrValues = variationAttrs.map(a => a.values.map(v => ({ name: a.name, value: v })));
+      const combinations = attrValues.length > 1 ? cartesian(attrValues) : attrValues[0].map(x => [x]);
 
-  const generateVariations = () => {
-    const variationAttributes = attributes.filter(a => a.usedForVariations && a.values.length > 0);
-    if (variationAttributes.length === 0) {
-      alert("Vui lòng thêm ít nhất 1 thuộc tính được dùng cho biến thể!");
-      return;
-    }
+      const newVariants = combinations.map(combo => {
+        const comboArr = Array.isArray(combo) ? combo : [combo];
+        const nameSuffix = comboArr.map((c: any) => c.value).join(' - ');
+        const skuSuffix = comboArr.map((c: any) => slugify(c.value).replace(/-/g, '').toUpperCase().substring(0,3)).join('');
+        
+        const attrRecord: Record<string, string> = {};
+        comboArr.forEach((c: any) => { attrRecord[c.name] = c.value; });
 
-    const cartesian = (arrays: any[][]) => arrays.reduce((a, b) => a.flatMap(d => b.map(e => [d, e].flat())));
-    
-    const attrValues = variationAttributes.map(a => a.values.map(v => ({ name: a.name, value: v })));
-    const combinations = attrValues.length > 1 ? cartesian(attrValues) : attrValues[0].map(x => [x]);
+        const existing = prevVariants.find(v => {
+          if (!v.attributes) return false;
+          return Object.keys(attrRecord).every(k => v.attributes![k] === attrRecord[k]) &&
+                 Object.keys(v.attributes).length === Object.keys(attrRecord).length;
+        });
 
-    const newVariants = combinations.map(combo => {
-      const comboArr = Array.isArray(combo) ? combo : [combo];
-      const nameSuffix = comboArr.map((c: any) => c.value).join(' - ');
-      const skuSuffix = comboArr.map((c: any) => slugify(c.value).replace(/-/g, '').toUpperCase().substring(0,3)).join('');
-      
-      const attrRecord: Record<string, string> = {};
-      comboArr.forEach((c: any) => { attrRecord[c.name] = c.value; });
+        if (existing) {
+          return {
+            ...existing,
+            name: `${formData.name || 'Sản phẩm'} - ${nameSuffix}`,
+            attributes: attrRecord
+          };
+        }
 
-      return {
-        name: `${formData.name} - ${nameSuffix}`,
-        sku: formData.sku ? `${formData.sku}-${skuSuffix}` : `VAR-${skuSuffix}-${Math.floor(Math.random()*1000)}`,
-        price: formData.price || '',
-        stock_quantity: '0',
-        attributes: attrRecord
-      };
+        return {
+          name: `${formData.name || 'Sản phẩm'} - ${nameSuffix}`,
+          sku: formData.sku ? `${formData.sku}-${skuSuffix}` : `VAR-${skuSuffix}-${Math.floor(Math.random()*1000)}`,
+          price: formData.price || '',
+          stock_quantity: formData.stockQuantity || '0',
+          attributes: attrRecord,
+          is_active: true
+        };
+      });
+
+      return newVariants;
     });
+  };
 
-    if (variants.length > 0) {
-      if (!confirm("Hành động này sẽ xóa các biến thể cũ và tạo lại. Bạn có chắc không?")) return;
-    }
-    setVariants(newVariants);
+  const addNewAttribute = () => {
+    const newAttrs = [...attributes, { name: '', values: [], usedForVariations: true }];
+    setAttributes(newAttrs);
+    syncVariants(newAttrs);
+  };
+
+  const updateAttributeName = (idx: number, newName: string) => {
+    const newAttrs = [...attributes];
+    newAttrs[idx].name = newName;
+    setAttributes(newAttrs);
+    syncVariants(newAttrs);
+  };
+
+  const updateAttributeValues = (idx: number, newValues: string[]) => {
+    const newAttrs = [...attributes];
+    newAttrs[idx].values = newValues;
+    setAttributes(newAttrs);
+    syncVariants(newAttrs);
+  };
+
+  const removeAttribute = (idx: number) => {
+    const newAttrs = attributes.filter((_, i) => i !== idx);
+    setAttributes(newAttrs);
+    syncVariants(newAttrs);
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -399,200 +418,130 @@ export default function NewProductPage() {
 
                 {activeTab === 'attributes' && (
                   <div className="space-y-6">
-                    <div className="bg-slate-50 p-4 rounded border border-slate-200 space-y-3 overflow-visible">
-                      <h3 className="text-sm font-bold text-slate-800">Thêm thuộc tính mới</h3>
-                      <div className="flex flex-col md:flex-row gap-3 items-end">
-                        <div className="w-full md:w-1/3">
-                          <label className="block text-xs font-semibold text-slate-700 mb-1">Tên (VD: Màu sắc)</label>
-                          <Select
-                            options={definedAttributes.map(a => ({ value: a.name, label: a.name }))}
-                            value={newAttrName ? { value: newAttrName, label: newAttrName } : null}
-                            onChange={(selected: any) => {
-                              setNewAttrName(selected?.value || '');
-                              setNewAttrValues('');
-                            }}
-                            placeholder="Chọn hoặc gõ tên..."
-                            isClearable
-                            isSearchable
-                            styles={{ control: (base: any) => ({ ...base, minHeight: '38px', borderRadius: '0.375rem', borderColor: '#cbd5e1' }) }}
-                          />
-                        </div>
-                        <div className="flex-1">
-                          <label className="block text-xs font-semibold text-slate-700 mb-1">Giá trị (Tags)</label>
-                          <div className="flex gap-2">
-                            <div className="flex-1">
-                              <Select
-                                isMulti
-                                options={(definedAttributes.find(a => a.name === newAttrName)?.values || []).map(v => ({ value: v, label: v }))}
-                                value={newAttrValues ? newAttrValues.split('|').filter(Boolean).map(v => ({ value: v, label: v })) : []}
-                                onChange={(selected: any) => setNewAttrValues(selected ? selected.map((s: any) => s.value).join('|') : '')}
-                                placeholder="Chọn các giá trị..."
-                                noOptionsMessage={() => "Vui lòng chọn Tên thuộc tính trước"}
+                    {/* Khu vực Các tùy chọn (Attributes) */}
+                    <div className="space-y-4">
+                      <h3 className="text-sm font-bold text-slate-800">Tùy chọn sản phẩm</h3>
+                      {attributes.map((attr, idx) => (
+                        <div key={idx} className="p-4 border border-slate-200 rounded-lg bg-slate-50 relative group">
+                          <button type="button" onClick={() => removeAttribute(idx)} className="absolute top-2 right-2 text-slate-400 hover:text-red-500"><X className="w-4 h-4"/></button>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            {/* Attribute Name */}
+                            <div className="md:col-span-1">
+                              <label className="block text-xs font-semibold text-slate-700 mb-1">Tên tùy chọn</label>
+                              <CreatableSelect 
+                                options={definedAttributes.map(a => ({ value: a.name, label: a.name }))}
+                                value={attr.name ? { value: attr.name, label: attr.name } : null}
+                                onChange={(selected: any) => updateAttributeName(idx, selected?.value || '')}
+                                placeholder="VD: Kích thước"
                                 styles={{ control: (base: any) => ({ ...base, minHeight: '38px', borderRadius: '0.375rem', borderColor: '#cbd5e1' }) }}
                               />
                             </div>
-                            <button type="button" onClick={addAttribute} className="px-4 py-2 bg-slate-800 text-white text-sm font-semibold rounded hover:bg-slate-700 whitespace-nowrap">Thêm</button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {attributes.length > 0 && (
-                      <div className="space-y-3">
-                        {attributes.map((attr, idx) => (
-                          <div key={idx} className="border border-slate-200 rounded p-4 relative group">
-                            <button type="button" onClick={() => removeAttribute(idx)} className="absolute top-2 right-2 text-red-500 opacity-0 group-hover:opacity-100"><X className="w-4 h-4"/></button>
-                            <div className="flex gap-4 items-start">
-                              <div className="w-1/4 font-bold text-sm text-slate-800">{attr.name}</div>
-                              <div className="flex-1 space-y-2">
-                                <div className="flex flex-wrap gap-1">
-                                  {attr.values.map((v, i) => (
-                                    <span key={i} className="bg-slate-100 text-slate-700 px-2 py-1 rounded text-xs font-mono">{v}</span>
-                                  ))}
-                                </div>
-                                <label className="flex items-center gap-2 text-sm cursor-pointer mt-2">
-                                  <input type="checkbox" checked={attr.usedForVariations} 
-                                    onChange={e => {
-                                      const newAttrs = [...attributes];
-                                      newAttrs[idx].usedForVariations = e.target.checked;
-                                      setAttributes(newAttrs);
-                                    }}
-                                  />
-                                  Dùng cho biến thể
-                                </label>
-                              </div>
+                            
+                            {/* Attribute Values */}
+                            <div className="md:col-span-2">
+                              <label className="block text-xs font-semibold text-slate-700 mb-1">Giá trị</label>
+                              <CreatableSelect
+                                isMulti
+                                options={(definedAttributes.find(a => a.name === attr.name)?.values || []).map(v => ({ value: v, label: v }))}
+                                value={attr.values.map(v => ({ value: v, label: v }))}
+                                onChange={(selected: any) => updateAttributeValues(idx, selected ? selected.map((s:any)=>s.value) : [])}
+                                placeholder="Gõ giá trị và nhấn Enter..."
+                                noOptionsMessage={() => "Gõ để thêm mới"}
+                                styles={{ control: (base: any) => ({ ...base, minHeight: '38px', borderRadius: '0.375rem', borderColor: '#cbd5e1' }) }}
+                              />
                             </div>
                           </div>
-                        ))}
-                      </div>
-                    )}
-                    {/* Các biến thể */}
-                    <div className="pt-6 border-t border-slate-200 mt-6">
-                      <h3 className="text-sm font-bold text-slate-800 mb-4">Các biến thể sản phẩm</h3>
-                      <div className="space-y-4">
-                    <div className="flex justify-between items-center bg-slate-50 p-3 rounded border border-slate-200">
-                      <p className="text-sm text-slate-600">Thêm các thuộc tính trước khi tạo biến thể.</p>
-                      <button type="button" onClick={generateVariations} className="px-4 py-2 bg-slate-800 text-white text-sm font-semibold rounded hover:bg-slate-700 whitespace-nowrap">
-                        Sinh biến thể từ Thuộc tính
+                        </div>
+                      ))}
+
+                      <button type="button" onClick={addNewAttribute} className="text-sm font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
+                        <Plus className="w-4 h-4" /> Thêm tùy chọn khác
                       </button>
                     </div>
 
+                    {/* Các biến thể */}
                     {variants.length > 0 && (
-                      <div className="space-y-4 mt-4">
-                        {variants.map((v: any, i) => (
-                          <div key={i} className="p-4 border border-slate-200 rounded-xl bg-slate-50 relative group overflow-visible shadow-sm">
-                            <button type="button" onClick={() => setVariants(variants.filter((_, idx) => idx !== i))}
-                              className="absolute top-3 right-3 text-slate-400 hover:text-red-500 transition-colors">
-                              <X className="w-4 h-4"/>
-                            </button>
-
-                            {/* Variant Title & Active Status */}
-                            <div className="flex justify-between items-center mb-3 pr-6 border-b border-slate-200 pb-2">
-                              <span className="text-xs font-bold text-slate-700">{v.name || `Biến thể #${i + 1}`}</span>
-                              <label className="flex items-center gap-1.5 text-xs text-slate-500 cursor-pointer">
-                                <input type="checkbox" checked={v.is_active !== false}
-                                  onChange={e => {
-                                    const newV = [...variants];
-                                    newV[i].is_active = e.target.checked;
-                                    setVariants(newV);
-                                  }}
-                                  className="rounded text-green-600 focus:ring-green-500 w-3.5 h-3.5"
-                                />
-                                Kích hoạt
-                              </label>
-                            </div>
-
-                            <div className="flex flex-col sm:flex-row gap-4">
-                              {/* Left: image preview box for the variant */}
-                              <div className="flex-shrink-0 flex flex-col items-center gap-1.5">
-                                <span className="text-[10px] font-bold text-slate-500 uppercase">Ảnh biến thể</span>
-                                <div className="w-16 h-16 bg-white border border-slate-200 rounded-lg relative overflow-hidden flex items-center justify-center">
-                                  {v.image_url ? (
-                                    <img src={v.image_url} alt="" className="w-full h-full object-cover" />
-                                  ) : (
-                                    <ImageIcon className="w-5 h-5 text-slate-300" />
-                                  )}
-                                </div>
-                                {images.length > 0 && (
-                                  <select
-                                    value={v.image_url || ''}
-                                    onChange={e => {
-                                      const newV = [...variants];
-                                      newV[i].image_url = e.target.value;
-                                      setVariants(newV);
-                                    }}
-                                    className="text-[10px] w-20 px-1 py-0.5 border border-slate-200 rounded bg-white text-slate-600 outline-none"
-                                  >
-                                    <option value="">(Chung)</option>
-                                    {images.map((img, idx) => (
-                                      <option key={idx} value={img}>Ảnh #{idx + 1}</option>
-                                    ))}
-                                  </select>
-                                )}
-                              </div>
-
-                              {/* Right: attributes and details */}
-                              <div className="flex-1 space-y-3">
-                                <div className="grid grid-cols-2 gap-3">
-                                  {attributes.filter(a => a.usedForVariations).map(attr => (
-                                    <div key={attr.name}>
-                                      <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">{attr.name}</label>
-                                      <Select
-                                        options={attr.values.map(val => ({ value: val, label: val }))}
-                                        value={v.attributes && v.attributes[attr.name] ? { value: v.attributes[attr.name], label: v.attributes[attr.name] } : null}
-                                        onChange={(selected: any) => {
-                                          const newV = [...variants];
-                                          if (!newV[i].attributes) newV[i].attributes = {};
-                                          newV[i].attributes![attr.name] = selected?.value || '';
-                                          const newAttrVals = Object.values(newV[i].attributes || {}).filter(Boolean);
-                                          newV[i].name = `${formData.name} - ${newAttrVals.join(' - ')}`;
-                                          setVariants(newV);
-                                        }}
-                                        placeholder={`Chọn...`}
-                                        isClearable
-                                        styles={{ control: (base: any) => ({ ...base, minHeight: '34px', fontSize: '13px' }) }}
-                                        menuPortalTarget={typeof document !== 'undefined' ? document.body : null}
-                                      />
+                      <div className="pt-6 border-t border-slate-200 mt-6">
+                        <h3 className="text-sm font-bold text-slate-800 mb-4">Các biến thể sản phẩm</h3>
+                        <div className="border border-slate-200 rounded-lg overflow-hidden">
+                          <table className="w-full text-left text-sm">
+                            <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold text-xs uppercase">
+                              <tr>
+                                <th className="px-4 py-3 w-16">Ảnh</th>
+                                <th className="px-4 py-3">Biến thể</th>
+                                <th className="px-4 py-3 w-32">Mã SKU</th>
+                                <th className="px-4 py-3 w-32">Giá bán</th>
+                                <th className="px-4 py-3 w-24">Tồn kho</th>
+                                <th className="px-4 py-3 w-16 text-center">Bật</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-100">
+                              {variants.map((v: any, i) => (
+                                <tr key={i} className={`bg-white hover:bg-slate-50 transition-colors ${v.is_active === false ? 'opacity-50' : ''}`}>
+                                  <td className="px-4 py-2">
+                                    <div className="w-10 h-10 border border-slate-200 rounded bg-white flex items-center justify-center overflow-hidden cursor-pointer relative group">
+                                      {v.image_url ? <img src={v.image_url} alt="" className="w-full h-full object-cover" /> : <ImageIcon className="w-4 h-4 text-slate-300" />}
+                                      {images.length > 0 && (
+                                        <select
+                                          value={v.image_url || ''}
+                                          onChange={e => {
+                                            const newV = [...variants];
+                                            newV[i].image_url = e.target.value;
+                                            setVariants(newV);
+                                          }}
+                                          className="absolute inset-0 opacity-0 cursor-pointer"
+                                          title="Chọn ảnh biến thể"
+                                        >
+                                          <option value="">(Chung)</option>
+                                          {images.map((img, idx) => (
+                                            <option key={idx} value={img}>Ảnh #{idx + 1}</option>
+                                          ))}
+                                        </select>
+                                      )}
                                     </div>
-                                  ))}
-                                </div>
-
-                                <div className="grid grid-cols-3 gap-3 pt-2 border-t border-slate-200/50">
-                                  <div>
-                                    <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">Mã SKU *</label>
-                                    <input type="text" value={v.sku}
+                                  </td>
+                                  <td className="px-4 py-2 font-medium text-slate-800">
+                                    {Object.values(v.attributes || {}).join(' / ')}
+                                  </td>
+                                  <td className="px-4 py-2">
+                                    <input type="text" value={v.sku} 
                                       onChange={e => {
-                                        const newV = [...variants]; newV[i].sku = e.target.value.toUpperCase(); setVariants(newV);
+                                        const newV = [...variants]; newV[i].sku = e.target.value; setVariants(newV);
                                       }}
-                                      className="w-full px-2 py-1.5 text-xs border border-slate-200 rounded focus:ring-1 focus:ring-green-500 outline-none font-mono"/>
-                                  </div>
-                                  <div>
-                                    <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">Giá bán</label>
-                                    <input type="number" value={v.price} placeholder={formData.price || "Giá gốc"}
+                                      className="w-full px-2 py-1.5 border border-slate-200 rounded outline-none focus:border-indigo-500 font-mono text-xs"/>
+                                  </td>
+                                  <td className="px-4 py-2">
+                                    <input type="number" value={v.price} placeholder={formData.price} 
                                       onChange={e => {
                                         const newV = [...variants]; newV[i].price = e.target.value; setVariants(newV);
                                       }}
-                                      className="w-full px-2 py-1.5 text-xs border border-slate-200 rounded focus:ring-1 focus:ring-green-500 outline-none"/>
-                                  </div>
-                                  <div>
-                                    <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">Tồn kho</label>
-                                    <input type="number" value={v.stock_quantity}
+                                      className="w-full px-2 py-1.5 border border-slate-200 rounded outline-none focus:border-indigo-500 text-xs"/>
+                                  </td>
+                                  <td className="px-4 py-2">
+                                    <input type="number" value={v.stock_quantity} 
                                       onChange={e => {
                                         const newV = [...variants]; newV[i].stock_quantity = e.target.value; setVariants(newV);
                                       }}
-                                      className="w-full px-2 py-1.5 text-xs border border-slate-200 rounded focus:ring-1 focus:ring-green-500 outline-none"/>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        ))}
+                                      className="w-full px-2 py-1.5 border border-slate-200 rounded outline-none focus:border-indigo-500 text-xs"/>
+                                  </td>
+                                  <td className="px-4 py-2 text-center">
+                                    <input type="checkbox" checked={v.is_active !== false} 
+                                      onChange={e => {
+                                        const newV = [...variants]; newV[i].is_active = e.target.checked; setVariants(newV);
+                                      }}
+                                      className="rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                                    />
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
                       </div>
                     )}
                   </div>
-                </div>
-              </div>
-            )}
+                )}
 
             {activeTab === 'seo' && (
                   <div className="space-y-4 max-w-2xl">
