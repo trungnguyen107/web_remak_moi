@@ -121,44 +121,6 @@ export default function AdminDashboard() {
         </Link>
       </div>
 
-      {/* Biểu đồ giả lập (Bar Chart bằng Tailwind) */}
-      <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm mb-8">
-        <div className="flex justify-between items-center mb-8">
-          <div>
-            <h3 className="font-bold text-slate-800 dark:text-white text-lg">Biểu đồ Yêu cầu Báo giá</h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400">Số lượng báo giá nhận được trong 6 tháng gần nhất</p>
-          </div>
-          <select className="border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 rounded-lg text-sm px-3 py-1.5 focus:outline-none focus:border-brand-green">
-            <option>6 tháng qua</option>
-            <option>Năm nay</option>
-          </select>
-        </div>
-        <div className="h-48 flex items-end justify-between gap-2 px-2 md:px-10 relative">
-          {/* Lưới ngang */}
-          <div className="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20 dark:opacity-10">
-            <div className="border-t border-slate-400 dark:border-slate-600 w-full"></div>
-            <div className="border-t border-slate-400 dark:border-slate-600 w-full"></div>
-            <div className="border-t border-slate-400 dark:border-slate-600 w-full"></div>
-            <div className="border-t border-slate-400 dark:border-slate-600 w-full"></div>
-          </div>
-          
-          {[45, 62, 85, 54, 98, 124].map((val, idx) => (
-            <div key={idx} className="w-full max-w-[40px] md:max-w-[60px] flex flex-col items-center group relative z-10">
-              <div className="absolute -top-8 bg-slate-800 dark:bg-slate-700 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">
-                {val}
-              </div>
-              <div 
-                className="w-full bg-brand-green/80 group-hover:bg-brand-green rounded-t-sm transition-all duration-500 ease-out" 
-                style={{ height: `${(val / 150) * 100}%` }}
-              ></div>
-              <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-3 whitespace-nowrap">
-                Tháng {idx + 1}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
       {/* Sản phẩm Trend */}
       <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
         <div className="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">

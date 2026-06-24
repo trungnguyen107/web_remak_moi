@@ -4,25 +4,36 @@ export declare class AnalyticsController {
     constructor(analyticsService: AnalyticsService);
     getDashboard(): Promise<{
         summary: {
-            totalOrders: any;
+            totalOrders: number;
             totalRevenue: number;
-            ordersThisMonth: any;
+            ordersThisMonth: number;
             revenueThisMonth: number;
-            ordersLastMonth: any;
+            ordersLastMonth: number;
             revenueLastMonth: number;
             ordersGrowth: number;
             revenueGrowth: number;
-            totalCustomers: any;
-            newCustomersThisMonth: any;
-            totalProducts: any;
-            activeProducts: any;
+            totalCustomers: number;
+            newCustomersThisMonth: number;
+            totalProducts: number;
+            activeProducts: number;
         };
-        ordersByStatus: any;
+        ordersByStatus: {
+            status: any;
+            count: any;
+        }[];
         monthlyChart: {
             label: string;
             orders: number;
             revenue: number;
         }[];
-        recentOrders: any;
+        recentOrders: {
+            id: any;
+            orderNumber: any;
+            customerName: any;
+            customerEmail: any;
+            totalAmount: number;
+            status: any;
+            createdAt: any;
+        }[];
     }>;
 }

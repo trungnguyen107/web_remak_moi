@@ -22,6 +22,8 @@ class CheckoutDto {
     note;
     paymentMethod;
     discountCode;
+    companyName;
+    taxNumber;
     items;
 }
 exports.CheckoutDto = CheckoutDto;
@@ -52,10 +54,32 @@ let OrdersService = OrdersService_1 = class OrdersService {
                         email: guestEmail,
                         phone: dto.phone,
                         full_name: dto.fullName,
+                        company_name: dto.companyName,
+                        tax_number: dto.taxNumber,
                     }
                 });
             }
+            else {
+                await database_1.prisma.customers.update({
+                    where: { id: customer.id },
+                    data: {
+                        company_name: dto.companyName || customer.company_name,
+                        tax_number: dto.taxNumber || customer.tax_number,
+                    }
+                }).catch(() => { });
+            }
             customerId = customer.id;
+        }
+        else {
+            if (dto.companyName || dto.taxNumber) {
+                await database_1.prisma.customers.update({
+                    where: { id: customerId },
+                    data: {
+                        company_name: dto.companyName,
+                        tax_number: dto.taxNumber,
+                    }
+                }).catch(() => { });
+            }
         }
         let discountCodeId = null;
         let discountRecord = null;
@@ -93,7 +117,7 @@ let OrdersService = OrdersService_1 = class OrdersService {
         const items = rawItems.map(item => {
             const pid = parseInt(item.id, 10);
             const flash = flashPriceMap.get(pid);
-            return { id: item.id, name: item.name, quantity: item.quantity, price: flash !== undefined ? flash : (item.price || 0) };
+            return { id: item.id, variantId: item.variantId, name: item.name, quantity: item.quantity, price: flash !== undefined ? flash : (item.price || 0) };
         });
         const subtotal = items.reduce((acc, item) => acc + (item.price * item.quantity), 0);
         let discountAmount = 0;
@@ -108,7 +132,67 @@ let OrdersService = OrdersService_1 = class OrdersService {
             }
         }
         const totalAmount = Math.max(0, subtotal - discountAmount);
-        const orderNumber = `ORD-${Date.now()}`;
+        const products = await database_1.prisma.products.findMany({
+            where: { id: { in: productIds } },
+            select: { id: true, sku: true, erp_item_code: true }
+        });
+        const variantIds = items.map(i => i.variantId).filter((v) => typeof v === 'number');
+        const variants = variantIds.length > 0 ? await database_1.prisma.product_variants.findMany({
+            where: { id: { in: variantIds } },
+            select: { id: true, sku: true, erp_item_code: true }
+        }) : [];
+        const erpItems = items
+            .map(item => {
+            let erpCode = null;
+            if (item.variantId) {
+                const dbVariant = variants.find((v) => v.id === item.variantId);
+                erpCode = dbVariant?.erp_item_code;
+            }
+            if (!erpCode) {
+                const dbProduct = products.find((p) => p.id === parseInt(item.id, 10));
+                erpCode = dbProduct?.erp_item_code;
+            }
+            if (!erpCode)
+                return null;
+            return { item_code: erpCode, qty: item.quantity, uom: 'Kiện', rate: Number(item.price) || 0, discount_percentage: 0 };
+        })
+            .filter((x) => x !== null);
+        let erpQuotationId = null;
+        if (erpItems.length > 0) {
+            try {
+                const erpPayload = {
+                    customer_name: dto.fullName,
+                    company_name: dto.companyName,
+                    tax_number: dto.taxNumber,
+                    phone: dto.phone,
+                    email: dto.email,
+                    items: erpItems,
+                    note: dto.note,
+                    delivery_address: dto.address,
+                    transaction_date: new Date().toISOString().split('T')[0],
+                    payment_method: dto.paymentMethod,
+                    total_amount: totalAmount,
+                };
+                const erpResult = await this.erpService.pushQuotationToErp(erpPayload);
+                const msg = erpResult?.message;
+                if (msg && typeof msg === 'object' && typeof msg.quotation === 'string') {
+                    erpQuotationId = msg.quotation;
+                }
+                else if (typeof msg === 'string') {
+                    erpQuotationId = msg;
+                }
+                if (erpQuotationId) {
+                    this.logger.log(`ERP báo giá: ${erpQuotationId}`);
+                }
+                else {
+                    this.logger.warn(`pushQuotationToErp: không lấy được BG number, result=${JSON.stringify(erpResult)}`);
+                }
+            }
+            catch (error) {
+                this.logger.error('Lỗi khi push ERP (tiếp tục tạo đơn):', error);
+            }
+        }
+        const orderNumber = erpQuotationId ?? `ORD-${Date.now()}`;
         try {
             const order = await database_1.prisma.orders.create({
                 data: {
@@ -125,9 +209,11 @@ let OrdersService = OrdersService_1 = class OrdersService {
                     payment_status: 'unpaid',
                     status: 'pending',
                     ...(discountCodeId && { discount_code_id: discountCodeId }),
+                    ...(erpQuotationId && { erp_quotation_id: erpQuotationId }),
                     order_items: {
                         create: items.map(item => ({
                             product_id: parseInt(item.id, 10),
+                            variant_id: item.variantId ? parseInt(item.variantId, 10) : null,
                             product_name: item.name,
                             quantity: parseInt(item.quantity, 10),
                             unit_price: parseFloat(item.price) || 0,
@@ -149,35 +235,6 @@ let OrdersService = OrdersService_1 = class OrdersService {
             });
             this.logger.log(`Tạo đơn hàng thành công: ${orderNumber}`);
             this.postCheckout(customerId, items, totalAmount, discountCodeId).catch(e => this.logger.error('post-checkout error', e));
-            const products = await database_1.prisma.products.findMany({
-                where: { id: { in: productIds } },
-                select: { id: true, sku: true }
-            });
-            const erpItems = items.map(item => {
-                const dbProduct = products.find((p) => p.id === parseInt(item.id, 10));
-                return {
-                    item_code: dbProduct?.sku || item.id.toString(),
-                    qty: item.quantity,
-                    uom: 'Cái',
-                    rate: Number(item.price) || 0,
-                    discount_percentage: 0
-                };
-            });
-            const erpPayload = {
-                customer_name: dto.fullName,
-                phone: dto.phone,
-                email: dto.email,
-                items: erpItems,
-                note: dto.note,
-                delivery_address: dto.address,
-                transaction_date: new Date().toISOString().split('T')[0],
-            };
-            try {
-                await this.erpService.pushQuotationToErp(erpPayload);
-            }
-            catch (error) {
-                this.logger.error(`Lỗi khi đồng bộ đơn ${orderNumber} sang ERP:`, error);
-            }
             return {
                 success: true,
                 orderNumber: order.order_number,
@@ -198,10 +255,20 @@ let OrdersService = OrdersService_1 = class OrdersService {
                 data: { used_count: { increment: 1 } },
             }).catch(() => { });
         }
-        await Promise.all(items.map(item => database_1.prisma.products.updateMany({
-            where: { id: parseInt(item.id, 10) },
-            data: { stock_quantity: { decrement: parseInt(item.quantity, 10) } },
-        }).catch(() => { })));
+        await Promise.all(items.map(item => {
+            if (item.variantId) {
+                return database_1.prisma.product_variants.updateMany({
+                    where: { id: parseInt(item.variantId, 10) },
+                    data: { stock_quantity: { decrement: parseInt(item.quantity, 10) } },
+                }).catch(() => { });
+            }
+            else {
+                return database_1.prisma.products.updateMany({
+                    where: { id: parseInt(item.id, 10) },
+                    data: { stock_quantity: { decrement: parseInt(item.quantity, 10) } },
+                }).catch(() => { });
+            }
+        }));
         await database_1.prisma.customers.update({
             where: { id: customerId },
             data: { total_orders: { increment: 1 }, total_spent: { increment: totalAmount } },

@@ -1,5 +1,16 @@
 export declare class UsersService {
-    findAll(): Promise<any>;
+    findAll(): Promise<{
+        id: any;
+        username: any;
+        email: any;
+        fullName: any;
+        avatarUrl: any;
+        phone: any;
+        isActive: any;
+        createdAt: any;
+        role: any;
+        roleCode: any;
+    }[]>;
     create(data: {
         username: string;
         email: string;
@@ -7,13 +18,13 @@ export declare class UsersService {
         fullName: string;
         phone?: string;
     }): Promise<{
-        id: any;
-        username: any;
-        email: any;
-        fullName: any;
-        phone: any;
-        isActive: any;
-        createdAt: any;
+        id: number;
+        username: string;
+        email: string;
+        fullName: string;
+        phone: string | null;
+        isActive: boolean | null;
+        createdAt: Date | null;
         role: any;
     }>;
     update(id: number, data: {
@@ -23,19 +34,19 @@ export declare class UsersService {
         password?: string;
         isActive?: boolean;
     }): Promise<{
-        id: any;
-        username: any;
-        email: any;
-        fullName: any;
-        phone: any;
-        isActive: any;
-        createdAt: any;
+        id: number;
+        username: string;
+        email: string;
+        fullName: string;
+        phone: string | null;
+        isActive: boolean | null;
+        createdAt: Date | null;
         role: any;
     }>;
     remove(id: number): Promise<{
         success: boolean;
     }>;
     toggleActive(id: number): Promise<{
-        isActive: any;
+        isActive: boolean | null;
     }>;
 }

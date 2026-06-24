@@ -8,10 +8,10 @@ export declare class AuthController {
         token: string;
         access_token: string;
         user: {
-            id: any;
-            email: any;
-            fullName: any;
-            phone: any;
+            id: number;
+            email: string;
+            fullName: string;
+            phone: string | null;
             role: string;
         };
     }>;
@@ -19,10 +19,10 @@ export declare class AuthController {
         token: string;
         access_token: string;
         user: {
-            id: any;
-            email: any;
-            fullName: any;
-            phone: any;
+            id: number;
+            email: string;
+            fullName: string;
+            phone: string | null;
             role: string;
         };
     }>;
@@ -30,10 +30,10 @@ export declare class AuthController {
         token: string;
         access_token: string;
         user: {
-            id: any;
-            email: any;
-            fullName: any;
-            phone: any;
+            id: number;
+            email: string;
+            fullName: string;
+            phone: string | null;
             role: string;
         };
     }>;
@@ -41,11 +41,11 @@ export declare class AuthController {
         token: string;
         access_token: string;
         user: {
-            id: any;
-            email: any;
-            fullName: any;
-            role: any;
-            roleName: any;
+            id: number;
+            email: string;
+            fullName: string;
+            role: string;
+            roleName: string;
         };
     }>;
     me(req: any): any;

@@ -6,11 +6,74 @@ import Image from 'next/image';
 import { Plus, Edit, Trash2, Search, CheckCircle2, XCircle, Image as ImageIcon } from 'lucide-react';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+const PLACEHOLDER = 'https://images.unsplash.com/photo-1504307651254-18bbc8c9d7d1?q=80&w=600&auto=format&fit=crop';
 
 async function getToken() {
   const res = await fetch('/api/admin-token');
   if (!res.ok) return '';
   return (await res.json()).token ?? '';
+}
+
+function parseImages(raw: any): string[] {
+  if (Array.isArray(raw)) {
+    return raw.map((img: any) => (typeof img === 'string' ? img : img?.image_url ?? img?.url ?? '')).filter(Boolean);
+  }
+  if (typeof raw === 'string') {
+    try { return parseImages(JSON.parse(raw)); } catch { return []; }
+  }
+  return [];
+}
+
+function getVariantRows(products: any[], searchTerm: string, selectedCategory: string) {
+  const needle = searchTerm.trim().toLowerCase();
+  return products.flatMap((p: any) => {
+    const baseRow = {
+      key: `product-${p.id}`,
+      kind: 'product',
+      product: p,
+      variant: null,
+    };
+
+    const variants = Array.isArray(p.variants) ? p.variants : [];
+    const variantRows = variants.map((variant: any) => ({
+      key: `variant-${p.id}-${variant.id ?? variant.sku ?? variant.name}`,
+      kind: 'variant',
+      product: p,
+      variant,
+    }));
+
+    const allRows = [baseRow, ...variantRows];
+    return allRows.filter((row: any) => {
+      const category = row.product.category || 'Chưa phân loại';
+      if (selectedCategory !== 'Tất cả' && category !== selectedCategory) return false;
+      if (!needle) return true;
+
+      const texts = row.kind === 'variant'
+        ? [
+            row.variant?.name,
+            row.variant?.variant_name,
+            row.variant?.sku,
+            row.variant?.variant_attributes ? JSON.stringify(row.variant.variant_attributes) : '',
+            row.product?.name,
+            row.product?.sku,
+            row.product?.slug,
+          ]
+        : [
+            row.product?.name,
+            row.product?.sku,
+            row.product?.slug,
+            row.product?.category,
+            ...(variants.flatMap((v: any) => [
+              v.name,
+              v.variant_name,
+              v.sku,
+              v.variant_attributes ? JSON.stringify(v.variant_attributes) : '',
+            ])),
+          ];
+
+      return texts.some((t: any) => String(t || '').toLowerCase().includes(needle));
+    });
+  });
 }
 
 export default function ProductTable({ initialProducts }: { initialProducts: any[] }) {
@@ -19,6 +82,8 @@ export default function ProductTable({ initialProducts }: { initialProducts: any
   const [selectedCategory, setSelectedCategory] = useState('Tất cả');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const rows = getVariantRows(products, searchTerm, selectedCategory);
 
   const handleDelete = async (id: string, name: string) => {
     if (!confirm(`Xóa sản phẩm "${name}"?\nHành động này không thể hoàn tác.`)) return;
@@ -29,9 +94,15 @@ export default function ProductTable({ initialProducts }: { initialProducts: any
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });
-      if (!res.ok) throw new Error('Xóa thất bại');
-      setProducts(prev => prev.filter(p => p.id !== id));
-      setSelectedIds(prev => prev.filter(i => i !== id));
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.message || data.error || 'Xóa thất bại');
+      }
+      if (data.message) {
+        alert(data.message);
+      }
+      setProducts(prev => prev.filter(p => String(p.id) !== id));
+      setSelectedIds(prev => prev.filter(i => i !== id && !i.startsWith(`variant-${id}-`)));
     } catch (e: any) {
       alert('Lỗi: ' + e.message);
     } finally {
@@ -39,29 +110,12 @@ export default function ProductTable({ initialProducts }: { initialProducts: any
     }
   };
 
-  // Lọc sản phẩm
-  const filteredProducts = products.filter(p => {
-    const matchesSearch = [p.name, p.sku, p.category].some((field) =>
-      field?.toString().toLowerCase().includes(searchTerm.toLowerCase())
-    );
-    const matchesCategory = selectedCategory === 'Tất cả' || p.category === selectedCategory;
-    return matchesSearch && matchesCategory;
-  });
-
   const handleSelectAll = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.checked) {
-      setSelectedIds(filteredProducts.map(p => p.id));
-    } else {
-      setSelectedIds([]);
-    }
+    setSelectedIds(e.target.checked ? rows.map((r: any) => r.key) : []);
   };
 
   const handleSelectOne = (id: string) => {
-    if (selectedIds.includes(id)) {
-      setSelectedIds(selectedIds.filter(i => i !== id));
-    } else {
-      setSelectedIds([...selectedIds, id]);
-    }
+    setSelectedIds(prev => prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]);
   };
 
   return (
@@ -74,7 +128,7 @@ export default function ProductTable({ initialProducts }: { initialProducts: any
               Đồng bộ ERP ({selectedIds.length})
             </button>
           )}
-          <Link href="/admin/products/new" className="bg-brand-green hover:bg-brand-green-hover text-white px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-semibold transition-colors">
+          <Link href="/admin/products/new" className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-bold shadow-sm transition-colors">
             <Plus className="w-4 h-4" />
             Thêm sản phẩm mới
           </Link>
@@ -85,15 +139,15 @@ export default function ProductTable({ initialProducts }: { initialProducts: any
         <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
           <div className="relative">
             <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400" />
-            <input 
-              type="text" 
-              placeholder="Tìm tên sản phẩm..." 
+            <input
+              type="text"
+              placeholder="Tìm tên, SKU hoặc biến thể..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm w-64 focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green"
             />
           </div>
-          <select 
+          <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
             className="border border-slate-200 rounded-lg text-sm px-4 py-2 bg-white focus:outline-none focus:border-brand-green"
@@ -111,10 +165,10 @@ export default function ProductTable({ initialProducts }: { initialProducts: any
             <thead>
               <tr className="bg-slate-50 border-b border-slate-100 text-slate-500 text-xs uppercase tracking-wider">
                 <th className="p-4 w-12 text-center">
-                  <input 
-                    type="checkbox" 
+                  <input
+                    type="checkbox"
                     className="rounded border-slate-300 text-brand-green focus:ring-brand-green"
-                    checked={filteredProducts.length > 0 && selectedIds.length === filteredProducts.length}
+                    checked={rows.length > 0 && selectedIds.length === rows.length}
                     onChange={handleSelectAll}
                   />
                 </th>
@@ -127,78 +181,112 @@ export default function ProductTable({ initialProducts }: { initialProducts: any
               </tr>
             </thead>
             <tbody className="text-sm divide-y divide-slate-100">
-              {filteredProducts.map((p: any) => {
+              {rows.map((row: any) => {
+                const p = row.product;
+                const v = row.variant;
+                const rowId = row.key;
+                const isVariant = row.kind === 'variant';
                 const hasSEO = p.meta_title && p.meta_description;
-    // Ensure images is an array; parse if stored as JSON string
-    const images = Array.isArray(p.images)
-      ? p.images
-      : typeof p.images === 'string'
-      ? JSON.parse(p.images || '[]')
-      : [];
-    const isSynced = p.sku && !String(p.sku).startsWith('SKU-');
-                
+                const images = parseImages(isVariant && v?.image_url ? [v.image_url] : p.images);
+                const displayName = isVariant ? (v.name || v.variant_name || v.sku || 'Biến thể') : p.name;
+                const displaySku = isVariant ? (v.sku || '') : p.sku;
+                const displayPrice = isVariant && v?.price ? Number(v.price) : p.price;
+                const isSynced = displaySku && !String(displaySku).startsWith('SKU-');
+
                 return (
-                <tr key={p.id} className={`hover:bg-slate-50/50 transition-colors ${selectedIds.includes(p.id) ? 'bg-brand-green/5' : ''}`}>
-                  <td className="p-4 text-center">
-                    <input 
-                      type="checkbox" 
-                      className="rounded border-slate-300 text-brand-green focus:ring-brand-green"
-                      checked={selectedIds.includes(p.id)}
-                      onChange={() => handleSelectOne(p.id)}
-                    />
-                  </td>
-                  <td className="p-4">
-                    <div className="w-10 h-10 rounded bg-slate-100 border border-slate-200 overflow-hidden relative">
-                      {images.length > 0 ? (
-                        <Image src={images[0]} alt={p.name} fill className="object-cover" />
+                  <tr key={rowId} className={`hover:bg-slate-50/50 transition-colors ${selectedIds.includes(rowId) ? 'bg-brand-green/5' : ''} ${isVariant ? 'bg-amber-50/30' : ''}`}>
+                    <td className="p-4 text-center">
+                      <input
+                        type="checkbox"
+                        className="rounded border-slate-300 text-brand-green focus:ring-brand-green"
+                        checked={selectedIds.includes(rowId)}
+                        onChange={() => handleSelectOne(rowId)}
+                      />
+                    </td>
+                    <td className="p-4">
+                      <div className="w-10 h-10 rounded bg-slate-100 border border-slate-200 overflow-hidden relative">
+                        {images.length > 0 ? (
+                          <Image
+                            src={images[0]}
+                            alt={displayName}
+                            fill
+                            className="object-cover"
+                            onError={(e) => {
+                              (e.currentTarget as HTMLImageElement).src = PLACEHOLDER;
+                            }}
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-slate-300 text-xs">No img</div>
+                        )}
+                      </div>
+                    </td>
+                    <td className="p-4 font-medium text-slate-800">
+                      <div className="flex flex-col">
+                        <Link href={`/admin/products/${p.id}/edit`} className="hover:text-brand-green transition-colors">
+                          {displayName}
+                        </Link>
+                        {isVariant ? (
+                          <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700">
+                            Biến thể
+                          </span>
+                        ) : null}
+                        <div className="text-xs text-slate-500 font-normal mt-1 line-clamp-1">
+                          {isVariant ? `${displaySku || '---'} • ${p.name}` : p.slug}
+                        </div>
+                      </div>
+                    </td>
+                    <td className="p-4 text-center">
+                      {isSynced ? (
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded-full border border-green-100">
+                          <CheckCircle2 className="w-3 h-3" /> Đã đồng bộ
+                        </span>
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-slate-300 text-xs">No img</div>
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-1 rounded-full border border-amber-100">
+                          <XCircle className="w-3 h-3" /> Đang chờ
+                        </span>
                       )}
-                    </div>
-                  </td>
-                  <td className="p-4 font-medium text-slate-800">
-                    <Link href={`/admin/products/${p.id}/edit`} className="hover:text-brand-green transition-colors">
-                      {p.name}
-                    </Link>
-                    <div className="text-xs text-slate-500 font-normal mt-1 line-clamp-1">{p.slug}</div>
-                  </td>
-                  <td className="p-4 text-center">
-                    {isSynced ? (
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded-full border border-green-100">
-                        <CheckCircle2 className="w-3 h-3" /> Đã đồng bộ
+                    </td>
+                    <td className="p-4 text-right">
+                      <div className={`font-semibold ${displayPrice ? 'text-brand-green' : 'text-amber-500'}`}>
+                        {displayPrice ? Number(displayPrice).toLocaleString('vi-VN') + ' đ' : 'Chưa có giá'}
+                      </div>
+                      <div className="text-xs text-slate-500 mt-1">{p.category || '---'}</div>
+                      {!isVariant && (
+                        <div className="flex items-center justify-end gap-1 mt-1">
+                          <span className={`text-[10px] px-1.5 py-0.5 rounded font-semibold ${p.isActive !== false ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-600'}`}>
+                            {p.isActive !== false ? 'Hoạt động' : 'Ẩn'}
+                          </span>
+                          {p.isFeatured && (
+                            <span className="text-[10px] px-1.5 py-0.5 rounded font-semibold bg-amber-100 text-amber-700">Nổi bật</span>
+                          )}
+                        </div>
+                      )}
+                    </td>
+                    <td className="p-4 text-center">
+                      <span className={`px-2 py-1 rounded-full text-xs font-semibold ${hasSEO ? 'bg-green-100 text-green-700 border border-green-200' : 'bg-slate-100 text-slate-600 border border-slate-200'}`}>
+                        {hasSEO ? 'Tốt' : 'Thiếu Meta'}
                       </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-1 rounded-full border border-amber-100">
-                        <XCircle className="w-3 h-3" /> Đang chờ
-                      </span>
-                    )}
-                  </td>
-                  <td className="p-4 text-right">
-                    <div className="font-semibold text-brand-green">{p.price ? p.price.toLocaleString('vi-VN') + ' đ' : 'Liên hệ'}</div>
-                    <div className="text-xs text-slate-500 mt-1">{p.category || '---'}</div>
-                  </td>
-                  <td className="p-4 text-center">
-                    <span className={`px-2 py-1 rounded-full text-xs font-semibold ${hasSEO ? 'bg-green-100 text-green-700 border border-green-200' : 'bg-slate-100 text-slate-600 border border-slate-200'}`}>
-                      {hasSEO ? 'Tốt' : 'Thiếu Meta'}
-                    </span>
-                  </td>
-                  <td className="p-4 text-right">
-                    <Link href={`/admin/products/${p.id}/images`} className="inline-block text-green-600 hover:bg-green-50 p-2 rounded-lg transition-colors mr-1" title="Sửa hình ảnh">
-                      <ImageIcon className="w-4 h-4" />
-                    </Link>
-                    <Link href={`/admin/products/${p.id}/edit`} className="inline-block text-blue-600 hover:bg-blue-50 p-2 rounded-lg transition-colors mr-1" title="Sửa mô tả & SEO">
-                      <Edit className="w-4 h-4" />
-                    </Link>
-                    <button
-                      onClick={() => handleDelete(p.id, p.name)}
-                      disabled={deletingId === p.id}
-                      className="text-red-600 hover:bg-red-50 p-2 rounded-lg transition-colors disabled:opacity-40">
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </td>
-                </tr>
-              )})}
-              {filteredProducts.length === 0 && (
+                    </td>
+                    <td className="p-4">
+                      <div className="flex items-center justify-end gap-0.5">
+                        <Link href={isVariant ? `/admin/products/variants/${v.id}/edit` : `/admin/products/${p.id}/images`} className="text-green-600 hover:bg-green-50 p-2 rounded-lg transition-colors" title={isVariant ? 'Sửa biến thể' : 'Sửa hình ảnh'}>
+                          <ImageIcon className="w-4 h-4" />
+                        </Link>
+                        <Link href={isVariant ? `/admin/products/variants/${v.id}/edit` : `/admin/products/${p.id}/edit`} className="text-blue-600 hover:bg-blue-50 p-2 rounded-lg transition-colors" title={isVariant ? 'Sửa biến thể' : 'Sửa mô tả & SEO'}>
+                          <Edit className="w-4 h-4" />
+                        </Link>
+                        <button
+                          onClick={() => handleDelete(String(p.id), p.name)}
+                          disabled={deletingId === String(p.id)}
+                          className="text-red-600 hover:bg-red-50 p-2 rounded-lg transition-colors disabled:opacity-40">
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+              {rows.length === 0 && (
                 <tr>
                   <td colSpan={7} className="p-12 text-center text-slate-500">
                     Không tìm thấy sản phẩm nào phù hợp.

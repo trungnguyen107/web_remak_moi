@@ -11,12 +11,11 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
-var _a, _b;
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PagesController = void 0;
 const common_1 = require("@nestjs/common");
 const pages_service_1 = require("./pages.service");
-const client_1 = require("@prisma/client");
+const admin_guard_1 = require("../auth/admin.guard");
 let PagesController = class PagesController {
     pagesService;
     constructor(pagesService) {
@@ -59,21 +58,24 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], PagesController.prototype, "findOne", null);
 __decorate([
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [typeof (_a = typeof client_1.Prisma !== "undefined" && client_1.Prisma.pagesCreateInput) === "function" ? _a : Object]),
+    __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", void 0)
 ], PagesController.prototype, "create", null);
 __decorate([
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     (0, common_1.Put)(':id'),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, typeof (_b = typeof client_1.Prisma !== "undefined" && client_1.Prisma.pagesUpdateInput) === "function" ? _b : Object]),
+    __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", void 0)
 ], PagesController.prototype, "update", null);
 __decorate([
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     (0, common_1.Delete)(':id'),
     __param(0, (0, common_1.Param)('id')),
     __metadata("design:type", Function),
@@ -81,6 +83,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], PagesController.prototype, "remove", null);
 __decorate([
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     (0, common_1.Post)(':idOrSlug/builder'),
     __param(0, (0, common_1.Param)('idOrSlug')),
     __param(1, (0, common_1.Body)('data')),

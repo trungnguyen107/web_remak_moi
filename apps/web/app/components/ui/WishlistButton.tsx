@@ -41,8 +41,7 @@ export default function WishlistButton({ productId }: { productId: number }) {
     <button
       onClick={handleToggle}
       disabled={loading}
-      title={inWishlist ? 'Bỏ yêu thích' : 'Thêm vào yêu thích'}
-      className={`flex items-center gap-2 px-4 py-3 rounded-xl border-2 transition-all disabled:opacity-50 ${
+      className={`flex items-center justify-center gap-2 px-5 h-12 rounded-xl border-2 transition-all disabled:opacity-50 shrink-0 ${
         inWishlist
           ? 'border-red-300 bg-red-50 text-red-500 hover:bg-red-100'
           : 'border-slate-200 bg-white text-slate-500 hover:border-red-300 hover:text-red-400'

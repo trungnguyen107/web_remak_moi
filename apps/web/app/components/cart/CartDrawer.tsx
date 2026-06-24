@@ -64,10 +64,21 @@ export default function CartDrawer({ isAuthenticated = false }: { isAuthenticate
             </div>
           ) : (
             <ul className="space-y-6">
-              {items.map((item) => (
+              {items.map((item) => {
+                let imgSrc = item.image || 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=600&auto=format&fit=crop';
+                if (typeof item.image === 'string' && item.image.startsWith('[')) {
+                  try {
+                    const parsed = JSON.parse(item.image);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                      imgSrc = parsed[0];
+                    }
+                  } catch { /* ignore */ }
+                }
+                
+                return (
                 <li key={item.id} className="flex gap-4 border-b border-slate-100 pb-6 last:border-0 last:pb-0">
-                  <div className="relative w-20 h-20 rounded-md overflow-hidden bg-slate-100 flex-shrink-0 border border-slate-200">
-                    <Image src={item.image} alt={item.name} fill className="object-cover" />
+                  <div className="relative w-20 h-20 rounded-md overflow-hidden bg-slate-100 flex-shrink-0 border border-slate-200 group/img">
+                    <Image src={imgSrc} alt={item.name} fill className="object-cover group-hover/img:scale-150 transition-transform duration-300 origin-center" />
                   </div>
                   <div className="flex-1 flex flex-col justify-between">
                     <div>
@@ -101,7 +112,7 @@ export default function CartDrawer({ isAuthenticated = false }: { isAuthenticate
                     </div>
                   </div>
                 </li>
-              ))}
+              )})}
             </ul>
           )}
         </div>
@@ -116,14 +127,14 @@ export default function CartDrawer({ isAuthenticated = false }: { isAuthenticate
               <Link 
                 href="/checkout" 
                 onClick={() => setIsOpen(false)}
-                className="flex-1 bg-brand-green hover:bg-brand-green-hover text-white font-semibold py-3 px-4 rounded-md flex items-center justify-center transition-colors shadow-sm text-sm"
+                className="flex-1 bg-brand-green hover:bg-brand-green-hover !text-white hover:!text-white font-semibold py-3 px-4 rounded-md flex items-center justify-center transition-colors shadow-sm text-sm"
               >
                 Thanh toán
               </Link>
               <Link 
                 href="/bao-gia" 
                 onClick={() => setIsOpen(false)}
-                className="flex-1 bg-brand-orange hover:bg-orange-600 text-white font-semibold py-3 px-4 rounded-md flex items-center justify-center gap-1 transition-colors shadow-sm text-sm"
+                className="flex-1 bg-brand-orange hover:bg-orange-600 !text-white hover:!text-white font-semibold py-3 px-4 rounded-md flex items-center justify-center gap-1 transition-colors shadow-sm text-sm"
               >
                 Báo giá sỉ
                 <ArrowRight className="w-4 h-4" />

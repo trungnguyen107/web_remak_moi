@@ -5,24 +5,49 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Calendar, User, ArrowRight } from 'lucide-react';
 
-export default function NewsClient({ initialArticles }: { initialArticles: any[] }) {
+export default function NewsClient({ 
+  initialArticles, 
+  categories: dbCategories = [] 
+}: { 
+  initialArticles: any[]; 
+  categories?: any[];
+}) {
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const categories = [
+  const categoriesList = [
     { id: 'all', name: 'Tất cả bài viết' },
-    { id: 'Cách âm', name: 'Kiến thức Cách âm' },
-    { id: 'Cách nhiệt', name: 'Giải pháp Cách nhiệt' },
-    { id: 'Kỹ thuật', name: 'Hỏi đáp Kỹ thuật' }
+    ...(dbCategories && dbCategories.length > 0
+      ? dbCategories.map((cat) => ({ id: cat.slug, name: cat.name }))
+      : [
+          { id: 'ky-thuat-cach-am', name: 'Kiến thức Cách âm' },
+          { id: 'vat-lieu-cach-nhiet', name: 'Giải pháp Cách nhiệt' },
+          { id: 'thi-cong-thuc-te', name: 'Thi công thực tế' },
+          { id: 'tu-van-giai-phap', name: 'Tư vấn giải pháp' }
+        ])
   ];
 
   // Filter logic
   const filteredArticles = initialArticles.filter((article) => {
     // Category filter
-    if (activeCategory !== 'all' && article.category?.name !== activeCategory) {
-      // Allow partial match for mock data (e.g. "Kiến thức Cách âm" matches "Cách âm")
-      if (!article.category?.name?.includes(activeCategory)) {
-        return false;
+    if (activeCategory !== 'all') {
+      const categorySlug = article.category?.slug;
+      const categoryName = article.category?.name || '';
+      
+      if (categorySlug !== activeCategory) {
+        // Fallback to fuzzy case-insensitive matching for robust UX
+        const lowerName = categoryName.toLowerCase();
+        const lowerActive = activeCategory.toLowerCase();
+        
+        const isMatch = lowerName.includes(lowerActive) ||
+          (activeCategory === 'ky-thuat-cach-am' && lowerName.includes('cách âm')) ||
+          (activeCategory === 'vat-lieu-cach-nhiet' && lowerName.includes('cách nhiệt')) ||
+          (activeCategory === 'Cách âm' && lowerName.includes('cách âm')) ||
+          (activeCategory === 'Cách nhiệt' && lowerName.includes('cách nhiệt'));
+
+        if (!isMatch) {
+          return false;
+        }
       }
     }
     // Search filter
@@ -41,7 +66,7 @@ export default function NewsClient({ initialArticles }: { initialArticles: any[]
     <>
       <div className="flex flex-col md:flex-row gap-4 justify-between items-center mb-12">
         <div className="flex gap-2 overflow-x-auto pb-2 w-full md:w-auto hide-scrollbar">
-          {categories.map(cat => (
+          {categoriesList.map(cat => (
             <button 
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}

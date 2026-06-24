@@ -15,9 +15,35 @@ export declare class ProductsService {
         limit?: number;
         q?: string;
     }): Promise<{
-        data: any;
+        data: {
+            id: any;
+            sku: any;
+            name: any;
+            slug: any;
+            price: number;
+            originalPrice: number | null;
+            images: string[];
+            category: any;
+            brand: any;
+            description: any;
+            shortDescription: any;
+            specifications: any;
+            isFeatured: any;
+            isActive: any;
+            avgRating: number;
+            reviewCount: any;
+            viewCount: any;
+            stockQuantity: any;
+            variants: any;
+            reviews: any;
+            metaTitle: any;
+            metaDescription: any;
+            metaKeywords: any;
+            attributes: any;
+            unit: any;
+        }[];
         meta: {
-            total: any;
+            total: number;
             page: number;
             limit: number;
             totalPages: number;
@@ -49,6 +75,45 @@ export declare class ProductsService {
         metaKeywords: any;
         attributes: any;
         unit: any;
+    }>;
+    adminFindVariantById(id: number): Promise<{
+        id: number;
+        productId: number;
+        product: {
+            id: any;
+            sku: any;
+            name: any;
+            slug: any;
+            price: number;
+            originalPrice: number | null;
+            images: string[];
+            category: any;
+            brand: any;
+            description: any;
+            shortDescription: any;
+            specifications: any;
+            isFeatured: any;
+            isActive: any;
+            avgRating: number;
+            reviewCount: any;
+            viewCount: any;
+            stockQuantity: any;
+            variants: any;
+            reviews: any;
+            metaTitle: any;
+            metaDescription: any;
+            metaKeywords: any;
+            attributes: any;
+            unit: any;
+        } | null;
+        sku: string | null;
+        name: string | null;
+        price: number | null;
+        stockQuantity: number;
+        imageUrl: string | null;
+        isActive: boolean;
+        attributes: string | number | boolean | import("@remak/database/dist/generated-client/runtime/library").JsonObject | import("@remak/database/dist/generated-client/runtime/library").JsonArray | null;
+        rawAttributes: string | number | boolean | import("@remak/database/dist/generated-client/runtime/library").JsonObject | import("@remak/database/dist/generated-client/runtime/library").JsonArray | null;
     }>;
     adminUpdate(id: number, data: any): Promise<{
         id: any;
@@ -104,6 +169,62 @@ export declare class ProductsService {
         attributes: any;
         unit: any;
     }>;
+    adminUpdateVariant(id: number, data: any): Promise<{
+        id: number;
+        productId: number;
+        product: {
+            id: any;
+            sku: any;
+            name: any;
+            slug: any;
+            price: number;
+            originalPrice: number | null;
+            images: string[];
+            category: any;
+            brand: any;
+            description: any;
+            shortDescription: any;
+            specifications: any;
+            isFeatured: any;
+            isActive: any;
+            avgRating: number;
+            reviewCount: any;
+            viewCount: any;
+            stockQuantity: any;
+            variants: any;
+            reviews: any;
+            metaTitle: any;
+            metaDescription: any;
+            metaKeywords: any;
+            attributes: any;
+            unit: any;
+        } | null;
+        sku: string | null;
+        name: string | null;
+        price: number | null;
+        stockQuantity: number;
+        imageUrl: string | null;
+        isActive: boolean;
+        attributes: string | number | boolean | import("@remak/database/dist/generated-client/runtime/library").JsonObject | import("@remak/database/dist/generated-client/runtime/library").JsonArray | null;
+        rawAttributes: string | number | boolean | import("@remak/database/dist/generated-client/runtime/library").JsonObject | import("@remak/database/dist/generated-client/runtime/library").JsonArray | null;
+    }>;
+    adminAddVariant(productId: number, data: any): Promise<{
+        id: number;
+        name: string | null;
+        is_active: boolean | null;
+        created_at: Date | null;
+        product_id: number;
+        sku: string | null;
+        erp_item_code: string | null;
+        price: import("@remak/database/dist/generated-client/runtime/library").Decimal | null;
+        stock_quantity: number | null;
+        image_url: string | null;
+        variant_attributes: import("@remak/database/dist/generated-client/runtime/library").JsonValue | null;
+    }>;
+    adminDeleteVariant(variantId: number): Promise<{
+        success: boolean;
+        id: number;
+    }>;
     adminCreate(data: any): Promise<{
         id: any;
         sku: any;
@@ -131,9 +252,17 @@ export declare class ProductsService {
         attributes: any;
         unit: any;
     }>;
+    private handlePrismaError;
     adminDelete(id: number): Promise<{
         success: boolean;
         id: number;
+        softDeleted: boolean;
+        message: string;
+    } | {
+        success: boolean;
+        id: number;
+        softDeleted: boolean;
+        message?: undefined;
     }>;
     erpSync(itemCode: string): {
         found: boolean;

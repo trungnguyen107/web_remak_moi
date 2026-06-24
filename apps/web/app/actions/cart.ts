@@ -2,7 +2,7 @@
 
 import { cookies } from 'next/headers';
 
-const API = process.env.API_URL || 'http://localhost:4000';
+const API = process.env.API_URL || 'http://localhost:4000/api';
 
 type Price = number | 'Liên hệ';
 
@@ -20,7 +20,7 @@ async function cartFetch<T>(method: string, path: string, body?: unknown): Promi
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
     if (token) headers['Authorization'] = `Bearer ${token}`;
 
-    const res = await fetch(`${API}/api/cart${path}`, {
+    const res = await fetch(`${API}/cart${path}`, {
       method,
       headers,
       body: body !== undefined ? JSON.stringify(body) : undefined,

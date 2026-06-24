@@ -44,7 +44,7 @@ export default function HeroSlider({ translations }: { translations: any }) {
   }, []);
 
   return (
-    <div className="relative w-full h-[360px] md:h-[420px] rounded-xl overflow-hidden shadow-lg border border-slate-200/50 dark:border-white/5 bg-slate-900 group">
+    <div className="relative w-full h-[360px] md:h-[420px] overflow-hidden shadow-lg border border-warm-border/40 dark:border-white/5 bg-ink group">
       {SLIDES.map((slide, i) => (
         <div
           key={i}
@@ -68,32 +68,31 @@ export default function HeroSlider({ translations }: { translations: any }) {
           {/* Content */}
           <div className="relative z-10 h-full flex flex-col justify-center px-8 md:px-14">
             <div className="flex items-center gap-3 mb-4">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.6)] animate-pulse">
-                <Star className="w-3.5 h-3.5 fill-current" />
-                <span className="text-xs font-black uppercase tracking-widest">{slide.saleBadge}</span>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-brand-orange text-white shadow-sm">
+                <span className="text-[10px] font-black uppercase tracking-widest">{slide.saleBadge}</span>
               </div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm">
-                <span className="text-xs font-semibold text-white">{slide.cat} — Remak® Vietnam</span>
+                <span className="text-[11px] font-medium text-cream">{slide.cat} — Remak® Vietnam</span>
               </div>
             </div>
 
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-black font-heading leading-tight mb-4 text-white drop-shadow-xl max-w-xl">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-normal font-serif leading-tight mb-4 text-white drop-shadow-md max-w-xl">
               {slide.title1}
               <br />
-              <span className="text-brand-orange drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">{slide.title2}</span>
+              <span className="font-serif italic text-brand-orange drop-shadow-sm">{slide.title2}</span>
             </h1>
 
-            <p className="text-sm md:text-base text-slate-200 mb-7 max-w-lg leading-relaxed font-medium drop-shadow-md border-l-2 border-brand-green pl-4">
+            <p className="text-sm md:text-base text-cream/90 mb-7 max-w-lg leading-relaxed font-normal border-l border-warm-border pl-4">
               {slide.desc}
             </p>
 
             <div className="flex flex-wrap gap-3">
               <Link href={slide.link}
-                className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-red-600 to-brand-orange hover:from-red-500 hover:to-orange-500 text-white font-black uppercase tracking-wider rounded-lg transition-all text-sm shadow-[0_4px_20px_rgba(220,38,38,0.4)] hover:shadow-[0_4px_25px_rgba(220,38,38,0.6)] hover:-translate-y-0.5">
+                className="inline-flex items-center gap-2 px-8 py-3.5 bg-cream hover:bg-transparent border border-cream text-ink hover:text-cream font-bold uppercase tracking-widest transition-all text-xs">
                 MUA NGAY <ArrowRight className="w-4 h-4" />
               </Link>
               <Link href="/lien-he"
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold rounded-lg backdrop-blur-sm transition-all text-sm">
+                className="inline-flex items-center gap-2 px-6 py-3.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold transition-all text-xs">
                 Nhận tư vấn
               </Link>
             </div>
@@ -105,7 +104,7 @@ export default function HeroSlider({ translations }: { translations: any }) {
       <div className="absolute bottom-5 left-0 right-0 z-20 flex justify-center gap-2">
         {SLIDES.map((_, i) => (
           <button key={i} onClick={() => setCurrent(i)}
-            className={`h-2 rounded-full transition-all duration-300 ${i === current ? 'w-7 bg-brand-green' : 'w-2 bg-white/50 hover:bg-white/80'}`}
+            className={`h-1.5 rounded-full transition-all duration-300 ${i === current ? 'w-6 bg-brand-orange' : 'w-1.5 bg-white/50 hover:bg-white/80'}`}
             aria-label={`Slide ${i + 1}`}
           />
         ))}

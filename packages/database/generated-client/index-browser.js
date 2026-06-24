@@ -177,6 +177,7 @@ exports.Prisma.Blog_postsScalarFieldEnum = {
   excerpt: 'excerpt',
   content: 'content',
   featured_image_url: 'featured_image_url',
+  images: 'images',
   category_id: 'category_id',
   author_id: 'author_id',
   status: 'status',
@@ -422,6 +423,7 @@ exports.Prisma.OrdersScalarFieldEnum = {
   shipping_status: 'shipping_status',
   notes: 'notes',
   admin_notes: 'admin_notes',
+  erp_quotation_id: 'erp_quotation_id',
   discount_code_id: 'discount_code_id',
   assigned_to: 'assigned_to',
   created_at: 'created_at',
@@ -496,6 +498,7 @@ exports.Prisma.Product_variantsScalarFieldEnum = {
   product_id: 'product_id',
   name: 'name',
   sku: 'sku',
+  erp_item_code: 'erp_item_code',
   variant_attributes: 'variant_attributes',
   price: 'price',
   stock_quantity: 'stock_quantity',
@@ -507,6 +510,7 @@ exports.Prisma.Product_variantsScalarFieldEnum = {
 exports.Prisma.ProductsScalarFieldEnum = {
   id: 'id',
   sku: 'sku',
+  erp_item_code: 'erp_item_code',
   name: 'name',
   slug: 'slug',
   description: 'description',
@@ -689,6 +693,25 @@ exports.Prisma.UsersScalarFieldEnum = {
   updated_at: 'updated_at'
 };
 
+exports.Prisma.ProjectsScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  slug: 'slug',
+  excerpt: 'excerpt',
+  content: 'content',
+  featured_image: 'featured_image',
+  images: 'images',
+  client_name: 'client_name',
+  location: 'location',
+  category: 'category',
+  status: 'status',
+  view_count: 'view_count',
+  sort_order: 'sort_order',
+  completed_at: 'completed_at',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
 exports.Prisma.Wallet_transactionsScalarFieldEnum = {
   id: 'id',
   wallet_id: 'wallet_id',
@@ -842,6 +865,7 @@ exports.Prisma.ModelName = {
   tools: 'tools',
   user_permissions: 'user_permissions',
   users: 'users',
+  projects: 'projects',
   wallet_transactions: 'wallet_transactions',
   website_stats: 'website_stats',
   refresh_tokens: 'refresh_tokens',

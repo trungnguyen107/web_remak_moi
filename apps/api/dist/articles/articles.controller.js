@@ -21,20 +21,23 @@ let ArticlesController = class ArticlesController {
     constructor(articlesService) {
         this.articlesService = articlesService;
     }
-    findAll(category, page, limit) {
-        return this.articlesService.findAll({ page, limit, category });
-    }
-    findOne(slug) {
-        return this.articlesService.findBySlug(slug);
-    }
-    adminList(page, limit, status) {
-        return this.articlesService.adminFindAll({ page, limit, status });
+    adminList(page, limit, status, q) {
+        return this.articlesService.adminFindAll({ page, limit, status, q });
     }
     adminFindOne(id) {
         return this.articlesService.adminFindById(id);
     }
-    adminCreate(body) {
-        return this.articlesService.adminCreate(body);
+    findCategories() {
+        return this.articlesService.findCategories();
+    }
+    findAll(category, page, limit, q) {
+        return this.articlesService.findAll({ page, limit, category, q });
+    }
+    findOne(slug) {
+        return this.articlesService.findBySlug(slug);
+    }
+    adminCreate(body, req) {
+        return this.articlesService.adminCreate({ ...body, authorId: req.user?.sub });
     }
     adminUpdate(id, body) {
         return this.articlesService.adminUpdate(id, body);
@@ -45,29 +48,14 @@ let ArticlesController = class ArticlesController {
 };
 exports.ArticlesController = ArticlesController;
 __decorate([
-    (0, common_1.Get)(),
-    __param(0, (0, common_1.Query)('category')),
-    __param(1, (0, common_1.Query)('page', new common_1.DefaultValuePipe(1), common_1.ParseIntPipe)),
-    __param(2, (0, common_1.Query)('limit', new common_1.DefaultValuePipe(12), common_1.ParseIntPipe)),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, Number, Number]),
-    __metadata("design:returntype", void 0)
-], ArticlesController.prototype, "findAll", null);
-__decorate([
-    (0, common_1.Get)(':slug'),
-    __param(0, (0, common_1.Param)('slug')),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
-    __metadata("design:returntype", void 0)
-], ArticlesController.prototype, "findOne", null);
-__decorate([
     (0, common_1.Get)('admin/list'),
     (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Query)('page', new common_1.DefaultValuePipe(1), common_1.ParseIntPipe)),
     __param(1, (0, common_1.Query)('limit', new common_1.DefaultValuePipe(20), common_1.ParseIntPipe)),
     __param(2, (0, common_1.Query)('status')),
+    __param(3, (0, common_1.Query)('q')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Number, Number, String]),
+    __metadata("design:paramtypes", [Number, Number, String, String]),
     __metadata("design:returntype", void 0)
 ], ArticlesController.prototype, "adminList", null);
 __decorate([
@@ -79,11 +67,35 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], ArticlesController.prototype, "adminFindOne", null);
 __decorate([
+    (0, common_1.Get)('categories'),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], ArticlesController.prototype, "findCategories", null);
+__decorate([
+    (0, common_1.Get)(),
+    __param(0, (0, common_1.Query)('category')),
+    __param(1, (0, common_1.Query)('page', new common_1.DefaultValuePipe(1), common_1.ParseIntPipe)),
+    __param(2, (0, common_1.Query)('limit', new common_1.DefaultValuePipe(12), common_1.ParseIntPipe)),
+    __param(3, (0, common_1.Query)('q')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, Number, Number, String]),
+    __metadata("design:returntype", void 0)
+], ArticlesController.prototype, "findAll", null);
+__decorate([
+    (0, common_1.Get)(':slug'),
+    __param(0, (0, common_1.Param)('slug')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], ArticlesController.prototype, "findOne", null);
+__decorate([
     (0, common_1.Post)('admin'),
     (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Body)()),
+    __param(1, (0, common_1.Req)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
+    __metadata("design:paramtypes", [Object, Object]),
     __metadata("design:returntype", void 0)
 ], ArticlesController.prototype, "adminCreate", null);
 __decorate([

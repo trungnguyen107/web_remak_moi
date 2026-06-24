@@ -17,6 +17,7 @@ const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const erp_service_1 = require("./erp.service");
 const price_sync_dto_1 = require("./dto/price-sync.dto");
+const admin_guard_1 = require("../auth/admin.guard");
 let ErpController = class ErpController {
     erpService;
     config;
@@ -31,6 +32,21 @@ let ErpController = class ErpController {
         }
         return this.erpService.syncPrices(body);
     }
+    previewMatch(body) {
+        return this.erpService.previewStockMatch(body.items);
+    }
+    applyCodes(body) {
+        return this.erpService.applyStockCodes(body.mappings);
+    }
+    autoMatch() {
+        return this.erpService.autoMatchItems();
+    }
+    applyAutoMatch(body) {
+        return this.erpService.applyAutoMatch(body.mappings);
+    }
+    fetchItemPrice(sku) {
+        return this.erpService.fetchItemPrice(sku);
+    }
 };
 exports.ErpController = ErpController;
 __decorate([
@@ -42,6 +58,45 @@ __decorate([
     __metadata("design:paramtypes", [String, price_sync_dto_1.PriceSyncDto]),
     __metadata("design:returntype", Promise)
 ], ErpController.prototype, "syncPrices", null);
+__decorate([
+    (0, common_1.Post)('admin/preview-match'),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", void 0)
+], ErpController.prototype, "previewMatch", null);
+__decorate([
+    (0, common_1.Post)('admin/apply-codes'),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", void 0)
+], ErpController.prototype, "applyCodes", null);
+__decorate([
+    (0, common_1.Get)('auto-match'),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], ErpController.prototype, "autoMatch", null);
+__decorate([
+    (0, common_1.Post)('admin/apply-auto-match'),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", void 0)
+], ErpController.prototype, "applyAutoMatch", null);
+__decorate([
+    (0, common_1.Get)('admin/item-price/:sku'),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
+    __param(0, (0, common_1.Param)('sku')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], ErpController.prototype, "fetchItemPrice", null);
 exports.ErpController = ErpController = __decorate([
     (0, common_1.Controller)('sync'),
     __metadata("design:paramtypes", [erp_service_1.ErpService,

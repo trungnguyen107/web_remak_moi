@@ -1,14 +1,46 @@
 import type { Config } from "@measured/puck";
 import Link from 'next/link';
 import Image from 'next/image';
+import Header from '../layout/Header';
+import Footer from '../layout/Footer';
+import RealHeroAccordion from '../home/HeroAccordion';
+import HomeProductCard from '../ui/HomeProductCard';
+import RichTextEditor from './RichTextEditor';
+import RealFlashSaleSection from '../home/FlashSaleSection';
+import FadeIn from '../ui/FadeIn';
 
 type Props = {
-  HeaderBlock: { bgColor: string; textColor: string; menuAlign: "left" | "center" | "right"; menuItems: { label: string; url: string }[]; fontFamily: string };
-  FooterBlock: { bgColor: string; textColor: string; aboutText: string; col1Title: string; col1Links: { label: string; url: string }[]; col2Title: string; col2Links: { label: string; url: string }[]; copyright: string };
-  HeroAccordion: { title: string; subtitle: string; text: string; bgImage: string; overlayOpacity: number };
-  Heading: { title: string; align: "left" | "center" | "right"; bgColor: string; textColor: string };
-  Text: { content: string; bgColor: string; textColor: string };
-  ProductGrid: { title: string; subtitle: string; align: "left" | "center" | "right"; bgColor: string };
+  HeaderBlock: { bgColor: string; textColor: string; menuAlign: "left" | "center" | "right"; menuItems: { label: string; url: string }[]; fontFamily: string; logoText: string };
+  FooterBlock: { bgColor: string; textColor: string; aboutText: string; col1Title: string; col1Links: { label: string; url: string }[]; col2Title: string; col2Links: { label: string; url: string }[]; copyright: string; fontFamily: string; logoText: string };
+  HeroAccordion: {
+    buy_now: string;
+    panel1_title: string;
+    panel1_sub: string;
+    panel1_desc: string;
+    panel2_title: string;
+    panel2_sub: string;
+    panel2_desc: string;
+    panel3_title: string;
+    panel3_sub: string;
+    panel3_desc: string;
+  };
+  Heading: { title: string; align: "left" | "center" | "right"; bgColor: string; textColor: string; revealDirection?: 'up' | 'down' | 'left' | 'right' | 'scale' | 'none' };
+  Text: { content: string; bgColor: string; textColor: string; revealDirection?: 'up' | 'down' | 'left' | 'right' | 'scale' | 'none' };
+  ProductGrid: { title: string; subtitle: string; align: "left" | "center" | "right"; bgColor: string; _products?: any[]; revealDirection?: 'up' | 'down' | 'left' | 'right' | 'scale' | 'none' };
+  FlashSaleBlock: { limit: number; _products?: any[]; revealDirection?: 'up' | 'down' | 'left' | 'right' | 'scale' | 'none' };
+};
+
+const revealDirectionField = {
+  type: "select" as const,
+  label: "Hiệu ứng trượt (Scroll Reveal)",
+  options: [
+    { label: "Trượt từ trái sang", value: "left" },
+    { label: "Trượt từ phải sang", value: "right" },
+    { label: "Trượt từ dưới lên", value: "up" },
+    { label: "Trượt từ trên xuống", value: "down" },
+    { label: "Phóng to (Scale)", value: "scale" },
+    { label: "Không hiệu ứng", value: "none" }
+  ]
 };
 
 export const config: Config<Props> = {
@@ -72,24 +104,24 @@ export const config: Config<Props> = {
         menuItems: [
           { label: "Trang chủ", url: "/" },
           { label: "Sản phẩm", url: "/san-pham" },
+          { label: "Giải pháp", url: "/giai-phap" },
+          { label: "Dự án", url: "/du-an" },
+          { label: "Tin tức", url: "/tin-tuc" },
           { label: "Liên hệ", url: "/lien-he" }
         ]
       },
       render: ({ bgColor, textColor, menuAlign, menuItems, fontFamily, logoText }) => {
         return (
-          <div className="w-full relative pointer-events-none opacity-80" style={{ pointerEvents: 'none' }}>
-            <div className={`h-16 flex items-center justify-between px-4 border-b ${bgColor || 'bg-white'}`} style={bgColor?.startsWith('#') ? {backgroundColor: bgColor} : {}}>
-              <div className="font-bold text-xl text-brand-green italic">{logoText || "Remak®"}</div>
-              <div className={`hidden md:flex gap-6 font-bold uppercase tracking-wide text-sm ${fontFamily || ''} ${menuAlign === 'center' ? 'mx-auto' : menuAlign === 'right' ? 'ml-auto mr-4' : 'mr-auto ml-10'} ${textColor || 'text-slate-800'}`} style={textColor?.startsWith('#') ? {color: textColor} : {}}>
-                {(menuItems || []).map((item, i) => (
-                  <span key={i}>{item.label}</span>
-                ))}
-              </div>
-              <div className="flex gap-4">
-                <div className="w-6 h-6 rounded-full bg-slate-200"></div>
-                <div className="w-6 h-6 rounded-full bg-slate-200"></div>
-              </div>
-            </div>
+          <div className="w-full relative">
+            <Header 
+              isAuthenticated={false} 
+              isAdmin={false} 
+              settings={{}} 
+              bgColor={bgColor} 
+              textColor={textColor} 
+              menuAlign={menuAlign} 
+              menuItems={menuItems} 
+            />
           </div>
         );
       }
@@ -147,70 +179,80 @@ export const config: Config<Props> = {
           { label: "Chính sách bảo mật", url: "#" },
           { label: "Điều khoản sử dụng", url: "#" }
         ],
-        copyright: "© 2026 Remak Việt Nam. All rights reserved."
+        copyright: "© 2026 Remak Việt Nam. All rights reserved.",
+        fontFamily: ""
       },
-      render: ({ bgColor, textColor, aboutText, col1Title, col1Links, col2Title, col2Links, copyright, fontFamily, logoText }) => {
+      render: ({ bgColor, textColor, aboutText, col1Title, col1Links, col2Title, col2Links, copyright, logoText }) => {
         return (
-          <div className={`w-full py-12 px-6 pointer-events-none ${fontFamily || ''} ${bgColor || 'bg-slate-900'}`} style={{ pointerEvents: 'none', ...(bgColor?.startsWith('#') ? {backgroundColor: bgColor} : {}) }}>
-            <div className={`container mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 ${textColor || 'text-slate-300'}`} style={textColor?.startsWith('#') ? {color: textColor} : {}}>
-              <div>
-                <div className="font-bold text-2xl text-brand-green italic mb-4">{logoText || "Remak®"}</div>
-                <p>{aboutText}</p>
-              </div>
-              <div>
-                <h3 className="font-bold text-white uppercase mb-4">{col1Title}</h3>
-                {(col1Links || []).map((l, i) => <p key={i} className="mb-2">{l.label}</p>)}
-              </div>
-              <div>
-                <h3 className="font-bold text-white uppercase mb-4">{col2Title}</h3>
-                {(col2Links || []).map((l, i) => <p key={i} className="mb-2">{l.label}</p>)}
-              </div>
-              <div>
-              </div>
-            </div>
-            <div className="border-t border-slate-800 mt-12 pt-8 text-center text-sm">
-              {copyright}
-            </div>
+          <div className="w-full relative">
+            <Footer 
+              settings={{}} 
+              bgColor={bgColor} 
+              textColor={textColor} 
+              aboutText={aboutText} 
+              col1Title={col1Title} 
+              col1Links={col1Links} 
+              col2Title={col2Title} 
+              col2Links={col2Links} 
+              copyright={copyright} 
+            />
           </div>
         );
       }
     },
     HeroAccordion: {
       fields: {
-        title: { type: "text" },
-        subtitle: { type: "text" },
-        text: { type: "textarea" },
-        bgImage: { type: "text" },
-        overlayOpacity: { type: "number", label: "Độ mờ nền đen (1-100)" }
+        buy_now: { type: "text", label: "Chữ trên nút (VD: Khám Phá Ngay)" },
+        panel1_title: { type: "text", label: "Panel 1: Tiêu đề chính" },
+        panel1_sub: { type: "text", label: "Panel 1: Tiêu đề phụ" },
+        panel1_desc: {
+          type: "custom",
+          render: ({ value, onChange }: any) => <RichTextEditor value={value} onChange={onChange} />
+        },
+        panel2_title: { type: "text", label: "Panel 2: Tiêu đề chính" },
+        panel2_sub: { type: "text", label: "Panel 2: Tiêu đề phụ" },
+        panel2_desc: {
+          type: "custom",
+          render: ({ value, onChange }: any) => <RichTextEditor value={value} onChange={onChange} />
+        },
+        panel3_title: { type: "text", label: "Panel 3: Tiêu đề chính" },
+        panel3_sub: { type: "text", label: "Panel 3: Tiêu đề phụ" },
+        panel3_desc: {
+          type: "custom",
+          render: ({ value, onChange }: any) => <RichTextEditor value={value} onChange={onChange} />
+        }
       },
       defaultProps: {
-        title: "BẢO VỆ CÔNG TRÌNH",
-        subtitle: "Cách Nhiệt Toàn Diện",
-        text: "Bảo vệ công trình khỏi sự khắc nghiệt của thời tiết với xốp XPS, PE Foam...",
-        bgImage: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1920",
-        overlayOpacity: 60
+        buy_now: "Khám Phá Ngay",
+        panel1_title: "Cách Âm Đỉnh Cao",
+        panel1_sub: "Vật Liệu Kiến Trúc",
+        panel1_desc: "Giải pháp triệt tiêu tiếng ồn hoàn hảo cho các không gian cần sự tĩnh lặng tuyệt đối như phòng thu, rạp phim, và nhà ở cao cấp.",
+        panel2_title: "Tiêu Âm Thẩm Mỹ",
+        panel2_sub: "Nghệ Thuật Âm Học",
+        panel2_desc: "Gỗ tiêu âm đục lỗ, xẻ rãnh với vân gỗ tự nhiên sang trọng, mang lại chất lượng âm thanh hoàn mỹ và nét đẹp kiến trúc.",
+        panel3_title: "Cách Nhiệt Toàn Diện",
+        panel3_sub: "Bảo Vệ Công Trình",
+        panel3_desc: "Bảo vệ công trình khỏi sự khắc nghiệt của thời tiết với xốp XPS, PE Foam và túi khí cách nhiệt, tiết kiệm năng lượng tối đa."
       },
-      render: ({ title, subtitle, text, bgImage, overlayOpacity }) => (
-        <section className="relative w-full h-[80vh] min-h-[600px] overflow-hidden bg-slate-900 flex items-center justify-center">
-          <div className="absolute inset-0 z-0">
-            <Image 
-              src={bgImage || "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1920"} 
-              alt="Hero" 
-              fill 
-              className="object-cover" 
-              style={{ opacity: (overlayOpacity || 60) / 100 }}
-            />
+      render: ({ buy_now, panel1_title, panel1_sub, panel1_desc, panel2_title, panel2_sub, panel2_desc, panel3_title, panel3_sub, panel3_desc }) => {
+        const dummyTexts = {
+          buy_now: buy_now || 'Khám Phá Ngay',
+          panel1_title: panel1_title || 'Cách Âm Đỉnh Cao',
+          panel1_sub: panel1_sub || 'Vật Liệu Kiến Trúc',
+          panel1_desc: panel1_desc || 'Giải pháp triệt tiêu tiếng ồn hoàn hảo...',
+          panel2_title: panel2_title || 'Tiêu Âm Thẩm Mỹ',
+          panel2_sub: panel2_sub || 'Nghệ Thuật Âm Học',
+          panel2_desc: panel2_desc || 'Gỗ tiêu âm đục lỗ...',
+          panel3_title: panel3_title || 'Cách Nhiệt Toàn Diện',
+          panel3_sub: panel3_sub || 'Bảo Vệ Công Trình',
+          panel3_desc: panel3_desc || 'Bảo vệ công trình khỏi sự khắc nghiệt...'
+        };
+        return (
+          <div className="w-full relative">
+            <RealHeroAccordion texts={dummyTexts} />
           </div>
-          <div className="relative z-10 text-center max-w-4xl px-4 text-white">
-            <h2 className="text-sm font-bold tracking-[0.2em] text-green-500 uppercase mb-4">{subtitle}</h2>
-            <h1 className="text-5xl md:text-7xl font-black tracking-tight mb-6">{title}</h1>
-            <p className="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto">{text}</p>
-            <button className="px-8 py-3 bg-green-600 hover:bg-green-500 text-white font-bold uppercase tracking-widest text-sm transition-colors rounded-sm">
-              Khám Phá Ngay
-            </button>
-          </div>
-        </section>
-      ),
+        );
+      }
     },
     ProductGrid: {
       fields: {
@@ -224,37 +266,63 @@ export const config: Config<Props> = {
             { label: "Phải", value: "right" },
           ],
         },
-        bgColor: { type: "text", label: "Màu nền (Mã HEX/Tailwind)" }
+        bgColor: { type: "text", label: "Màu nền (Mã HEX/Tailwind)" },
+        revealDirection: revealDirectionField
       },
       defaultProps: {
         subtitle: "BỘ SƯU TẬP NỔI BẬT",
         title: "Sản Phẩm Của Chúng Tôi",
         align: "center",
-        bgColor: "bg-zinc-50 dark:bg-[#111]"
+        bgColor: "bg-zinc-50 dark:bg-[#111]",
+        revealDirection: "down"
       },
-      render: ({ subtitle, title, align, bgColor }) => {
+      render: ({ subtitle, title, align, bgColor, _products, revealDirection }: any) => {
         const alignClass = align === 'center' ? 'text-center items-center mx-auto' : align === 'right' ? 'text-right items-end ml-auto' : 'text-left items-start mr-auto';
         const flexJustifyClass = align === 'center' ? 'justify-center' : align === 'right' ? 'justify-end' : 'justify-start';
 
+        const pricedProducts = (_products || []).filter((p: any) => p.price && Number(p.price) > 0);
+
         return (
-          <section className={`py-24 ${bgColor || 'bg-zinc-50 dark:bg-[#111]'}`}>
-            <div className="container mx-auto px-6 max-w-[1400px]">
-              <div className={`flex flex-col mb-16 gap-6 ${flexJustifyClass}`}>
-                <div className={`max-w-2xl flex flex-col ${alignClass}`}>
-                  <h2 className="text-sm font-bold tracking-[0.2em] text-brand-green uppercase mb-3">{subtitle}</h2>
-                  <h3 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white">{title}</h3>
+          <FadeIn direction={revealDirection || "down"}>
+            <section className={`py-24 ${bgColor || 'bg-zinc-50 dark:bg-[#111]'}`}>
+              <div className="container mx-auto px-6 max-w-[1400px]">
+                <div className={`flex flex-col mb-16 gap-6 ${flexJustifyClass}`}>
+                  <div className={`max-w-2xl flex flex-col ${alignClass}`}>
+                    <h2 className="text-sm font-bold tracking-[0.2em] text-brand-green uppercase mb-3">{subtitle}</h2>
+                    <h3 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white">{title}</h3>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                  {pricedProducts.length > 0 ? (
+                    pricedProducts.map((p: any) => {
+                      const img = p.images?.[0] ?? 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=600';
+                      const price = p.price ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(p.price) : null;
+                      const origPrice = p.originalPrice && p.originalPrice > p.price ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(p.originalPrice) : null;
+                      const disc = p.discountPercent ?? (origPrice ? Math.round((1 - p.price / (p.originalPrice ?? 1)) * 100) : null);
+                      
+                      return (
+                        <HomeProductCard 
+                          key={p.id} 
+                          p={p} 
+                          img={img} 
+                          price={price} 
+                          origPrice={origPrice} 
+                          disc={disc} 
+                          unit={p.unit || p.attributes?.unit} 
+                        />
+                      );
+                    })
+                  ) : (
+                    [1, 2, 3, 4].map(i => (
+                      <div key={i} className="aspect-[3/4] bg-slate-200 dark:bg-slate-800 rounded-sm relative overflow-hidden group">
+                        <div className="absolute inset-0 flex items-center justify-center text-slate-400 font-bold">Chưa có dữ liệu</div>
+                      </div>
+                    ))
+                  )}
                 </div>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                {/* Dummy placeholders for Builder view. The real page.tsx will inject actual products if needed, or we just render placeholders in builder */}
-                {[1, 2, 3, 4].map(i => (
-                  <div key={i} className="aspect-[3/4] bg-slate-200 dark:bg-slate-800 rounded-sm relative overflow-hidden group">
-                    <div className="absolute inset-0 flex items-center justify-center text-slate-400 font-bold">Product {i}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+            </section>
+          </FadeIn>
         );
       },
     },
@@ -270,54 +338,86 @@ export const config: Config<Props> = {
           ],
         },
         bgColor: { type: "text", label: "Màu nền (VD: #f8fafc hoặc bg-slate-50)" },
-        textColor: { type: "text", label: "Màu chữ (VD: #0f172a hoặc text-slate-900)" }
+        textColor: { type: "text", label: "Màu chữ (VD: #0f172a hoặc text-slate-900)" },
+        revealDirection: revealDirectionField
       },
       defaultProps: {
         title: "Sản phẩm nổi bật",
         align: "center",
         bgColor: "",
-        textColor: ""
+        textColor: "",
+        revealDirection: "right"
       },
-      render: ({ title, align, bgColor, textColor }) => {
+      render: ({ title, align, bgColor, textColor, revealDirection }) => {
         const bgStyle = bgColor && bgColor.startsWith('#') ? { backgroundColor: bgColor } : {};
         const bgClass = bgColor && !bgColor.startsWith('#') ? bgColor : '';
         const textStyle = textColor && textColor.startsWith('#') ? { color: textColor } : {};
         const textClass = textColor && !textColor.startsWith('#') ? textColor : 'text-slate-900 dark:text-white';
 
         return (
-          <div className={`py-12 px-6 ${align === "center" ? "text-center" : align === "right" ? "text-right" : "text-left"} ${bgClass}`} style={bgStyle}>
-            <h2 className={`text-3xl md:text-5xl font-black tracking-tight ${textClass}`} style={textStyle}>
-              {title}
-            </h2>
-          </div>
+          <FadeIn direction={revealDirection || "right"}>
+            <div className={`py-12 px-6 ${align === "center" ? "text-center" : align === "right" ? "text-right" : "text-left"} ${bgClass}`} style={bgStyle}>
+              <h2 className={`text-3xl md:text-5xl font-black tracking-tight ${textClass}`} style={textStyle}>
+                {title}
+              </h2>
+            </div>
+          </FadeIn>
         );
       }
     },
     Text: {
       fields: {
-        content: { type: "textarea" },
+        content: {
+          type: "custom",
+          render: ({ value, onChange }: any) => {
+            return <RichTextEditor value={value} onChange={onChange} />;
+          }
+        },
         bgColor: { type: "text", label: "Màu nền" },
-        textColor: { type: "text", label: "Màu chữ" }
+        textColor: { type: "text", label: "Màu chữ" },
+        revealDirection: revealDirectionField
       },
       defaultProps: {
-        content: "Nội dung văn bản mô tả...",
+        content: "<p>Nội dung văn bản mô tả...</p>",
         bgColor: "",
-        textColor: ""
+        textColor: "",
+        revealDirection: "left"
       },
-      render: ({ content, bgColor, textColor }) => {
+      render: ({ content, bgColor, textColor, revealDirection }) => {
         const bgStyle = bgColor && bgColor.startsWith('#') ? { backgroundColor: bgColor } : {};
         const bgClass = bgColor && !bgColor.startsWith('#') ? bgColor : '';
         const textStyle = textColor && textColor.startsWith('#') ? { color: textColor } : {};
         const textClass = textColor && !textColor.startsWith('#') ? textColor : 'text-slate-700 dark:text-slate-300';
 
         return (
-          <div className={`py-8 px-6 ${bgClass}`} style={bgStyle}>
-            <div className="max-w-4xl mx-auto">
-              <p className={`leading-relaxed text-lg whitespace-pre-wrap ${textClass}`} style={textStyle}>
-                {content}
-              </p>
+          <FadeIn direction={revealDirection || "left"}>
+            <div className={`py-8 px-6 ${bgClass}`} style={bgStyle}>
+              <div className="max-w-4xl mx-auto">
+                <div 
+                  className={`leading-relaxed text-lg whitespace-pre-wrap ${textClass}`} 
+                  style={textStyle}
+                  dangerouslySetInnerHTML={{ __html: content || "" }}
+                />
+              </div>
             </div>
-          </div>
+          </FadeIn>
+        );
+      }
+    },
+    FlashSaleBlock: {
+      fields: {
+        limit: { type: "number", label: "Số lượng sản phẩm hiển thị tối đa" },
+        revealDirection: revealDirectionField
+      },
+      defaultProps: {
+        limit: 8,
+        revealDirection: "right"
+      },
+      render: ({ limit, _products, revealDirection }: any) => {
+        return (
+          <FadeIn direction={revealDirection || "right"}>
+            <RealFlashSaleSection products={_products || []} />
+          </FadeIn>
         );
       }
     },

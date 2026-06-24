@@ -3,18 +3,18 @@ export declare class CustomersController {
     private readonly customersService;
     constructor(customersService: CustomersService);
     getMyProfile(req: any): Promise<{
-        id: any;
-        email: any;
-        phone: any;
-        fullName: any;
-        companyName: any;
-        taxNumber: any;
-        avatarUrl: any;
-        totalOrders: any;
+        id: number;
+        email: string;
+        phone: string | null;
+        fullName: string;
+        companyName: string | null;
+        taxNumber: string | null;
+        avatarUrl: string | null;
+        totalOrders: number;
         totalSpent: number;
-        loyaltyPoints: any;
-        isActive: any;
-        createdAt: any;
+        loyaltyPoints: number;
+        isActive: boolean | null;
+        createdAt: Date | null;
     }>;
     updateMyProfile(req: any, body: {
         fullName?: string;
@@ -22,18 +22,36 @@ export declare class CustomersController {
         companyName?: string;
         taxNumber?: string;
     }): Promise<{
-        id: any;
-        email: any;
-        phone: any;
-        fullName: any;
-        companyName: any;
-        taxNumber: any;
-        isActive: any;
+        id: number;
+        email: string;
+        phone: string | null;
+        fullName: string;
+        companyName: string | null;
+        taxNumber: string | null;
+        isActive: boolean | null;
+    }>;
+    changeMyPassword(req: any, body: {
+        currentPassword: string;
+        newPassword: string;
+    }): Promise<{
+        success: boolean;
     }>;
     adminList(page: number, limit: number, q?: string): Promise<{
-        data: any;
+        data: {
+            id: any;
+            email: any;
+            phone: any;
+            fullName: any;
+            companyName: any;
+            taxNumber: any;
+            totalOrders: any;
+            totalSpent: number;
+            loyaltyPoints: any;
+            isActive: any;
+            createdAt: any;
+        }[];
         meta: {
-            total: any;
+            total: number;
             page: number;
             limit: number;
             totalPages: number;
@@ -45,14 +63,20 @@ export declare class CustomersController {
         fullName: string;
         companyName?: string;
         taxNumber?: string;
+        password?: string;
     }): Promise<{
-        id: any;
-        email: any;
-        phone: any;
-        fullName: any;
-        companyName: any;
-        isActive: any;
-        createdAt: any;
+        id: number;
+        email: string;
+        phone: string | null;
+        fullName: string;
+        companyName: string | null;
+        isActive: boolean | null;
+        createdAt: Date | null;
+    }>;
+    adminChangePassword(id: number, body: {
+        password: string;
+    }): Promise<{
+        success: boolean;
     }>;
     updateCustomer(id: number, body: {
         email?: string;
@@ -61,20 +85,20 @@ export declare class CustomersController {
         companyName?: string;
         taxNumber?: string;
     }): Promise<{
-        id: any;
-        email: any;
-        phone: any;
-        fullName: any;
-        companyName: any;
-        taxNumber: any;
-        isActive: any;
-        createdAt: any;
+        id: number;
+        email: string;
+        phone: string | null;
+        fullName: string;
+        companyName: string | null;
+        taxNumber: string | null;
+        isActive: boolean | null;
+        createdAt: Date | null;
     }>;
     toggleActive(id: number): Promise<{
-        id: any;
-        isActive: any;
-        fullName: any;
-        email: any;
+        id: number;
+        isActive: boolean | null;
+        fullName: string;
+        email: string;
     }>;
     deleteCustomer(id: number): Promise<{
         success: boolean;

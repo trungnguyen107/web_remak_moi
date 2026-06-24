@@ -1,6 +1,7 @@
 'use server';
 
 import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 
 const API = process.env.API_URL || 'http://localhost:4000/api';
 
@@ -59,7 +60,7 @@ export async function loginCustomer(data: { email: string; password?: string }) 
   }
 }
 
-export async function registerCustomer(data: { email: string; password: string; fullName: string; phone?: string }) {
+export async function registerCustomer(data: { email: string; password: string; fullName: string; phone?: string; companyName?: string; taxNumber?: string }) {
   try {
     const r = await post<AuthResponse>('/auth/register', data);
     const token = extractToken(r);
@@ -75,7 +76,7 @@ export async function registerCustomer(data: { email: string; password: string; 
 
 export async function logoutCustomer() {
   (await cookies()).delete('customer_token');
-  return { success: true };
+  redirect('/');
 }
 
 function decodeJwtPayload(token: string): Record<string, any> | null {
@@ -96,7 +97,9 @@ export async function getCustomerSession() {
     const token = (await cookies()).get('customer_token')?.value;
     if (!token) return null;
     const payload = decodeJwtPayload(token);
-    if (!payload || payload.role !== 'customer') return null;
+    if (!payload) return null;
+    // Cookie name 'customer_token' already identifies this as a customer session;
+    // don't reject tokens whose role field doesn't exactly match 'customer'
     return { sub: payload.sub as number, email: payload.email as string, fullName: payload.fullName as string | undefined, phone: payload.phone as string | undefined, role: 'customer' as const };
   } catch {
     return null;
@@ -121,7 +124,7 @@ export async function loginAdmin(data: { email: string; password?: string }) {
 
 export async function logoutAdmin() {
   (await cookies()).delete('admin_token');
-  return { success: true };
+  redirect('/');
 }
 
 export async function getAdminSession() {
@@ -160,7 +163,8 @@ export async function validateDiscountAction(code: string, subtotal: number) {
 export async function checkoutAction(data: {
   fullName: string; email: string; phone: string; address: string;
   note?: string; paymentMethod: string; discountCode?: string;
-  items: Array<{ id: number; name: string; quantity: number; price: number }>;
+  companyName?: string; taxNumber?: string;
+  items: Array<{ id: number; variantId?: number; name: string; quantity: number; price: number }>;
 }) {
   try {
     const token = (await cookies()).get('customer_token')?.value;
@@ -192,6 +196,59 @@ export async function cancelOrderAction(orderId: number) {
     return { success: true, order: r };
   } catch (e: any) {
     return { success: false, error: e.message || 'Lỗi hệ thống' };
+  }
+}
+
+// ── categories (admin) ───────────────────────────────────────────────────────
+
+export async function getAdminCategories() {
+  try {
+    const token = (await cookies()).get('admin_token')?.value;
+    if (!token) throw new Error('Chưa đăng nhập');
+    const data = await get<any[]>('/categories/admin/all', token);
+    return { success: true, categories: data };
+  } catch (e: any) {
+    return { success: false, categories: [], error: e.message };
+  }
+}
+
+export async function createCategoryAction(data: { name: string; slug: string; type?: string; description?: string }) {
+  try {
+    const token = (await cookies()).get('admin_token')?.value;
+    if (!token) throw new Error('Chưa đăng nhập');
+    const r = await post<any>('/categories/admin', data, token);
+    return { success: true, category: r };
+  } catch (e: any) {
+    return { success: false, error: e.message || 'Lỗi tạo danh mục' };
+  }
+}
+
+export async function updateCategoryAction(id: number, data: { name?: string; slug?: string; description?: string }) {
+  try {
+    const token = (await cookies()).get('admin_token')?.value;
+    if (!token) throw new Error('Chưa đăng nhập');
+    const r = await patch<any>(`/categories/admin/${id}`, data, token);
+    return { success: true, category: r };
+  } catch (e: any) {
+    return { success: false, error: e.message || 'Lỗi cập nhật danh mục' };
+  }
+}
+
+export async function deleteCategoryAction(id: number) {
+  try {
+    const token = (await cookies()).get('admin_token')?.value;
+    if (!token) throw new Error('Chưa đăng nhập');
+    const res = await fetch(`${API}/categories/admin/${id}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) {
+      const json = await res.json().catch(() => ({}));
+      throw new Error(json.message || `HTTP ${res.status}`);
+    }
+    return { success: true };
+  } catch (e: any) {
+    return { success: false, error: e.message || 'Lỗi xóa danh mục' };
   }
 }
 
@@ -295,6 +352,17 @@ export async function deleteCustomerAction(id: number) {
   }
 }
 
+export async function changeCustomerPasswordAction(id: number, password: string) {
+  try {
+    const token = (await cookies()).get('admin_token')?.value;
+    if (!token) throw new Error('Chưa đăng nhập');
+    const r = await patch<any>(`/customers/admin/${id}/password`, { password }, token);
+    return { success: true, result: r };
+  } catch (e: any) {
+    return { success: false, error: e.message || 'Lỗi đổi mật khẩu' };
+  }
+}
+
 export async function toggleCustomerActiveAction(customerId: number) {
   try {
     const token = (await cookies()).get('admin_token')?.value;
@@ -332,8 +400,19 @@ export async function updateCustomerProfileAction(data: {
   }
 }
 
+export async function changeMyPasswordAction(data: { currentPassword: string; newPassword: string }) {
+  try {
+    const token = (await cookies()).get('customer_token')?.value;
+    if (!token) throw new Error('Chưa đăng nhập');
+    const r = await patch<any>('/customers/me/password', data, token);
+    return { success: true };
+  } catch (e: any) {
+    return { success: false, error: e.message || 'Lỗi đổi mật khẩu' };
+  }
+}
+
 export async function createCustomerAction(data: {
-  email: string; phone?: string; fullName: string; companyName?: string; taxNumber?: string;
+  email: string; phone?: string; fullName: string; companyName?: string; taxNumber?: string; password?: string;
 }) {
   try {
     const token = (await cookies()).get('admin_token')?.value;

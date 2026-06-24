@@ -72,17 +72,7 @@ export default async function ArticleDetailPage({ params }: Props) {
       />
 
       <div className="container mx-auto px-4 max-w-4xl">
-        <nav className="flex items-center gap-2 text-sm text-slate-500 mb-8 font-medium">
-          <Link href="/" className="hover:text-brand-green flex items-center gap-1">
-            <Home className="w-4 h-4" /> Trang chủ
-          </Link>
-          <ChevronRight className="w-4 h-4" />
-          <Link href="/tin-tuc" className="hover:text-brand-green">
-            Tin tức
-          </Link>
-          <ChevronRight className="w-4 h-4" />
-          <span className="text-slate-800 line-clamp-1">{article.title}</span>
-        </nav>
+
 
         <article className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
           <div className="relative w-full h-64 sm:h-80 md:h-96">

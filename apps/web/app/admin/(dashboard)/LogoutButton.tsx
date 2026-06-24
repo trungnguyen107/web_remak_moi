@@ -1,15 +1,11 @@
 "use client";
 
 import { LogOut } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { logoutAdmin } from "../../actions/auth";
 
 export default function LogoutButton() {
-  const router = useRouter();
-
   const handleLogout = async () => {
     await logoutAdmin();
-    window.location.href = "/";
   };
 
   return (

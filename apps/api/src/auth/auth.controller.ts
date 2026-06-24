@@ -35,6 +35,8 @@ export class AuthController {
       password: body.password,
       fullName: body.fullName,
       phone: body.phone,
+      companyName: body.companyName,
+      taxNumber: body.taxNumber,
     });
   }
 

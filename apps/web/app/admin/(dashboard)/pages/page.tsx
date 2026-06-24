@@ -178,7 +178,7 @@ export default function AdminPagesList() {
                   </td>
                   <td className="p-4 text-center">
                     <a
-                      href={`/${page.slug}?edit=true`}
+                      href={page.slug === 'home' ? '/?edit=true' : `/${page.slug}?edit=true`}
                       target="_blank"
                       className="inline-flex items-center gap-1 text-xs font-semibold text-white bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-slate-700 transition-colors"
                     >

@@ -3,9 +3,27 @@ export declare class FlashSalesService {
         page: number;
         limit: number;
     }): Promise<{
-        data: any;
+        data: {
+            id: any;
+            name: any;
+            slug: any;
+            description: any;
+            bannerImageUrl: any;
+            startTime: any;
+            endTime: any;
+            discountType: any;
+            discountValue: number | null;
+            discountPercent: number | null;
+            quantityLimit: any;
+            quantitySold: any;
+            isFeatured: any;
+            isActive: any;
+            statusTag: string;
+            products: any;
+            createdAt: any;
+        }[];
         meta: {
-            total: any;
+            total: number;
             page: number;
             limit: number;
             totalPages: number;
@@ -75,7 +93,16 @@ export declare class FlashSalesService {
         productId: number;
         flashPrice: number;
         quantityLimit?: number;
-    }): Promise<any>;
+    }): Promise<{
+        id: number;
+        created_at: Date | null;
+        display_order: number | null;
+        product_id: number;
+        flash_sale_id: number;
+        flash_price: import("@remak/database/dist/generated-client/runtime/library").Decimal | null;
+        quantity_limit: number | null;
+        quantity_sold: number | null;
+    }>;
     removeProduct(flashSaleId: number, productId: number): Promise<{
         success: boolean;
     }>;

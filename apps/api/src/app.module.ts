@@ -24,6 +24,7 @@ import { FlashSalesModule } from './flash-sales/flash-sales.module';
 import { WishlistModule } from './wishlist/wishlist.module';
 import { SettingsModule } from './settings/settings.module';
 import { PagesModule } from './pages/pages.module';
+import { ProjectsModule } from './projects/projects.module';
 
 @Module({
   imports: [
@@ -58,6 +59,7 @@ import { PagesModule } from './pages/pages.module';
     WishlistModule,
     SettingsModule,
     PagesModule,
+    ProjectsModule,
   ],
   controllers: [AppController],
   providers: [

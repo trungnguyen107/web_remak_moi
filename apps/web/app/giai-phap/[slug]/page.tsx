@@ -159,14 +159,7 @@ export default async function SolutionDetailPage({ params }: Props) {
   return (
     <main className="min-h-screen bg-slate-50 py-8">
       <div className="container mx-auto px-4 max-w-5xl">
-        {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-slate-500 mb-8 font-medium">
-          <Link href="/" className="hover:text-brand-green flex items-center gap-1"><Home className="w-4 h-4" /> Trang chủ</Link>
-          <ChevronRight className="w-4 h-4" />
-          <Link href="/giai-phap" className="hover:text-brand-green">Giải pháp</Link>
-          <ChevronRight className="w-4 h-4" />
-          <span className="text-slate-800">{sol.title}</span>
-        </nav>
+
 
         {/* Hero */}
         <div className="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 mb-10">
@@ -264,7 +257,7 @@ export default async function SolutionDetailPage({ params }: Props) {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-4">
-            <a href="https://zalo.me/84938993665" target="_blank" rel="noopener noreferrer"
+            <a href="https://zalo.me/746953828635673162" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#0068FF] text-white px-6 py-3 rounded-xl font-bold hover:bg-[#0052cc] transition-colors shadow-sm">
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M21 11.5C21 16.1944 16.9706 20 12 20C10.7962 20 9.64687 19.7821 8.59997 19.3871C8.2435 19.2526 7.85437 19.2559 7.49842 19.3957L4.69837 20.496C4.15064 20.7112 3.61461 20.1873 3.82098 19.6385L4.85816 16.8805C4.98687 16.5383 4.98184 16.1585 4.84478 15.8202C4.30561 14.4893 4 13.0287 4 11.5C4 6.80558 8.02944 3 13 3C17.9706 3 22 6.80558 22 11.5Z" fill="currentColor"/></svg>
               Gửi Bản Vẽ — Nhận Tư Vấn Qua Zalo

@@ -63,6 +63,7 @@ Table blog_posts {
   excerpt String
   content String [not null]
   featured_image_url String
+  images Json
   category_id Int
   author_id Int [not null]
   status String [default: 'draft']
@@ -351,6 +352,7 @@ Table orders {
   shipping_status String [default: 'not_shipped']
   notes String
   admin_notes String
+  erp_quotation_id String
   discount_code_id Int
   assigned_to Int
   created_at DateTime [default: `now()`]
@@ -440,6 +442,7 @@ Table product_variants {
   product_id Int [not null]
   name String
   sku String [unique]
+  erp_item_code String
   variant_attributes Json
   price Decimal
   stock_quantity Int
@@ -454,6 +457,7 @@ Table product_variants {
 Table products {
   id Int [pk, increment]
   sku String [unique, not null]
+  erp_item_code String
   name String [not null]
   slug String [unique, not null]
   description String [not null]
@@ -677,6 +681,25 @@ Table users {
   user_permissions user_permissions [not null]
   pages pages [not null]
   roles roles [not null]
+}
+
+Table projects {
+  id Int [pk, increment]
+  title String [not null]
+  slug String [unique, not null]
+  excerpt String
+  content String
+  featured_image String
+  images String
+  client_name String
+  location String
+  category String
+  status String [not null, default: 'published']
+  view_count Int [not null, default: 0]
+  sort_order Int [not null, default: 0]
+  completed_at DateTime
+  created_at DateTime [default: `now()`]
+  updated_at DateTime
 }
 
 Table wallet_transactions {

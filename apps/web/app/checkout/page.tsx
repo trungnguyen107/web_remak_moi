@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCartStore } from '../store/cartStore';
 import { useState, useEffect } from 'react';
@@ -6,13 +6,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, MessageCircle, ShoppingCart, Trash2, Plus, Minus, Banknote, Building2, UserPlus, LogIn, Wallet, CreditCard, AlertCircle, Tag, X } from 'lucide-react';
 import { useI18n } from '../components/I18nProvider';
-import { getCustomerSession, checkoutAction, validateDiscountAction } from '../actions/auth';
+import { getCustomerSession, checkoutAction, validateDiscountAction, getCustomerProfile } from '../actions/auth';
 
 type AuthStatus = 'loading' | 'guest' | 'customer';
 
-interface FormErrors { fullName?: string; phone?: string; email?: string; address?: string; }
+interface FormErrors { fullName?: string; phone?: string; email?: string; address?: string; companyName?: string; taxNumber?: string; }
 
-function validateCheckout(data: { fullName: string; phone: string; email: string; company: string }): FormErrors {
+function validateCheckout(data: { fullName: string; phone: string; email: string; company: string; companyName: string; taxNumber: string }, customerType: 'personal' | 'company'): FormErrors {
   const e: FormErrors = {};
   if (!data.fullName.trim()) e.fullName = 'Vui lòng nhập họ và tên';
   else if (data.fullName.trim().length < 2) e.fullName = 'Họ tên phải có ít nhất 2 ký tự';
@@ -26,6 +26,11 @@ function validateCheckout(data: { fullName: string; phone: string; email: string
 
   if (!data.company.trim()) e.address = 'Vui lòng nhập địa chỉ giao hàng';
   else if (data.company.trim().length < 10) e.address = 'Địa chỉ phải có ít nhất 10 ký tự';
+
+  if (customerType === 'company') {
+    if (!data.companyName.trim()) e.companyName = 'Vui lòng nhập tên công ty';
+    if (!data.taxNumber.trim()) e.taxNumber = 'Vui lòng nhập mã số thuế';
+  }
 
   return e;
 }
@@ -53,7 +58,8 @@ export default function CheckoutPage() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [orderResult, setOrderResult] = useState<{ orderNumber?: string; paymentMethod?: string } | null>(null);
   const [submitted, setSubmitted] = useState(false);
-  const [touched, setTouched] = useState<Partial<Record<'fullName'|'phone'|'email'|'address', boolean>>>({});
+  const [touched, setTouched] = useState<Partial<Record<'fullName'|'phone'|'email'|'address'|'companyName'|'taxNumber', boolean>>>({});
+  const [customerType, setCustomerType] = useState<'personal' | 'company'>('personal');
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -62,6 +68,8 @@ export default function CheckoutPage() {
     company: '',
     note: '',
     paymentMethod: 'cod',
+    companyName: '',
+    taxNumber: '',
   });
 
   const [discountInput, setDiscountInput] = useState('');
@@ -76,12 +84,19 @@ export default function CheckoutPage() {
       if (user) {
         setUserInfo(user as any);
         setAuthStatus('customer');
-        setFormData(f => ({
-          ...f,
-          fullName: f.fullName || user.fullName || '',
-          email: f.email || user.email || '',
-          phone: f.phone || (user as any).phone || '',
-        }));
+        getCustomerProfile().then(profile => {
+          setFormData(f => ({
+            ...f,
+            fullName: f.fullName || user.fullName || profile?.full_name || '',
+            email: f.email || user.email || profile?.email || '',
+            phone: f.phone || (user as any).phone || profile?.phone || '',
+            companyName: profile?.company_name || '',
+            taxNumber: profile?.tax_number || '',
+          }));
+          if (profile?.company_name || profile?.tax_number) {
+            setCustomerType('company');
+          }
+        });
       } else {
         setAuthStatus('guest');
       }
@@ -89,7 +104,7 @@ export default function CheckoutPage() {
   }, []);
 
   const paymentMethods = authStatus === 'customer' ? CUSTOMER_PAYMENT_METHODS : GUEST_PAYMENT_METHODS;
-  const formErrors = validateCheckout(formData);
+  const formErrors = validateCheckout(formData, customerType);
   const hasErrors = Object.keys(formErrors).length > 0;
   const showErr = (f: keyof FormErrors) => (submitted || !!touched[f]) && !!formErrors[f];
   const blur = (f: keyof typeof touched) => () => setTouched(t => ({ ...t, [f]: true }));
@@ -124,12 +139,19 @@ export default function CheckoutPage() {
       note: formData.note,
       paymentMethod: formData.paymentMethod,
       discountCode: appliedDiscount?.code,
-      items: items.map(i => ({
-        id: Number(i.id),
-        name: i.name,
-        quantity: i.quantity,
-        price: typeof i.price === 'number' ? i.price : 0,
-      })) as any
+      companyName: customerType === 'company' ? formData.companyName : undefined,
+      taxNumber: customerType === 'company' ? formData.taxNumber : undefined,
+      items: items.map(i => {
+        const hasVariant = String(i.id).includes('-v');
+        const [productPart, variantPart] = String(i.id).split('-v');
+        return {
+          id: Number(productPart),
+          ...(hasVariant && variantPart ? { variantId: Number(variantPart) } : {}),
+          name: i.name,
+          quantity: i.quantity,
+          price: typeof i.price === 'number' ? i.price : 0,
+        };
+      }) as any
     });
 
     if (result.success) {
@@ -145,8 +167,8 @@ export default function CheckoutPage() {
   if (status === 'success') {
     const pm = orderResult?.paymentMethod || 'cod';
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-        <div className="max-w-lg w-full bg-white rounded-2xl shadow-xl p-8 text-center border border-slate-200">
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-4">
+        <div className="max-w-lg w-full bg-white dark:bg-slate-900 rounded-2xl shadow-xl p-8 text-center border border-slate-200 dark:border-slate-700">
           <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 animate-bounce">
             <CheckCircle2 className="w-10 h-10 text-green-600" />
           </div>
@@ -183,7 +205,7 @@ export default function CheckoutPage() {
 
           <div className="flex flex-col gap-3">
             <a
-              href="https://zalo.me/84938993665"
+              href="https://zalo.me/746953828635673162"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-3.5 px-4 bg-[#0068FF] hover:bg-[#0052cc] text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg"
@@ -233,19 +255,19 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 py-12">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-12">
       <div className="container mx-auto px-4 max-w-6xl">
-        <Link href="/" className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-brand-green mb-8 transition-colors group">
+        <Link href="/" className="inline-flex items-center text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-brand-green mb-8 transition-colors group">
           <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
           Quay lại mua sắm
         </Link>
 
-        <h1 className="text-3xl font-bold text-slate-900 font-heading mb-8">Thanh toán Đơn hàng</h1>
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-white font-heading mb-8">Thanh toán Đơn hàng</h1>
 
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Cột thông tin khách hàng */}
           <div className="lg:col-span-7">
-            <div className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 dark:border-slate-800">
 
               {/* Auth status banner */}
               {authStatus === 'guest' && (
@@ -271,12 +293,66 @@ export default function CheckoutPage() {
                 </div>
               )}
 
-              <h2 className="text-xl font-bold text-slate-900 mb-6 border-b border-slate-100 pb-4">Thông tin giao hàng</h2>
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">Thông tin giao hàng</h2>
+
+              {/* Segmented control for personal vs company customer */}
+              <div className="grid grid-cols-2 gap-4 p-1.5 bg-slate-100 dark:bg-slate-800 rounded-xl mb-6">
+                <button
+                  type="button"
+                  onClick={() => setCustomerType('personal')}
+                  className={`py-2.5 text-center font-bold text-sm rounded-lg transition-all ${
+                    customerType === 'personal'
+                      ? 'bg-white dark:bg-slate-700 text-brand-green shadow-sm'
+                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-800'
+                  }`}
+                >
+                  Khách hàng cá nhân
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCustomerType('company')}
+                  className={`py-2.5 text-center font-bold text-sm rounded-lg transition-all ${
+                    customerType === 'company'
+                      ? 'bg-white dark:bg-slate-700 text-brand-green shadow-sm'
+                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-800'
+                  }`}
+                >
+                  Mua cho công ty / doanh nghiệp
+                </button>
+              </div>
 
               <form onSubmit={handleSubmit} className="space-y-6">
+                {customerType === 'company' && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5 p-4 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl">
+                    <div className="space-y-1.5">
+                      <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Tên công ty <span className="text-red-500">*</span></label>
+                      <input
+                        type="text"
+                        className={`w-full px-4 py-3 bg-white dark:bg-slate-900 rounded-lg border outline-none transition-all ${showErr('companyName') ? 'border-red-400 focus:ring-2 focus:ring-red-200' : 'border-slate-200 focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green'}`}
+                        placeholder="Công ty CP Remak Việt Nam"
+                        value={formData.companyName}
+                        onChange={e => setFormData({...formData, companyName: e.target.value})}
+                        onBlur={blur('companyName')}
+                      />
+                      {showErr('companyName') && <p className="flex items-center gap-1 text-red-500 text-xs"><AlertCircle className="w-3 h-3" />{formErrors.companyName}</p>}
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Mã số thuế <span className="text-red-500">*</span></label>
+                      <input
+                        type="text"
+                        className={`w-full px-4 py-3 bg-white dark:bg-slate-900 rounded-lg border outline-none transition-all ${showErr('taxNumber') ? 'border-red-400 focus:ring-2 focus:ring-red-200' : 'border-slate-200 focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green'}`}
+                        placeholder="0107283928"
+                        value={formData.taxNumber}
+                        onChange={e => setFormData({...formData, taxNumber: e.target.value})}
+                        onBlur={blur('taxNumber')}
+                      />
+                      {showErr('taxNumber') && <p className="flex items-center gap-1 text-red-500 text-xs"><AlertCircle className="w-3 h-3" />{formErrors.taxNumber}</p>}
+                    </div>
+                  </div>
+                )}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
-                    <label className="text-sm font-semibold text-slate-700">Họ và tên <span className="text-red-500">*</span></label>
+                    <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Họ và tên <span className="text-red-500">*</span></label>
                     <input
                       type="text"
                       className={`w-full px-4 py-3 rounded-lg border outline-none transition-all ${showErr('fullName') ? 'border-red-400 focus:ring-2 focus:ring-red-200' : 'border-slate-200 focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green'}`}
@@ -288,7 +364,7 @@ export default function CheckoutPage() {
                     {showErr('fullName') && <p className="flex items-center gap-1 text-red-500 text-xs"><AlertCircle className="w-3 h-3" />{formErrors.fullName}</p>}
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-sm font-semibold text-slate-700">Số điện thoại <span className="text-red-500">*</span></label>
+                    <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Số điện thoại <span className="text-red-500">*</span></label>
                     <input
                       type="tel"
                       className={`w-full px-4 py-3 rounded-lg border outline-none transition-all ${showErr('phone') ? 'border-red-400 focus:ring-2 focus:ring-red-200' : 'border-slate-200 focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green'}`}
@@ -303,7 +379,7 @@ export default function CheckoutPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
-                    <label className="text-sm font-semibold text-slate-700">Email</label>
+                    <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Email</label>
                     <input
                       type="email"
                       className={`w-full px-4 py-3 rounded-lg border outline-none transition-all ${showErr('email') ? 'border-red-400 focus:ring-2 focus:ring-red-200' : 'border-slate-200 focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green'}`}
@@ -315,7 +391,7 @@ export default function CheckoutPage() {
                     {showErr('email') && <p className="flex items-center gap-1 text-red-500 text-xs"><AlertCircle className="w-3 h-3" />{formErrors.email}</p>}
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-sm font-semibold text-slate-700">Địa chỉ giao hàng <span className="text-red-500">*</span></label>
+                    <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Địa chỉ giao hàng <span className="text-red-500">*</span></label>
                     <input
                       type="text"
                       className={`w-full px-4 py-3 rounded-lg border outline-none transition-all ${showErr('address') ? 'border-red-400 focus:ring-2 focus:ring-red-200' : 'border-slate-200 focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green'}`}
@@ -329,7 +405,7 @@ export default function CheckoutPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-slate-700">Ghi chú đơn hàng (Tùy chọn)</label>
+                  <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Ghi chú đơn hàng (Tùy chọn)</label>
                   <textarea
                     rows={3}
                     className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green outline-none transition-all resize-none"
@@ -458,8 +534,8 @@ export default function CheckoutPage() {
 
           {/* Cột tóm tắt đơn hàng */}
           <div className="lg:col-span-5">
-            <div className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 sticky top-28">
-              <h2 className="text-xl font-bold text-slate-900 mb-6 border-b border-slate-100 pb-4">Vật tư dự kiến ({items.reduce((acc, item) => acc + item.quantity, 0)})</h2>
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 dark:border-slate-800 sticky top-28">
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">Vật tư dự kiến ({items.reduce((acc, item) => acc + item.quantity, 0)})</h2>
 
               {items.length === 0 ? (
                 <div className="text-center py-12">
@@ -487,12 +563,12 @@ export default function CheckoutPage() {
                         const unitPrice = typeof item.price === 'number' ? item.price : null;
                         const lineTotal = unitPrice !== null ? unitPrice * item.quantity : null;
                         return (
-                          <li key={item.id} className="flex gap-4 p-3 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-100 transition-colors">
-                            <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0 border border-slate-200">
+                          <li key={item.id} className="flex gap-4 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 border border-transparent hover:border-slate-100 dark:hover:border-slate-700 transition-colors">
+                            <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 flex-shrink-0 border border-slate-200 dark:border-slate-700">
                               <Image src={item.image} alt={item.name} fill className="object-cover" />
                             </div>
                             <div className="flex-1 min-w-0 flex flex-col justify-center">
-                              <h3 className="font-bold text-slate-800 text-sm line-clamp-2 leading-snug">{item.name}</h3>
+                              <h3 className="font-bold text-slate-800 dark:text-slate-200 text-sm line-clamp-2 leading-snug">{item.name}</h3>
                               <div className="flex items-center justify-between mt-1.5">
                                 <div className="flex items-center border border-slate-200 rounded-md bg-white">
                                   <button

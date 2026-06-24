@@ -4,9 +4,17 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Save, LayoutTemplate, Loader2 } from 'lucide-react';
-import { slugify } from '../../../../../lib/utils';
-
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+
+function slugify(str: string): string {
+  return str
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/gi, 'd')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-');
+}
 
 export default function NewPage() {
   const router = useRouter();
@@ -52,7 +60,10 @@ export default function NewPage() {
         body: JSON.stringify(payload)
       });
 
-      if (!res.ok) throw new Error('Lưu thất bại');
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || 'Lưu thất bại');
+      }
       
       router.push('/admin/pages');
       router.refresh();

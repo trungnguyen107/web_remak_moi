@@ -33,6 +33,7 @@ const flash_sales_module_1 = require("./flash-sales/flash-sales.module");
 const wishlist_module_1 = require("./wishlist/wishlist.module");
 const settings_module_1 = require("./settings/settings.module");
 const pages_module_1 = require("./pages/pages.module");
+const projects_module_1 = require("./projects/projects.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -70,6 +71,7 @@ exports.AppModule = AppModule = __decorate([
             wishlist_module_1.WishlistModule,
             settings_module_1.SettingsModule,
             pages_module_1.PagesModule,
+            projects_module_1.ProjectsModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [

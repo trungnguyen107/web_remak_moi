@@ -4,9 +4,17 @@ import { useState, useEffect, useCallback, use } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Save, LayoutTemplate, Loader2 } from 'lucide-react';
-import { slugify } from '../../../../../../lib/utils';
-
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+
+function slugify(str: string): string {
+  return str
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/gi, 'd')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-');
+}
 
 export default function EditPage({ params }: { params: Promise<{ id: string }> }) {
   const router = useRouter();
@@ -82,7 +90,10 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
         body: JSON.stringify(payload)
       });
 
-      if (!res.ok) throw new Error('Lưu thất bại');
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || 'Lưu thất bại');
+      }
       
       router.push('/admin/pages');
       router.refresh();
@@ -112,7 +123,7 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
         </div>
         <div className="flex gap-2">
           <a
-            href={`/${slug}?edit=true`}
+            href={slug === 'home' ? '/?edit=true' : `/${slug}?edit=true`}
             target="_blank"
             className="bg-slate-800 hover:bg-slate-900 text-white px-5 py-2.5 rounded-lg flex items-center gap-2 font-semibold shadow-sm transition-colors"
           >

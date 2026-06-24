@@ -45,8 +45,20 @@ let ProductsController = class ProductsController {
     adminFindOne(id) {
         return this.productsService.adminFindById(id);
     }
+    adminFindVariant(id) {
+        return this.productsService.adminFindVariantById(id);
+    }
     adminUpdate(id, body) {
         return this.productsService.adminUpdate(id, body);
+    }
+    adminUpdateVariant(id, body) {
+        return this.productsService.adminUpdateVariant(id, body);
+    }
+    adminAddVariant(id, body) {
+        return this.productsService.adminAddVariant(id, body);
+    }
+    adminDeleteVariant(variantId) {
+        return this.productsService.adminDeleteVariant(variantId);
     }
     adminUpdateImages(id, images) {
         return this.productsService.adminUpdateImages(id, images);
@@ -106,6 +118,14 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], ProductsController.prototype, "adminFindOne", null);
 __decorate([
+    (0, common_1.Get)('admin/variant/:id'),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number]),
+    __metadata("design:returntype", void 0)
+], ProductsController.prototype, "adminFindVariant", null);
+__decorate([
     (0, common_1.Patch)('admin/:id'),
     (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
@@ -114,6 +134,32 @@ __decorate([
     __metadata("design:paramtypes", [Number, Object]),
     __metadata("design:returntype", void 0)
 ], ProductsController.prototype, "adminUpdate", null);
+__decorate([
+    (0, common_1.Patch)('admin/variant/:id'),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number, Object]),
+    __metadata("design:returntype", void 0)
+], ProductsController.prototype, "adminUpdateVariant", null);
+__decorate([
+    (0, common_1.Post)('admin/:id/variants'),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number, Object]),
+    __metadata("design:returntype", void 0)
+], ProductsController.prototype, "adminAddVariant", null);
+__decorate([
+    (0, common_1.Delete)('admin/variants/:variantId'),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
+    __param(0, (0, common_1.Param)('variantId', common_1.ParseIntPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number]),
+    __metadata("design:returntype", void 0)
+], ProductsController.prototype, "adminDeleteVariant", null);
 __decorate([
     (0, common_1.Put)('admin/:id/images'),
     (0, common_1.UseGuards)(admin_guard_1.AdminGuard),

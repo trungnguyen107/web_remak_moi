@@ -4,9 +4,24 @@ export declare class DiscountsService {
         limit: number;
         q?: string;
     }): Promise<{
-        data: any;
+        data: {
+            id: any;
+            code: any;
+            description: any;
+            discountType: any;
+            discountValue: number | null;
+            discountPercent: number | null;
+            minOrderValue: number | null;
+            maxDiscountAmount: number | null;
+            usageLimit: any;
+            usedCount: any;
+            validFrom: any;
+            validUntil: any;
+            isActive: any;
+            createdAt: any;
+        }[];
         meta: {
-            total: any;
+            total: number;
             page: number;
             limit: number;
             totalPages: number;

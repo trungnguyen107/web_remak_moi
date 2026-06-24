@@ -214,6 +214,11 @@ export type user_permissions = $Result.DefaultSelection<Prisma.$user_permissions
  */
 export type users = $Result.DefaultSelection<Prisma.$usersPayload>
 /**
+ * Model projects
+ * 
+ */
+export type projects = $Result.DefaultSelection<Prisma.$projectsPayload>
+/**
  * Model wallet_transactions
  * 
  */
@@ -768,6 +773,16 @@ export class PrismaClient<
   get users(): Prisma.usersDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.projects`: Exposes CRUD operations for the **projects** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Projects
+    * const projects = await prisma.projects.findMany()
+    * ```
+    */
+  get projects(): Prisma.projectsDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.wallet_transactions`: Exposes CRUD operations for the **wallet_transactions** model.
     * Example usage:
     * ```ts
@@ -1317,6 +1332,7 @@ export namespace Prisma {
     tools: 'tools',
     user_permissions: 'user_permissions',
     users: 'users',
+    projects: 'projects',
     wallet_transactions: 'wallet_transactions',
     website_stats: 'website_stats',
     refresh_tokens: 'refresh_tokens',
@@ -1342,7 +1358,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "analytics_events" | "audit_logs" | "blog_categories" | "blog_comments" | "blog_posts" | "brands" | "cart_items" | "categories" | "contact_messages" | "customer_addresses" | "customer_wallet" | "customer_wishlist" | "customers" | "discount_codes" | "faqs" | "flash_sale_products" | "flash_sales" | "news_articles" | "news_categories" | "order_items" | "orders" | "order_status_history" | "page_seo" | "payments" | "product_images" | "product_reviews" | "product_variants" | "products" | "promotions" | "roles" | "seo_config" | "shipments" | "shopping_carts" | "system_settings" | "tool_calculations" | "tool_inputs" | "tool_outputs" | "tools" | "user_permissions" | "users" | "wallet_transactions" | "website_stats" | "refresh_tokens" | "login_attempts" | "admin_two_factor" | "material_formulas" | "pages"
+      modelProps: "analytics_events" | "audit_logs" | "blog_categories" | "blog_comments" | "blog_posts" | "brands" | "cart_items" | "categories" | "contact_messages" | "customer_addresses" | "customer_wallet" | "customer_wishlist" | "customers" | "discount_codes" | "faqs" | "flash_sale_products" | "flash_sales" | "news_articles" | "news_categories" | "order_items" | "orders" | "order_status_history" | "page_seo" | "payments" | "product_images" | "product_reviews" | "product_variants" | "products" | "promotions" | "roles" | "seo_config" | "shipments" | "shopping_carts" | "system_settings" | "tool_calculations" | "tool_inputs" | "tool_outputs" | "tools" | "user_permissions" | "users" | "projects" | "wallet_transactions" | "website_stats" | "refresh_tokens" | "login_attempts" | "admin_two_factor" | "material_formulas" | "pages"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4306,6 +4322,80 @@ export namespace Prisma {
           }
         }
       }
+      projects: {
+        payload: Prisma.$projectsPayload<ExtArgs>
+        fields: Prisma.projectsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.projectsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.projectsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload>
+          }
+          findFirst: {
+            args: Prisma.projectsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.projectsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload>
+          }
+          findMany: {
+            args: Prisma.projectsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload>[]
+          }
+          create: {
+            args: Prisma.projectsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload>
+          }
+          createMany: {
+            args: Prisma.projectsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.projectsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload>[]
+          }
+          delete: {
+            args: Prisma.projectsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload>
+          }
+          update: {
+            args: Prisma.projectsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload>
+          }
+          deleteMany: {
+            args: Prisma.projectsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.projectsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.projectsUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload>[]
+          }
+          upsert: {
+            args: Prisma.projectsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload>
+          }
+          aggregate: {
+            args: Prisma.ProjectsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProjects>
+          }
+          groupBy: {
+            args: Prisma.projectsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProjectsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.projectsCountArgs<ExtArgs>
+            result: $Utils.Optional<ProjectsCountAggregateOutputType> | number
+          }
+        }
+      }
       wallet_transactions: {
         payload: Prisma.$wallet_transactionsPayload<ExtArgs>
         fields: Prisma.wallet_transactionsFieldRefs
@@ -4960,6 +5050,7 @@ export namespace Prisma {
     tools?: toolsOmit
     user_permissions?: user_permissionsOmit
     users?: usersOmit
+    projects?: projectsOmit
     wallet_transactions?: wallet_transactionsOmit
     website_stats?: website_statsOmit
     refresh_tokens?: refresh_tokensOmit
@@ -10585,6 +10676,7 @@ export namespace Prisma {
     excerpt: number
     content: number
     featured_image_url: number
+    images: number
     category_id: number
     author_id: number
     status: number
@@ -10661,6 +10753,7 @@ export namespace Prisma {
     excerpt?: true
     content?: true
     featured_image_url?: true
+    images?: true
     category_id?: true
     author_id?: true
     status?: true
@@ -10768,6 +10861,7 @@ export namespace Prisma {
     excerpt: string | null
     content: string
     featured_image_url: string | null
+    images: JsonValue | null
     category_id: number | null
     author_id: number
     status: string | null
@@ -10807,6 +10901,7 @@ export namespace Prisma {
     excerpt?: boolean
     content?: boolean
     featured_image_url?: boolean
+    images?: boolean
     category_id?: boolean
     author_id?: boolean
     status?: boolean
@@ -10831,6 +10926,7 @@ export namespace Prisma {
     excerpt?: boolean
     content?: boolean
     featured_image_url?: boolean
+    images?: boolean
     category_id?: boolean
     author_id?: boolean
     status?: boolean
@@ -10853,6 +10949,7 @@ export namespace Prisma {
     excerpt?: boolean
     content?: boolean
     featured_image_url?: boolean
+    images?: boolean
     category_id?: boolean
     author_id?: boolean
     status?: boolean
@@ -10875,6 +10972,7 @@ export namespace Prisma {
     excerpt?: boolean
     content?: boolean
     featured_image_url?: boolean
+    images?: boolean
     category_id?: boolean
     author_id?: boolean
     status?: boolean
@@ -10888,7 +10986,7 @@ export namespace Prisma {
     updated_at?: boolean
   }
 
-  export type blog_postsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "slug" | "excerpt" | "content" | "featured_image_url" | "category_id" | "author_id" | "status" | "published_at" | "view_count" | "like_count" | "meta_title" | "meta_description" | "schema_json" | "created_at" | "updated_at", ExtArgs["result"]["blog_posts"]>
+  export type blog_postsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "slug" | "excerpt" | "content" | "featured_image_url" | "images" | "category_id" | "author_id" | "status" | "published_at" | "view_count" | "like_count" | "meta_title" | "meta_description" | "schema_json" | "created_at" | "updated_at", ExtArgs["result"]["blog_posts"]>
   export type blog_postsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     blog_comments?: boolean | blog_posts$blog_commentsArgs<ExtArgs>
     users?: boolean | usersDefaultArgs<ExtArgs>
@@ -10918,6 +11016,7 @@ export namespace Prisma {
       excerpt: string | null
       content: string
       featured_image_url: string | null
+      images: Prisma.JsonValue | null
       category_id: number | null
       author_id: number
       status: string | null
@@ -11361,6 +11460,7 @@ export namespace Prisma {
     readonly excerpt: FieldRef<"blog_posts", 'String'>
     readonly content: FieldRef<"blog_posts", 'String'>
     readonly featured_image_url: FieldRef<"blog_posts", 'String'>
+    readonly images: FieldRef<"blog_posts", 'Json'>
     readonly category_id: FieldRef<"blog_posts", 'Int'>
     readonly author_id: FieldRef<"blog_posts", 'Int'>
     readonly status: FieldRef<"blog_posts", 'String'>
@@ -30312,6 +30412,7 @@ export namespace Prisma {
     shipping_status: string | null
     notes: string | null
     admin_notes: string | null
+    erp_quotation_id: string | null
     discount_code_id: number | null
     assigned_to: number | null
     created_at: Date | null
@@ -30339,6 +30440,7 @@ export namespace Prisma {
     shipping_status: string | null
     notes: string | null
     admin_notes: string | null
+    erp_quotation_id: string | null
     discount_code_id: number | null
     assigned_to: number | null
     created_at: Date | null
@@ -30366,6 +30468,7 @@ export namespace Prisma {
     shipping_status: number
     notes: number
     admin_notes: number
+    erp_quotation_id: number
     discount_code_id: number
     assigned_to: number
     created_at: number
@@ -30419,6 +30522,7 @@ export namespace Prisma {
     shipping_status?: true
     notes?: true
     admin_notes?: true
+    erp_quotation_id?: true
     discount_code_id?: true
     assigned_to?: true
     created_at?: true
@@ -30446,6 +30550,7 @@ export namespace Prisma {
     shipping_status?: true
     notes?: true
     admin_notes?: true
+    erp_quotation_id?: true
     discount_code_id?: true
     assigned_to?: true
     created_at?: true
@@ -30473,6 +30578,7 @@ export namespace Prisma {
     shipping_status?: true
     notes?: true
     admin_notes?: true
+    erp_quotation_id?: true
     discount_code_id?: true
     assigned_to?: true
     created_at?: true
@@ -30587,6 +30693,7 @@ export namespace Prisma {
     shipping_status: string | null
     notes: string | null
     admin_notes: string | null
+    erp_quotation_id: string | null
     discount_code_id: number | null
     assigned_to: number | null
     created_at: Date | null
@@ -30633,6 +30740,7 @@ export namespace Prisma {
     shipping_status?: boolean
     notes?: boolean
     admin_notes?: boolean
+    erp_quotation_id?: boolean
     discount_code_id?: boolean
     assigned_to?: boolean
     created_at?: boolean
@@ -30668,6 +30776,7 @@ export namespace Prisma {
     shipping_status?: boolean
     notes?: boolean
     admin_notes?: boolean
+    erp_quotation_id?: boolean
     discount_code_id?: boolean
     assigned_to?: boolean
     created_at?: boolean
@@ -30698,6 +30807,7 @@ export namespace Prisma {
     shipping_status?: boolean
     notes?: boolean
     admin_notes?: boolean
+    erp_quotation_id?: boolean
     discount_code_id?: boolean
     assigned_to?: boolean
     created_at?: boolean
@@ -30728,13 +30838,14 @@ export namespace Prisma {
     shipping_status?: boolean
     notes?: boolean
     admin_notes?: boolean
+    erp_quotation_id?: boolean
     discount_code_id?: boolean
     assigned_to?: boolean
     created_at?: boolean
     updated_at?: boolean
   }
 
-  export type ordersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "order_number" | "customer_id" | "customer_name" | "customer_email" | "customer_phone" | "shipping_address" | "shipping_city" | "shipping_district" | "billing_address" | "subtotal" | "discount_amount" | "tax_amount" | "shipping_cost" | "total_amount" | "status" | "payment_status" | "shipping_status" | "notes" | "admin_notes" | "discount_code_id" | "assigned_to" | "created_at" | "updated_at", ExtArgs["result"]["orders"]>
+  export type ordersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "order_number" | "customer_id" | "customer_name" | "customer_email" | "customer_phone" | "shipping_address" | "shipping_city" | "shipping_district" | "billing_address" | "subtotal" | "discount_amount" | "tax_amount" | "shipping_cost" | "total_amount" | "status" | "payment_status" | "shipping_status" | "notes" | "admin_notes" | "erp_quotation_id" | "discount_code_id" | "assigned_to" | "created_at" | "updated_at", ExtArgs["result"]["orders"]>
   export type ordersInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     order_items?: boolean | orders$order_itemsArgs<ExtArgs>
     order_status_history?: boolean | orders$order_status_historyArgs<ExtArgs>
@@ -30788,6 +30899,7 @@ export namespace Prisma {
       shipping_status: string | null
       notes: string | null
       admin_notes: string | null
+      erp_quotation_id: string | null
       discount_code_id: number | null
       assigned_to: number | null
       created_at: Date | null
@@ -31242,6 +31354,7 @@ export namespace Prisma {
     readonly shipping_status: FieldRef<"orders", 'String'>
     readonly notes: FieldRef<"orders", 'String'>
     readonly admin_notes: FieldRef<"orders", 'String'>
+    readonly erp_quotation_id: FieldRef<"orders", 'String'>
     readonly discount_code_id: FieldRef<"orders", 'Int'>
     readonly assigned_to: FieldRef<"orders", 'Int'>
     readonly created_at: FieldRef<"orders", 'DateTime'>
@@ -37605,6 +37718,7 @@ export namespace Prisma {
     product_id: number | null
     name: string | null
     sku: string | null
+    erp_item_code: string | null
     price: Decimal | null
     stock_quantity: number | null
     image_url: string | null
@@ -37617,6 +37731,7 @@ export namespace Prisma {
     product_id: number | null
     name: string | null
     sku: string | null
+    erp_item_code: string | null
     price: Decimal | null
     stock_quantity: number | null
     image_url: string | null
@@ -37629,6 +37744,7 @@ export namespace Prisma {
     product_id: number
     name: number
     sku: number
+    erp_item_code: number
     variant_attributes: number
     price: number
     stock_quantity: number
@@ -37658,6 +37774,7 @@ export namespace Prisma {
     product_id?: true
     name?: true
     sku?: true
+    erp_item_code?: true
     price?: true
     stock_quantity?: true
     image_url?: true
@@ -37670,6 +37787,7 @@ export namespace Prisma {
     product_id?: true
     name?: true
     sku?: true
+    erp_item_code?: true
     price?: true
     stock_quantity?: true
     image_url?: true
@@ -37682,6 +37800,7 @@ export namespace Prisma {
     product_id?: true
     name?: true
     sku?: true
+    erp_item_code?: true
     variant_attributes?: true
     price?: true
     stock_quantity?: true
@@ -37782,6 +37901,7 @@ export namespace Prisma {
     product_id: number
     name: string | null
     sku: string | null
+    erp_item_code: string | null
     variant_attributes: JsonValue | null
     price: Decimal | null
     stock_quantity: number | null
@@ -37814,6 +37934,7 @@ export namespace Prisma {
     product_id?: boolean
     name?: boolean
     sku?: boolean
+    erp_item_code?: boolean
     variant_attributes?: boolean
     price?: boolean
     stock_quantity?: boolean
@@ -37831,6 +37952,7 @@ export namespace Prisma {
     product_id?: boolean
     name?: boolean
     sku?: boolean
+    erp_item_code?: boolean
     variant_attributes?: boolean
     price?: boolean
     stock_quantity?: boolean
@@ -37845,6 +37967,7 @@ export namespace Prisma {
     product_id?: boolean
     name?: boolean
     sku?: boolean
+    erp_item_code?: boolean
     variant_attributes?: boolean
     price?: boolean
     stock_quantity?: boolean
@@ -37859,6 +37982,7 @@ export namespace Prisma {
     product_id?: boolean
     name?: boolean
     sku?: boolean
+    erp_item_code?: boolean
     variant_attributes?: boolean
     price?: boolean
     stock_quantity?: boolean
@@ -37867,7 +37991,7 @@ export namespace Prisma {
     created_at?: boolean
   }
 
-  export type product_variantsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "product_id" | "name" | "sku" | "variant_attributes" | "price" | "stock_quantity" | "image_url" | "is_active" | "created_at", ExtArgs["result"]["product_variants"]>
+  export type product_variantsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "product_id" | "name" | "sku" | "erp_item_code" | "variant_attributes" | "price" | "stock_quantity" | "image_url" | "is_active" | "created_at", ExtArgs["result"]["product_variants"]>
   export type product_variantsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cart_items?: boolean | product_variants$cart_itemsArgs<ExtArgs>
     order_items?: boolean | product_variants$order_itemsArgs<ExtArgs>
@@ -37893,6 +38017,7 @@ export namespace Prisma {
       product_id: number
       name: string | null
       sku: string | null
+      erp_item_code: string | null
       variant_attributes: Prisma.JsonValue | null
       price: Prisma.Decimal | null
       stock_quantity: number | null
@@ -38329,6 +38454,7 @@ export namespace Prisma {
     readonly product_id: FieldRef<"product_variants", 'Int'>
     readonly name: FieldRef<"product_variants", 'String'>
     readonly sku: FieldRef<"product_variants", 'String'>
+    readonly erp_item_code: FieldRef<"product_variants", 'String'>
     readonly variant_attributes: FieldRef<"product_variants", 'Json'>
     readonly price: FieldRef<"product_variants", 'Decimal'>
     readonly stock_quantity: FieldRef<"product_variants", 'Int'>
@@ -38838,6 +38964,7 @@ export namespace Prisma {
   export type ProductsMinAggregateOutputType = {
     id: number | null
     sku: string | null
+    erp_item_code: string | null
     name: string | null
     slug: string | null
     description: string | null
@@ -38864,6 +38991,7 @@ export namespace Prisma {
   export type ProductsMaxAggregateOutputType = {
     id: number | null
     sku: string | null
+    erp_item_code: string | null
     name: string | null
     slug: string | null
     description: string | null
@@ -38890,6 +39018,7 @@ export namespace Prisma {
   export type ProductsCountAggregateOutputType = {
     id: number
     sku: number
+    erp_item_code: number
     name: number
     slug: number
     description: number
@@ -38948,6 +39077,7 @@ export namespace Prisma {
   export type ProductsMinAggregateInputType = {
     id?: true
     sku?: true
+    erp_item_code?: true
     name?: true
     slug?: true
     description?: true
@@ -38974,6 +39104,7 @@ export namespace Prisma {
   export type ProductsMaxAggregateInputType = {
     id?: true
     sku?: true
+    erp_item_code?: true
     name?: true
     slug?: true
     description?: true
@@ -39000,6 +39131,7 @@ export namespace Prisma {
   export type ProductsCountAggregateInputType = {
     id?: true
     sku?: true
+    erp_item_code?: true
     name?: true
     slug?: true
     description?: true
@@ -39117,6 +39249,7 @@ export namespace Prisma {
   export type ProductsGroupByOutputType = {
     id: number
     sku: string
+    erp_item_code: string | null
     name: string
     slug: string
     description: string
@@ -39166,6 +39299,7 @@ export namespace Prisma {
   export type productsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     sku?: boolean
+    erp_item_code?: boolean
     name?: boolean
     slug?: boolean
     description?: boolean
@@ -39208,6 +39342,7 @@ export namespace Prisma {
   export type productsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     sku?: boolean
+    erp_item_code?: boolean
     name?: boolean
     slug?: boolean
     description?: boolean
@@ -39240,6 +39375,7 @@ export namespace Prisma {
   export type productsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     sku?: boolean
+    erp_item_code?: boolean
     name?: boolean
     slug?: boolean
     description?: boolean
@@ -39272,6 +39408,7 @@ export namespace Prisma {
   export type productsSelectScalar = {
     id?: boolean
     sku?: boolean
+    erp_item_code?: boolean
     name?: boolean
     slug?: boolean
     description?: boolean
@@ -39299,7 +39436,7 @@ export namespace Prisma {
     updated_at?: boolean
   }
 
-  export type productsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "sku" | "name" | "slug" | "description" | "short_description" | "category_id" | "brand_id" | "price" | "original_price" | "cost_price" | "stock_quantity" | "stock_status" | "images" | "specifications" | "attributes" | "view_count" | "avg_rating" | "review_count" | "is_featured" | "is_active" | "meta_title" | "meta_description" | "meta_keywords" | "schema_json" | "created_at" | "updated_at", ExtArgs["result"]["products"]>
+  export type productsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "sku" | "erp_item_code" | "name" | "slug" | "description" | "short_description" | "category_id" | "brand_id" | "price" | "original_price" | "cost_price" | "stock_quantity" | "stock_status" | "images" | "specifications" | "attributes" | "view_count" | "avg_rating" | "review_count" | "is_featured" | "is_active" | "meta_title" | "meta_description" | "meta_keywords" | "schema_json" | "created_at" | "updated_at", ExtArgs["result"]["products"]>
   export type productsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     analytics_events?: boolean | products$analytics_eventsArgs<ExtArgs>
     cart_items?: boolean | products$cart_itemsArgs<ExtArgs>
@@ -39341,6 +39478,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       sku: string
+      erp_item_code: string | null
       name: string
       slug: string
       description: string
@@ -39802,6 +39940,7 @@ export namespace Prisma {
   interface productsFieldRefs {
     readonly id: FieldRef<"products", 'Int'>
     readonly sku: FieldRef<"products", 'String'>
+    readonly erp_item_code: FieldRef<"products", 'String'>
     readonly name: FieldRef<"products", 'String'>
     readonly slug: FieldRef<"products", 'String'>
     readonly description: FieldRef<"products", 'String'>
@@ -54876,6 +55015,1186 @@ export namespace Prisma {
 
 
   /**
+   * Model projects
+   */
+
+  export type AggregateProjects = {
+    _count: ProjectsCountAggregateOutputType | null
+    _avg: ProjectsAvgAggregateOutputType | null
+    _sum: ProjectsSumAggregateOutputType | null
+    _min: ProjectsMinAggregateOutputType | null
+    _max: ProjectsMaxAggregateOutputType | null
+  }
+
+  export type ProjectsAvgAggregateOutputType = {
+    id: number | null
+    view_count: number | null
+    sort_order: number | null
+  }
+
+  export type ProjectsSumAggregateOutputType = {
+    id: number | null
+    view_count: number | null
+    sort_order: number | null
+  }
+
+  export type ProjectsMinAggregateOutputType = {
+    id: number | null
+    title: string | null
+    slug: string | null
+    excerpt: string | null
+    content: string | null
+    featured_image: string | null
+    images: string | null
+    client_name: string | null
+    location: string | null
+    category: string | null
+    status: string | null
+    view_count: number | null
+    sort_order: number | null
+    completed_at: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type ProjectsMaxAggregateOutputType = {
+    id: number | null
+    title: string | null
+    slug: string | null
+    excerpt: string | null
+    content: string | null
+    featured_image: string | null
+    images: string | null
+    client_name: string | null
+    location: string | null
+    category: string | null
+    status: string | null
+    view_count: number | null
+    sort_order: number | null
+    completed_at: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type ProjectsCountAggregateOutputType = {
+    id: number
+    title: number
+    slug: number
+    excerpt: number
+    content: number
+    featured_image: number
+    images: number
+    client_name: number
+    location: number
+    category: number
+    status: number
+    view_count: number
+    sort_order: number
+    completed_at: number
+    created_at: number
+    updated_at: number
+    _all: number
+  }
+
+
+  export type ProjectsAvgAggregateInputType = {
+    id?: true
+    view_count?: true
+    sort_order?: true
+  }
+
+  export type ProjectsSumAggregateInputType = {
+    id?: true
+    view_count?: true
+    sort_order?: true
+  }
+
+  export type ProjectsMinAggregateInputType = {
+    id?: true
+    title?: true
+    slug?: true
+    excerpt?: true
+    content?: true
+    featured_image?: true
+    images?: true
+    client_name?: true
+    location?: true
+    category?: true
+    status?: true
+    view_count?: true
+    sort_order?: true
+    completed_at?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type ProjectsMaxAggregateInputType = {
+    id?: true
+    title?: true
+    slug?: true
+    excerpt?: true
+    content?: true
+    featured_image?: true
+    images?: true
+    client_name?: true
+    location?: true
+    category?: true
+    status?: true
+    view_count?: true
+    sort_order?: true
+    completed_at?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type ProjectsCountAggregateInputType = {
+    id?: true
+    title?: true
+    slug?: true
+    excerpt?: true
+    content?: true
+    featured_image?: true
+    images?: true
+    client_name?: true
+    location?: true
+    category?: true
+    status?: true
+    view_count?: true
+    sort_order?: true
+    completed_at?: true
+    created_at?: true
+    updated_at?: true
+    _all?: true
+  }
+
+  export type ProjectsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which projects to aggregate.
+     */
+    where?: projectsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of projects to fetch.
+     */
+    orderBy?: projectsOrderByWithRelationInput | projectsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: projectsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` projects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned projects
+    **/
+    _count?: true | ProjectsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProjectsAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProjectsSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProjectsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProjectsMaxAggregateInputType
+  }
+
+  export type GetProjectsAggregateType<T extends ProjectsAggregateArgs> = {
+        [P in keyof T & keyof AggregateProjects]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProjects[P]>
+      : GetScalarType<T[P], AggregateProjects[P]>
+  }
+
+
+
+
+  export type projectsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: projectsWhereInput
+    orderBy?: projectsOrderByWithAggregationInput | projectsOrderByWithAggregationInput[]
+    by: ProjectsScalarFieldEnum[] | ProjectsScalarFieldEnum
+    having?: projectsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProjectsCountAggregateInputType | true
+    _avg?: ProjectsAvgAggregateInputType
+    _sum?: ProjectsSumAggregateInputType
+    _min?: ProjectsMinAggregateInputType
+    _max?: ProjectsMaxAggregateInputType
+  }
+
+  export type ProjectsGroupByOutputType = {
+    id: number
+    title: string
+    slug: string
+    excerpt: string | null
+    content: string | null
+    featured_image: string | null
+    images: string | null
+    client_name: string | null
+    location: string | null
+    category: string | null
+    status: string
+    view_count: number
+    sort_order: number
+    completed_at: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+    _count: ProjectsCountAggregateOutputType | null
+    _avg: ProjectsAvgAggregateOutputType | null
+    _sum: ProjectsSumAggregateOutputType | null
+    _min: ProjectsMinAggregateOutputType | null
+    _max: ProjectsMaxAggregateOutputType | null
+  }
+
+  type GetProjectsGroupByPayload<T extends projectsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProjectsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProjectsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProjectsGroupByOutputType[P]>
+            : GetScalarType<T[P], ProjectsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type projectsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    slug?: boolean
+    excerpt?: boolean
+    content?: boolean
+    featured_image?: boolean
+    images?: boolean
+    client_name?: boolean
+    location?: boolean
+    category?: boolean
+    status?: boolean
+    view_count?: boolean
+    sort_order?: boolean
+    completed_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }, ExtArgs["result"]["projects"]>
+
+  export type projectsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    slug?: boolean
+    excerpt?: boolean
+    content?: boolean
+    featured_image?: boolean
+    images?: boolean
+    client_name?: boolean
+    location?: boolean
+    category?: boolean
+    status?: boolean
+    view_count?: boolean
+    sort_order?: boolean
+    completed_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }, ExtArgs["result"]["projects"]>
+
+  export type projectsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    slug?: boolean
+    excerpt?: boolean
+    content?: boolean
+    featured_image?: boolean
+    images?: boolean
+    client_name?: boolean
+    location?: boolean
+    category?: boolean
+    status?: boolean
+    view_count?: boolean
+    sort_order?: boolean
+    completed_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }, ExtArgs["result"]["projects"]>
+
+  export type projectsSelectScalar = {
+    id?: boolean
+    title?: boolean
+    slug?: boolean
+    excerpt?: boolean
+    content?: boolean
+    featured_image?: boolean
+    images?: boolean
+    client_name?: boolean
+    location?: boolean
+    category?: boolean
+    status?: boolean
+    view_count?: boolean
+    sort_order?: boolean
+    completed_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }
+
+  export type projectsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "slug" | "excerpt" | "content" | "featured_image" | "images" | "client_name" | "location" | "category" | "status" | "view_count" | "sort_order" | "completed_at" | "created_at" | "updated_at", ExtArgs["result"]["projects"]>
+
+  export type $projectsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "projects"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      title: string
+      slug: string
+      excerpt: string | null
+      content: string | null
+      featured_image: string | null
+      images: string | null
+      client_name: string | null
+      location: string | null
+      category: string | null
+      status: string
+      view_count: number
+      sort_order: number
+      completed_at: Date | null
+      created_at: Date | null
+      updated_at: Date | null
+    }, ExtArgs["result"]["projects"]>
+    composites: {}
+  }
+
+  type projectsGetPayload<S extends boolean | null | undefined | projectsDefaultArgs> = $Result.GetResult<Prisma.$projectsPayload, S>
+
+  type projectsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<projectsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProjectsCountAggregateInputType | true
+    }
+
+  export interface projectsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['projects'], meta: { name: 'projects' } }
+    /**
+     * Find zero or one Projects that matches the filter.
+     * @param {projectsFindUniqueArgs} args - Arguments to find a Projects
+     * @example
+     * // Get one Projects
+     * const projects = await prisma.projects.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends projectsFindUniqueArgs>(args: SelectSubset<T, projectsFindUniqueArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Projects that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {projectsFindUniqueOrThrowArgs} args - Arguments to find a Projects
+     * @example
+     * // Get one Projects
+     * const projects = await prisma.projects.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends projectsFindUniqueOrThrowArgs>(args: SelectSubset<T, projectsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Projects that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {projectsFindFirstArgs} args - Arguments to find a Projects
+     * @example
+     * // Get one Projects
+     * const projects = await prisma.projects.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends projectsFindFirstArgs>(args?: SelectSubset<T, projectsFindFirstArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Projects that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {projectsFindFirstOrThrowArgs} args - Arguments to find a Projects
+     * @example
+     * // Get one Projects
+     * const projects = await prisma.projects.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends projectsFindFirstOrThrowArgs>(args?: SelectSubset<T, projectsFindFirstOrThrowArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Projects that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {projectsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Projects
+     * const projects = await prisma.projects.findMany()
+     * 
+     * // Get first 10 Projects
+     * const projects = await prisma.projects.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const projectsWithIdOnly = await prisma.projects.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends projectsFindManyArgs>(args?: SelectSubset<T, projectsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Projects.
+     * @param {projectsCreateArgs} args - Arguments to create a Projects.
+     * @example
+     * // Create one Projects
+     * const Projects = await prisma.projects.create({
+     *   data: {
+     *     // ... data to create a Projects
+     *   }
+     * })
+     * 
+     */
+    create<T extends projectsCreateArgs>(args: SelectSubset<T, projectsCreateArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Projects.
+     * @param {projectsCreateManyArgs} args - Arguments to create many Projects.
+     * @example
+     * // Create many Projects
+     * const projects = await prisma.projects.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends projectsCreateManyArgs>(args?: SelectSubset<T, projectsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Projects and returns the data saved in the database.
+     * @param {projectsCreateManyAndReturnArgs} args - Arguments to create many Projects.
+     * @example
+     * // Create many Projects
+     * const projects = await prisma.projects.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Projects and only return the `id`
+     * const projectsWithIdOnly = await prisma.projects.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends projectsCreateManyAndReturnArgs>(args?: SelectSubset<T, projectsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Projects.
+     * @param {projectsDeleteArgs} args - Arguments to delete one Projects.
+     * @example
+     * // Delete one Projects
+     * const Projects = await prisma.projects.delete({
+     *   where: {
+     *     // ... filter to delete one Projects
+     *   }
+     * })
+     * 
+     */
+    delete<T extends projectsDeleteArgs>(args: SelectSubset<T, projectsDeleteArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Projects.
+     * @param {projectsUpdateArgs} args - Arguments to update one Projects.
+     * @example
+     * // Update one Projects
+     * const projects = await prisma.projects.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends projectsUpdateArgs>(args: SelectSubset<T, projectsUpdateArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Projects.
+     * @param {projectsDeleteManyArgs} args - Arguments to filter Projects to delete.
+     * @example
+     * // Delete a few Projects
+     * const { count } = await prisma.projects.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends projectsDeleteManyArgs>(args?: SelectSubset<T, projectsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Projects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {projectsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Projects
+     * const projects = await prisma.projects.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends projectsUpdateManyArgs>(args: SelectSubset<T, projectsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Projects and returns the data updated in the database.
+     * @param {projectsUpdateManyAndReturnArgs} args - Arguments to update many Projects.
+     * @example
+     * // Update many Projects
+     * const projects = await prisma.projects.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Projects and only return the `id`
+     * const projectsWithIdOnly = await prisma.projects.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends projectsUpdateManyAndReturnArgs>(args: SelectSubset<T, projectsUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Projects.
+     * @param {projectsUpsertArgs} args - Arguments to update or create a Projects.
+     * @example
+     * // Update or create a Projects
+     * const projects = await prisma.projects.upsert({
+     *   create: {
+     *     // ... data to create a Projects
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Projects we want to update
+     *   }
+     * })
+     */
+    upsert<T extends projectsUpsertArgs>(args: SelectSubset<T, projectsUpsertArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Projects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {projectsCountArgs} args - Arguments to filter Projects to count.
+     * @example
+     * // Count the number of Projects
+     * const count = await prisma.projects.count({
+     *   where: {
+     *     // ... the filter for the Projects we want to count
+     *   }
+     * })
+    **/
+    count<T extends projectsCountArgs>(
+      args?: Subset<T, projectsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProjectsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Projects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProjectsAggregateArgs>(args: Subset<T, ProjectsAggregateArgs>): Prisma.PrismaPromise<GetProjectsAggregateType<T>>
+
+    /**
+     * Group by Projects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {projectsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends projectsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: projectsGroupByArgs['orderBy'] }
+        : { orderBy?: projectsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, projectsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProjectsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the projects model
+   */
+  readonly fields: projectsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for projects.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__projectsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the projects model
+   */
+  interface projectsFieldRefs {
+    readonly id: FieldRef<"projects", 'Int'>
+    readonly title: FieldRef<"projects", 'String'>
+    readonly slug: FieldRef<"projects", 'String'>
+    readonly excerpt: FieldRef<"projects", 'String'>
+    readonly content: FieldRef<"projects", 'String'>
+    readonly featured_image: FieldRef<"projects", 'String'>
+    readonly images: FieldRef<"projects", 'String'>
+    readonly client_name: FieldRef<"projects", 'String'>
+    readonly location: FieldRef<"projects", 'String'>
+    readonly category: FieldRef<"projects", 'String'>
+    readonly status: FieldRef<"projects", 'String'>
+    readonly view_count: FieldRef<"projects", 'Int'>
+    readonly sort_order: FieldRef<"projects", 'Int'>
+    readonly completed_at: FieldRef<"projects", 'DateTime'>
+    readonly created_at: FieldRef<"projects", 'DateTime'>
+    readonly updated_at: FieldRef<"projects", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * projects findUnique
+   */
+  export type projectsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * Filter, which projects to fetch.
+     */
+    where: projectsWhereUniqueInput
+  }
+
+  /**
+   * projects findUniqueOrThrow
+   */
+  export type projectsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * Filter, which projects to fetch.
+     */
+    where: projectsWhereUniqueInput
+  }
+
+  /**
+   * projects findFirst
+   */
+  export type projectsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * Filter, which projects to fetch.
+     */
+    where?: projectsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of projects to fetch.
+     */
+    orderBy?: projectsOrderByWithRelationInput | projectsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for projects.
+     */
+    cursor?: projectsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` projects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of projects.
+     */
+    distinct?: ProjectsScalarFieldEnum | ProjectsScalarFieldEnum[]
+  }
+
+  /**
+   * projects findFirstOrThrow
+   */
+  export type projectsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * Filter, which projects to fetch.
+     */
+    where?: projectsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of projects to fetch.
+     */
+    orderBy?: projectsOrderByWithRelationInput | projectsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for projects.
+     */
+    cursor?: projectsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` projects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of projects.
+     */
+    distinct?: ProjectsScalarFieldEnum | ProjectsScalarFieldEnum[]
+  }
+
+  /**
+   * projects findMany
+   */
+  export type projectsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * Filter, which projects to fetch.
+     */
+    where?: projectsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of projects to fetch.
+     */
+    orderBy?: projectsOrderByWithRelationInput | projectsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing projects.
+     */
+    cursor?: projectsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` projects.
+     */
+    skip?: number
+    distinct?: ProjectsScalarFieldEnum | ProjectsScalarFieldEnum[]
+  }
+
+  /**
+   * projects create
+   */
+  export type projectsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * The data needed to create a projects.
+     */
+    data: XOR<projectsCreateInput, projectsUncheckedCreateInput>
+  }
+
+  /**
+   * projects createMany
+   */
+  export type projectsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many projects.
+     */
+    data: projectsCreateManyInput | projectsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * projects createManyAndReturn
+   */
+  export type projectsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * The data used to create many projects.
+     */
+    data: projectsCreateManyInput | projectsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * projects update
+   */
+  export type projectsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * The data needed to update a projects.
+     */
+    data: XOR<projectsUpdateInput, projectsUncheckedUpdateInput>
+    /**
+     * Choose, which projects to update.
+     */
+    where: projectsWhereUniqueInput
+  }
+
+  /**
+   * projects updateMany
+   */
+  export type projectsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update projects.
+     */
+    data: XOR<projectsUpdateManyMutationInput, projectsUncheckedUpdateManyInput>
+    /**
+     * Filter which projects to update
+     */
+    where?: projectsWhereInput
+    /**
+     * Limit how many projects to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * projects updateManyAndReturn
+   */
+  export type projectsUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * The data used to update projects.
+     */
+    data: XOR<projectsUpdateManyMutationInput, projectsUncheckedUpdateManyInput>
+    /**
+     * Filter which projects to update
+     */
+    where?: projectsWhereInput
+    /**
+     * Limit how many projects to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * projects upsert
+   */
+  export type projectsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * The filter to search for the projects to update in case it exists.
+     */
+    where: projectsWhereUniqueInput
+    /**
+     * In case the projects found by the `where` argument doesn't exist, create a new projects with this data.
+     */
+    create: XOR<projectsCreateInput, projectsUncheckedCreateInput>
+    /**
+     * In case the projects was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<projectsUpdateInput, projectsUncheckedUpdateInput>
+  }
+
+  /**
+   * projects delete
+   */
+  export type projectsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * Filter which projects to delete.
+     */
+    where: projectsWhereUniqueInput
+  }
+
+  /**
+   * projects deleteMany
+   */
+  export type projectsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which projects to delete
+     */
+    where?: projectsWhereInput
+    /**
+     * Limit how many projects to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * projects without action
+   */
+  export type projectsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model wallet_transactions
    */
 
@@ -62846,6 +64165,7 @@ export namespace Prisma {
     excerpt: 'excerpt',
     content: 'content',
     featured_image_url: 'featured_image_url',
+    images: 'images',
     category_id: 'category_id',
     author_id: 'author_id',
     status: 'status',
@@ -63139,6 +64459,7 @@ export namespace Prisma {
     shipping_status: 'shipping_status',
     notes: 'notes',
     admin_notes: 'admin_notes',
+    erp_quotation_id: 'erp_quotation_id',
     discount_code_id: 'discount_code_id',
     assigned_to: 'assigned_to',
     created_at: 'created_at',
@@ -63231,6 +64552,7 @@ export namespace Prisma {
     product_id: 'product_id',
     name: 'name',
     sku: 'sku',
+    erp_item_code: 'erp_item_code',
     variant_attributes: 'variant_attributes',
     price: 'price',
     stock_quantity: 'stock_quantity',
@@ -63245,6 +64567,7 @@ export namespace Prisma {
   export const ProductsScalarFieldEnum: {
     id: 'id',
     sku: 'sku',
+    erp_item_code: 'erp_item_code',
     name: 'name',
     slug: 'slug',
     description: 'description',
@@ -63464,6 +64787,28 @@ export namespace Prisma {
   };
 
   export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
+
+
+  export const ProjectsScalarFieldEnum: {
+    id: 'id',
+    title: 'title',
+    slug: 'slug',
+    excerpt: 'excerpt',
+    content: 'content',
+    featured_image: 'featured_image',
+    images: 'images',
+    client_name: 'client_name',
+    location: 'location',
+    category: 'category',
+    status: 'status',
+    view_count: 'view_count',
+    sort_order: 'sort_order',
+    completed_at: 'completed_at',
+    created_at: 'created_at',
+    updated_at: 'updated_at'
+  };
+
+  export type ProjectsScalarFieldEnum = (typeof ProjectsScalarFieldEnum)[keyof typeof ProjectsScalarFieldEnum]
 
 
   export const Wallet_transactionsScalarFieldEnum: {
@@ -64041,6 +65386,7 @@ export namespace Prisma {
     excerpt?: StringNullableFilter<"blog_posts"> | string | null
     content?: StringFilter<"blog_posts"> | string
     featured_image_url?: StringNullableFilter<"blog_posts"> | string | null
+    images?: JsonNullableFilter<"blog_posts">
     category_id?: IntNullableFilter<"blog_posts"> | number | null
     author_id?: IntFilter<"blog_posts"> | number
     status?: StringNullableFilter<"blog_posts"> | string | null
@@ -64064,6 +65410,7 @@ export namespace Prisma {
     excerpt?: SortOrderInput | SortOrder
     content?: SortOrder
     featured_image_url?: SortOrderInput | SortOrder
+    images?: SortOrderInput | SortOrder
     category_id?: SortOrderInput | SortOrder
     author_id?: SortOrder
     status?: SortOrderInput | SortOrder
@@ -64090,6 +65437,7 @@ export namespace Prisma {
     excerpt?: StringNullableFilter<"blog_posts"> | string | null
     content?: StringFilter<"blog_posts"> | string
     featured_image_url?: StringNullableFilter<"blog_posts"> | string | null
+    images?: JsonNullableFilter<"blog_posts">
     category_id?: IntNullableFilter<"blog_posts"> | number | null
     author_id?: IntFilter<"blog_posts"> | number
     status?: StringNullableFilter<"blog_posts"> | string | null
@@ -64113,6 +65461,7 @@ export namespace Prisma {
     excerpt?: SortOrderInput | SortOrder
     content?: SortOrder
     featured_image_url?: SortOrderInput | SortOrder
+    images?: SortOrderInput | SortOrder
     category_id?: SortOrderInput | SortOrder
     author_id?: SortOrder
     status?: SortOrderInput | SortOrder
@@ -64141,6 +65490,7 @@ export namespace Prisma {
     excerpt?: StringNullableWithAggregatesFilter<"blog_posts"> | string | null
     content?: StringWithAggregatesFilter<"blog_posts"> | string
     featured_image_url?: StringNullableWithAggregatesFilter<"blog_posts"> | string | null
+    images?: JsonNullableWithAggregatesFilter<"blog_posts">
     category_id?: IntNullableWithAggregatesFilter<"blog_posts"> | number | null
     author_id?: IntWithAggregatesFilter<"blog_posts"> | number
     status?: StringNullableWithAggregatesFilter<"blog_posts"> | string | null
@@ -65552,6 +66902,7 @@ export namespace Prisma {
     shipping_status?: StringNullableFilter<"orders"> | string | null
     notes?: StringNullableFilter<"orders"> | string | null
     admin_notes?: StringNullableFilter<"orders"> | string | null
+    erp_quotation_id?: StringNullableFilter<"orders"> | string | null
     discount_code_id?: IntNullableFilter<"orders"> | number | null
     assigned_to?: IntNullableFilter<"orders"> | number | null
     created_at?: DateTimeNullableFilter<"orders"> | Date | string | null
@@ -65586,6 +66937,7 @@ export namespace Prisma {
     shipping_status?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
     admin_notes?: SortOrderInput | SortOrder
+    erp_quotation_id?: SortOrderInput | SortOrder
     discount_code_id?: SortOrderInput | SortOrder
     assigned_to?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
@@ -65623,6 +66975,7 @@ export namespace Prisma {
     shipping_status?: StringNullableFilter<"orders"> | string | null
     notes?: StringNullableFilter<"orders"> | string | null
     admin_notes?: StringNullableFilter<"orders"> | string | null
+    erp_quotation_id?: StringNullableFilter<"orders"> | string | null
     discount_code_id?: IntNullableFilter<"orders"> | number | null
     assigned_to?: IntNullableFilter<"orders"> | number | null
     created_at?: DateTimeNullableFilter<"orders"> | Date | string | null
@@ -65657,6 +67010,7 @@ export namespace Prisma {
     shipping_status?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
     admin_notes?: SortOrderInput | SortOrder
+    erp_quotation_id?: SortOrderInput | SortOrder
     discount_code_id?: SortOrderInput | SortOrder
     assigned_to?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
@@ -65692,6 +67046,7 @@ export namespace Prisma {
     shipping_status?: StringNullableWithAggregatesFilter<"orders"> | string | null
     notes?: StringNullableWithAggregatesFilter<"orders"> | string | null
     admin_notes?: StringNullableWithAggregatesFilter<"orders"> | string | null
+    erp_quotation_id?: StringNullableWithAggregatesFilter<"orders"> | string | null
     discount_code_id?: IntNullableWithAggregatesFilter<"orders"> | number | null
     assigned_to?: IntNullableWithAggregatesFilter<"orders"> | number | null
     created_at?: DateTimeNullableWithAggregatesFilter<"orders"> | Date | string | null
@@ -66109,6 +67464,7 @@ export namespace Prisma {
     product_id?: IntFilter<"product_variants"> | number
     name?: StringNullableFilter<"product_variants"> | string | null
     sku?: StringNullableFilter<"product_variants"> | string | null
+    erp_item_code?: StringNullableFilter<"product_variants"> | string | null
     variant_attributes?: JsonNullableFilter<"product_variants">
     price?: DecimalNullableFilter<"product_variants"> | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: IntNullableFilter<"product_variants"> | number | null
@@ -66125,6 +67481,7 @@ export namespace Prisma {
     product_id?: SortOrder
     name?: SortOrderInput | SortOrder
     sku?: SortOrderInput | SortOrder
+    erp_item_code?: SortOrderInput | SortOrder
     variant_attributes?: SortOrderInput | SortOrder
     price?: SortOrderInput | SortOrder
     stock_quantity?: SortOrderInput | SortOrder
@@ -66144,6 +67501,7 @@ export namespace Prisma {
     NOT?: product_variantsWhereInput | product_variantsWhereInput[]
     product_id?: IntFilter<"product_variants"> | number
     name?: StringNullableFilter<"product_variants"> | string | null
+    erp_item_code?: StringNullableFilter<"product_variants"> | string | null
     variant_attributes?: JsonNullableFilter<"product_variants">
     price?: DecimalNullableFilter<"product_variants"> | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: IntNullableFilter<"product_variants"> | number | null
@@ -66160,6 +67518,7 @@ export namespace Prisma {
     product_id?: SortOrder
     name?: SortOrderInput | SortOrder
     sku?: SortOrderInput | SortOrder
+    erp_item_code?: SortOrderInput | SortOrder
     variant_attributes?: SortOrderInput | SortOrder
     price?: SortOrderInput | SortOrder
     stock_quantity?: SortOrderInput | SortOrder
@@ -66181,6 +67540,7 @@ export namespace Prisma {
     product_id?: IntWithAggregatesFilter<"product_variants"> | number
     name?: StringNullableWithAggregatesFilter<"product_variants"> | string | null
     sku?: StringNullableWithAggregatesFilter<"product_variants"> | string | null
+    erp_item_code?: StringNullableWithAggregatesFilter<"product_variants"> | string | null
     variant_attributes?: JsonNullableWithAggregatesFilter<"product_variants">
     price?: DecimalNullableWithAggregatesFilter<"product_variants"> | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: IntNullableWithAggregatesFilter<"product_variants"> | number | null
@@ -66195,6 +67555,7 @@ export namespace Prisma {
     NOT?: productsWhereInput | productsWhereInput[]
     id?: IntFilter<"products"> | number
     sku?: StringFilter<"products"> | string
+    erp_item_code?: StringNullableFilter<"products"> | string | null
     name?: StringFilter<"products"> | string
     slug?: StringFilter<"products"> | string
     description?: StringFilter<"products"> | string
@@ -66236,6 +67597,7 @@ export namespace Prisma {
   export type productsOrderByWithRelationInput = {
     id?: SortOrder
     sku?: SortOrder
+    erp_item_code?: SortOrderInput | SortOrder
     name?: SortOrder
     slug?: SortOrder
     description?: SortOrder
@@ -66281,6 +67643,7 @@ export namespace Prisma {
     AND?: productsWhereInput | productsWhereInput[]
     OR?: productsWhereInput[]
     NOT?: productsWhereInput | productsWhereInput[]
+    erp_item_code?: StringNullableFilter<"products"> | string | null
     name?: StringFilter<"products"> | string
     description?: StringFilter<"products"> | string
     short_description?: StringNullableFilter<"products"> | string | null
@@ -66321,6 +67684,7 @@ export namespace Prisma {
   export type productsOrderByWithAggregationInput = {
     id?: SortOrder
     sku?: SortOrder
+    erp_item_code?: SortOrderInput | SortOrder
     name?: SortOrder
     slug?: SortOrder
     description?: SortOrder
@@ -66359,6 +67723,7 @@ export namespace Prisma {
     NOT?: productsScalarWhereWithAggregatesInput | productsScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"products"> | number
     sku?: StringWithAggregatesFilter<"products"> | string
+    erp_item_code?: StringNullableWithAggregatesFilter<"products"> | string | null
     name?: StringWithAggregatesFilter<"products"> | string
     slug?: StringWithAggregatesFilter<"products"> | string
     description?: StringWithAggregatesFilter<"products"> | string
@@ -67414,6 +68779,115 @@ export namespace Prisma {
     updated_at?: DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
   }
 
+  export type projectsWhereInput = {
+    AND?: projectsWhereInput | projectsWhereInput[]
+    OR?: projectsWhereInput[]
+    NOT?: projectsWhereInput | projectsWhereInput[]
+    id?: IntFilter<"projects"> | number
+    title?: StringFilter<"projects"> | string
+    slug?: StringFilter<"projects"> | string
+    excerpt?: StringNullableFilter<"projects"> | string | null
+    content?: StringNullableFilter<"projects"> | string | null
+    featured_image?: StringNullableFilter<"projects"> | string | null
+    images?: StringNullableFilter<"projects"> | string | null
+    client_name?: StringNullableFilter<"projects"> | string | null
+    location?: StringNullableFilter<"projects"> | string | null
+    category?: StringNullableFilter<"projects"> | string | null
+    status?: StringFilter<"projects"> | string
+    view_count?: IntFilter<"projects"> | number
+    sort_order?: IntFilter<"projects"> | number
+    completed_at?: DateTimeNullableFilter<"projects"> | Date | string | null
+    created_at?: DateTimeNullableFilter<"projects"> | Date | string | null
+    updated_at?: DateTimeNullableFilter<"projects"> | Date | string | null
+  }
+
+  export type projectsOrderByWithRelationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    slug?: SortOrder
+    excerpt?: SortOrderInput | SortOrder
+    content?: SortOrderInput | SortOrder
+    featured_image?: SortOrderInput | SortOrder
+    images?: SortOrderInput | SortOrder
+    client_name?: SortOrderInput | SortOrder
+    location?: SortOrderInput | SortOrder
+    category?: SortOrderInput | SortOrder
+    status?: SortOrder
+    view_count?: SortOrder
+    sort_order?: SortOrder
+    completed_at?: SortOrderInput | SortOrder
+    created_at?: SortOrderInput | SortOrder
+    updated_at?: SortOrderInput | SortOrder
+  }
+
+  export type projectsWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    slug?: string
+    AND?: projectsWhereInput | projectsWhereInput[]
+    OR?: projectsWhereInput[]
+    NOT?: projectsWhereInput | projectsWhereInput[]
+    title?: StringFilter<"projects"> | string
+    excerpt?: StringNullableFilter<"projects"> | string | null
+    content?: StringNullableFilter<"projects"> | string | null
+    featured_image?: StringNullableFilter<"projects"> | string | null
+    images?: StringNullableFilter<"projects"> | string | null
+    client_name?: StringNullableFilter<"projects"> | string | null
+    location?: StringNullableFilter<"projects"> | string | null
+    category?: StringNullableFilter<"projects"> | string | null
+    status?: StringFilter<"projects"> | string
+    view_count?: IntFilter<"projects"> | number
+    sort_order?: IntFilter<"projects"> | number
+    completed_at?: DateTimeNullableFilter<"projects"> | Date | string | null
+    created_at?: DateTimeNullableFilter<"projects"> | Date | string | null
+    updated_at?: DateTimeNullableFilter<"projects"> | Date | string | null
+  }, "id" | "slug">
+
+  export type projectsOrderByWithAggregationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    slug?: SortOrder
+    excerpt?: SortOrderInput | SortOrder
+    content?: SortOrderInput | SortOrder
+    featured_image?: SortOrderInput | SortOrder
+    images?: SortOrderInput | SortOrder
+    client_name?: SortOrderInput | SortOrder
+    location?: SortOrderInput | SortOrder
+    category?: SortOrderInput | SortOrder
+    status?: SortOrder
+    view_count?: SortOrder
+    sort_order?: SortOrder
+    completed_at?: SortOrderInput | SortOrder
+    created_at?: SortOrderInput | SortOrder
+    updated_at?: SortOrderInput | SortOrder
+    _count?: projectsCountOrderByAggregateInput
+    _avg?: projectsAvgOrderByAggregateInput
+    _max?: projectsMaxOrderByAggregateInput
+    _min?: projectsMinOrderByAggregateInput
+    _sum?: projectsSumOrderByAggregateInput
+  }
+
+  export type projectsScalarWhereWithAggregatesInput = {
+    AND?: projectsScalarWhereWithAggregatesInput | projectsScalarWhereWithAggregatesInput[]
+    OR?: projectsScalarWhereWithAggregatesInput[]
+    NOT?: projectsScalarWhereWithAggregatesInput | projectsScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"projects"> | number
+    title?: StringWithAggregatesFilter<"projects"> | string
+    slug?: StringWithAggregatesFilter<"projects"> | string
+    excerpt?: StringNullableWithAggregatesFilter<"projects"> | string | null
+    content?: StringNullableWithAggregatesFilter<"projects"> | string | null
+    featured_image?: StringNullableWithAggregatesFilter<"projects"> | string | null
+    images?: StringNullableWithAggregatesFilter<"projects"> | string | null
+    client_name?: StringNullableWithAggregatesFilter<"projects"> | string | null
+    location?: StringNullableWithAggregatesFilter<"projects"> | string | null
+    category?: StringNullableWithAggregatesFilter<"projects"> | string | null
+    status?: StringWithAggregatesFilter<"projects"> | string
+    view_count?: IntWithAggregatesFilter<"projects"> | number
+    sort_order?: IntWithAggregatesFilter<"projects"> | number
+    completed_at?: DateTimeNullableWithAggregatesFilter<"projects"> | Date | string | null
+    created_at?: DateTimeNullableWithAggregatesFilter<"projects"> | Date | string | null
+    updated_at?: DateTimeNullableWithAggregatesFilter<"projects"> | Date | string | null
+  }
+
   export type wallet_transactionsWhereInput = {
     AND?: wallet_transactionsWhereInput | wallet_transactionsWhereInput[]
     OR?: wallet_transactionsWhereInput[]
@@ -68269,6 +69743,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     status?: string | null
     published_at?: Date | string | null
     view_count?: number | null
@@ -68290,6 +69765,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: number | null
     author_id: number
     status?: string | null
@@ -68310,6 +69786,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     status?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     view_count?: NullableIntFieldUpdateOperationsInput | number | null
@@ -68331,6 +69808,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: NullableIntFieldUpdateOperationsInput | number | null
     author_id?: IntFieldUpdateOperationsInput | number
     status?: NullableStringFieldUpdateOperationsInput | string | null
@@ -68352,6 +69830,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: number | null
     author_id: number
     status?: string | null
@@ -68371,6 +69850,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     status?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     view_count?: NullableIntFieldUpdateOperationsInput | number | null
@@ -68389,6 +69869,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: NullableIntFieldUpdateOperationsInput | number | null
     author_id?: IntFieldUpdateOperationsInput | number
     status?: NullableStringFieldUpdateOperationsInput | string | null
@@ -69897,6 +71378,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsCreateNestedManyWithoutOrdersInput
@@ -69929,6 +71411,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     assigned_to?: number | null
     created_at?: Date | string | null
@@ -69958,6 +71441,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUpdateManyWithoutOrdersNestedInput
@@ -69990,6 +71474,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -70021,6 +71506,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     assigned_to?: number | null
     created_at?: Date | string | null
@@ -70046,6 +71532,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -70071,6 +71558,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -70500,6 +71988,7 @@ export namespace Prisma {
   export type product_variantsCreateInput = {
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -70516,6 +72005,7 @@ export namespace Prisma {
     product_id: number
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -70529,6 +72019,7 @@ export namespace Prisma {
   export type product_variantsUpdateInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -70545,6 +72036,7 @@ export namespace Prisma {
     product_id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -70560,6 +72052,7 @@ export namespace Prisma {
     product_id: number
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -70571,6 +72064,7 @@ export namespace Prisma {
   export type product_variantsUpdateManyMutationInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -70584,6 +72078,7 @@ export namespace Prisma {
     product_id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -70594,6 +72089,7 @@ export namespace Prisma {
 
   export type productsCreateInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -70633,6 +72129,7 @@ export namespace Prisma {
   export type productsUncheckedCreateInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -70671,6 +72168,7 @@ export namespace Prisma {
 
   export type productsUpdateInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -70710,6 +72208,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -70749,6 +72248,7 @@ export namespace Prisma {
   export type productsCreateManyInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -70778,6 +72278,7 @@ export namespace Prisma {
 
   export type productsUpdateManyMutationInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -70806,6 +72307,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -71949,6 +73451,136 @@ export namespace Prisma {
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
+  export type projectsCreateInput = {
+    title: string
+    slug: string
+    excerpt?: string | null
+    content?: string | null
+    featured_image?: string | null
+    images?: string | null
+    client_name?: string | null
+    location?: string | null
+    category?: string | null
+    status?: string
+    view_count?: number
+    sort_order?: number
+    completed_at?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+  }
+
+  export type projectsUncheckedCreateInput = {
+    id?: number
+    title: string
+    slug: string
+    excerpt?: string | null
+    content?: string | null
+    featured_image?: string | null
+    images?: string | null
+    client_name?: string | null
+    location?: string | null
+    category?: string | null
+    status?: string
+    view_count?: number
+    sort_order?: number
+    completed_at?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+  }
+
+  export type projectsUpdateInput = {
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    featured_image?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableStringFieldUpdateOperationsInput | string | null
+    client_name?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    view_count?: IntFieldUpdateOperationsInput | number
+    sort_order?: IntFieldUpdateOperationsInput | number
+    completed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type projectsUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    featured_image?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableStringFieldUpdateOperationsInput | string | null
+    client_name?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    view_count?: IntFieldUpdateOperationsInput | number
+    sort_order?: IntFieldUpdateOperationsInput | number
+    completed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type projectsCreateManyInput = {
+    id?: number
+    title: string
+    slug: string
+    excerpt?: string | null
+    content?: string | null
+    featured_image?: string | null
+    images?: string | null
+    client_name?: string | null
+    location?: string | null
+    category?: string | null
+    status?: string
+    view_count?: number
+    sort_order?: number
+    completed_at?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+  }
+
+  export type projectsUpdateManyMutationInput = {
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    featured_image?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableStringFieldUpdateOperationsInput | string | null
+    client_name?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    view_count?: IntFieldUpdateOperationsInput | number
+    sort_order?: IntFieldUpdateOperationsInput | number
+    completed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type projectsUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    featured_image?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableStringFieldUpdateOperationsInput | string | null
+    client_name?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    view_count?: IntFieldUpdateOperationsInput | number
+    sort_order?: IntFieldUpdateOperationsInput | number
+    completed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
   export type wallet_transactionsCreateInput = {
     transaction_type?: string | null
     amount: Decimal | DecimalJsLike | number | string
@@ -72946,6 +74578,7 @@ export namespace Prisma {
     excerpt?: SortOrder
     content?: SortOrder
     featured_image_url?: SortOrder
+    images?: SortOrder
     category_id?: SortOrder
     author_id?: SortOrder
     status?: SortOrder
@@ -74169,6 +75802,7 @@ export namespace Prisma {
     shipping_status?: SortOrder
     notes?: SortOrder
     admin_notes?: SortOrder
+    erp_quotation_id?: SortOrder
     discount_code_id?: SortOrder
     assigned_to?: SortOrder
     created_at?: SortOrder
@@ -74208,6 +75842,7 @@ export namespace Prisma {
     shipping_status?: SortOrder
     notes?: SortOrder
     admin_notes?: SortOrder
+    erp_quotation_id?: SortOrder
     discount_code_id?: SortOrder
     assigned_to?: SortOrder
     created_at?: SortOrder
@@ -74235,6 +75870,7 @@ export namespace Prisma {
     shipping_status?: SortOrder
     notes?: SortOrder
     admin_notes?: SortOrder
+    erp_quotation_id?: SortOrder
     discount_code_id?: SortOrder
     assigned_to?: SortOrder
     created_at?: SortOrder
@@ -74517,6 +76153,7 @@ export namespace Prisma {
     product_id?: SortOrder
     name?: SortOrder
     sku?: SortOrder
+    erp_item_code?: SortOrder
     variant_attributes?: SortOrder
     price?: SortOrder
     stock_quantity?: SortOrder
@@ -74537,6 +76174,7 @@ export namespace Prisma {
     product_id?: SortOrder
     name?: SortOrder
     sku?: SortOrder
+    erp_item_code?: SortOrder
     price?: SortOrder
     stock_quantity?: SortOrder
     image_url?: SortOrder
@@ -74549,6 +76187,7 @@ export namespace Prisma {
     product_id?: SortOrder
     name?: SortOrder
     sku?: SortOrder
+    erp_item_code?: SortOrder
     price?: SortOrder
     stock_quantity?: SortOrder
     image_url?: SortOrder
@@ -74616,6 +76255,7 @@ export namespace Prisma {
   export type productsCountOrderByAggregateInput = {
     id?: SortOrder
     sku?: SortOrder
+    erp_item_code?: SortOrder
     name?: SortOrder
     slug?: SortOrder
     description?: SortOrder
@@ -74659,6 +76299,7 @@ export namespace Prisma {
   export type productsMaxOrderByAggregateInput = {
     id?: SortOrder
     sku?: SortOrder
+    erp_item_code?: SortOrder
     name?: SortOrder
     slug?: SortOrder
     description?: SortOrder
@@ -74685,6 +76326,7 @@ export namespace Prisma {
   export type productsMinOrderByAggregateInput = {
     id?: SortOrder
     sku?: SortOrder
+    erp_item_code?: SortOrder
     name?: SortOrder
     slug?: SortOrder
     description?: SortOrder
@@ -75509,6 +77151,75 @@ export namespace Prisma {
   export type usersSumOrderByAggregateInput = {
     id?: SortOrder
     role_id?: SortOrder
+  }
+
+  export type projectsCountOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    slug?: SortOrder
+    excerpt?: SortOrder
+    content?: SortOrder
+    featured_image?: SortOrder
+    images?: SortOrder
+    client_name?: SortOrder
+    location?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    view_count?: SortOrder
+    sort_order?: SortOrder
+    completed_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type projectsAvgOrderByAggregateInput = {
+    id?: SortOrder
+    view_count?: SortOrder
+    sort_order?: SortOrder
+  }
+
+  export type projectsMaxOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    slug?: SortOrder
+    excerpt?: SortOrder
+    content?: SortOrder
+    featured_image?: SortOrder
+    images?: SortOrder
+    client_name?: SortOrder
+    location?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    view_count?: SortOrder
+    sort_order?: SortOrder
+    completed_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type projectsMinOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    slug?: SortOrder
+    excerpt?: SortOrder
+    content?: SortOrder
+    featured_image?: SortOrder
+    images?: SortOrder
+    client_name?: SortOrder
+    location?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    view_count?: SortOrder
+    sort_order?: SortOrder
+    completed_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type projectsSumOrderByAggregateInput = {
+    id?: SortOrder
+    view_count?: SortOrder
+    sort_order?: SortOrder
   }
 
   export type Customer_walletScalarRelationFilter = {
@@ -79259,6 +80970,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutAnalytics_eventsInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -79297,6 +81009,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutAnalytics_eventsInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -79420,6 +81133,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutAnalytics_eventsInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -79458,6 +81172,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutAnalytics_eventsInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -79625,6 +81340,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     status?: string | null
     published_at?: Date | string | null
     view_count?: number | null
@@ -79645,6 +81361,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     author_id: number
     status?: string | null
     published_at?: Date | string | null
@@ -79694,6 +81411,7 @@ export namespace Prisma {
     excerpt?: StringNullableFilter<"blog_posts"> | string | null
     content?: StringFilter<"blog_posts"> | string
     featured_image_url?: StringNullableFilter<"blog_posts"> | string | null
+    images?: JsonNullableFilter<"blog_posts">
     category_id?: IntNullableFilter<"blog_posts"> | number | null
     author_id?: IntFilter<"blog_posts"> | number
     status?: StringNullableFilter<"blog_posts"> | string | null
@@ -79713,6 +81431,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     status?: string | null
     published_at?: Date | string | null
     view_count?: number | null
@@ -79733,6 +81452,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: number | null
     author_id: number
     status?: string | null
@@ -79768,6 +81488,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     status?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     view_count?: NullableIntFieldUpdateOperationsInput | number | null
@@ -79788,6 +81509,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: NullableIntFieldUpdateOperationsInput | number | null
     author_id?: IntFieldUpdateOperationsInput | number
     status?: NullableStringFieldUpdateOperationsInput | string | null
@@ -80055,6 +81777,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutBrandsInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -80093,6 +81816,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutBrandsInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -80160,6 +81884,7 @@ export namespace Prisma {
     NOT?: productsScalarWhereInput | productsScalarWhereInput[]
     id?: IntFilter<"products"> | number
     sku?: StringFilter<"products"> | string
+    erp_item_code?: StringNullableFilter<"products"> | string | null
     name?: StringFilter<"products"> | string
     slug?: StringFilter<"products"> | string
     description?: StringFilter<"products"> | string
@@ -80217,6 +81942,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutCart_itemsInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -80255,6 +81981,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutCart_itemsInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -80298,6 +82025,7 @@ export namespace Prisma {
   export type product_variantsCreateWithoutCart_itemsInput = {
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -80313,6 +82041,7 @@ export namespace Prisma {
     product_id: number
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -80374,6 +82103,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutCart_itemsInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -80412,6 +82142,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutCart_itemsInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -80461,6 +82192,7 @@ export namespace Prisma {
   export type product_variantsUpdateWithoutCart_itemsInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -80476,6 +82208,7 @@ export namespace Prisma {
     product_id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -80568,6 +82301,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutCategoriesInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -80606,6 +82340,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutCategoriesInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -81262,6 +82997,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutCustomer_wishlistInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -81300,6 +83036,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutCustomer_wishlistInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -81423,6 +83160,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutCustomer_wishlistInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -81461,6 +83199,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutCustomer_wishlistInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -81786,6 +83525,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsCreateNestedManyWithoutOrdersInput
@@ -81816,6 +83556,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     assigned_to?: number | null
     created_at?: Date | string | null
@@ -82200,6 +83941,7 @@ export namespace Prisma {
     shipping_status?: StringNullableFilter<"orders"> | string | null
     notes?: StringNullableFilter<"orders"> | string | null
     admin_notes?: StringNullableFilter<"orders"> | string | null
+    erp_quotation_id?: StringNullableFilter<"orders"> | string | null
     discount_code_id?: IntNullableFilter<"orders"> | number | null
     assigned_to?: IntNullableFilter<"orders"> | number | null
     created_at?: DateTimeNullableFilter<"orders"> | Date | string | null
@@ -82348,6 +84090,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsCreateNestedManyWithoutOrdersInput
@@ -82379,6 +84122,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     assigned_to?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -82482,6 +84226,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutFaqsInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -82520,6 +84265,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutFaqsInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -82573,6 +84319,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutFaqsInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -82611,6 +84358,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutFaqsInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -82690,6 +84438,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutFlash_sale_productsInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -82728,6 +84477,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutFlash_sale_productsInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -82829,6 +84579,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutFlash_sale_productsInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -82867,6 +84618,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutFlash_sale_productsInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -83379,6 +85131,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_status_history?: order_status_historyCreateNestedManyWithoutOrdersInput
@@ -83410,6 +85163,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     assigned_to?: number | null
     created_at?: Date | string | null
@@ -83426,6 +85180,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutOrder_itemsInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -83464,6 +85219,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutOrder_itemsInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -83507,6 +85263,7 @@ export namespace Prisma {
   export type product_variantsCreateWithoutOrder_itemsInput = {
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -83522,6 +85279,7 @@ export namespace Prisma {
     product_id: number
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -83566,6 +85324,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_status_history?: order_status_historyUpdateManyWithoutOrdersNestedInput
@@ -83597,6 +85356,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -83619,6 +85379,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutOrder_itemsInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -83657,6 +85418,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutOrder_itemsInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -83706,6 +85468,7 @@ export namespace Prisma {
   export type product_variantsUpdateWithoutOrder_itemsInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -83721,6 +85484,7 @@ export namespace Prisma {
     product_id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -84454,6 +86218,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsCreateNestedManyWithoutOrdersInput
@@ -84485,6 +86250,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     assigned_to?: number | null
     created_at?: Date | string | null
@@ -84665,6 +86431,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUpdateManyWithoutOrdersNestedInput
@@ -84696,6 +86463,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -84724,6 +86492,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsCreateNestedManyWithoutOrdersInput
@@ -84755,6 +86524,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     assigned_to?: number | null
     created_at?: Date | string | null
@@ -84799,6 +86569,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUpdateManyWithoutOrdersNestedInput
@@ -84830,6 +86601,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -84841,6 +86613,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutProduct_imagesInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -84879,6 +86652,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutProduct_imagesInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -84932,6 +86706,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutProduct_imagesInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -84970,6 +86745,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutProduct_imagesInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -85007,6 +86783,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutProduct_reviewsInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -85045,6 +86822,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutProduct_reviewsInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -85098,6 +86876,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutProduct_reviewsInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -85136,6 +86915,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutProduct_reviewsInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -85237,6 +87017,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutProduct_variantsInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -85275,6 +87056,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutProduct_variantsInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -85374,6 +87156,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutProduct_variantsInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -85412,6 +87195,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutProduct_variantsInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -85692,6 +87476,7 @@ export namespace Prisma {
   export type product_variantsCreateWithoutProductsInput = {
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -85706,6 +87491,7 @@ export namespace Prisma {
     id?: number
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -85988,6 +87774,7 @@ export namespace Prisma {
     product_id?: IntFilter<"product_variants"> | number
     name?: StringNullableFilter<"product_variants"> | string | null
     sku?: StringNullableFilter<"product_variants"> | string | null
+    erp_item_code?: StringNullableFilter<"product_variants"> | string | null
     variant_attributes?: JsonNullableFilter<"product_variants">
     price?: DecimalNullableFilter<"product_variants"> | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: IntNullableFilter<"product_variants"> | number | null
@@ -86316,6 +88103,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsCreateNestedManyWithoutOrdersInput
@@ -86347,6 +88135,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     assigned_to?: number | null
     created_at?: Date | string | null
@@ -86391,6 +88180,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUpdateManyWithoutOrdersNestedInput
@@ -86422,6 +88212,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -87409,6 +89200,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     status?: string | null
     published_at?: Date | string | null
     view_count?: number | null
@@ -87429,6 +89221,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: number | null
     status?: string | null
     published_at?: Date | string | null
@@ -87676,6 +89469,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsCreateNestedManyWithoutOrdersInput
@@ -87707,6 +89501,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -88907,6 +90702,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     author_id: number
     status?: string | null
     published_at?: Date | string | null
@@ -88925,6 +90721,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     status?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     view_count?: NullableIntFieldUpdateOperationsInput | number | null
@@ -88945,6 +90742,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     author_id?: IntFieldUpdateOperationsInput | number
     status?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -88965,6 +90763,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     author_id?: IntFieldUpdateOperationsInput | number
     status?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -89015,6 +90814,7 @@ export namespace Prisma {
   export type productsCreateManyBrandsInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -89043,6 +90843,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutBrandsInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -89081,6 +90882,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutBrandsInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -89119,6 +90921,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateManyWithoutBrandsInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -89163,6 +90966,7 @@ export namespace Prisma {
   export type productsCreateManyCategoriesInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -89239,6 +91043,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutCategoriesInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -89277,6 +91082,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutCategoriesInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -89315,6 +91121,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateManyWithoutCategoriesInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -89458,6 +91265,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     assigned_to?: number | null
     created_at?: Date | string | null
@@ -89705,6 +91513,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUpdateManyWithoutOrdersNestedInput
@@ -89735,6 +91544,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -89765,6 +91575,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -89861,6 +91672,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     assigned_to?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -89885,6 +91697,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUpdateManyWithoutOrdersNestedInput
@@ -89916,6 +91729,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -89946,6 +91760,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -90334,6 +92149,7 @@ export namespace Prisma {
     id?: number
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -90592,6 +92408,7 @@ export namespace Prisma {
   export type product_variantsUpdateWithoutProductsInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -90606,6 +92423,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -90620,6 +92438,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -90905,6 +92724,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: number | null
     status?: string | null
     published_at?: Date | string | null
@@ -91016,6 +92836,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -91126,6 +92947,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     status?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     view_count?: NullableIntFieldUpdateOperationsInput | number | null
@@ -91146,6 +92968,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: NullableIntFieldUpdateOperationsInput | number | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -91166,6 +92989,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: NullableIntFieldUpdateOperationsInput | number | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -91430,6 +93254,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUpdateManyWithoutOrdersNestedInput
@@ -91461,6 +93286,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -91491,6 +93317,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null

@@ -16,6 +16,8 @@ class RegisterDto {
     password;
     fullName;
     phone;
+    companyName;
+    taxNumber;
 }
 exports.RegisterDto = RegisterDto;
 __decorate([
@@ -41,4 +43,14 @@ __decorate([
     (0, class_validator_1.Matches)(/^(0[0-9]{9}|\+84[0-9]{9})$/, { message: 'Số điện thoại phải đúng 10 số (VD: 0912345678)' }),
     __metadata("design:type", String)
 ], RegisterDto.prototype, "phone", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], RegisterDto.prototype, "companyName", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], RegisterDto.prototype, "taxNumber", void 0);
 //# sourceMappingURL=register.dto.js.map

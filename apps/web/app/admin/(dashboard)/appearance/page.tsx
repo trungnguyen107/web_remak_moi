@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { 
-  Save, AlertCircle, CheckCircle2, Loader2, Layout, LayoutTemplate, Plus, 
-  ArrowUp, ArrowDown, Trash2, Monitor, Tablet, Smartphone, Eye, EyeOff, 
-  Sliders, ChevronRight, ChevronLeft, Globe, Settings, Menu
+  Save, AlertCircle, CheckCircle2, Loader2, Layout, LayoutTemplate, Plus,
+  ArrowUp, ArrowDown, Trash2, Monitor, Tablet, Smartphone, Eye, EyeOff,
+  Sliders, SlidersHorizontal, ChevronRight, ChevronLeft, Globe, Settings, Menu
 } from "lucide-react";
 import RichTextEditor from '../../../components/admin/RichTextEditor';
 
@@ -33,10 +33,23 @@ export default function AppearancePage() {
   const defaultMenu = [
     { id: 1, label: 'Trang chủ', url: '/' },
     { id: 2, label: 'Sản phẩm', url: '/san-pham' },
-    { id: 3, label: 'Liên hệ', url: '/lien-he' }
+    { id: 3, label: 'Giải pháp', url: '/giai-phap' },
+    { id: 4, label: 'Dự án', url: '/du-an' },
+    { id: 5, label: 'Tin tức', url: '/tin-tuc' },
+    { id: 6, label: 'Liên hệ', url: '/lien-he' }
   ];
   const [menuItems, setMenuItems] = useState<any[]>(defaultMenu);
   const [draggedItem, setDraggedItem] = useState<number | null>(null);
+
+  const defaultSolutionCats = [
+    { id: 1, label: 'Cách Âm', slug: 'cach-am', emoji: '🔇' },
+    { id: 2, label: 'Cách Nhiệt', slug: 'cach-nhiet', emoji: '🌡️' },
+    { id: 3, label: 'Tiêu Âm', slug: 'tieu-am', emoji: '🎵' },
+    { id: 4, label: 'Bảo Ôn Lạnh', slug: 'bao-on-lanh', emoji: '❄️' },
+    { id: 5, label: 'Chống Cháy', slug: 'chong-chay', emoji: '🔥' },
+  ];
+  const [solutionCats, setSolutionCats] = useState<any[]>(defaultSolutionCats);
+  const [draggedCat, setDraggedCat] = useState<number | null>(null);
 
   const handleDragStart = (index: number) => setDraggedItem(index);
   const handleDragOver = (e: React.DragEvent) => e.preventDefault();
@@ -54,9 +67,29 @@ export default function AppearancePage() {
       .then(res => res.json())
       .then(data => {
         setSettings(prev => ({ ...prev, ...data }));
+        if (data.solution_cats) {
+          try {
+            const saved = JSON.parse(data.solution_cats);
+            if (Array.isArray(saved) && saved.length > 0) setSolutionCats(saved);
+          } catch {}
+        }
         if (data.header_menu) {
           try {
-            setMenuItems(JSON.parse(data.header_menu));
+            const saved = JSON.parse(data.header_menu);
+            if (Array.isArray(saved) && saved.length > 0) {
+              // Merge: keep saved order, append any default items whose URL isn't in saved
+              const savedUrls = new Set(saved.map((i: any) => i.url));
+              const fullDefaults = [
+                { id: 1, label: 'Trang chủ', url: '/' },
+                { id: 2, label: 'Sản phẩm', url: '/san-pham' },
+                { id: 3, label: 'Giải pháp', url: '/giai-phap' },
+                { id: 4, label: 'Dự án', url: '/du-an' },
+                { id: 5, label: 'Tin tức', url: '/tin-tuc' },
+                { id: 6, label: 'Liên hệ', url: '/lien-he' },
+              ];
+              const missing = fullDefaults.filter(d => !savedUrls.has(d.url));
+              setMenuItems([...saved, ...missing]);
+            }
           } catch {}
         }
         setLoading(false)
@@ -70,7 +103,7 @@ export default function AppearancePage() {
     setMsg(null);
     try {
       const token = await getToken();
-      const payload = { ...settings, header_menu: JSON.stringify(menuItems) };
+      const payload = { ...settings, header_menu: JSON.stringify(menuItems), solution_cats: JSON.stringify(solutionCats) };
       const res = await fetch(`${API_BASE}/settings`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
@@ -143,7 +176,7 @@ export default function AppearancePage() {
             </div>
             <div>
               <h2 className="text-lg font-bold text-white truncate leading-snug">{settings.site_name || 'Remak B2B'}</h2>
-              <span className="text-[11px] text-slate-400 hover:underline cursor-pointer block truncate font-mono">mutgai.com</span>
+              <span className="text-[11px] text-slate-400 hover:underline cursor-pointer block truncate font-mono">remakb2b.com</span>
             </div>
           </div>
 
@@ -159,7 +192,25 @@ export default function AppearancePage() {
 
           {/* Accordion list of sections */}
           <div className="flex-1 overflow-y-auto divide-y divide-slate-200">
-            
+
+            {/* Section 0: Homepage Live Builder */}
+            <div className="bg-white p-4 space-y-2">
+              <p className="text-[11px] text-slate-500 font-medium uppercase tracking-wide">Chỉnh sửa nội dung trực quan</p>
+              <a
+                href="/?edit=true"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between w-full bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold px-4 py-2.5 rounded-lg transition-colors shadow-sm"
+              >
+                <span className="flex items-center gap-2">
+                  <LayoutTemplate className="w-4 h-4" />
+                  Mở Live Builder – Trang chủ
+                </span>
+                <ChevronRight className="w-4 h-4" />
+              </a>
+              <p className="text-[10px] text-slate-400 italic">Mở tab mới, kéo-thả khối nội dung trực tiếp trên trang chủ</p>
+            </div>
+
             {/* Section 1: General & Logo */}
             <div className="bg-white">
               <button 
@@ -327,6 +378,60 @@ export default function AppearancePage() {
               )}
             </div>
 
+            {/* Section 3b: Solution Categories (san-pham pill strip) */}
+            <div className="bg-white">
+              <button
+                onClick={() => toggleSection('solution_cats')}
+                className="w-full px-4 py-3.5 text-left font-bold text-slate-700 hover:bg-slate-50 transition-colors flex items-center justify-between"
+              >
+                <span className="flex items-center gap-2"><SlidersHorizontal className="w-4 h-4 text-slate-400" /> Danh mục sản phẩm (Pill Strip)</span>
+                <ChevronRight className={`w-4 h-4 text-slate-400 transition-transform ${expandedSection === 'solution_cats' ? 'rotate-90' : ''}`} />
+              </button>
+              {expandedSection === 'solution_cats' && (
+                <div className="p-4 bg-slate-50/50 space-y-3 border-t border-slate-100">
+                  <div className="flex justify-between items-center mb-1">
+                    <span className="text-[11px] text-slate-500 italic">Hiển thị trên trang /san-pham</span>
+                    <button
+                      type="button"
+                      onClick={() => setSolutionCats([...solutionCats, { id: Date.now(), label: '', slug: '', emoji: '📦' }])}
+                      className="text-[11px] bg-emerald-600 hover:bg-emerald-500 text-white px-2 py-1 rounded flex items-center gap-0.5 font-bold transition-colors shadow-sm"
+                    >
+                      <Plus className="w-3 h-3" /> Thêm
+                    </button>
+                  </div>
+                  <div className="space-y-2 max-h-[320px] overflow-y-auto pr-1">
+                    {solutionCats.map((cat, index) => (
+                      <div
+                        key={cat.id}
+                        draggable
+                        onDragStart={() => setDraggedCat(index)}
+                        onDragOver={e => e.preventDefault()}
+                        onDrop={() => {
+                          if (draggedCat === null || draggedCat === index) return;
+                          const next = [...solutionCats];
+                          const item = next.splice(draggedCat, 1)[0];
+                          next.splice(index, 0, item);
+                          setSolutionCats(next);
+                          setDraggedCat(null);
+                        }}
+                        className="flex gap-2 items-center bg-white p-2 rounded border border-slate-200 shadow-sm cursor-grab active:cursor-grabbing hover:bg-slate-50 transition-colors"
+                      >
+                        <div className="flex flex-col gap-0.5">
+                          <button type="button" disabled={index === 0} onClick={() => { const n=[...solutionCats];[n[index-1],n[index]]=[n[index],n[index-1]];setSolutionCats(n); }} className="text-slate-400 hover:text-slate-700 disabled:opacity-30 p-0.5"><ArrowUp className="w-3 h-3"/></button>
+                          <button type="button" disabled={index===solutionCats.length-1} onClick={() => { const n=[...solutionCats];[n[index+1],n[index]]=[n[index],n[index+1]];setSolutionCats(n); }} className="text-slate-400 hover:text-slate-700 disabled:opacity-30 p-0.5"><ArrowDown className="w-3 h-3"/></button>
+                        </div>
+                        <input type="text" placeholder="Emoji" value={cat.emoji} onChange={e => { const n=[...solutionCats];n[index].emoji=e.target.value;setSolutionCats(n); }} className="w-12 px-2 py-1 text-sm border border-slate-300 rounded outline-none focus:border-emerald-500 text-center" />
+                        <input type="text" placeholder="Tên danh mục" value={cat.label} onChange={e => { const n=[...solutionCats];n[index].label=e.target.value;setSolutionCats(n); }} className="flex-1 px-2 py-1 text-xs border border-slate-300 rounded outline-none focus:border-emerald-500" />
+                        <input type="text" placeholder="slug" value={cat.slug} onChange={e => { const n=[...solutionCats];n[index].slug=e.target.value;setSolutionCats(n); }} className="w-28 px-2 py-1 text-xs border border-slate-300 rounded outline-none focus:border-emerald-500 font-mono" />
+                        <button type="button" onClick={() => setSolutionCats(solutionCats.filter((_,i)=>i!==index))} className="p-1 text-red-500 hover:bg-red-50 rounded transition-colors shrink-0"><Trash2 className="w-3.5 h-3.5"/></button>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="text-[10px] text-slate-400 italic">Slug phải khớp với slug danh mục sản phẩm trong DB</p>
+                </div>
+              )}
+            </div>
+
             {/* Section 4: Footer */}
             <div className="bg-white">
               <button 
@@ -462,7 +567,7 @@ export default function AppearancePage() {
               title="Ẩn tùy chọn"
             >
               <EyeOff className="w-4 h-4" />
-              <span>Ấn tùy chọn</span>
+              <span>Ẩn tùy chọn</span>
             </button>
 
             <div className="flex items-center gap-1 bg-slate-800 rounded p-0.5">

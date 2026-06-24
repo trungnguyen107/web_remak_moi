@@ -3,10 +3,22 @@ export declare class WishlistController {
     private readonly wishlistService;
     constructor(wishlistService: WishlistService);
     private customerId;
-    getWishlist(req: any): Promise<any>;
+    getWishlist(req: any): Promise<{
+        id: any;
+        addedAt: any;
+        product: {
+            id: any;
+            name: any;
+            slug: any;
+            price: number | null;
+            images: any;
+            inStock: boolean;
+            category: any;
+        };
+    }[]>;
     addToWishlist(productId: number, req: any): Promise<{
         success: boolean;
-        id: any;
+        id: number;
     }>;
     removeFromWishlist(productId: number, req: any): Promise<{
         success: boolean;

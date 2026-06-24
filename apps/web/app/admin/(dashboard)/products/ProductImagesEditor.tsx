@@ -8,7 +8,7 @@ import {
 import Link from 'next/link';
 import Image from 'next/image';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || (typeof window !== 'undefined' ? '/api' : 'http://localhost:4000/api');
 
 async function getToken() {
   const res = await fetch('/api/admin-token');
@@ -95,7 +95,11 @@ export default function ProductImagesEditor({ productId }: ProductImagesEditorPr
           headers: { Authorization: `Bearer ${token}` },
           body: fd,
         });
-        if (!res.ok) throw new Error('Upload thất bại');
+        if (!res.ok) {
+          let msg = 'Upload thất bại';
+          try { const e = await res.json(); msg = e.message || e.error || msg; } catch {}
+          throw new Error(msg);
+        }
         const { url } = await res.json();
         setImages(prev => [...prev, { url, isMain: prev.length === 0 }]);
       }
