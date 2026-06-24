@@ -1,5 +1,6 @@
 import { Injectable, ConflictException, NotFoundException, BadRequestException } from '@nestjs/common';
 import { prisma } from '@remak/database';
+import * as bcrypt from 'bcryptjs';
 
 @Injectable()
 export class CustomersService {
@@ -54,11 +55,14 @@ export class CustomersService {
     fullName: string;
     companyName?: string;
     taxNumber?: string;
+    password?: string;
   }) {
     const existing = await prisma.customers.findFirst({
       where: { email: data.email }
     });
     if (existing) throw new ConflictException('Email khách hàng đã tồn tại');
+
+    const password_hash = data.password ? await bcrypt.hash(data.password, 10) : null;
 
     const customer = await prisma.customers.create({
       data: {
@@ -68,6 +72,7 @@ export class CustomersService {
         company_name: data.companyName ?? null,
         tax_number: data.taxNumber ?? null,
         is_active: true,
+        ...(password_hash && { password_hash }),
       },
     });
 
@@ -170,6 +175,28 @@ export class CustomersService {
       fullName: updated.full_name, companyName: updated.company_name,
       taxNumber: updated.tax_number, isActive: updated.is_active,
     };
+  }
+
+  async changeMyPassword(id: number, currentPassword: string, newPassword: string) {
+    const customer = await prisma.customers.findUnique({ where: { id } });
+    if (!customer) throw new NotFoundException('Không tìm thấy tài khoản');
+
+    const isMatch = await bcrypt.compare(currentPassword, customer.password_hash ?? '');
+    if (!isMatch) throw new BadRequestException('Mật khẩu hiện tại không đúng');
+
+    const password_hash = await bcrypt.hash(newPassword, 10);
+    await prisma.customers.update({ where: { id }, data: { password_hash } });
+    return { success: true };
+  }
+
+  async adminChangePassword(id: number, newPassword: string) {
+    const customer = await prisma.customers.findUnique({ where: { id } });
+    if (!customer) throw new NotFoundException('Khách hàng không tồn tại');
+    if (!newPassword || newPassword.length < 8)
+      throw new BadRequestException('Mật khẩu phải có ít nhất 8 ký tự');
+    const password_hash = await bcrypt.hash(newPassword, 10);
+    await prisma.customers.update({ where: { id }, data: { password_hash } });
+    return { success: true };
   }
 
   async deleteCustomer(id: number) {

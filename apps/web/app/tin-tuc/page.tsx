@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ChevronRight, Home } from 'lucide-react';
 import NewsClient from './NewsClient';
-import { getArticles } from '../../lib/api/articles';
+import { getArticles, getCategories } from '../../lib/api/articles';
 
 export const metadata = {
   title: 'Tin tức & Kiến thức chuyên ngành | Remak Việt Nam',
@@ -13,8 +13,12 @@ export const revalidate = 0;
 
 export default async function NewsPage() {
   let articles: any[] = [];
+  let categories: any[] = [];
   try {
-    const result = await getArticles({ limit: 24 });
+    const [result, cats] = await Promise.all([
+      getArticles({ limit: 24 }),
+      getCategories().catch(() => [])
+    ]);
     articles = result.data.map((a) => ({
       id: a.id,
       title: a.title,
@@ -23,9 +27,9 @@ export default async function NewsPage() {
       createdAt: a.publishedAt,
       updatedAt: a.publishedAt,
       coverImage: a.featuredImage,
-      category: a.category?.name,
-      category_slug: a.category?.slug,
+      category: a.category ? { id: a.category.id, name: a.category.name, slug: a.category.slug } : null,
     }));
+    categories = cats;
   } catch (error) {
     console.error('Failed to fetch articles:', error);
   }
@@ -39,13 +43,7 @@ export default async function NewsPage() {
         </div>
 
         <div className="container mx-auto px-4 max-w-7xl relative z-10">
-          <nav className="flex items-center gap-2 text-sm text-slate-400 mb-6 font-medium">
-            <Link href="/" className="hover:text-brand-green flex items-center gap-1">
-              <Home className="w-4 h-4" /> Trang chủ
-            </Link>
-            <ChevronRight className="w-4 h-4" />
-            <span className="text-white">Tin tức & Kiến thức</span>
-          </nav>
+
 
           <div className="max-w-2xl">
             <h1 className="text-4xl md:text-5xl font-bold font-heading mb-6 leading-tight">
@@ -62,7 +60,7 @@ export default async function NewsPage() {
 
       <section className="py-16">
         <div className="container mx-auto px-4 max-w-7xl">
-          <NewsClient initialArticles={articles} />
+          <NewsClient initialArticles={articles} categories={categories} />
         </div>
       </section>
     </main>

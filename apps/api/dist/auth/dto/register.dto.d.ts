@@ -3,4 +3,6 @@ export declare class RegisterDto {
     password: string;
     fullName: string;
     phone?: string;
+    companyName?: string;
+    taxNumber?: string;
 }

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { FileText, RefreshCw, ShoppingCart, ChevronRight, Package, X, MapPin, CreditCard, CheckCircle2, Circle, XCircle } from 'lucide-react';
 import Link from 'next/link';
@@ -140,7 +140,7 @@ function OrderModal({ order, onClose, onCancel }: { order: any; onClose: () => v
               <span className="font-bold text-xl text-brand-green">{Number(order.total_amount).toLocaleString('vi-VN')} đ</span>
             </div>
           </div>
-          <a href="https://zalo.me/84938993665" target="_blank" rel="noopener noreferrer"
+          <a href="https://zalo.me/746953828635673162" target="_blank" rel="noopener noreferrer"
             className="w-full py-3 px-4 bg-[#0068FF] hover:bg-[#0052cc] text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-all text-sm">
             Liên hệ Remak qua Zalo để được hỗ trợ
           </a>

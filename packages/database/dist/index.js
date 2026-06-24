@@ -15,6 +15,6 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.prisma = void 0;
-const generated_client_1 = require("../generated-client");
+const generated_client_1 = require("./generated-client");
 exports.prisma = new generated_client_1.PrismaClient();
-__exportStar(require("../generated-client"), exports);
+__exportStar(require("./generated-client"), exports);

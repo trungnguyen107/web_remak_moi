@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
@@ -50,14 +50,10 @@ export default function AIChatAssistant() {
   const [waitFor, setWaitFor] = useState<WaitFor>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
+  // Auto-open assistant disabled to improve user experience as requested
   useEffect(() => {
-    if (pathname === '/') {
-      const t = setTimeout(() => setIsOpen(true), 2000);
-      return () => clearTimeout(t);
-    } else {
-      setIsOpen(false);
-    }
-  }, [pathname]);
+    // Kept inactive to satisfy user requirements
+  }, []);
 
   useEffect(() => {
     const h = () => setIsOpen(true);
@@ -200,12 +196,12 @@ export default function AIChatAssistant() {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className={`fixed bottom-6 right-6 w-14 h-14 bg-brand-green hover:bg-brand-green-hover text-white rounded-full shadow-2xl flex items-center justify-center transition-all transform hover:scale-110 z-50 ${isOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'}`}
+        className={`fixed bottom-6 right-4 md:right-6 w-11 h-11 md:w-14 md:h-14 bg-brand-green hover:bg-brand-green-hover text-white rounded-full shadow-2xl flex items-center justify-center transition-all transform hover:scale-110 z-50 ${isOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'}`}
       >
-        <MessageCircle className="w-6 h-6" />
+        <MessageCircle className="w-5 h-5 md:w-6 md:h-6" />
       </button>
 
-      <div className={`fixed bottom-6 right-6 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden transition-all duration-300 z-50 origin-bottom-right ${isOpen ? 'scale-100 opacity-100' : 'scale-0 opacity-0 pointer-events-none'}`}>
+      <div className={`fixed bottom-6 right-4 md:right-6 w-[calc(100vw-2rem)] sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden transition-all duration-300 z-50 origin-bottom-right ${isOpen ? 'scale-100 opacity-100' : 'scale-0 opacity-0 pointer-events-none'}`}>
         {/* Header */}
         <div className="bg-brand-green text-white p-4 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
@@ -252,7 +248,7 @@ export default function AIChatAssistant() {
 
         {/* Zalo handoff */}
         <div className="px-3 pb-2 bg-white shrink-0">
-          <a href="https://zalo.me/84938993665" target="_blank" rel="noopener noreferrer"
+          <a href="https://zalo.me/746953828635673162" target="_blank" rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 w-full py-2 bg-blue-500 hover:bg-blue-600 text-white text-xs font-bold rounded-xl transition-colors">
             <svg viewBox="0 0 48 48" className="w-4 h-4 fill-white"><path d="M24 4C13 4 4 12.1 4 22.2c0 5.8 3 11 7.7 14.4L10 44l7.8-3.4C19.8 41.5 21.9 42 24 42c11 0 20-8.1 20-18.2C44 13.1 35 4 24 4z"/></svg>
             Chat Zalo với Kỹ sư

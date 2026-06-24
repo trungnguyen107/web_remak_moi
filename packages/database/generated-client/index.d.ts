@@ -214,6 +214,11 @@ export type user_permissions = $Result.DefaultSelection<Prisma.$user_permissions
  */
 export type users = $Result.DefaultSelection<Prisma.$usersPayload>
 /**
+ * Model projects
+ * 
+ */
+export type projects = $Result.DefaultSelection<Prisma.$projectsPayload>
+/**
  * Model wallet_transactions
  * 
  */
@@ -243,6 +248,11 @@ export type admin_two_factor = $Result.DefaultSelection<Prisma.$admin_two_factor
  * 
  */
 export type material_formulas = $Result.DefaultSelection<Prisma.$material_formulasPayload>
+/**
+ * Model pages
+ * 
+ */
+export type pages = $Result.DefaultSelection<Prisma.$pagesPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -763,6 +773,16 @@ export class PrismaClient<
   get users(): Prisma.usersDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.projects`: Exposes CRUD operations for the **projects** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Projects
+    * const projects = await prisma.projects.findMany()
+    * ```
+    */
+  get projects(): Prisma.projectsDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.wallet_transactions`: Exposes CRUD operations for the **wallet_transactions** model.
     * Example usage:
     * ```ts
@@ -821,6 +841,16 @@ export class PrismaClient<
     * ```
     */
   get material_formulas(): Prisma.material_formulasDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.pages`: Exposes CRUD operations for the **pages** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Pages
+    * const pages = await prisma.pages.findMany()
+    * ```
+    */
+  get pages(): Prisma.pagesDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1302,12 +1332,14 @@ export namespace Prisma {
     tools: 'tools',
     user_permissions: 'user_permissions',
     users: 'users',
+    projects: 'projects',
     wallet_transactions: 'wallet_transactions',
     website_stats: 'website_stats',
     refresh_tokens: 'refresh_tokens',
     login_attempts: 'login_attempts',
     admin_two_factor: 'admin_two_factor',
-    material_formulas: 'material_formulas'
+    material_formulas: 'material_formulas',
+    pages: 'pages'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1326,7 +1358,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "analytics_events" | "audit_logs" | "blog_categories" | "blog_comments" | "blog_posts" | "brands" | "cart_items" | "categories" | "contact_messages" | "customer_addresses" | "customer_wallet" | "customer_wishlist" | "customers" | "discount_codes" | "faqs" | "flash_sale_products" | "flash_sales" | "news_articles" | "news_categories" | "order_items" | "orders" | "order_status_history" | "page_seo" | "payments" | "product_images" | "product_reviews" | "product_variants" | "products" | "promotions" | "roles" | "seo_config" | "shipments" | "shopping_carts" | "system_settings" | "tool_calculations" | "tool_inputs" | "tool_outputs" | "tools" | "user_permissions" | "users" | "wallet_transactions" | "website_stats" | "refresh_tokens" | "login_attempts" | "admin_two_factor" | "material_formulas"
+      modelProps: "analytics_events" | "audit_logs" | "blog_categories" | "blog_comments" | "blog_posts" | "brands" | "cart_items" | "categories" | "contact_messages" | "customer_addresses" | "customer_wallet" | "customer_wishlist" | "customers" | "discount_codes" | "faqs" | "flash_sale_products" | "flash_sales" | "news_articles" | "news_categories" | "order_items" | "orders" | "order_status_history" | "page_seo" | "payments" | "product_images" | "product_reviews" | "product_variants" | "products" | "promotions" | "roles" | "seo_config" | "shipments" | "shopping_carts" | "system_settings" | "tool_calculations" | "tool_inputs" | "tool_outputs" | "tools" | "user_permissions" | "users" | "projects" | "wallet_transactions" | "website_stats" | "refresh_tokens" | "login_attempts" | "admin_two_factor" | "material_formulas" | "pages"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4290,6 +4322,80 @@ export namespace Prisma {
           }
         }
       }
+      projects: {
+        payload: Prisma.$projectsPayload<ExtArgs>
+        fields: Prisma.projectsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.projectsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.projectsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload>
+          }
+          findFirst: {
+            args: Prisma.projectsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.projectsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload>
+          }
+          findMany: {
+            args: Prisma.projectsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload>[]
+          }
+          create: {
+            args: Prisma.projectsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload>
+          }
+          createMany: {
+            args: Prisma.projectsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.projectsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload>[]
+          }
+          delete: {
+            args: Prisma.projectsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload>
+          }
+          update: {
+            args: Prisma.projectsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload>
+          }
+          deleteMany: {
+            args: Prisma.projectsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.projectsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.projectsUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload>[]
+          }
+          upsert: {
+            args: Prisma.projectsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$projectsPayload>
+          }
+          aggregate: {
+            args: Prisma.ProjectsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProjects>
+          }
+          groupBy: {
+            args: Prisma.projectsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProjectsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.projectsCountArgs<ExtArgs>
+            result: $Utils.Optional<ProjectsCountAggregateOutputType> | number
+          }
+        }
+      }
       wallet_transactions: {
         payload: Prisma.$wallet_transactionsPayload<ExtArgs>
         fields: Prisma.wallet_transactionsFieldRefs
@@ -4734,6 +4840,80 @@ export namespace Prisma {
           }
         }
       }
+      pages: {
+        payload: Prisma.$pagesPayload<ExtArgs>
+        fields: Prisma.pagesFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.pagesFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$pagesPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.pagesFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$pagesPayload>
+          }
+          findFirst: {
+            args: Prisma.pagesFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$pagesPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.pagesFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$pagesPayload>
+          }
+          findMany: {
+            args: Prisma.pagesFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$pagesPayload>[]
+          }
+          create: {
+            args: Prisma.pagesCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$pagesPayload>
+          }
+          createMany: {
+            args: Prisma.pagesCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.pagesCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$pagesPayload>[]
+          }
+          delete: {
+            args: Prisma.pagesDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$pagesPayload>
+          }
+          update: {
+            args: Prisma.pagesUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$pagesPayload>
+          }
+          deleteMany: {
+            args: Prisma.pagesDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.pagesUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.pagesUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$pagesPayload>[]
+          }
+          upsert: {
+            args: Prisma.pagesUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$pagesPayload>
+          }
+          aggregate: {
+            args: Prisma.PagesAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePages>
+          }
+          groupBy: {
+            args: Prisma.pagesGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PagesGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.pagesCountArgs<ExtArgs>
+            result: $Utils.Optional<PagesCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4870,12 +5050,14 @@ export namespace Prisma {
     tools?: toolsOmit
     user_permissions?: user_permissionsOmit
     users?: usersOmit
+    projects?: projectsOmit
     wallet_transactions?: wallet_transactionsOmit
     website_stats?: website_statsOmit
     refresh_tokens?: refresh_tokensOmit
     login_attempts?: login_attemptsOmit
     admin_two_factor?: admin_two_factorOmit
     material_formulas?: material_formulasOmit
+    pages?: pagesOmit
   }
 
   /* Types for Logging */
@@ -5124,11 +5306,10 @@ export namespace Prisma {
     customer_addresses: number
     customer_wishlist: number
     other_customers: number
-    orders: number
-    product_reviews: number
-    shopping_carts: number
-    refresh_tokens: number
     order_status_history: number
+    orders: number
+    refresh_tokens: number
+    shopping_carts: number
   }
 
   export type CustomersCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5136,11 +5317,10 @@ export namespace Prisma {
     customer_addresses?: boolean | CustomersCountOutputTypeCountCustomer_addressesArgs
     customer_wishlist?: boolean | CustomersCountOutputTypeCountCustomer_wishlistArgs
     other_customers?: boolean | CustomersCountOutputTypeCountOther_customersArgs
-    orders?: boolean | CustomersCountOutputTypeCountOrdersArgs
-    product_reviews?: boolean | CustomersCountOutputTypeCountProduct_reviewsArgs
-    shopping_carts?: boolean | CustomersCountOutputTypeCountShopping_cartsArgs
-    refresh_tokens?: boolean | CustomersCountOutputTypeCountRefresh_tokensArgs
     order_status_history?: boolean | CustomersCountOutputTypeCountOrder_status_historyArgs
+    orders?: boolean | CustomersCountOutputTypeCountOrdersArgs
+    refresh_tokens?: boolean | CustomersCountOutputTypeCountRefresh_tokensArgs
+    shopping_carts?: boolean | CustomersCountOutputTypeCountShopping_cartsArgs
   }
 
   // Custom InputTypes
@@ -5185,22 +5365,15 @@ export namespace Prisma {
   /**
    * CustomersCountOutputType without action
    */
+  export type CustomersCountOutputTypeCountOrder_status_historyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: order_status_historyWhereInput
+  }
+
+  /**
+   * CustomersCountOutputType without action
+   */
   export type CustomersCountOutputTypeCountOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ordersWhereInput
-  }
-
-  /**
-   * CustomersCountOutputType without action
-   */
-  export type CustomersCountOutputTypeCountProduct_reviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: product_reviewsWhereInput
-  }
-
-  /**
-   * CustomersCountOutputType without action
-   */
-  export type CustomersCountOutputTypeCountShopping_cartsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: shopping_cartsWhereInput
   }
 
   /**
@@ -5213,8 +5386,8 @@ export namespace Prisma {
   /**
    * CustomersCountOutputType without action
    */
-  export type CustomersCountOutputTypeCountOrder_status_historyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: order_status_historyWhereInput
+  export type CustomersCountOutputTypeCountShopping_cartsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: shopping_cartsWhereInput
   }
 
 
@@ -5616,12 +5789,13 @@ export namespace Prisma {
     discount_codes: number
     flash_sales: number
     news_articles: number
+    order_status_history: number
     orders: number
     promotions: number
+    refresh_tokens: number
     tools: number
     user_permissions: number
-    refresh_tokens: number
-    order_status_history: number
+    pages: number
   }
 
   export type UsersCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5631,12 +5805,13 @@ export namespace Prisma {
     discount_codes?: boolean | UsersCountOutputTypeCountDiscount_codesArgs
     flash_sales?: boolean | UsersCountOutputTypeCountFlash_salesArgs
     news_articles?: boolean | UsersCountOutputTypeCountNews_articlesArgs
+    order_status_history?: boolean | UsersCountOutputTypeCountOrder_status_historyArgs
     orders?: boolean | UsersCountOutputTypeCountOrdersArgs
     promotions?: boolean | UsersCountOutputTypeCountPromotionsArgs
+    refresh_tokens?: boolean | UsersCountOutputTypeCountRefresh_tokensArgs
     tools?: boolean | UsersCountOutputTypeCountToolsArgs
     user_permissions?: boolean | UsersCountOutputTypeCountUser_permissionsArgs
-    refresh_tokens?: boolean | UsersCountOutputTypeCountRefresh_tokensArgs
-    order_status_history?: boolean | UsersCountOutputTypeCountOrder_status_historyArgs
+    pages?: boolean | UsersCountOutputTypeCountPagesArgs
   }
 
   // Custom InputTypes
@@ -5695,6 +5870,13 @@ export namespace Prisma {
   /**
    * UsersCountOutputType without action
    */
+  export type UsersCountOutputTypeCountOrder_status_historyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: order_status_historyWhereInput
+  }
+
+  /**
+   * UsersCountOutputType without action
+   */
   export type UsersCountOutputTypeCountOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ordersWhereInput
   }
@@ -5704,6 +5886,13 @@ export namespace Prisma {
    */
   export type UsersCountOutputTypeCountPromotionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: promotionsWhereInput
+  }
+
+  /**
+   * UsersCountOutputType without action
+   */
+  export type UsersCountOutputTypeCountRefresh_tokensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: refresh_tokensWhereInput
   }
 
   /**
@@ -5723,15 +5912,8 @@ export namespace Prisma {
   /**
    * UsersCountOutputType without action
    */
-  export type UsersCountOutputTypeCountRefresh_tokensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: refresh_tokensWhereInput
-  }
-
-  /**
-   * UsersCountOutputType without action
-   */
-  export type UsersCountOutputTypeCountOrder_status_historyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: order_status_historyWhereInput
+  export type UsersCountOutputTypeCountPagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: pagesWhereInput
   }
 
 
@@ -10494,6 +10676,7 @@ export namespace Prisma {
     excerpt: number
     content: number
     featured_image_url: number
+    images: number
     category_id: number
     author_id: number
     status: number
@@ -10570,6 +10753,7 @@ export namespace Prisma {
     excerpt?: true
     content?: true
     featured_image_url?: true
+    images?: true
     category_id?: true
     author_id?: true
     status?: true
@@ -10677,6 +10861,7 @@ export namespace Prisma {
     excerpt: string | null
     content: string
     featured_image_url: string | null
+    images: JsonValue | null
     category_id: number | null
     author_id: number
     status: string | null
@@ -10716,6 +10901,7 @@ export namespace Prisma {
     excerpt?: boolean
     content?: boolean
     featured_image_url?: boolean
+    images?: boolean
     category_id?: boolean
     author_id?: boolean
     status?: boolean
@@ -10740,6 +10926,7 @@ export namespace Prisma {
     excerpt?: boolean
     content?: boolean
     featured_image_url?: boolean
+    images?: boolean
     category_id?: boolean
     author_id?: boolean
     status?: boolean
@@ -10762,6 +10949,7 @@ export namespace Prisma {
     excerpt?: boolean
     content?: boolean
     featured_image_url?: boolean
+    images?: boolean
     category_id?: boolean
     author_id?: boolean
     status?: boolean
@@ -10784,6 +10972,7 @@ export namespace Prisma {
     excerpt?: boolean
     content?: boolean
     featured_image_url?: boolean
+    images?: boolean
     category_id?: boolean
     author_id?: boolean
     status?: boolean
@@ -10797,7 +10986,7 @@ export namespace Prisma {
     updated_at?: boolean
   }
 
-  export type blog_postsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "slug" | "excerpt" | "content" | "featured_image_url" | "category_id" | "author_id" | "status" | "published_at" | "view_count" | "like_count" | "meta_title" | "meta_description" | "schema_json" | "created_at" | "updated_at", ExtArgs["result"]["blog_posts"]>
+  export type blog_postsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "slug" | "excerpt" | "content" | "featured_image_url" | "images" | "category_id" | "author_id" | "status" | "published_at" | "view_count" | "like_count" | "meta_title" | "meta_description" | "schema_json" | "created_at" | "updated_at", ExtArgs["result"]["blog_posts"]>
   export type blog_postsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     blog_comments?: boolean | blog_posts$blog_commentsArgs<ExtArgs>
     users?: boolean | usersDefaultArgs<ExtArgs>
@@ -10827,6 +11016,7 @@ export namespace Prisma {
       excerpt: string | null
       content: string
       featured_image_url: string | null
+      images: Prisma.JsonValue | null
       category_id: number | null
       author_id: number
       status: string | null
@@ -11270,6 +11460,7 @@ export namespace Prisma {
     readonly excerpt: FieldRef<"blog_posts", 'String'>
     readonly content: FieldRef<"blog_posts", 'String'>
     readonly featured_image_url: FieldRef<"blog_posts", 'String'>
+    readonly images: FieldRef<"blog_posts", 'Json'>
     readonly category_id: FieldRef<"blog_posts", 'Int'>
     readonly author_id: FieldRef<"blog_posts", 'Int'>
     readonly status: FieldRef<"blog_posts", 'String'>
@@ -20013,11 +20204,11 @@ export namespace Prisma {
     referral_code: string | null
     referred_by: number | null
     is_active: boolean | null
+    created_at: Date | null
+    updated_at: Date | null
     email_verified_at: Date | null
     last_login_at: Date | null
     login_provider: string | null
-    created_at: Date | null
-    updated_at: Date | null
   }
 
   export type CustomersMaxAggregateOutputType = {
@@ -20035,11 +20226,11 @@ export namespace Prisma {
     referral_code: string | null
     referred_by: number | null
     is_active: boolean | null
+    created_at: Date | null
+    updated_at: Date | null
     email_verified_at: Date | null
     last_login_at: Date | null
     login_provider: string | null
-    created_at: Date | null
-    updated_at: Date | null
   }
 
   export type CustomersCountAggregateOutputType = {
@@ -20057,11 +20248,11 @@ export namespace Prisma {
     referral_code: number
     referred_by: number
     is_active: number
+    created_at: number
+    updated_at: number
     email_verified_at: number
     last_login_at: number
     login_provider: number
-    created_at: number
-    updated_at: number
     _all: number
   }
 
@@ -20097,11 +20288,11 @@ export namespace Prisma {
     referral_code?: true
     referred_by?: true
     is_active?: true
+    created_at?: true
+    updated_at?: true
     email_verified_at?: true
     last_login_at?: true
     login_provider?: true
-    created_at?: true
-    updated_at?: true
   }
 
   export type CustomersMaxAggregateInputType = {
@@ -20119,11 +20310,11 @@ export namespace Prisma {
     referral_code?: true
     referred_by?: true
     is_active?: true
+    created_at?: true
+    updated_at?: true
     email_verified_at?: true
     last_login_at?: true
     login_provider?: true
-    created_at?: true
-    updated_at?: true
   }
 
   export type CustomersCountAggregateInputType = {
@@ -20141,11 +20332,11 @@ export namespace Prisma {
     referral_code?: true
     referred_by?: true
     is_active?: true
+    created_at?: true
+    updated_at?: true
     email_verified_at?: true
     last_login_at?: true
     login_provider?: true
-    created_at?: true
-    updated_at?: true
     _all?: true
   }
 
@@ -20250,11 +20441,11 @@ export namespace Prisma {
     referral_code: string | null
     referred_by: number | null
     is_active: boolean | null
+    created_at: Date | null
+    updated_at: Date | null
     email_verified_at: Date | null
     last_login_at: Date | null
     login_provider: string | null
-    created_at: Date | null
-    updated_at: Date | null
     _count: CustomersCountAggregateOutputType | null
     _avg: CustomersAvgAggregateOutputType | null
     _sum: CustomersSumAggregateOutputType | null
@@ -20291,22 +20482,21 @@ export namespace Prisma {
     referral_code?: boolean
     referred_by?: boolean
     is_active?: boolean
+    created_at?: boolean
+    updated_at?: boolean
     email_verified_at?: boolean
     last_login_at?: boolean
     login_provider?: boolean
-    created_at?: boolean
-    updated_at?: boolean
     analytics_events?: boolean | customers$analytics_eventsArgs<ExtArgs>
     customer_addresses?: boolean | customers$customer_addressesArgs<ExtArgs>
     customer_wallet?: boolean | customers$customer_walletArgs<ExtArgs>
     customer_wishlist?: boolean | customers$customer_wishlistArgs<ExtArgs>
     customers?: boolean | customers$customersArgs<ExtArgs>
     other_customers?: boolean | customers$other_customersArgs<ExtArgs>
-    orders?: boolean | customers$ordersArgs<ExtArgs>
-    product_reviews?: boolean | customers$product_reviewsArgs<ExtArgs>
-    shopping_carts?: boolean | customers$shopping_cartsArgs<ExtArgs>
-    refresh_tokens?: boolean | customers$refresh_tokensArgs<ExtArgs>
     order_status_history?: boolean | customers$order_status_historyArgs<ExtArgs>
+    orders?: boolean | customers$ordersArgs<ExtArgs>
+    refresh_tokens?: boolean | customers$refresh_tokensArgs<ExtArgs>
+    shopping_carts?: boolean | customers$shopping_cartsArgs<ExtArgs>
     _count?: boolean | CustomersCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["customers"]>
 
@@ -20325,11 +20515,11 @@ export namespace Prisma {
     referral_code?: boolean
     referred_by?: boolean
     is_active?: boolean
+    created_at?: boolean
+    updated_at?: boolean
     email_verified_at?: boolean
     last_login_at?: boolean
     login_provider?: boolean
-    created_at?: boolean
-    updated_at?: boolean
     customers?: boolean | customers$customersArgs<ExtArgs>
   }, ExtArgs["result"]["customers"]>
 
@@ -20348,11 +20538,11 @@ export namespace Prisma {
     referral_code?: boolean
     referred_by?: boolean
     is_active?: boolean
+    created_at?: boolean
+    updated_at?: boolean
     email_verified_at?: boolean
     last_login_at?: boolean
     login_provider?: boolean
-    created_at?: boolean
-    updated_at?: boolean
     customers?: boolean | customers$customersArgs<ExtArgs>
   }, ExtArgs["result"]["customers"]>
 
@@ -20371,14 +20561,14 @@ export namespace Prisma {
     referral_code?: boolean
     referred_by?: boolean
     is_active?: boolean
+    created_at?: boolean
+    updated_at?: boolean
     email_verified_at?: boolean
     last_login_at?: boolean
     login_provider?: boolean
-    created_at?: boolean
-    updated_at?: boolean
   }
 
-  export type customersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "phone" | "full_name" | "password_hash" | "avatar_url" | "company_name" | "tax_number" | "total_orders" | "total_spent" | "loyalty_points" | "referral_code" | "referred_by" | "is_active" | "email_verified_at" | "last_login_at" | "login_provider" | "created_at" | "updated_at", ExtArgs["result"]["customers"]>
+  export type customersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "phone" | "full_name" | "password_hash" | "avatar_url" | "company_name" | "tax_number" | "total_orders" | "total_spent" | "loyalty_points" | "referral_code" | "referred_by" | "is_active" | "created_at" | "updated_at" | "email_verified_at" | "last_login_at" | "login_provider", ExtArgs["result"]["customers"]>
   export type customersInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     analytics_events?: boolean | customers$analytics_eventsArgs<ExtArgs>
     customer_addresses?: boolean | customers$customer_addressesArgs<ExtArgs>
@@ -20386,11 +20576,10 @@ export namespace Prisma {
     customer_wishlist?: boolean | customers$customer_wishlistArgs<ExtArgs>
     customers?: boolean | customers$customersArgs<ExtArgs>
     other_customers?: boolean | customers$other_customersArgs<ExtArgs>
-    orders?: boolean | customers$ordersArgs<ExtArgs>
-    product_reviews?: boolean | customers$product_reviewsArgs<ExtArgs>
-    shopping_carts?: boolean | customers$shopping_cartsArgs<ExtArgs>
-    refresh_tokens?: boolean | customers$refresh_tokensArgs<ExtArgs>
     order_status_history?: boolean | customers$order_status_historyArgs<ExtArgs>
+    orders?: boolean | customers$ordersArgs<ExtArgs>
+    refresh_tokens?: boolean | customers$refresh_tokensArgs<ExtArgs>
+    shopping_carts?: boolean | customers$shopping_cartsArgs<ExtArgs>
     _count?: boolean | CustomersCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type customersIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -20409,11 +20598,10 @@ export namespace Prisma {
       customer_wishlist: Prisma.$customer_wishlistPayload<ExtArgs>[]
       customers: Prisma.$customersPayload<ExtArgs> | null
       other_customers: Prisma.$customersPayload<ExtArgs>[]
-      orders: Prisma.$ordersPayload<ExtArgs>[]
-      product_reviews: Prisma.$product_reviewsPayload<ExtArgs>[]
-      shopping_carts: Prisma.$shopping_cartsPayload<ExtArgs>[]
-      refresh_tokens: Prisma.$refresh_tokensPayload<ExtArgs>[]
       order_status_history: Prisma.$order_status_historyPayload<ExtArgs>[]
+      orders: Prisma.$ordersPayload<ExtArgs>[]
+      refresh_tokens: Prisma.$refresh_tokensPayload<ExtArgs>[]
+      shopping_carts: Prisma.$shopping_cartsPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -20430,11 +20618,11 @@ export namespace Prisma {
       referral_code: string | null
       referred_by: number | null
       is_active: boolean | null
+      created_at: Date | null
+      updated_at: Date | null
       email_verified_at: Date | null
       last_login_at: Date | null
       login_provider: string | null
-      created_at: Date | null
-      updated_at: Date | null
     }, ExtArgs["result"]["customers"]>
     composites: {}
   }
@@ -20835,11 +21023,10 @@ export namespace Prisma {
     customer_wishlist<T extends customers$customer_wishlistArgs<ExtArgs> = {}>(args?: Subset<T, customers$customer_wishlistArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$customer_wishlistPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     customers<T extends customers$customersArgs<ExtArgs> = {}>(args?: Subset<T, customers$customersArgs<ExtArgs>>): Prisma__customersClient<$Result.GetResult<Prisma.$customersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     other_customers<T extends customers$other_customersArgs<ExtArgs> = {}>(args?: Subset<T, customers$other_customersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$customersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    orders<T extends customers$ordersArgs<ExtArgs> = {}>(args?: Subset<T, customers$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ordersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    product_reviews<T extends customers$product_reviewsArgs<ExtArgs> = {}>(args?: Subset<T, customers$product_reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$product_reviewsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    shopping_carts<T extends customers$shopping_cartsArgs<ExtArgs> = {}>(args?: Subset<T, customers$shopping_cartsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$shopping_cartsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    refresh_tokens<T extends customers$refresh_tokensArgs<ExtArgs> = {}>(args?: Subset<T, customers$refresh_tokensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$refresh_tokensPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     order_status_history<T extends customers$order_status_historyArgs<ExtArgs> = {}>(args?: Subset<T, customers$order_status_historyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$order_status_historyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    orders<T extends customers$ordersArgs<ExtArgs> = {}>(args?: Subset<T, customers$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ordersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    refresh_tokens<T extends customers$refresh_tokensArgs<ExtArgs> = {}>(args?: Subset<T, customers$refresh_tokensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$refresh_tokensPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    shopping_carts<T extends customers$shopping_cartsArgs<ExtArgs> = {}>(args?: Subset<T, customers$shopping_cartsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$shopping_cartsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -20883,11 +21070,11 @@ export namespace Prisma {
     readonly referral_code: FieldRef<"customers", 'String'>
     readonly referred_by: FieldRef<"customers", 'Int'>
     readonly is_active: FieldRef<"customers", 'Boolean'>
+    readonly created_at: FieldRef<"customers", 'DateTime'>
+    readonly updated_at: FieldRef<"customers", 'DateTime'>
     readonly email_verified_at: FieldRef<"customers", 'DateTime'>
     readonly last_login_at: FieldRef<"customers", 'DateTime'>
     readonly login_provider: FieldRef<"customers", 'String'>
-    readonly created_at: FieldRef<"customers", 'DateTime'>
-    readonly updated_at: FieldRef<"customers", 'DateTime'>
   }
     
 
@@ -21418,6 +21605,30 @@ export namespace Prisma {
   }
 
   /**
+   * customers.order_status_history
+   */
+  export type customers$order_status_historyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the order_status_history
+     */
+    select?: order_status_historySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the order_status_history
+     */
+    omit?: order_status_historyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: order_status_historyInclude<ExtArgs> | null
+    where?: order_status_historyWhereInput
+    orderBy?: order_status_historyOrderByWithRelationInput | order_status_historyOrderByWithRelationInput[]
+    cursor?: order_status_historyWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: Order_status_historyScalarFieldEnum | Order_status_historyScalarFieldEnum[]
+  }
+
+  /**
    * customers.orders
    */
   export type customers$ordersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -21439,54 +21650,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrdersScalarFieldEnum | OrdersScalarFieldEnum[]
-  }
-
-  /**
-   * customers.product_reviews
-   */
-  export type customers$product_reviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the product_reviews
-     */
-    select?: product_reviewsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the product_reviews
-     */
-    omit?: product_reviewsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: product_reviewsInclude<ExtArgs> | null
-    where?: product_reviewsWhereInput
-    orderBy?: product_reviewsOrderByWithRelationInput | product_reviewsOrderByWithRelationInput[]
-    cursor?: product_reviewsWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: Product_reviewsScalarFieldEnum | Product_reviewsScalarFieldEnum[]
-  }
-
-  /**
-   * customers.shopping_carts
-   */
-  export type customers$shopping_cartsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the shopping_carts
-     */
-    select?: shopping_cartsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the shopping_carts
-     */
-    omit?: shopping_cartsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: shopping_cartsInclude<ExtArgs> | null
-    where?: shopping_cartsWhereInput
-    orderBy?: shopping_cartsOrderByWithRelationInput | shopping_cartsOrderByWithRelationInput[]
-    cursor?: shopping_cartsWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: Shopping_cartsScalarFieldEnum | Shopping_cartsScalarFieldEnum[]
   }
 
   /**
@@ -21514,27 +21677,27 @@ export namespace Prisma {
   }
 
   /**
-   * customers.order_status_history
+   * customers.shopping_carts
    */
-  export type customers$order_status_historyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type customers$shopping_cartsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the order_status_history
+     * Select specific fields to fetch from the shopping_carts
      */
-    select?: order_status_historySelect<ExtArgs> | null
+    select?: shopping_cartsSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the order_status_history
+     * Omit specific fields from the shopping_carts
      */
-    omit?: order_status_historyOmit<ExtArgs> | null
+    omit?: shopping_cartsOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: order_status_historyInclude<ExtArgs> | null
-    where?: order_status_historyWhereInput
-    orderBy?: order_status_historyOrderByWithRelationInput | order_status_historyOrderByWithRelationInput[]
-    cursor?: order_status_historyWhereUniqueInput
+    include?: shopping_cartsInclude<ExtArgs> | null
+    where?: shopping_cartsWhereInput
+    orderBy?: shopping_cartsOrderByWithRelationInput | shopping_cartsOrderByWithRelationInput[]
+    cursor?: shopping_cartsWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: Order_status_historyScalarFieldEnum | Order_status_historyScalarFieldEnum[]
+    distinct?: Shopping_cartsScalarFieldEnum | Shopping_cartsScalarFieldEnum[]
   }
 
   /**
@@ -30249,6 +30412,7 @@ export namespace Prisma {
     shipping_status: string | null
     notes: string | null
     admin_notes: string | null
+    erp_quotation_id: string | null
     discount_code_id: number | null
     assigned_to: number | null
     created_at: Date | null
@@ -30276,6 +30440,7 @@ export namespace Prisma {
     shipping_status: string | null
     notes: string | null
     admin_notes: string | null
+    erp_quotation_id: string | null
     discount_code_id: number | null
     assigned_to: number | null
     created_at: Date | null
@@ -30303,6 +30468,7 @@ export namespace Prisma {
     shipping_status: number
     notes: number
     admin_notes: number
+    erp_quotation_id: number
     discount_code_id: number
     assigned_to: number
     created_at: number
@@ -30356,6 +30522,7 @@ export namespace Prisma {
     shipping_status?: true
     notes?: true
     admin_notes?: true
+    erp_quotation_id?: true
     discount_code_id?: true
     assigned_to?: true
     created_at?: true
@@ -30383,6 +30550,7 @@ export namespace Prisma {
     shipping_status?: true
     notes?: true
     admin_notes?: true
+    erp_quotation_id?: true
     discount_code_id?: true
     assigned_to?: true
     created_at?: true
@@ -30410,6 +30578,7 @@ export namespace Prisma {
     shipping_status?: true
     notes?: true
     admin_notes?: true
+    erp_quotation_id?: true
     discount_code_id?: true
     assigned_to?: true
     created_at?: true
@@ -30524,6 +30693,7 @@ export namespace Prisma {
     shipping_status: string | null
     notes: string | null
     admin_notes: string | null
+    erp_quotation_id: string | null
     discount_code_id: number | null
     assigned_to: number | null
     created_at: Date | null
@@ -30570,17 +30740,18 @@ export namespace Prisma {
     shipping_status?: boolean
     notes?: boolean
     admin_notes?: boolean
+    erp_quotation_id?: boolean
     discount_code_id?: boolean
     assigned_to?: boolean
     created_at?: boolean
     updated_at?: boolean
     order_items?: boolean | orders$order_itemsArgs<ExtArgs>
+    order_status_history?: boolean | orders$order_status_historyArgs<ExtArgs>
     users?: boolean | orders$usersArgs<ExtArgs>
     customers?: boolean | customersDefaultArgs<ExtArgs>
     discount_codes?: boolean | orders$discount_codesArgs<ExtArgs>
     payments?: boolean | orders$paymentsArgs<ExtArgs>
     shipments?: boolean | orders$shipmentsArgs<ExtArgs>
-    order_status_history?: boolean | orders$order_status_historyArgs<ExtArgs>
     _count?: boolean | OrdersCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["orders"]>
 
@@ -30605,6 +30776,7 @@ export namespace Prisma {
     shipping_status?: boolean
     notes?: boolean
     admin_notes?: boolean
+    erp_quotation_id?: boolean
     discount_code_id?: boolean
     assigned_to?: boolean
     created_at?: boolean
@@ -30635,6 +30807,7 @@ export namespace Prisma {
     shipping_status?: boolean
     notes?: boolean
     admin_notes?: boolean
+    erp_quotation_id?: boolean
     discount_code_id?: boolean
     assigned_to?: boolean
     created_at?: boolean
@@ -30665,21 +30838,22 @@ export namespace Prisma {
     shipping_status?: boolean
     notes?: boolean
     admin_notes?: boolean
+    erp_quotation_id?: boolean
     discount_code_id?: boolean
     assigned_to?: boolean
     created_at?: boolean
     updated_at?: boolean
   }
 
-  export type ordersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "order_number" | "customer_id" | "customer_name" | "customer_email" | "customer_phone" | "shipping_address" | "shipping_city" | "shipping_district" | "billing_address" | "subtotal" | "discount_amount" | "tax_amount" | "shipping_cost" | "total_amount" | "status" | "payment_status" | "shipping_status" | "notes" | "admin_notes" | "discount_code_id" | "assigned_to" | "created_at" | "updated_at", ExtArgs["result"]["orders"]>
+  export type ordersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "order_number" | "customer_id" | "customer_name" | "customer_email" | "customer_phone" | "shipping_address" | "shipping_city" | "shipping_district" | "billing_address" | "subtotal" | "discount_amount" | "tax_amount" | "shipping_cost" | "total_amount" | "status" | "payment_status" | "shipping_status" | "notes" | "admin_notes" | "erp_quotation_id" | "discount_code_id" | "assigned_to" | "created_at" | "updated_at", ExtArgs["result"]["orders"]>
   export type ordersInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     order_items?: boolean | orders$order_itemsArgs<ExtArgs>
+    order_status_history?: boolean | orders$order_status_historyArgs<ExtArgs>
     users?: boolean | orders$usersArgs<ExtArgs>
     customers?: boolean | customersDefaultArgs<ExtArgs>
     discount_codes?: boolean | orders$discount_codesArgs<ExtArgs>
     payments?: boolean | orders$paymentsArgs<ExtArgs>
     shipments?: boolean | orders$shipmentsArgs<ExtArgs>
-    order_status_history?: boolean | orders$order_status_historyArgs<ExtArgs>
     _count?: boolean | OrdersCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ordersIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -30697,12 +30871,12 @@ export namespace Prisma {
     name: "orders"
     objects: {
       order_items: Prisma.$order_itemsPayload<ExtArgs>[]
+      order_status_history: Prisma.$order_status_historyPayload<ExtArgs>[]
       users: Prisma.$usersPayload<ExtArgs> | null
       customers: Prisma.$customersPayload<ExtArgs>
       discount_codes: Prisma.$discount_codesPayload<ExtArgs> | null
       payments: Prisma.$paymentsPayload<ExtArgs> | null
       shipments: Prisma.$shipmentsPayload<ExtArgs> | null
-      order_status_history: Prisma.$order_status_historyPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -30725,6 +30899,7 @@ export namespace Prisma {
       shipping_status: string | null
       notes: string | null
       admin_notes: string | null
+      erp_quotation_id: string | null
       discount_code_id: number | null
       assigned_to: number | null
       created_at: Date | null
@@ -31124,12 +31299,12 @@ export namespace Prisma {
   export interface Prisma__ordersClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     order_items<T extends orders$order_itemsArgs<ExtArgs> = {}>(args?: Subset<T, orders$order_itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$order_itemsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    order_status_history<T extends orders$order_status_historyArgs<ExtArgs> = {}>(args?: Subset<T, orders$order_status_historyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$order_status_historyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     users<T extends orders$usersArgs<ExtArgs> = {}>(args?: Subset<T, orders$usersArgs<ExtArgs>>): Prisma__usersClient<$Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     customers<T extends customersDefaultArgs<ExtArgs> = {}>(args?: Subset<T, customersDefaultArgs<ExtArgs>>): Prisma__customersClient<$Result.GetResult<Prisma.$customersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     discount_codes<T extends orders$discount_codesArgs<ExtArgs> = {}>(args?: Subset<T, orders$discount_codesArgs<ExtArgs>>): Prisma__discount_codesClient<$Result.GetResult<Prisma.$discount_codesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     payments<T extends orders$paymentsArgs<ExtArgs> = {}>(args?: Subset<T, orders$paymentsArgs<ExtArgs>>): Prisma__paymentsClient<$Result.GetResult<Prisma.$paymentsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     shipments<T extends orders$shipmentsArgs<ExtArgs> = {}>(args?: Subset<T, orders$shipmentsArgs<ExtArgs>>): Prisma__shipmentsClient<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    order_status_history<T extends orders$order_status_historyArgs<ExtArgs> = {}>(args?: Subset<T, orders$order_status_historyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$order_status_historyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -31179,6 +31354,7 @@ export namespace Prisma {
     readonly shipping_status: FieldRef<"orders", 'String'>
     readonly notes: FieldRef<"orders", 'String'>
     readonly admin_notes: FieldRef<"orders", 'String'>
+    readonly erp_quotation_id: FieldRef<"orders", 'String'>
     readonly discount_code_id: FieldRef<"orders", 'Int'>
     readonly assigned_to: FieldRef<"orders", 'Int'>
     readonly created_at: FieldRef<"orders", 'DateTime'>
@@ -31603,6 +31779,30 @@ export namespace Prisma {
   }
 
   /**
+   * orders.order_status_history
+   */
+  export type orders$order_status_historyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the order_status_history
+     */
+    select?: order_status_historySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the order_status_history
+     */
+    omit?: order_status_historyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: order_status_historyInclude<ExtArgs> | null
+    where?: order_status_historyWhereInput
+    orderBy?: order_status_historyOrderByWithRelationInput | order_status_historyOrderByWithRelationInput[]
+    cursor?: order_status_historyWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: Order_status_historyScalarFieldEnum | Order_status_historyScalarFieldEnum[]
+  }
+
+  /**
    * orders.users
    */
   export type orders$usersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -31676,30 +31876,6 @@ export namespace Prisma {
      */
     include?: shipmentsInclude<ExtArgs> | null
     where?: shipmentsWhereInput
-  }
-
-  /**
-   * orders.order_status_history
-   */
-  export type orders$order_status_historyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the order_status_history
-     */
-    select?: order_status_historySelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the order_status_history
-     */
-    omit?: order_status_historyOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: order_status_historyInclude<ExtArgs> | null
-    where?: order_status_historyWhereInput
-    orderBy?: order_status_historyOrderByWithRelationInput | order_status_historyOrderByWithRelationInput[]
-    cursor?: order_status_historyWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: Order_status_historyScalarFieldEnum | Order_status_historyScalarFieldEnum[]
   }
 
   /**
@@ -31947,9 +32123,9 @@ export namespace Prisma {
     created_by_user?: boolean
     created_by_cust?: boolean
     created_at?: boolean
-    orders?: boolean | ordersDefaultArgs<ExtArgs>
-    users?: boolean | order_status_history$usersArgs<ExtArgs>
     customers?: boolean | order_status_history$customersArgs<ExtArgs>
+    users?: boolean | order_status_history$usersArgs<ExtArgs>
+    orders?: boolean | ordersDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["order_status_history"]>
 
   export type order_status_historySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -31960,9 +32136,9 @@ export namespace Prisma {
     created_by_user?: boolean
     created_by_cust?: boolean
     created_at?: boolean
-    orders?: boolean | ordersDefaultArgs<ExtArgs>
-    users?: boolean | order_status_history$usersArgs<ExtArgs>
     customers?: boolean | order_status_history$customersArgs<ExtArgs>
+    users?: boolean | order_status_history$usersArgs<ExtArgs>
+    orders?: boolean | ordersDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["order_status_history"]>
 
   export type order_status_historySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -31973,9 +32149,9 @@ export namespace Prisma {
     created_by_user?: boolean
     created_by_cust?: boolean
     created_at?: boolean
-    orders?: boolean | ordersDefaultArgs<ExtArgs>
-    users?: boolean | order_status_history$usersArgs<ExtArgs>
     customers?: boolean | order_status_history$customersArgs<ExtArgs>
+    users?: boolean | order_status_history$usersArgs<ExtArgs>
+    orders?: boolean | ordersDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["order_status_history"]>
 
   export type order_status_historySelectScalar = {
@@ -31990,27 +32166,27 @@ export namespace Prisma {
 
   export type order_status_historyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "order_id" | "status" | "notes" | "created_by_user" | "created_by_cust" | "created_at", ExtArgs["result"]["order_status_history"]>
   export type order_status_historyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    orders?: boolean | ordersDefaultArgs<ExtArgs>
-    users?: boolean | order_status_history$usersArgs<ExtArgs>
     customers?: boolean | order_status_history$customersArgs<ExtArgs>
+    users?: boolean | order_status_history$usersArgs<ExtArgs>
+    orders?: boolean | ordersDefaultArgs<ExtArgs>
   }
   export type order_status_historyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    orders?: boolean | ordersDefaultArgs<ExtArgs>
-    users?: boolean | order_status_history$usersArgs<ExtArgs>
     customers?: boolean | order_status_history$customersArgs<ExtArgs>
+    users?: boolean | order_status_history$usersArgs<ExtArgs>
+    orders?: boolean | ordersDefaultArgs<ExtArgs>
   }
   export type order_status_historyIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    orders?: boolean | ordersDefaultArgs<ExtArgs>
-    users?: boolean | order_status_history$usersArgs<ExtArgs>
     customers?: boolean | order_status_history$customersArgs<ExtArgs>
+    users?: boolean | order_status_history$usersArgs<ExtArgs>
+    orders?: boolean | ordersDefaultArgs<ExtArgs>
   }
 
   export type $order_status_historyPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "order_status_history"
     objects: {
-      orders: Prisma.$ordersPayload<ExtArgs>
-      users: Prisma.$usersPayload<ExtArgs> | null
       customers: Prisma.$customersPayload<ExtArgs> | null
+      users: Prisma.$usersPayload<ExtArgs> | null
+      orders: Prisma.$ordersPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -32414,9 +32590,9 @@ export namespace Prisma {
    */
   export interface Prisma__order_status_historyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    orders<T extends ordersDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ordersDefaultArgs<ExtArgs>>): Prisma__ordersClient<$Result.GetResult<Prisma.$ordersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    users<T extends order_status_history$usersArgs<ExtArgs> = {}>(args?: Subset<T, order_status_history$usersArgs<ExtArgs>>): Prisma__usersClient<$Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     customers<T extends order_status_history$customersArgs<ExtArgs> = {}>(args?: Subset<T, order_status_history$customersArgs<ExtArgs>>): Prisma__customersClient<$Result.GetResult<Prisma.$customersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    users<T extends order_status_history$usersArgs<ExtArgs> = {}>(args?: Subset<T, order_status_history$usersArgs<ExtArgs>>): Prisma__usersClient<$Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    orders<T extends ordersDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ordersDefaultArgs<ExtArgs>>): Prisma__ordersClient<$Result.GetResult<Prisma.$ordersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -32849,25 +33025,6 @@ export namespace Prisma {
   }
 
   /**
-   * order_status_history.users
-   */
-  export type order_status_history$usersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the users
-     */
-    select?: usersSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the users
-     */
-    omit?: usersOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: usersInclude<ExtArgs> | null
-    where?: usersWhereInput
-  }
-
-  /**
    * order_status_history.customers
    */
   export type order_status_history$customersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -32884,6 +33041,25 @@ export namespace Prisma {
      */
     include?: customersInclude<ExtArgs> | null
     where?: customersWhereInput
+  }
+
+  /**
+   * order_status_history.users
+   */
+  export type order_status_history$usersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the users
+     */
+    select?: usersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the users
+     */
+    omit?: usersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: usersInclude<ExtArgs> | null
+    where?: usersWhereInput
   }
 
   /**
@@ -36583,7 +36759,6 @@ export namespace Prisma {
     helpful_count?: boolean
     created_at?: boolean
     products?: boolean | productsDefaultArgs<ExtArgs>
-    customers?: boolean | product_reviews$customersArgs<ExtArgs>
   }, ExtArgs["result"]["product_reviews"]>
 
   export type product_reviewsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -36600,7 +36775,6 @@ export namespace Prisma {
     helpful_count?: boolean
     created_at?: boolean
     products?: boolean | productsDefaultArgs<ExtArgs>
-    customers?: boolean | product_reviews$customersArgs<ExtArgs>
   }, ExtArgs["result"]["product_reviews"]>
 
   export type product_reviewsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -36617,7 +36791,6 @@ export namespace Prisma {
     helpful_count?: boolean
     created_at?: boolean
     products?: boolean | productsDefaultArgs<ExtArgs>
-    customers?: boolean | product_reviews$customersArgs<ExtArgs>
   }, ExtArgs["result"]["product_reviews"]>
 
   export type product_reviewsSelectScalar = {
@@ -36638,22 +36811,18 @@ export namespace Prisma {
   export type product_reviewsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "product_id" | "customer_id" | "reviewer_name" | "reviewer_email" | "rating" | "title" | "content" | "is_verified_purchase" | "is_approved" | "helpful_count" | "created_at", ExtArgs["result"]["product_reviews"]>
   export type product_reviewsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     products?: boolean | productsDefaultArgs<ExtArgs>
-    customers?: boolean | product_reviews$customersArgs<ExtArgs>
   }
   export type product_reviewsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     products?: boolean | productsDefaultArgs<ExtArgs>
-    customers?: boolean | product_reviews$customersArgs<ExtArgs>
   }
   export type product_reviewsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     products?: boolean | productsDefaultArgs<ExtArgs>
-    customers?: boolean | product_reviews$customersArgs<ExtArgs>
   }
 
   export type $product_reviewsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "product_reviews"
     objects: {
       products: Prisma.$productsPayload<ExtArgs>
-      customers: Prisma.$customersPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -37063,7 +37232,6 @@ export namespace Prisma {
   export interface Prisma__product_reviewsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     products<T extends productsDefaultArgs<ExtArgs> = {}>(args?: Subset<T, productsDefaultArgs<ExtArgs>>): Prisma__productsClient<$Result.GetResult<Prisma.$productsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    customers<T extends product_reviews$customersArgs<ExtArgs> = {}>(args?: Subset<T, product_reviews$customersArgs<ExtArgs>>): Prisma__customersClient<$Result.GetResult<Prisma.$customersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -37501,25 +37669,6 @@ export namespace Prisma {
   }
 
   /**
-   * product_reviews.customers
-   */
-  export type product_reviews$customersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the customers
-     */
-    select?: customersSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the customers
-     */
-    omit?: customersOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: customersInclude<ExtArgs> | null
-    where?: customersWhereInput
-  }
-
-  /**
    * product_reviews without action
    */
   export type product_reviewsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -37569,6 +37718,7 @@ export namespace Prisma {
     product_id: number | null
     name: string | null
     sku: string | null
+    erp_item_code: string | null
     price: Decimal | null
     stock_quantity: number | null
     image_url: string | null
@@ -37581,6 +37731,7 @@ export namespace Prisma {
     product_id: number | null
     name: string | null
     sku: string | null
+    erp_item_code: string | null
     price: Decimal | null
     stock_quantity: number | null
     image_url: string | null
@@ -37593,6 +37744,7 @@ export namespace Prisma {
     product_id: number
     name: number
     sku: number
+    erp_item_code: number
     variant_attributes: number
     price: number
     stock_quantity: number
@@ -37622,6 +37774,7 @@ export namespace Prisma {
     product_id?: true
     name?: true
     sku?: true
+    erp_item_code?: true
     price?: true
     stock_quantity?: true
     image_url?: true
@@ -37634,6 +37787,7 @@ export namespace Prisma {
     product_id?: true
     name?: true
     sku?: true
+    erp_item_code?: true
     price?: true
     stock_quantity?: true
     image_url?: true
@@ -37646,6 +37800,7 @@ export namespace Prisma {
     product_id?: true
     name?: true
     sku?: true
+    erp_item_code?: true
     variant_attributes?: true
     price?: true
     stock_quantity?: true
@@ -37746,6 +37901,7 @@ export namespace Prisma {
     product_id: number
     name: string | null
     sku: string | null
+    erp_item_code: string | null
     variant_attributes: JsonValue | null
     price: Decimal | null
     stock_quantity: number | null
@@ -37778,6 +37934,7 @@ export namespace Prisma {
     product_id?: boolean
     name?: boolean
     sku?: boolean
+    erp_item_code?: boolean
     variant_attributes?: boolean
     price?: boolean
     stock_quantity?: boolean
@@ -37795,6 +37952,7 @@ export namespace Prisma {
     product_id?: boolean
     name?: boolean
     sku?: boolean
+    erp_item_code?: boolean
     variant_attributes?: boolean
     price?: boolean
     stock_quantity?: boolean
@@ -37809,6 +37967,7 @@ export namespace Prisma {
     product_id?: boolean
     name?: boolean
     sku?: boolean
+    erp_item_code?: boolean
     variant_attributes?: boolean
     price?: boolean
     stock_quantity?: boolean
@@ -37823,6 +37982,7 @@ export namespace Prisma {
     product_id?: boolean
     name?: boolean
     sku?: boolean
+    erp_item_code?: boolean
     variant_attributes?: boolean
     price?: boolean
     stock_quantity?: boolean
@@ -37831,7 +37991,7 @@ export namespace Prisma {
     created_at?: boolean
   }
 
-  export type product_variantsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "product_id" | "name" | "sku" | "variant_attributes" | "price" | "stock_quantity" | "image_url" | "is_active" | "created_at", ExtArgs["result"]["product_variants"]>
+  export type product_variantsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "product_id" | "name" | "sku" | "erp_item_code" | "variant_attributes" | "price" | "stock_quantity" | "image_url" | "is_active" | "created_at", ExtArgs["result"]["product_variants"]>
   export type product_variantsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cart_items?: boolean | product_variants$cart_itemsArgs<ExtArgs>
     order_items?: boolean | product_variants$order_itemsArgs<ExtArgs>
@@ -37857,6 +38017,7 @@ export namespace Prisma {
       product_id: number
       name: string | null
       sku: string | null
+      erp_item_code: string | null
       variant_attributes: Prisma.JsonValue | null
       price: Prisma.Decimal | null
       stock_quantity: number | null
@@ -38293,6 +38454,7 @@ export namespace Prisma {
     readonly product_id: FieldRef<"product_variants", 'Int'>
     readonly name: FieldRef<"product_variants", 'String'>
     readonly sku: FieldRef<"product_variants", 'String'>
+    readonly erp_item_code: FieldRef<"product_variants", 'String'>
     readonly variant_attributes: FieldRef<"product_variants", 'Json'>
     readonly price: FieldRef<"product_variants", 'Decimal'>
     readonly stock_quantity: FieldRef<"product_variants", 'Int'>
@@ -38802,6 +38964,7 @@ export namespace Prisma {
   export type ProductsMinAggregateOutputType = {
     id: number | null
     sku: string | null
+    erp_item_code: string | null
     name: string | null
     slug: string | null
     description: string | null
@@ -38828,6 +38991,7 @@ export namespace Prisma {
   export type ProductsMaxAggregateOutputType = {
     id: number | null
     sku: string | null
+    erp_item_code: string | null
     name: string | null
     slug: string | null
     description: string | null
@@ -38854,6 +39018,7 @@ export namespace Prisma {
   export type ProductsCountAggregateOutputType = {
     id: number
     sku: number
+    erp_item_code: number
     name: number
     slug: number
     description: number
@@ -38912,6 +39077,7 @@ export namespace Prisma {
   export type ProductsMinAggregateInputType = {
     id?: true
     sku?: true
+    erp_item_code?: true
     name?: true
     slug?: true
     description?: true
@@ -38938,6 +39104,7 @@ export namespace Prisma {
   export type ProductsMaxAggregateInputType = {
     id?: true
     sku?: true
+    erp_item_code?: true
     name?: true
     slug?: true
     description?: true
@@ -38964,6 +39131,7 @@ export namespace Prisma {
   export type ProductsCountAggregateInputType = {
     id?: true
     sku?: true
+    erp_item_code?: true
     name?: true
     slug?: true
     description?: true
@@ -39081,6 +39249,7 @@ export namespace Prisma {
   export type ProductsGroupByOutputType = {
     id: number
     sku: string
+    erp_item_code: string | null
     name: string
     slug: string
     description: string
@@ -39130,6 +39299,7 @@ export namespace Prisma {
   export type productsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     sku?: boolean
+    erp_item_code?: boolean
     name?: boolean
     slug?: boolean
     description?: boolean
@@ -39172,6 +39342,7 @@ export namespace Prisma {
   export type productsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     sku?: boolean
+    erp_item_code?: boolean
     name?: boolean
     slug?: boolean
     description?: boolean
@@ -39204,6 +39375,7 @@ export namespace Prisma {
   export type productsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     sku?: boolean
+    erp_item_code?: boolean
     name?: boolean
     slug?: boolean
     description?: boolean
@@ -39236,6 +39408,7 @@ export namespace Prisma {
   export type productsSelectScalar = {
     id?: boolean
     sku?: boolean
+    erp_item_code?: boolean
     name?: boolean
     slug?: boolean
     description?: boolean
@@ -39263,7 +39436,7 @@ export namespace Prisma {
     updated_at?: boolean
   }
 
-  export type productsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "sku" | "name" | "slug" | "description" | "short_description" | "category_id" | "brand_id" | "price" | "original_price" | "cost_price" | "stock_quantity" | "stock_status" | "images" | "specifications" | "attributes" | "view_count" | "avg_rating" | "review_count" | "is_featured" | "is_active" | "meta_title" | "meta_description" | "meta_keywords" | "schema_json" | "created_at" | "updated_at", ExtArgs["result"]["products"]>
+  export type productsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "sku" | "erp_item_code" | "name" | "slug" | "description" | "short_description" | "category_id" | "brand_id" | "price" | "original_price" | "cost_price" | "stock_quantity" | "stock_status" | "images" | "specifications" | "attributes" | "view_count" | "avg_rating" | "review_count" | "is_featured" | "is_active" | "meta_title" | "meta_description" | "meta_keywords" | "schema_json" | "created_at" | "updated_at", ExtArgs["result"]["products"]>
   export type productsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     analytics_events?: boolean | products$analytics_eventsArgs<ExtArgs>
     cart_items?: boolean | products$cart_itemsArgs<ExtArgs>
@@ -39305,6 +39478,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       sku: string
+      erp_item_code: string | null
       name: string
       slug: string
       description: string
@@ -39766,6 +39940,7 @@ export namespace Prisma {
   interface productsFieldRefs {
     readonly id: FieldRef<"products", 'Int'>
     readonly sku: FieldRef<"products", 'String'>
+    readonly erp_item_code: FieldRef<"products", 'String'>
     readonly name: FieldRef<"products", 'String'>
     readonly slug: FieldRef<"products", 'String'>
     readonly description: FieldRef<"products", 'String'>
@@ -53521,19 +53696,20 @@ export namespace Prisma {
     last_login_at?: boolean
     created_at?: boolean
     updated_at?: boolean
+    admin_two_factor?: boolean | users$admin_two_factorArgs<ExtArgs>
     audit_logs?: boolean | users$audit_logsArgs<ExtArgs>
     blog_posts?: boolean | users$blog_postsArgs<ExtArgs>
     contact_messages?: boolean | users$contact_messagesArgs<ExtArgs>
     discount_codes?: boolean | users$discount_codesArgs<ExtArgs>
     flash_sales?: boolean | users$flash_salesArgs<ExtArgs>
     news_articles?: boolean | users$news_articlesArgs<ExtArgs>
+    order_status_history?: boolean | users$order_status_historyArgs<ExtArgs>
     orders?: boolean | users$ordersArgs<ExtArgs>
     promotions?: boolean | users$promotionsArgs<ExtArgs>
+    refresh_tokens?: boolean | users$refresh_tokensArgs<ExtArgs>
     tools?: boolean | users$toolsArgs<ExtArgs>
     user_permissions?: boolean | users$user_permissionsArgs<ExtArgs>
-    refresh_tokens?: boolean | users$refresh_tokensArgs<ExtArgs>
-    admin_two_factor?: boolean | users$admin_two_factorArgs<ExtArgs>
-    order_status_history?: boolean | users$order_status_historyArgs<ExtArgs>
+    pages?: boolean | users$pagesArgs<ExtArgs>
     roles?: boolean | rolesDefaultArgs<ExtArgs>
     _count?: boolean | UsersCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["users"]>
@@ -53587,19 +53763,20 @@ export namespace Prisma {
 
   export type usersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "username" | "email" | "password_hash" | "full_name" | "avatar_url" | "phone" | "role_id" | "is_active" | "last_login_at" | "created_at" | "updated_at", ExtArgs["result"]["users"]>
   export type usersInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin_two_factor?: boolean | users$admin_two_factorArgs<ExtArgs>
     audit_logs?: boolean | users$audit_logsArgs<ExtArgs>
     blog_posts?: boolean | users$blog_postsArgs<ExtArgs>
     contact_messages?: boolean | users$contact_messagesArgs<ExtArgs>
     discount_codes?: boolean | users$discount_codesArgs<ExtArgs>
     flash_sales?: boolean | users$flash_salesArgs<ExtArgs>
     news_articles?: boolean | users$news_articlesArgs<ExtArgs>
+    order_status_history?: boolean | users$order_status_historyArgs<ExtArgs>
     orders?: boolean | users$ordersArgs<ExtArgs>
     promotions?: boolean | users$promotionsArgs<ExtArgs>
+    refresh_tokens?: boolean | users$refresh_tokensArgs<ExtArgs>
     tools?: boolean | users$toolsArgs<ExtArgs>
     user_permissions?: boolean | users$user_permissionsArgs<ExtArgs>
-    refresh_tokens?: boolean | users$refresh_tokensArgs<ExtArgs>
-    admin_two_factor?: boolean | users$admin_two_factorArgs<ExtArgs>
-    order_status_history?: boolean | users$order_status_historyArgs<ExtArgs>
+    pages?: boolean | users$pagesArgs<ExtArgs>
     roles?: boolean | rolesDefaultArgs<ExtArgs>
     _count?: boolean | UsersCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -53613,19 +53790,20 @@ export namespace Prisma {
   export type $usersPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "users"
     objects: {
+      admin_two_factor: Prisma.$admin_two_factorPayload<ExtArgs> | null
       audit_logs: Prisma.$audit_logsPayload<ExtArgs>[]
       blog_posts: Prisma.$blog_postsPayload<ExtArgs>[]
       contact_messages: Prisma.$contact_messagesPayload<ExtArgs>[]
       discount_codes: Prisma.$discount_codesPayload<ExtArgs>[]
       flash_sales: Prisma.$flash_salesPayload<ExtArgs>[]
       news_articles: Prisma.$news_articlesPayload<ExtArgs>[]
+      order_status_history: Prisma.$order_status_historyPayload<ExtArgs>[]
       orders: Prisma.$ordersPayload<ExtArgs>[]
       promotions: Prisma.$promotionsPayload<ExtArgs>[]
+      refresh_tokens: Prisma.$refresh_tokensPayload<ExtArgs>[]
       tools: Prisma.$toolsPayload<ExtArgs>[]
       user_permissions: Prisma.$user_permissionsPayload<ExtArgs>[]
-      refresh_tokens: Prisma.$refresh_tokensPayload<ExtArgs>[]
-      admin_two_factor: Prisma.$admin_two_factorPayload<ExtArgs> | null
-      order_status_history: Prisma.$order_status_historyPayload<ExtArgs>[]
+      pages: Prisma.$pagesPayload<ExtArgs>[]
       roles: Prisma.$rolesPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -54035,19 +54213,20 @@ export namespace Prisma {
    */
   export interface Prisma__usersClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    admin_two_factor<T extends users$admin_two_factorArgs<ExtArgs> = {}>(args?: Subset<T, users$admin_two_factorArgs<ExtArgs>>): Prisma__admin_two_factorClient<$Result.GetResult<Prisma.$admin_two_factorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     audit_logs<T extends users$audit_logsArgs<ExtArgs> = {}>(args?: Subset<T, users$audit_logsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$audit_logsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     blog_posts<T extends users$blog_postsArgs<ExtArgs> = {}>(args?: Subset<T, users$blog_postsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$blog_postsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     contact_messages<T extends users$contact_messagesArgs<ExtArgs> = {}>(args?: Subset<T, users$contact_messagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$contact_messagesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     discount_codes<T extends users$discount_codesArgs<ExtArgs> = {}>(args?: Subset<T, users$discount_codesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$discount_codesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     flash_sales<T extends users$flash_salesArgs<ExtArgs> = {}>(args?: Subset<T, users$flash_salesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$flash_salesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     news_articles<T extends users$news_articlesArgs<ExtArgs> = {}>(args?: Subset<T, users$news_articlesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$news_articlesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    order_status_history<T extends users$order_status_historyArgs<ExtArgs> = {}>(args?: Subset<T, users$order_status_historyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$order_status_historyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     orders<T extends users$ordersArgs<ExtArgs> = {}>(args?: Subset<T, users$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ordersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     promotions<T extends users$promotionsArgs<ExtArgs> = {}>(args?: Subset<T, users$promotionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$promotionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    refresh_tokens<T extends users$refresh_tokensArgs<ExtArgs> = {}>(args?: Subset<T, users$refresh_tokensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$refresh_tokensPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tools<T extends users$toolsArgs<ExtArgs> = {}>(args?: Subset<T, users$toolsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$toolsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     user_permissions<T extends users$user_permissionsArgs<ExtArgs> = {}>(args?: Subset<T, users$user_permissionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$user_permissionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    refresh_tokens<T extends users$refresh_tokensArgs<ExtArgs> = {}>(args?: Subset<T, users$refresh_tokensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$refresh_tokensPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    admin_two_factor<T extends users$admin_two_factorArgs<ExtArgs> = {}>(args?: Subset<T, users$admin_two_factorArgs<ExtArgs>>): Prisma__admin_two_factorClient<$Result.GetResult<Prisma.$admin_two_factorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    order_status_history<T extends users$order_status_historyArgs<ExtArgs> = {}>(args?: Subset<T, users$order_status_historyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$order_status_historyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    pages<T extends users$pagesArgs<ExtArgs> = {}>(args?: Subset<T, users$pagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$pagesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     roles<T extends rolesDefaultArgs<ExtArgs> = {}>(args?: Subset<T, rolesDefaultArgs<ExtArgs>>): Prisma__rolesClient<$Result.GetResult<Prisma.$rolesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -54486,6 +54665,25 @@ export namespace Prisma {
   }
 
   /**
+   * users.admin_two_factor
+   */
+  export type users$admin_two_factorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the admin_two_factor
+     */
+    select?: admin_two_factorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the admin_two_factor
+     */
+    omit?: admin_two_factorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: admin_two_factorInclude<ExtArgs> | null
+    where?: admin_two_factorWhereInput
+  }
+
+  /**
    * users.audit_logs
    */
   export type users$audit_logsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -54630,6 +54828,30 @@ export namespace Prisma {
   }
 
   /**
+   * users.order_status_history
+   */
+  export type users$order_status_historyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the order_status_history
+     */
+    select?: order_status_historySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the order_status_history
+     */
+    omit?: order_status_historyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: order_status_historyInclude<ExtArgs> | null
+    where?: order_status_historyWhereInput
+    orderBy?: order_status_historyOrderByWithRelationInput | order_status_historyOrderByWithRelationInput[]
+    cursor?: order_status_historyWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: Order_status_historyScalarFieldEnum | Order_status_historyScalarFieldEnum[]
+  }
+
+  /**
    * users.orders
    */
   export type users$ordersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -54675,6 +54897,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: PromotionsScalarFieldEnum | PromotionsScalarFieldEnum[]
+  }
+
+  /**
+   * users.refresh_tokens
+   */
+  export type users$refresh_tokensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the refresh_tokens
+     */
+    select?: refresh_tokensSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the refresh_tokens
+     */
+    omit?: refresh_tokensOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: refresh_tokensInclude<ExtArgs> | null
+    where?: refresh_tokensWhereInput
+    orderBy?: refresh_tokensOrderByWithRelationInput | refresh_tokensOrderByWithRelationInput[]
+    cursor?: refresh_tokensWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: Refresh_tokensScalarFieldEnum | Refresh_tokensScalarFieldEnum[]
   }
 
   /**
@@ -54726,70 +54972,27 @@ export namespace Prisma {
   }
 
   /**
-   * users.refresh_tokens
+   * users.pages
    */
-  export type users$refresh_tokensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type users$pagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the refresh_tokens
+     * Select specific fields to fetch from the pages
      */
-    select?: refresh_tokensSelect<ExtArgs> | null
+    select?: pagesSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the refresh_tokens
+     * Omit specific fields from the pages
      */
-    omit?: refresh_tokensOmit<ExtArgs> | null
+    omit?: pagesOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: refresh_tokensInclude<ExtArgs> | null
-    where?: refresh_tokensWhereInput
-    orderBy?: refresh_tokensOrderByWithRelationInput | refresh_tokensOrderByWithRelationInput[]
-    cursor?: refresh_tokensWhereUniqueInput
+    include?: pagesInclude<ExtArgs> | null
+    where?: pagesWhereInput
+    orderBy?: pagesOrderByWithRelationInput | pagesOrderByWithRelationInput[]
+    cursor?: pagesWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: Refresh_tokensScalarFieldEnum | Refresh_tokensScalarFieldEnum[]
-  }
-
-  /**
-   * users.admin_two_factor
-   */
-  export type users$admin_two_factorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the admin_two_factor
-     */
-    select?: admin_two_factorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the admin_two_factor
-     */
-    omit?: admin_two_factorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: admin_two_factorInclude<ExtArgs> | null
-    where?: admin_two_factorWhereInput
-  }
-
-  /**
-   * users.order_status_history
-   */
-  export type users$order_status_historyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the order_status_history
-     */
-    select?: order_status_historySelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the order_status_history
-     */
-    omit?: order_status_historyOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: order_status_historyInclude<ExtArgs> | null
-    where?: order_status_historyWhereInput
-    orderBy?: order_status_historyOrderByWithRelationInput | order_status_historyOrderByWithRelationInput[]
-    cursor?: order_status_historyWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: Order_status_historyScalarFieldEnum | Order_status_historyScalarFieldEnum[]
+    distinct?: PagesScalarFieldEnum | PagesScalarFieldEnum[]
   }
 
   /**
@@ -54808,6 +55011,1186 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: usersInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model projects
+   */
+
+  export type AggregateProjects = {
+    _count: ProjectsCountAggregateOutputType | null
+    _avg: ProjectsAvgAggregateOutputType | null
+    _sum: ProjectsSumAggregateOutputType | null
+    _min: ProjectsMinAggregateOutputType | null
+    _max: ProjectsMaxAggregateOutputType | null
+  }
+
+  export type ProjectsAvgAggregateOutputType = {
+    id: number | null
+    view_count: number | null
+    sort_order: number | null
+  }
+
+  export type ProjectsSumAggregateOutputType = {
+    id: number | null
+    view_count: number | null
+    sort_order: number | null
+  }
+
+  export type ProjectsMinAggregateOutputType = {
+    id: number | null
+    title: string | null
+    slug: string | null
+    excerpt: string | null
+    content: string | null
+    featured_image: string | null
+    images: string | null
+    client_name: string | null
+    location: string | null
+    category: string | null
+    status: string | null
+    view_count: number | null
+    sort_order: number | null
+    completed_at: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type ProjectsMaxAggregateOutputType = {
+    id: number | null
+    title: string | null
+    slug: string | null
+    excerpt: string | null
+    content: string | null
+    featured_image: string | null
+    images: string | null
+    client_name: string | null
+    location: string | null
+    category: string | null
+    status: string | null
+    view_count: number | null
+    sort_order: number | null
+    completed_at: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type ProjectsCountAggregateOutputType = {
+    id: number
+    title: number
+    slug: number
+    excerpt: number
+    content: number
+    featured_image: number
+    images: number
+    client_name: number
+    location: number
+    category: number
+    status: number
+    view_count: number
+    sort_order: number
+    completed_at: number
+    created_at: number
+    updated_at: number
+    _all: number
+  }
+
+
+  export type ProjectsAvgAggregateInputType = {
+    id?: true
+    view_count?: true
+    sort_order?: true
+  }
+
+  export type ProjectsSumAggregateInputType = {
+    id?: true
+    view_count?: true
+    sort_order?: true
+  }
+
+  export type ProjectsMinAggregateInputType = {
+    id?: true
+    title?: true
+    slug?: true
+    excerpt?: true
+    content?: true
+    featured_image?: true
+    images?: true
+    client_name?: true
+    location?: true
+    category?: true
+    status?: true
+    view_count?: true
+    sort_order?: true
+    completed_at?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type ProjectsMaxAggregateInputType = {
+    id?: true
+    title?: true
+    slug?: true
+    excerpt?: true
+    content?: true
+    featured_image?: true
+    images?: true
+    client_name?: true
+    location?: true
+    category?: true
+    status?: true
+    view_count?: true
+    sort_order?: true
+    completed_at?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type ProjectsCountAggregateInputType = {
+    id?: true
+    title?: true
+    slug?: true
+    excerpt?: true
+    content?: true
+    featured_image?: true
+    images?: true
+    client_name?: true
+    location?: true
+    category?: true
+    status?: true
+    view_count?: true
+    sort_order?: true
+    completed_at?: true
+    created_at?: true
+    updated_at?: true
+    _all?: true
+  }
+
+  export type ProjectsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which projects to aggregate.
+     */
+    where?: projectsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of projects to fetch.
+     */
+    orderBy?: projectsOrderByWithRelationInput | projectsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: projectsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` projects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned projects
+    **/
+    _count?: true | ProjectsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProjectsAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProjectsSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProjectsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProjectsMaxAggregateInputType
+  }
+
+  export type GetProjectsAggregateType<T extends ProjectsAggregateArgs> = {
+        [P in keyof T & keyof AggregateProjects]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProjects[P]>
+      : GetScalarType<T[P], AggregateProjects[P]>
+  }
+
+
+
+
+  export type projectsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: projectsWhereInput
+    orderBy?: projectsOrderByWithAggregationInput | projectsOrderByWithAggregationInput[]
+    by: ProjectsScalarFieldEnum[] | ProjectsScalarFieldEnum
+    having?: projectsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProjectsCountAggregateInputType | true
+    _avg?: ProjectsAvgAggregateInputType
+    _sum?: ProjectsSumAggregateInputType
+    _min?: ProjectsMinAggregateInputType
+    _max?: ProjectsMaxAggregateInputType
+  }
+
+  export type ProjectsGroupByOutputType = {
+    id: number
+    title: string
+    slug: string
+    excerpt: string | null
+    content: string | null
+    featured_image: string | null
+    images: string | null
+    client_name: string | null
+    location: string | null
+    category: string | null
+    status: string
+    view_count: number
+    sort_order: number
+    completed_at: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+    _count: ProjectsCountAggregateOutputType | null
+    _avg: ProjectsAvgAggregateOutputType | null
+    _sum: ProjectsSumAggregateOutputType | null
+    _min: ProjectsMinAggregateOutputType | null
+    _max: ProjectsMaxAggregateOutputType | null
+  }
+
+  type GetProjectsGroupByPayload<T extends projectsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProjectsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProjectsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProjectsGroupByOutputType[P]>
+            : GetScalarType<T[P], ProjectsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type projectsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    slug?: boolean
+    excerpt?: boolean
+    content?: boolean
+    featured_image?: boolean
+    images?: boolean
+    client_name?: boolean
+    location?: boolean
+    category?: boolean
+    status?: boolean
+    view_count?: boolean
+    sort_order?: boolean
+    completed_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }, ExtArgs["result"]["projects"]>
+
+  export type projectsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    slug?: boolean
+    excerpt?: boolean
+    content?: boolean
+    featured_image?: boolean
+    images?: boolean
+    client_name?: boolean
+    location?: boolean
+    category?: boolean
+    status?: boolean
+    view_count?: boolean
+    sort_order?: boolean
+    completed_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }, ExtArgs["result"]["projects"]>
+
+  export type projectsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    slug?: boolean
+    excerpt?: boolean
+    content?: boolean
+    featured_image?: boolean
+    images?: boolean
+    client_name?: boolean
+    location?: boolean
+    category?: boolean
+    status?: boolean
+    view_count?: boolean
+    sort_order?: boolean
+    completed_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }, ExtArgs["result"]["projects"]>
+
+  export type projectsSelectScalar = {
+    id?: boolean
+    title?: boolean
+    slug?: boolean
+    excerpt?: boolean
+    content?: boolean
+    featured_image?: boolean
+    images?: boolean
+    client_name?: boolean
+    location?: boolean
+    category?: boolean
+    status?: boolean
+    view_count?: boolean
+    sort_order?: boolean
+    completed_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }
+
+  export type projectsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "slug" | "excerpt" | "content" | "featured_image" | "images" | "client_name" | "location" | "category" | "status" | "view_count" | "sort_order" | "completed_at" | "created_at" | "updated_at", ExtArgs["result"]["projects"]>
+
+  export type $projectsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "projects"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      title: string
+      slug: string
+      excerpt: string | null
+      content: string | null
+      featured_image: string | null
+      images: string | null
+      client_name: string | null
+      location: string | null
+      category: string | null
+      status: string
+      view_count: number
+      sort_order: number
+      completed_at: Date | null
+      created_at: Date | null
+      updated_at: Date | null
+    }, ExtArgs["result"]["projects"]>
+    composites: {}
+  }
+
+  type projectsGetPayload<S extends boolean | null | undefined | projectsDefaultArgs> = $Result.GetResult<Prisma.$projectsPayload, S>
+
+  type projectsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<projectsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProjectsCountAggregateInputType | true
+    }
+
+  export interface projectsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['projects'], meta: { name: 'projects' } }
+    /**
+     * Find zero or one Projects that matches the filter.
+     * @param {projectsFindUniqueArgs} args - Arguments to find a Projects
+     * @example
+     * // Get one Projects
+     * const projects = await prisma.projects.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends projectsFindUniqueArgs>(args: SelectSubset<T, projectsFindUniqueArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Projects that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {projectsFindUniqueOrThrowArgs} args - Arguments to find a Projects
+     * @example
+     * // Get one Projects
+     * const projects = await prisma.projects.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends projectsFindUniqueOrThrowArgs>(args: SelectSubset<T, projectsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Projects that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {projectsFindFirstArgs} args - Arguments to find a Projects
+     * @example
+     * // Get one Projects
+     * const projects = await prisma.projects.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends projectsFindFirstArgs>(args?: SelectSubset<T, projectsFindFirstArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Projects that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {projectsFindFirstOrThrowArgs} args - Arguments to find a Projects
+     * @example
+     * // Get one Projects
+     * const projects = await prisma.projects.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends projectsFindFirstOrThrowArgs>(args?: SelectSubset<T, projectsFindFirstOrThrowArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Projects that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {projectsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Projects
+     * const projects = await prisma.projects.findMany()
+     * 
+     * // Get first 10 Projects
+     * const projects = await prisma.projects.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const projectsWithIdOnly = await prisma.projects.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends projectsFindManyArgs>(args?: SelectSubset<T, projectsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Projects.
+     * @param {projectsCreateArgs} args - Arguments to create a Projects.
+     * @example
+     * // Create one Projects
+     * const Projects = await prisma.projects.create({
+     *   data: {
+     *     // ... data to create a Projects
+     *   }
+     * })
+     * 
+     */
+    create<T extends projectsCreateArgs>(args: SelectSubset<T, projectsCreateArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Projects.
+     * @param {projectsCreateManyArgs} args - Arguments to create many Projects.
+     * @example
+     * // Create many Projects
+     * const projects = await prisma.projects.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends projectsCreateManyArgs>(args?: SelectSubset<T, projectsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Projects and returns the data saved in the database.
+     * @param {projectsCreateManyAndReturnArgs} args - Arguments to create many Projects.
+     * @example
+     * // Create many Projects
+     * const projects = await prisma.projects.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Projects and only return the `id`
+     * const projectsWithIdOnly = await prisma.projects.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends projectsCreateManyAndReturnArgs>(args?: SelectSubset<T, projectsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Projects.
+     * @param {projectsDeleteArgs} args - Arguments to delete one Projects.
+     * @example
+     * // Delete one Projects
+     * const Projects = await prisma.projects.delete({
+     *   where: {
+     *     // ... filter to delete one Projects
+     *   }
+     * })
+     * 
+     */
+    delete<T extends projectsDeleteArgs>(args: SelectSubset<T, projectsDeleteArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Projects.
+     * @param {projectsUpdateArgs} args - Arguments to update one Projects.
+     * @example
+     * // Update one Projects
+     * const projects = await prisma.projects.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends projectsUpdateArgs>(args: SelectSubset<T, projectsUpdateArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Projects.
+     * @param {projectsDeleteManyArgs} args - Arguments to filter Projects to delete.
+     * @example
+     * // Delete a few Projects
+     * const { count } = await prisma.projects.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends projectsDeleteManyArgs>(args?: SelectSubset<T, projectsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Projects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {projectsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Projects
+     * const projects = await prisma.projects.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends projectsUpdateManyArgs>(args: SelectSubset<T, projectsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Projects and returns the data updated in the database.
+     * @param {projectsUpdateManyAndReturnArgs} args - Arguments to update many Projects.
+     * @example
+     * // Update many Projects
+     * const projects = await prisma.projects.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Projects and only return the `id`
+     * const projectsWithIdOnly = await prisma.projects.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends projectsUpdateManyAndReturnArgs>(args: SelectSubset<T, projectsUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Projects.
+     * @param {projectsUpsertArgs} args - Arguments to update or create a Projects.
+     * @example
+     * // Update or create a Projects
+     * const projects = await prisma.projects.upsert({
+     *   create: {
+     *     // ... data to create a Projects
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Projects we want to update
+     *   }
+     * })
+     */
+    upsert<T extends projectsUpsertArgs>(args: SelectSubset<T, projectsUpsertArgs<ExtArgs>>): Prisma__projectsClient<$Result.GetResult<Prisma.$projectsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Projects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {projectsCountArgs} args - Arguments to filter Projects to count.
+     * @example
+     * // Count the number of Projects
+     * const count = await prisma.projects.count({
+     *   where: {
+     *     // ... the filter for the Projects we want to count
+     *   }
+     * })
+    **/
+    count<T extends projectsCountArgs>(
+      args?: Subset<T, projectsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProjectsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Projects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProjectsAggregateArgs>(args: Subset<T, ProjectsAggregateArgs>): Prisma.PrismaPromise<GetProjectsAggregateType<T>>
+
+    /**
+     * Group by Projects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {projectsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends projectsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: projectsGroupByArgs['orderBy'] }
+        : { orderBy?: projectsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, projectsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProjectsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the projects model
+   */
+  readonly fields: projectsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for projects.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__projectsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the projects model
+   */
+  interface projectsFieldRefs {
+    readonly id: FieldRef<"projects", 'Int'>
+    readonly title: FieldRef<"projects", 'String'>
+    readonly slug: FieldRef<"projects", 'String'>
+    readonly excerpt: FieldRef<"projects", 'String'>
+    readonly content: FieldRef<"projects", 'String'>
+    readonly featured_image: FieldRef<"projects", 'String'>
+    readonly images: FieldRef<"projects", 'String'>
+    readonly client_name: FieldRef<"projects", 'String'>
+    readonly location: FieldRef<"projects", 'String'>
+    readonly category: FieldRef<"projects", 'String'>
+    readonly status: FieldRef<"projects", 'String'>
+    readonly view_count: FieldRef<"projects", 'Int'>
+    readonly sort_order: FieldRef<"projects", 'Int'>
+    readonly completed_at: FieldRef<"projects", 'DateTime'>
+    readonly created_at: FieldRef<"projects", 'DateTime'>
+    readonly updated_at: FieldRef<"projects", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * projects findUnique
+   */
+  export type projectsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * Filter, which projects to fetch.
+     */
+    where: projectsWhereUniqueInput
+  }
+
+  /**
+   * projects findUniqueOrThrow
+   */
+  export type projectsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * Filter, which projects to fetch.
+     */
+    where: projectsWhereUniqueInput
+  }
+
+  /**
+   * projects findFirst
+   */
+  export type projectsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * Filter, which projects to fetch.
+     */
+    where?: projectsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of projects to fetch.
+     */
+    orderBy?: projectsOrderByWithRelationInput | projectsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for projects.
+     */
+    cursor?: projectsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` projects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of projects.
+     */
+    distinct?: ProjectsScalarFieldEnum | ProjectsScalarFieldEnum[]
+  }
+
+  /**
+   * projects findFirstOrThrow
+   */
+  export type projectsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * Filter, which projects to fetch.
+     */
+    where?: projectsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of projects to fetch.
+     */
+    orderBy?: projectsOrderByWithRelationInput | projectsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for projects.
+     */
+    cursor?: projectsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` projects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of projects.
+     */
+    distinct?: ProjectsScalarFieldEnum | ProjectsScalarFieldEnum[]
+  }
+
+  /**
+   * projects findMany
+   */
+  export type projectsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * Filter, which projects to fetch.
+     */
+    where?: projectsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of projects to fetch.
+     */
+    orderBy?: projectsOrderByWithRelationInput | projectsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing projects.
+     */
+    cursor?: projectsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` projects.
+     */
+    skip?: number
+    distinct?: ProjectsScalarFieldEnum | ProjectsScalarFieldEnum[]
+  }
+
+  /**
+   * projects create
+   */
+  export type projectsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * The data needed to create a projects.
+     */
+    data: XOR<projectsCreateInput, projectsUncheckedCreateInput>
+  }
+
+  /**
+   * projects createMany
+   */
+  export type projectsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many projects.
+     */
+    data: projectsCreateManyInput | projectsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * projects createManyAndReturn
+   */
+  export type projectsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * The data used to create many projects.
+     */
+    data: projectsCreateManyInput | projectsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * projects update
+   */
+  export type projectsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * The data needed to update a projects.
+     */
+    data: XOR<projectsUpdateInput, projectsUncheckedUpdateInput>
+    /**
+     * Choose, which projects to update.
+     */
+    where: projectsWhereUniqueInput
+  }
+
+  /**
+   * projects updateMany
+   */
+  export type projectsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update projects.
+     */
+    data: XOR<projectsUpdateManyMutationInput, projectsUncheckedUpdateManyInput>
+    /**
+     * Filter which projects to update
+     */
+    where?: projectsWhereInput
+    /**
+     * Limit how many projects to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * projects updateManyAndReturn
+   */
+  export type projectsUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * The data used to update projects.
+     */
+    data: XOR<projectsUpdateManyMutationInput, projectsUncheckedUpdateManyInput>
+    /**
+     * Filter which projects to update
+     */
+    where?: projectsWhereInput
+    /**
+     * Limit how many projects to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * projects upsert
+   */
+  export type projectsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * The filter to search for the projects to update in case it exists.
+     */
+    where: projectsWhereUniqueInput
+    /**
+     * In case the projects found by the `where` argument doesn't exist, create a new projects with this data.
+     */
+    create: XOR<projectsCreateInput, projectsUncheckedCreateInput>
+    /**
+     * In case the projects was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<projectsUpdateInput, projectsUncheckedUpdateInput>
+  }
+
+  /**
+   * projects delete
+   */
+  export type projectsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
+    /**
+     * Filter which projects to delete.
+     */
+    where: projectsWhereUniqueInput
+  }
+
+  /**
+   * projects deleteMany
+   */
+  export type projectsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which projects to delete
+     */
+    where?: projectsWhereInput
+    /**
+     * Limit how many projects to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * projects without action
+   */
+  export type projectsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the projects
+     */
+    select?: projectsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the projects
+     */
+    omit?: projectsOmit<ExtArgs> | null
   }
 
 
@@ -57275,8 +58658,8 @@ export namespace Prisma {
     expires_at?: boolean
     revoked_at?: boolean
     created_at?: boolean
-    users?: boolean | refresh_tokens$usersArgs<ExtArgs>
     customers?: boolean | refresh_tokens$customersArgs<ExtArgs>
+    users?: boolean | refresh_tokens$usersArgs<ExtArgs>
   }, ExtArgs["result"]["refresh_tokens"]>
 
   export type refresh_tokensSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -57290,8 +58673,8 @@ export namespace Prisma {
     expires_at?: boolean
     revoked_at?: boolean
     created_at?: boolean
-    users?: boolean | refresh_tokens$usersArgs<ExtArgs>
     customers?: boolean | refresh_tokens$customersArgs<ExtArgs>
+    users?: boolean | refresh_tokens$usersArgs<ExtArgs>
   }, ExtArgs["result"]["refresh_tokens"]>
 
   export type refresh_tokensSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -57305,8 +58688,8 @@ export namespace Prisma {
     expires_at?: boolean
     revoked_at?: boolean
     created_at?: boolean
-    users?: boolean | refresh_tokens$usersArgs<ExtArgs>
     customers?: boolean | refresh_tokens$customersArgs<ExtArgs>
+    users?: boolean | refresh_tokens$usersArgs<ExtArgs>
   }, ExtArgs["result"]["refresh_tokens"]>
 
   export type refresh_tokensSelectScalar = {
@@ -57324,23 +58707,23 @@ export namespace Prisma {
 
   export type refresh_tokensOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "token_hash" | "user_type" | "user_id" | "customer_id" | "device_info" | "ip_address" | "expires_at" | "revoked_at" | "created_at", ExtArgs["result"]["refresh_tokens"]>
   export type refresh_tokensInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    users?: boolean | refresh_tokens$usersArgs<ExtArgs>
     customers?: boolean | refresh_tokens$customersArgs<ExtArgs>
+    users?: boolean | refresh_tokens$usersArgs<ExtArgs>
   }
   export type refresh_tokensIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    users?: boolean | refresh_tokens$usersArgs<ExtArgs>
     customers?: boolean | refresh_tokens$customersArgs<ExtArgs>
+    users?: boolean | refresh_tokens$usersArgs<ExtArgs>
   }
   export type refresh_tokensIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    users?: boolean | refresh_tokens$usersArgs<ExtArgs>
     customers?: boolean | refresh_tokens$customersArgs<ExtArgs>
+    users?: boolean | refresh_tokens$usersArgs<ExtArgs>
   }
 
   export type $refresh_tokensPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "refresh_tokens"
     objects: {
-      users: Prisma.$usersPayload<ExtArgs> | null
       customers: Prisma.$customersPayload<ExtArgs> | null
+      users: Prisma.$usersPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -57747,8 +59130,8 @@ export namespace Prisma {
    */
   export interface Prisma__refresh_tokensClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    users<T extends refresh_tokens$usersArgs<ExtArgs> = {}>(args?: Subset<T, refresh_tokens$usersArgs<ExtArgs>>): Prisma__usersClient<$Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     customers<T extends refresh_tokens$customersArgs<ExtArgs> = {}>(args?: Subset<T, refresh_tokens$customersArgs<ExtArgs>>): Prisma__customersClient<$Result.GetResult<Prisma.$customersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    users<T extends refresh_tokens$usersArgs<ExtArgs> = {}>(args?: Subset<T, refresh_tokens$usersArgs<ExtArgs>>): Prisma__usersClient<$Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -58184,25 +59567,6 @@ export namespace Prisma {
   }
 
   /**
-   * refresh_tokens.users
-   */
-  export type refresh_tokens$usersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the users
-     */
-    select?: usersSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the users
-     */
-    omit?: usersOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: usersInclude<ExtArgs> | null
-    where?: usersWhereInput
-  }
-
-  /**
    * refresh_tokens.customers
    */
   export type refresh_tokens$customersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -58219,6 +59583,25 @@ export namespace Prisma {
      */
     include?: customersInclude<ExtArgs> | null
     where?: customersWhereInput
+  }
+
+  /**
+   * refresh_tokens.users
+   */
+  export type refresh_tokens$usersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the users
+     */
+    select?: usersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the users
+     */
+    omit?: usersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: usersInclude<ExtArgs> | null
+    where?: usersWhereInput
   }
 
   /**
@@ -61525,6 +62908,1182 @@ export namespace Prisma {
 
 
   /**
+   * Model pages
+   */
+
+  export type AggregatePages = {
+    _count: PagesCountAggregateOutputType | null
+    _avg: PagesAvgAggregateOutputType | null
+    _sum: PagesSumAggregateOutputType | null
+    _min: PagesMinAggregateOutputType | null
+    _max: PagesMaxAggregateOutputType | null
+  }
+
+  export type PagesAvgAggregateOutputType = {
+    id: number | null
+    author_id: number | null
+  }
+
+  export type PagesSumAggregateOutputType = {
+    id: number | null
+    author_id: number | null
+  }
+
+  export type PagesMinAggregateOutputType = {
+    id: number | null
+    title: string | null
+    slug: string | null
+    status: string | null
+    meta_title: string | null
+    meta_description: string | null
+    author_id: number | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type PagesMaxAggregateOutputType = {
+    id: number | null
+    title: string | null
+    slug: string | null
+    status: string | null
+    meta_title: string | null
+    meta_description: string | null
+    author_id: number | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type PagesCountAggregateOutputType = {
+    id: number
+    title: number
+    slug: number
+    puck_data: number
+    status: number
+    meta_title: number
+    meta_description: number
+    author_id: number
+    created_at: number
+    updated_at: number
+    _all: number
+  }
+
+
+  export type PagesAvgAggregateInputType = {
+    id?: true
+    author_id?: true
+  }
+
+  export type PagesSumAggregateInputType = {
+    id?: true
+    author_id?: true
+  }
+
+  export type PagesMinAggregateInputType = {
+    id?: true
+    title?: true
+    slug?: true
+    status?: true
+    meta_title?: true
+    meta_description?: true
+    author_id?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type PagesMaxAggregateInputType = {
+    id?: true
+    title?: true
+    slug?: true
+    status?: true
+    meta_title?: true
+    meta_description?: true
+    author_id?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type PagesCountAggregateInputType = {
+    id?: true
+    title?: true
+    slug?: true
+    puck_data?: true
+    status?: true
+    meta_title?: true
+    meta_description?: true
+    author_id?: true
+    created_at?: true
+    updated_at?: true
+    _all?: true
+  }
+
+  export type PagesAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which pages to aggregate.
+     */
+    where?: pagesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of pages to fetch.
+     */
+    orderBy?: pagesOrderByWithRelationInput | pagesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: pagesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` pages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` pages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned pages
+    **/
+    _count?: true | PagesCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PagesAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PagesSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PagesMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PagesMaxAggregateInputType
+  }
+
+  export type GetPagesAggregateType<T extends PagesAggregateArgs> = {
+        [P in keyof T & keyof AggregatePages]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePages[P]>
+      : GetScalarType<T[P], AggregatePages[P]>
+  }
+
+
+
+
+  export type pagesGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: pagesWhereInput
+    orderBy?: pagesOrderByWithAggregationInput | pagesOrderByWithAggregationInput[]
+    by: PagesScalarFieldEnum[] | PagesScalarFieldEnum
+    having?: pagesScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PagesCountAggregateInputType | true
+    _avg?: PagesAvgAggregateInputType
+    _sum?: PagesSumAggregateInputType
+    _min?: PagesMinAggregateInputType
+    _max?: PagesMaxAggregateInputType
+  }
+
+  export type PagesGroupByOutputType = {
+    id: number
+    title: string
+    slug: string
+    puck_data: JsonValue | null
+    status: string | null
+    meta_title: string | null
+    meta_description: string | null
+    author_id: number | null
+    created_at: Date | null
+    updated_at: Date | null
+    _count: PagesCountAggregateOutputType | null
+    _avg: PagesAvgAggregateOutputType | null
+    _sum: PagesSumAggregateOutputType | null
+    _min: PagesMinAggregateOutputType | null
+    _max: PagesMaxAggregateOutputType | null
+  }
+
+  type GetPagesGroupByPayload<T extends pagesGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PagesGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PagesGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PagesGroupByOutputType[P]>
+            : GetScalarType<T[P], PagesGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type pagesSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    slug?: boolean
+    puck_data?: boolean
+    status?: boolean
+    meta_title?: boolean
+    meta_description?: boolean
+    author_id?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    users?: boolean | pages$usersArgs<ExtArgs>
+  }, ExtArgs["result"]["pages"]>
+
+  export type pagesSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    slug?: boolean
+    puck_data?: boolean
+    status?: boolean
+    meta_title?: boolean
+    meta_description?: boolean
+    author_id?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    users?: boolean | pages$usersArgs<ExtArgs>
+  }, ExtArgs["result"]["pages"]>
+
+  export type pagesSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    slug?: boolean
+    puck_data?: boolean
+    status?: boolean
+    meta_title?: boolean
+    meta_description?: boolean
+    author_id?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    users?: boolean | pages$usersArgs<ExtArgs>
+  }, ExtArgs["result"]["pages"]>
+
+  export type pagesSelectScalar = {
+    id?: boolean
+    title?: boolean
+    slug?: boolean
+    puck_data?: boolean
+    status?: boolean
+    meta_title?: boolean
+    meta_description?: boolean
+    author_id?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }
+
+  export type pagesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "slug" | "puck_data" | "status" | "meta_title" | "meta_description" | "author_id" | "created_at" | "updated_at", ExtArgs["result"]["pages"]>
+  export type pagesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    users?: boolean | pages$usersArgs<ExtArgs>
+  }
+  export type pagesIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    users?: boolean | pages$usersArgs<ExtArgs>
+  }
+  export type pagesIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    users?: boolean | pages$usersArgs<ExtArgs>
+  }
+
+  export type $pagesPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "pages"
+    objects: {
+      users: Prisma.$usersPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      title: string
+      slug: string
+      puck_data: Prisma.JsonValue | null
+      status: string | null
+      meta_title: string | null
+      meta_description: string | null
+      author_id: number | null
+      created_at: Date | null
+      updated_at: Date | null
+    }, ExtArgs["result"]["pages"]>
+    composites: {}
+  }
+
+  type pagesGetPayload<S extends boolean | null | undefined | pagesDefaultArgs> = $Result.GetResult<Prisma.$pagesPayload, S>
+
+  type pagesCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<pagesFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PagesCountAggregateInputType | true
+    }
+
+  export interface pagesDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['pages'], meta: { name: 'pages' } }
+    /**
+     * Find zero or one Pages that matches the filter.
+     * @param {pagesFindUniqueArgs} args - Arguments to find a Pages
+     * @example
+     * // Get one Pages
+     * const pages = await prisma.pages.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends pagesFindUniqueArgs>(args: SelectSubset<T, pagesFindUniqueArgs<ExtArgs>>): Prisma__pagesClient<$Result.GetResult<Prisma.$pagesPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Pages that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {pagesFindUniqueOrThrowArgs} args - Arguments to find a Pages
+     * @example
+     * // Get one Pages
+     * const pages = await prisma.pages.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends pagesFindUniqueOrThrowArgs>(args: SelectSubset<T, pagesFindUniqueOrThrowArgs<ExtArgs>>): Prisma__pagesClient<$Result.GetResult<Prisma.$pagesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Pages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {pagesFindFirstArgs} args - Arguments to find a Pages
+     * @example
+     * // Get one Pages
+     * const pages = await prisma.pages.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends pagesFindFirstArgs>(args?: SelectSubset<T, pagesFindFirstArgs<ExtArgs>>): Prisma__pagesClient<$Result.GetResult<Prisma.$pagesPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Pages that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {pagesFindFirstOrThrowArgs} args - Arguments to find a Pages
+     * @example
+     * // Get one Pages
+     * const pages = await prisma.pages.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends pagesFindFirstOrThrowArgs>(args?: SelectSubset<T, pagesFindFirstOrThrowArgs<ExtArgs>>): Prisma__pagesClient<$Result.GetResult<Prisma.$pagesPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Pages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {pagesFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Pages
+     * const pages = await prisma.pages.findMany()
+     * 
+     * // Get first 10 Pages
+     * const pages = await prisma.pages.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const pagesWithIdOnly = await prisma.pages.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends pagesFindManyArgs>(args?: SelectSubset<T, pagesFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$pagesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Pages.
+     * @param {pagesCreateArgs} args - Arguments to create a Pages.
+     * @example
+     * // Create one Pages
+     * const Pages = await prisma.pages.create({
+     *   data: {
+     *     // ... data to create a Pages
+     *   }
+     * })
+     * 
+     */
+    create<T extends pagesCreateArgs>(args: SelectSubset<T, pagesCreateArgs<ExtArgs>>): Prisma__pagesClient<$Result.GetResult<Prisma.$pagesPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Pages.
+     * @param {pagesCreateManyArgs} args - Arguments to create many Pages.
+     * @example
+     * // Create many Pages
+     * const pages = await prisma.pages.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends pagesCreateManyArgs>(args?: SelectSubset<T, pagesCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Pages and returns the data saved in the database.
+     * @param {pagesCreateManyAndReturnArgs} args - Arguments to create many Pages.
+     * @example
+     * // Create many Pages
+     * const pages = await prisma.pages.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Pages and only return the `id`
+     * const pagesWithIdOnly = await prisma.pages.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends pagesCreateManyAndReturnArgs>(args?: SelectSubset<T, pagesCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$pagesPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Pages.
+     * @param {pagesDeleteArgs} args - Arguments to delete one Pages.
+     * @example
+     * // Delete one Pages
+     * const Pages = await prisma.pages.delete({
+     *   where: {
+     *     // ... filter to delete one Pages
+     *   }
+     * })
+     * 
+     */
+    delete<T extends pagesDeleteArgs>(args: SelectSubset<T, pagesDeleteArgs<ExtArgs>>): Prisma__pagesClient<$Result.GetResult<Prisma.$pagesPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Pages.
+     * @param {pagesUpdateArgs} args - Arguments to update one Pages.
+     * @example
+     * // Update one Pages
+     * const pages = await prisma.pages.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends pagesUpdateArgs>(args: SelectSubset<T, pagesUpdateArgs<ExtArgs>>): Prisma__pagesClient<$Result.GetResult<Prisma.$pagesPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Pages.
+     * @param {pagesDeleteManyArgs} args - Arguments to filter Pages to delete.
+     * @example
+     * // Delete a few Pages
+     * const { count } = await prisma.pages.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends pagesDeleteManyArgs>(args?: SelectSubset<T, pagesDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Pages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {pagesUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Pages
+     * const pages = await prisma.pages.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends pagesUpdateManyArgs>(args: SelectSubset<T, pagesUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Pages and returns the data updated in the database.
+     * @param {pagesUpdateManyAndReturnArgs} args - Arguments to update many Pages.
+     * @example
+     * // Update many Pages
+     * const pages = await prisma.pages.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Pages and only return the `id`
+     * const pagesWithIdOnly = await prisma.pages.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends pagesUpdateManyAndReturnArgs>(args: SelectSubset<T, pagesUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$pagesPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Pages.
+     * @param {pagesUpsertArgs} args - Arguments to update or create a Pages.
+     * @example
+     * // Update or create a Pages
+     * const pages = await prisma.pages.upsert({
+     *   create: {
+     *     // ... data to create a Pages
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Pages we want to update
+     *   }
+     * })
+     */
+    upsert<T extends pagesUpsertArgs>(args: SelectSubset<T, pagesUpsertArgs<ExtArgs>>): Prisma__pagesClient<$Result.GetResult<Prisma.$pagesPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Pages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {pagesCountArgs} args - Arguments to filter Pages to count.
+     * @example
+     * // Count the number of Pages
+     * const count = await prisma.pages.count({
+     *   where: {
+     *     // ... the filter for the Pages we want to count
+     *   }
+     * })
+    **/
+    count<T extends pagesCountArgs>(
+      args?: Subset<T, pagesCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PagesCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Pages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PagesAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PagesAggregateArgs>(args: Subset<T, PagesAggregateArgs>): Prisma.PrismaPromise<GetPagesAggregateType<T>>
+
+    /**
+     * Group by Pages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {pagesGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends pagesGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: pagesGroupByArgs['orderBy'] }
+        : { orderBy?: pagesGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, pagesGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPagesGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the pages model
+   */
+  readonly fields: pagesFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for pages.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__pagesClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    users<T extends pages$usersArgs<ExtArgs> = {}>(args?: Subset<T, pages$usersArgs<ExtArgs>>): Prisma__usersClient<$Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the pages model
+   */
+  interface pagesFieldRefs {
+    readonly id: FieldRef<"pages", 'Int'>
+    readonly title: FieldRef<"pages", 'String'>
+    readonly slug: FieldRef<"pages", 'String'>
+    readonly puck_data: FieldRef<"pages", 'Json'>
+    readonly status: FieldRef<"pages", 'String'>
+    readonly meta_title: FieldRef<"pages", 'String'>
+    readonly meta_description: FieldRef<"pages", 'String'>
+    readonly author_id: FieldRef<"pages", 'Int'>
+    readonly created_at: FieldRef<"pages", 'DateTime'>
+    readonly updated_at: FieldRef<"pages", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * pages findUnique
+   */
+  export type pagesFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the pages
+     */
+    select?: pagesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the pages
+     */
+    omit?: pagesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: pagesInclude<ExtArgs> | null
+    /**
+     * Filter, which pages to fetch.
+     */
+    where: pagesWhereUniqueInput
+  }
+
+  /**
+   * pages findUniqueOrThrow
+   */
+  export type pagesFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the pages
+     */
+    select?: pagesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the pages
+     */
+    omit?: pagesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: pagesInclude<ExtArgs> | null
+    /**
+     * Filter, which pages to fetch.
+     */
+    where: pagesWhereUniqueInput
+  }
+
+  /**
+   * pages findFirst
+   */
+  export type pagesFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the pages
+     */
+    select?: pagesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the pages
+     */
+    omit?: pagesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: pagesInclude<ExtArgs> | null
+    /**
+     * Filter, which pages to fetch.
+     */
+    where?: pagesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of pages to fetch.
+     */
+    orderBy?: pagesOrderByWithRelationInput | pagesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for pages.
+     */
+    cursor?: pagesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` pages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` pages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of pages.
+     */
+    distinct?: PagesScalarFieldEnum | PagesScalarFieldEnum[]
+  }
+
+  /**
+   * pages findFirstOrThrow
+   */
+  export type pagesFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the pages
+     */
+    select?: pagesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the pages
+     */
+    omit?: pagesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: pagesInclude<ExtArgs> | null
+    /**
+     * Filter, which pages to fetch.
+     */
+    where?: pagesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of pages to fetch.
+     */
+    orderBy?: pagesOrderByWithRelationInput | pagesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for pages.
+     */
+    cursor?: pagesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` pages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` pages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of pages.
+     */
+    distinct?: PagesScalarFieldEnum | PagesScalarFieldEnum[]
+  }
+
+  /**
+   * pages findMany
+   */
+  export type pagesFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the pages
+     */
+    select?: pagesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the pages
+     */
+    omit?: pagesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: pagesInclude<ExtArgs> | null
+    /**
+     * Filter, which pages to fetch.
+     */
+    where?: pagesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of pages to fetch.
+     */
+    orderBy?: pagesOrderByWithRelationInput | pagesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing pages.
+     */
+    cursor?: pagesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` pages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` pages.
+     */
+    skip?: number
+    distinct?: PagesScalarFieldEnum | PagesScalarFieldEnum[]
+  }
+
+  /**
+   * pages create
+   */
+  export type pagesCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the pages
+     */
+    select?: pagesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the pages
+     */
+    omit?: pagesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: pagesInclude<ExtArgs> | null
+    /**
+     * The data needed to create a pages.
+     */
+    data: XOR<pagesCreateInput, pagesUncheckedCreateInput>
+  }
+
+  /**
+   * pages createMany
+   */
+  export type pagesCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many pages.
+     */
+    data: pagesCreateManyInput | pagesCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * pages createManyAndReturn
+   */
+  export type pagesCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the pages
+     */
+    select?: pagesSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the pages
+     */
+    omit?: pagesOmit<ExtArgs> | null
+    /**
+     * The data used to create many pages.
+     */
+    data: pagesCreateManyInput | pagesCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: pagesIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * pages update
+   */
+  export type pagesUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the pages
+     */
+    select?: pagesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the pages
+     */
+    omit?: pagesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: pagesInclude<ExtArgs> | null
+    /**
+     * The data needed to update a pages.
+     */
+    data: XOR<pagesUpdateInput, pagesUncheckedUpdateInput>
+    /**
+     * Choose, which pages to update.
+     */
+    where: pagesWhereUniqueInput
+  }
+
+  /**
+   * pages updateMany
+   */
+  export type pagesUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update pages.
+     */
+    data: XOR<pagesUpdateManyMutationInput, pagesUncheckedUpdateManyInput>
+    /**
+     * Filter which pages to update
+     */
+    where?: pagesWhereInput
+    /**
+     * Limit how many pages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * pages updateManyAndReturn
+   */
+  export type pagesUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the pages
+     */
+    select?: pagesSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the pages
+     */
+    omit?: pagesOmit<ExtArgs> | null
+    /**
+     * The data used to update pages.
+     */
+    data: XOR<pagesUpdateManyMutationInput, pagesUncheckedUpdateManyInput>
+    /**
+     * Filter which pages to update
+     */
+    where?: pagesWhereInput
+    /**
+     * Limit how many pages to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: pagesIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * pages upsert
+   */
+  export type pagesUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the pages
+     */
+    select?: pagesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the pages
+     */
+    omit?: pagesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: pagesInclude<ExtArgs> | null
+    /**
+     * The filter to search for the pages to update in case it exists.
+     */
+    where: pagesWhereUniqueInput
+    /**
+     * In case the pages found by the `where` argument doesn't exist, create a new pages with this data.
+     */
+    create: XOR<pagesCreateInput, pagesUncheckedCreateInput>
+    /**
+     * In case the pages was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<pagesUpdateInput, pagesUncheckedUpdateInput>
+  }
+
+  /**
+   * pages delete
+   */
+  export type pagesDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the pages
+     */
+    select?: pagesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the pages
+     */
+    omit?: pagesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: pagesInclude<ExtArgs> | null
+    /**
+     * Filter which pages to delete.
+     */
+    where: pagesWhereUniqueInput
+  }
+
+  /**
+   * pages deleteMany
+   */
+  export type pagesDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which pages to delete
+     */
+    where?: pagesWhereInput
+    /**
+     * Limit how many pages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * pages.users
+   */
+  export type pages$usersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the users
+     */
+    select?: usersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the users
+     */
+    omit?: usersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: usersInclude<ExtArgs> | null
+    where?: usersWhereInput
+  }
+
+  /**
+   * pages without action
+   */
+  export type pagesDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the pages
+     */
+    select?: pagesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the pages
+     */
+    omit?: pagesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: pagesInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -61606,6 +64165,7 @@ export namespace Prisma {
     excerpt: 'excerpt',
     content: 'content',
     featured_image_url: 'featured_image_url',
+    images: 'images',
     category_id: 'category_id',
     author_id: 'author_id',
     status: 'status',
@@ -61741,11 +64301,11 @@ export namespace Prisma {
     referral_code: 'referral_code',
     referred_by: 'referred_by',
     is_active: 'is_active',
+    created_at: 'created_at',
+    updated_at: 'updated_at',
     email_verified_at: 'email_verified_at',
     last_login_at: 'last_login_at',
-    login_provider: 'login_provider',
-    created_at: 'created_at',
-    updated_at: 'updated_at'
+    login_provider: 'login_provider'
   };
 
   export type CustomersScalarFieldEnum = (typeof CustomersScalarFieldEnum)[keyof typeof CustomersScalarFieldEnum]
@@ -61899,6 +64459,7 @@ export namespace Prisma {
     shipping_status: 'shipping_status',
     notes: 'notes',
     admin_notes: 'admin_notes',
+    erp_quotation_id: 'erp_quotation_id',
     discount_code_id: 'discount_code_id',
     assigned_to: 'assigned_to',
     created_at: 'created_at',
@@ -61991,6 +64552,7 @@ export namespace Prisma {
     product_id: 'product_id',
     name: 'name',
     sku: 'sku',
+    erp_item_code: 'erp_item_code',
     variant_attributes: 'variant_attributes',
     price: 'price',
     stock_quantity: 'stock_quantity',
@@ -62005,6 +64567,7 @@ export namespace Prisma {
   export const ProductsScalarFieldEnum: {
     id: 'id',
     sku: 'sku',
+    erp_item_code: 'erp_item_code',
     name: 'name',
     slug: 'slug',
     description: 'description',
@@ -62226,6 +64789,28 @@ export namespace Prisma {
   export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
 
 
+  export const ProjectsScalarFieldEnum: {
+    id: 'id',
+    title: 'title',
+    slug: 'slug',
+    excerpt: 'excerpt',
+    content: 'content',
+    featured_image: 'featured_image',
+    images: 'images',
+    client_name: 'client_name',
+    location: 'location',
+    category: 'category',
+    status: 'status',
+    view_count: 'view_count',
+    sort_order: 'sort_order',
+    completed_at: 'completed_at',
+    created_at: 'created_at',
+    updated_at: 'updated_at'
+  };
+
+  export type ProjectsScalarFieldEnum = (typeof ProjectsScalarFieldEnum)[keyof typeof ProjectsScalarFieldEnum]
+
+
   export const Wallet_transactionsScalarFieldEnum: {
     id: 'id',
     wallet_id: 'wallet_id',
@@ -62310,6 +64895,22 @@ export namespace Prisma {
   };
 
   export type Material_formulasScalarFieldEnum = (typeof Material_formulasScalarFieldEnum)[keyof typeof Material_formulasScalarFieldEnum]
+
+
+  export const PagesScalarFieldEnum: {
+    id: 'id',
+    title: 'title',
+    slug: 'slug',
+    puck_data: 'puck_data',
+    status: 'status',
+    meta_title: 'meta_title',
+    meta_description: 'meta_description',
+    author_id: 'author_id',
+    created_at: 'created_at',
+    updated_at: 'updated_at'
+  };
+
+  export type PagesScalarFieldEnum = (typeof PagesScalarFieldEnum)[keyof typeof PagesScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -62785,6 +65386,7 @@ export namespace Prisma {
     excerpt?: StringNullableFilter<"blog_posts"> | string | null
     content?: StringFilter<"blog_posts"> | string
     featured_image_url?: StringNullableFilter<"blog_posts"> | string | null
+    images?: JsonNullableFilter<"blog_posts">
     category_id?: IntNullableFilter<"blog_posts"> | number | null
     author_id?: IntFilter<"blog_posts"> | number
     status?: StringNullableFilter<"blog_posts"> | string | null
@@ -62808,6 +65410,7 @@ export namespace Prisma {
     excerpt?: SortOrderInput | SortOrder
     content?: SortOrder
     featured_image_url?: SortOrderInput | SortOrder
+    images?: SortOrderInput | SortOrder
     category_id?: SortOrderInput | SortOrder
     author_id?: SortOrder
     status?: SortOrderInput | SortOrder
@@ -62834,6 +65437,7 @@ export namespace Prisma {
     excerpt?: StringNullableFilter<"blog_posts"> | string | null
     content?: StringFilter<"blog_posts"> | string
     featured_image_url?: StringNullableFilter<"blog_posts"> | string | null
+    images?: JsonNullableFilter<"blog_posts">
     category_id?: IntNullableFilter<"blog_posts"> | number | null
     author_id?: IntFilter<"blog_posts"> | number
     status?: StringNullableFilter<"blog_posts"> | string | null
@@ -62857,6 +65461,7 @@ export namespace Prisma {
     excerpt?: SortOrderInput | SortOrder
     content?: SortOrder
     featured_image_url?: SortOrderInput | SortOrder
+    images?: SortOrderInput | SortOrder
     category_id?: SortOrderInput | SortOrder
     author_id?: SortOrder
     status?: SortOrderInput | SortOrder
@@ -62885,6 +65490,7 @@ export namespace Prisma {
     excerpt?: StringNullableWithAggregatesFilter<"blog_posts"> | string | null
     content?: StringWithAggregatesFilter<"blog_posts"> | string
     featured_image_url?: StringNullableWithAggregatesFilter<"blog_posts"> | string | null
+    images?: JsonNullableWithAggregatesFilter<"blog_posts">
     category_id?: IntNullableWithAggregatesFilter<"blog_posts"> | number | null
     author_id?: IntWithAggregatesFilter<"blog_posts"> | number
     status?: StringNullableWithAggregatesFilter<"blog_posts"> | string | null
@@ -63469,22 +66075,21 @@ export namespace Prisma {
     referral_code?: StringNullableFilter<"customers"> | string | null
     referred_by?: IntNullableFilter<"customers"> | number | null
     is_active?: BoolNullableFilter<"customers"> | boolean | null
+    created_at?: DateTimeNullableFilter<"customers"> | Date | string | null
+    updated_at?: DateTimeNullableFilter<"customers"> | Date | string | null
     email_verified_at?: DateTimeNullableFilter<"customers"> | Date | string | null
     last_login_at?: DateTimeNullableFilter<"customers"> | Date | string | null
     login_provider?: StringNullableFilter<"customers"> | string | null
-    created_at?: DateTimeNullableFilter<"customers"> | Date | string | null
-    updated_at?: DateTimeNullableFilter<"customers"> | Date | string | null
     analytics_events?: Analytics_eventsListRelationFilter
     customer_addresses?: Customer_addressesListRelationFilter
     customer_wallet?: XOR<Customer_walletNullableScalarRelationFilter, customer_walletWhereInput> | null
     customer_wishlist?: Customer_wishlistListRelationFilter
     customers?: XOR<CustomersNullableScalarRelationFilter, customersWhereInput> | null
     other_customers?: CustomersListRelationFilter
-    orders?: OrdersListRelationFilter
-    product_reviews?: Product_reviewsListRelationFilter
-    shopping_carts?: Shopping_cartsListRelationFilter
-    refresh_tokens?: Refresh_tokensListRelationFilter
     order_status_history?: Order_status_historyListRelationFilter
+    orders?: OrdersListRelationFilter
+    refresh_tokens?: Refresh_tokensListRelationFilter
+    shopping_carts?: Shopping_cartsListRelationFilter
   }
 
   export type customersOrderByWithRelationInput = {
@@ -63502,22 +66107,21 @@ export namespace Prisma {
     referral_code?: SortOrderInput | SortOrder
     referred_by?: SortOrderInput | SortOrder
     is_active?: SortOrderInput | SortOrder
+    created_at?: SortOrderInput | SortOrder
+    updated_at?: SortOrderInput | SortOrder
     email_verified_at?: SortOrderInput | SortOrder
     last_login_at?: SortOrderInput | SortOrder
     login_provider?: SortOrderInput | SortOrder
-    created_at?: SortOrderInput | SortOrder
-    updated_at?: SortOrderInput | SortOrder
     analytics_events?: analytics_eventsOrderByRelationAggregateInput
     customer_addresses?: customer_addressesOrderByRelationAggregateInput
     customer_wallet?: customer_walletOrderByWithRelationInput
     customer_wishlist?: customer_wishlistOrderByRelationAggregateInput
     customers?: customersOrderByWithRelationInput
     other_customers?: customersOrderByRelationAggregateInput
-    orders?: ordersOrderByRelationAggregateInput
-    product_reviews?: product_reviewsOrderByRelationAggregateInput
-    shopping_carts?: shopping_cartsOrderByRelationAggregateInput
-    refresh_tokens?: refresh_tokensOrderByRelationAggregateInput
     order_status_history?: order_status_historyOrderByRelationAggregateInput
+    orders?: ordersOrderByRelationAggregateInput
+    refresh_tokens?: refresh_tokensOrderByRelationAggregateInput
+    shopping_carts?: shopping_cartsOrderByRelationAggregateInput
   }
 
   export type customersWhereUniqueInput = Prisma.AtLeast<{
@@ -63538,22 +66142,21 @@ export namespace Prisma {
     loyalty_points?: IntNullableFilter<"customers"> | number | null
     referred_by?: IntNullableFilter<"customers"> | number | null
     is_active?: BoolNullableFilter<"customers"> | boolean | null
+    created_at?: DateTimeNullableFilter<"customers"> | Date | string | null
+    updated_at?: DateTimeNullableFilter<"customers"> | Date | string | null
     email_verified_at?: DateTimeNullableFilter<"customers"> | Date | string | null
     last_login_at?: DateTimeNullableFilter<"customers"> | Date | string | null
     login_provider?: StringNullableFilter<"customers"> | string | null
-    created_at?: DateTimeNullableFilter<"customers"> | Date | string | null
-    updated_at?: DateTimeNullableFilter<"customers"> | Date | string | null
     analytics_events?: Analytics_eventsListRelationFilter
     customer_addresses?: Customer_addressesListRelationFilter
     customer_wallet?: XOR<Customer_walletNullableScalarRelationFilter, customer_walletWhereInput> | null
     customer_wishlist?: Customer_wishlistListRelationFilter
     customers?: XOR<CustomersNullableScalarRelationFilter, customersWhereInput> | null
     other_customers?: CustomersListRelationFilter
-    orders?: OrdersListRelationFilter
-    product_reviews?: Product_reviewsListRelationFilter
-    shopping_carts?: Shopping_cartsListRelationFilter
-    refresh_tokens?: Refresh_tokensListRelationFilter
     order_status_history?: Order_status_historyListRelationFilter
+    orders?: OrdersListRelationFilter
+    refresh_tokens?: Refresh_tokensListRelationFilter
+    shopping_carts?: Shopping_cartsListRelationFilter
   }, "id" | "email" | "phone" | "referral_code">
 
   export type customersOrderByWithAggregationInput = {
@@ -63571,11 +66174,11 @@ export namespace Prisma {
     referral_code?: SortOrderInput | SortOrder
     referred_by?: SortOrderInput | SortOrder
     is_active?: SortOrderInput | SortOrder
+    created_at?: SortOrderInput | SortOrder
+    updated_at?: SortOrderInput | SortOrder
     email_verified_at?: SortOrderInput | SortOrder
     last_login_at?: SortOrderInput | SortOrder
     login_provider?: SortOrderInput | SortOrder
-    created_at?: SortOrderInput | SortOrder
-    updated_at?: SortOrderInput | SortOrder
     _count?: customersCountOrderByAggregateInput
     _avg?: customersAvgOrderByAggregateInput
     _max?: customersMaxOrderByAggregateInput
@@ -63601,11 +66204,11 @@ export namespace Prisma {
     referral_code?: StringNullableWithAggregatesFilter<"customers"> | string | null
     referred_by?: IntNullableWithAggregatesFilter<"customers"> | number | null
     is_active?: BoolNullableWithAggregatesFilter<"customers"> | boolean | null
+    created_at?: DateTimeNullableWithAggregatesFilter<"customers"> | Date | string | null
+    updated_at?: DateTimeNullableWithAggregatesFilter<"customers"> | Date | string | null
     email_verified_at?: DateTimeNullableWithAggregatesFilter<"customers"> | Date | string | null
     last_login_at?: DateTimeNullableWithAggregatesFilter<"customers"> | Date | string | null
     login_provider?: StringNullableWithAggregatesFilter<"customers"> | string | null
-    created_at?: DateTimeNullableWithAggregatesFilter<"customers"> | Date | string | null
-    updated_at?: DateTimeNullableWithAggregatesFilter<"customers"> | Date | string | null
   }
 
   export type discount_codesWhereInput = {
@@ -64299,17 +66902,18 @@ export namespace Prisma {
     shipping_status?: StringNullableFilter<"orders"> | string | null
     notes?: StringNullableFilter<"orders"> | string | null
     admin_notes?: StringNullableFilter<"orders"> | string | null
+    erp_quotation_id?: StringNullableFilter<"orders"> | string | null
     discount_code_id?: IntNullableFilter<"orders"> | number | null
     assigned_to?: IntNullableFilter<"orders"> | number | null
     created_at?: DateTimeNullableFilter<"orders"> | Date | string | null
     updated_at?: DateTimeNullableFilter<"orders"> | Date | string | null
     order_items?: Order_itemsListRelationFilter
+    order_status_history?: Order_status_historyListRelationFilter
     users?: XOR<UsersNullableScalarRelationFilter, usersWhereInput> | null
     customers?: XOR<CustomersScalarRelationFilter, customersWhereInput>
     discount_codes?: XOR<Discount_codesNullableScalarRelationFilter, discount_codesWhereInput> | null
     payments?: XOR<PaymentsNullableScalarRelationFilter, paymentsWhereInput> | null
     shipments?: XOR<ShipmentsNullableScalarRelationFilter, shipmentsWhereInput> | null
-    order_status_history?: Order_status_historyListRelationFilter
   }
 
   export type ordersOrderByWithRelationInput = {
@@ -64333,17 +66937,18 @@ export namespace Prisma {
     shipping_status?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
     admin_notes?: SortOrderInput | SortOrder
+    erp_quotation_id?: SortOrderInput | SortOrder
     discount_code_id?: SortOrderInput | SortOrder
     assigned_to?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
     updated_at?: SortOrderInput | SortOrder
     order_items?: order_itemsOrderByRelationAggregateInput
+    order_status_history?: order_status_historyOrderByRelationAggregateInput
     users?: usersOrderByWithRelationInput
     customers?: customersOrderByWithRelationInput
     discount_codes?: discount_codesOrderByWithRelationInput
     payments?: paymentsOrderByWithRelationInput
     shipments?: shipmentsOrderByWithRelationInput
-    order_status_history?: order_status_historyOrderByRelationAggregateInput
   }
 
   export type ordersWhereUniqueInput = Prisma.AtLeast<{
@@ -64370,17 +66975,18 @@ export namespace Prisma {
     shipping_status?: StringNullableFilter<"orders"> | string | null
     notes?: StringNullableFilter<"orders"> | string | null
     admin_notes?: StringNullableFilter<"orders"> | string | null
+    erp_quotation_id?: StringNullableFilter<"orders"> | string | null
     discount_code_id?: IntNullableFilter<"orders"> | number | null
     assigned_to?: IntNullableFilter<"orders"> | number | null
     created_at?: DateTimeNullableFilter<"orders"> | Date | string | null
     updated_at?: DateTimeNullableFilter<"orders"> | Date | string | null
     order_items?: Order_itemsListRelationFilter
+    order_status_history?: Order_status_historyListRelationFilter
     users?: XOR<UsersNullableScalarRelationFilter, usersWhereInput> | null
     customers?: XOR<CustomersScalarRelationFilter, customersWhereInput>
     discount_codes?: XOR<Discount_codesNullableScalarRelationFilter, discount_codesWhereInput> | null
     payments?: XOR<PaymentsNullableScalarRelationFilter, paymentsWhereInput> | null
     shipments?: XOR<ShipmentsNullableScalarRelationFilter, shipmentsWhereInput> | null
-    order_status_history?: Order_status_historyListRelationFilter
   }, "id" | "order_number">
 
   export type ordersOrderByWithAggregationInput = {
@@ -64404,6 +67010,7 @@ export namespace Prisma {
     shipping_status?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
     admin_notes?: SortOrderInput | SortOrder
+    erp_quotation_id?: SortOrderInput | SortOrder
     discount_code_id?: SortOrderInput | SortOrder
     assigned_to?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
@@ -64439,6 +67046,7 @@ export namespace Prisma {
     shipping_status?: StringNullableWithAggregatesFilter<"orders"> | string | null
     notes?: StringNullableWithAggregatesFilter<"orders"> | string | null
     admin_notes?: StringNullableWithAggregatesFilter<"orders"> | string | null
+    erp_quotation_id?: StringNullableWithAggregatesFilter<"orders"> | string | null
     discount_code_id?: IntNullableWithAggregatesFilter<"orders"> | number | null
     assigned_to?: IntNullableWithAggregatesFilter<"orders"> | number | null
     created_at?: DateTimeNullableWithAggregatesFilter<"orders"> | Date | string | null
@@ -64456,9 +67064,9 @@ export namespace Prisma {
     created_by_user?: IntNullableFilter<"order_status_history"> | number | null
     created_by_cust?: IntNullableFilter<"order_status_history"> | number | null
     created_at?: DateTimeNullableFilter<"order_status_history"> | Date | string | null
-    orders?: XOR<OrdersScalarRelationFilter, ordersWhereInput>
-    users?: XOR<UsersNullableScalarRelationFilter, usersWhereInput> | null
     customers?: XOR<CustomersNullableScalarRelationFilter, customersWhereInput> | null
+    users?: XOR<UsersNullableScalarRelationFilter, usersWhereInput> | null
+    orders?: XOR<OrdersScalarRelationFilter, ordersWhereInput>
   }
 
   export type order_status_historyOrderByWithRelationInput = {
@@ -64469,9 +67077,9 @@ export namespace Prisma {
     created_by_user?: SortOrderInput | SortOrder
     created_by_cust?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
-    orders?: ordersOrderByWithRelationInput
-    users?: usersOrderByWithRelationInput
     customers?: customersOrderByWithRelationInput
+    users?: usersOrderByWithRelationInput
+    orders?: ordersOrderByWithRelationInput
   }
 
   export type order_status_historyWhereUniqueInput = Prisma.AtLeast<{
@@ -64485,9 +67093,9 @@ export namespace Prisma {
     created_by_user?: IntNullableFilter<"order_status_history"> | number | null
     created_by_cust?: IntNullableFilter<"order_status_history"> | number | null
     created_at?: DateTimeNullableFilter<"order_status_history"> | Date | string | null
-    orders?: XOR<OrdersScalarRelationFilter, ordersWhereInput>
-    users?: XOR<UsersNullableScalarRelationFilter, usersWhereInput> | null
     customers?: XOR<CustomersNullableScalarRelationFilter, customersWhereInput> | null
+    users?: XOR<UsersNullableScalarRelationFilter, usersWhereInput> | null
+    orders?: XOR<OrdersScalarRelationFilter, ordersWhereInput>
   }, "id">
 
   export type order_status_historyOrderByWithAggregationInput = {
@@ -64773,7 +67381,6 @@ export namespace Prisma {
     helpful_count?: IntNullableFilter<"product_reviews"> | number | null
     created_at?: DateTimeNullableFilter<"product_reviews"> | Date | string | null
     products?: XOR<ProductsScalarRelationFilter, productsWhereInput>
-    customers?: XOR<CustomersNullableScalarRelationFilter, customersWhereInput> | null
   }
 
   export type product_reviewsOrderByWithRelationInput = {
@@ -64790,7 +67397,6 @@ export namespace Prisma {
     helpful_count?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
     products?: productsOrderByWithRelationInput
-    customers?: customersOrderByWithRelationInput
   }
 
   export type product_reviewsWhereUniqueInput = Prisma.AtLeast<{
@@ -64810,7 +67416,6 @@ export namespace Prisma {
     helpful_count?: IntNullableFilter<"product_reviews"> | number | null
     created_at?: DateTimeNullableFilter<"product_reviews"> | Date | string | null
     products?: XOR<ProductsScalarRelationFilter, productsWhereInput>
-    customers?: XOR<CustomersNullableScalarRelationFilter, customersWhereInput> | null
   }, "id">
 
   export type product_reviewsOrderByWithAggregationInput = {
@@ -64859,6 +67464,7 @@ export namespace Prisma {
     product_id?: IntFilter<"product_variants"> | number
     name?: StringNullableFilter<"product_variants"> | string | null
     sku?: StringNullableFilter<"product_variants"> | string | null
+    erp_item_code?: StringNullableFilter<"product_variants"> | string | null
     variant_attributes?: JsonNullableFilter<"product_variants">
     price?: DecimalNullableFilter<"product_variants"> | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: IntNullableFilter<"product_variants"> | number | null
@@ -64875,6 +67481,7 @@ export namespace Prisma {
     product_id?: SortOrder
     name?: SortOrderInput | SortOrder
     sku?: SortOrderInput | SortOrder
+    erp_item_code?: SortOrderInput | SortOrder
     variant_attributes?: SortOrderInput | SortOrder
     price?: SortOrderInput | SortOrder
     stock_quantity?: SortOrderInput | SortOrder
@@ -64894,6 +67501,7 @@ export namespace Prisma {
     NOT?: product_variantsWhereInput | product_variantsWhereInput[]
     product_id?: IntFilter<"product_variants"> | number
     name?: StringNullableFilter<"product_variants"> | string | null
+    erp_item_code?: StringNullableFilter<"product_variants"> | string | null
     variant_attributes?: JsonNullableFilter<"product_variants">
     price?: DecimalNullableFilter<"product_variants"> | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: IntNullableFilter<"product_variants"> | number | null
@@ -64910,6 +67518,7 @@ export namespace Prisma {
     product_id?: SortOrder
     name?: SortOrderInput | SortOrder
     sku?: SortOrderInput | SortOrder
+    erp_item_code?: SortOrderInput | SortOrder
     variant_attributes?: SortOrderInput | SortOrder
     price?: SortOrderInput | SortOrder
     stock_quantity?: SortOrderInput | SortOrder
@@ -64931,6 +67540,7 @@ export namespace Prisma {
     product_id?: IntWithAggregatesFilter<"product_variants"> | number
     name?: StringNullableWithAggregatesFilter<"product_variants"> | string | null
     sku?: StringNullableWithAggregatesFilter<"product_variants"> | string | null
+    erp_item_code?: StringNullableWithAggregatesFilter<"product_variants"> | string | null
     variant_attributes?: JsonNullableWithAggregatesFilter<"product_variants">
     price?: DecimalNullableWithAggregatesFilter<"product_variants"> | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: IntNullableWithAggregatesFilter<"product_variants"> | number | null
@@ -64945,6 +67555,7 @@ export namespace Prisma {
     NOT?: productsWhereInput | productsWhereInput[]
     id?: IntFilter<"products"> | number
     sku?: StringFilter<"products"> | string
+    erp_item_code?: StringNullableFilter<"products"> | string | null
     name?: StringFilter<"products"> | string
     slug?: StringFilter<"products"> | string
     description?: StringFilter<"products"> | string
@@ -64986,6 +67597,7 @@ export namespace Prisma {
   export type productsOrderByWithRelationInput = {
     id?: SortOrder
     sku?: SortOrder
+    erp_item_code?: SortOrderInput | SortOrder
     name?: SortOrder
     slug?: SortOrder
     description?: SortOrder
@@ -65031,6 +67643,7 @@ export namespace Prisma {
     AND?: productsWhereInput | productsWhereInput[]
     OR?: productsWhereInput[]
     NOT?: productsWhereInput | productsWhereInput[]
+    erp_item_code?: StringNullableFilter<"products"> | string | null
     name?: StringFilter<"products"> | string
     description?: StringFilter<"products"> | string
     short_description?: StringNullableFilter<"products"> | string | null
@@ -65071,6 +67684,7 @@ export namespace Prisma {
   export type productsOrderByWithAggregationInput = {
     id?: SortOrder
     sku?: SortOrder
+    erp_item_code?: SortOrderInput | SortOrder
     name?: SortOrder
     slug?: SortOrder
     description?: SortOrder
@@ -65109,6 +67723,7 @@ export namespace Prisma {
     NOT?: productsScalarWhereWithAggregatesInput | productsScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"products"> | number
     sku?: StringWithAggregatesFilter<"products"> | string
+    erp_item_code?: StringNullableWithAggregatesFilter<"products"> | string | null
     name?: StringWithAggregatesFilter<"products"> | string
     slug?: StringWithAggregatesFilter<"products"> | string
     description?: StringWithAggregatesFilter<"products"> | string
@@ -66046,19 +68661,20 @@ export namespace Prisma {
     last_login_at?: DateTimeNullableFilter<"users"> | Date | string | null
     created_at?: DateTimeNullableFilter<"users"> | Date | string | null
     updated_at?: DateTimeNullableFilter<"users"> | Date | string | null
+    admin_two_factor?: XOR<Admin_two_factorNullableScalarRelationFilter, admin_two_factorWhereInput> | null
     audit_logs?: Audit_logsListRelationFilter
     blog_posts?: Blog_postsListRelationFilter
     contact_messages?: Contact_messagesListRelationFilter
     discount_codes?: Discount_codesListRelationFilter
     flash_sales?: Flash_salesListRelationFilter
     news_articles?: News_articlesListRelationFilter
+    order_status_history?: Order_status_historyListRelationFilter
     orders?: OrdersListRelationFilter
     promotions?: PromotionsListRelationFilter
+    refresh_tokens?: Refresh_tokensListRelationFilter
     tools?: ToolsListRelationFilter
     user_permissions?: User_permissionsListRelationFilter
-    refresh_tokens?: Refresh_tokensListRelationFilter
-    admin_two_factor?: XOR<Admin_two_factorNullableScalarRelationFilter, admin_two_factorWhereInput> | null
-    order_status_history?: Order_status_historyListRelationFilter
+    pages?: PagesListRelationFilter
     roles?: XOR<RolesScalarRelationFilter, rolesWhereInput>
   }
 
@@ -66075,19 +68691,20 @@ export namespace Prisma {
     last_login_at?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
     updated_at?: SortOrderInput | SortOrder
+    admin_two_factor?: admin_two_factorOrderByWithRelationInput
     audit_logs?: audit_logsOrderByRelationAggregateInput
     blog_posts?: blog_postsOrderByRelationAggregateInput
     contact_messages?: contact_messagesOrderByRelationAggregateInput
     discount_codes?: discount_codesOrderByRelationAggregateInput
     flash_sales?: flash_salesOrderByRelationAggregateInput
     news_articles?: news_articlesOrderByRelationAggregateInput
+    order_status_history?: order_status_historyOrderByRelationAggregateInput
     orders?: ordersOrderByRelationAggregateInput
     promotions?: promotionsOrderByRelationAggregateInput
+    refresh_tokens?: refresh_tokensOrderByRelationAggregateInput
     tools?: toolsOrderByRelationAggregateInput
     user_permissions?: user_permissionsOrderByRelationAggregateInput
-    refresh_tokens?: refresh_tokensOrderByRelationAggregateInput
-    admin_two_factor?: admin_two_factorOrderByWithRelationInput
-    order_status_history?: order_status_historyOrderByRelationAggregateInput
+    pages?: pagesOrderByRelationAggregateInput
     roles?: rolesOrderByWithRelationInput
   }
 
@@ -66107,19 +68724,20 @@ export namespace Prisma {
     last_login_at?: DateTimeNullableFilter<"users"> | Date | string | null
     created_at?: DateTimeNullableFilter<"users"> | Date | string | null
     updated_at?: DateTimeNullableFilter<"users"> | Date | string | null
+    admin_two_factor?: XOR<Admin_two_factorNullableScalarRelationFilter, admin_two_factorWhereInput> | null
     audit_logs?: Audit_logsListRelationFilter
     blog_posts?: Blog_postsListRelationFilter
     contact_messages?: Contact_messagesListRelationFilter
     discount_codes?: Discount_codesListRelationFilter
     flash_sales?: Flash_salesListRelationFilter
     news_articles?: News_articlesListRelationFilter
+    order_status_history?: Order_status_historyListRelationFilter
     orders?: OrdersListRelationFilter
     promotions?: PromotionsListRelationFilter
+    refresh_tokens?: Refresh_tokensListRelationFilter
     tools?: ToolsListRelationFilter
     user_permissions?: User_permissionsListRelationFilter
-    refresh_tokens?: Refresh_tokensListRelationFilter
-    admin_two_factor?: XOR<Admin_two_factorNullableScalarRelationFilter, admin_two_factorWhereInput> | null
-    order_status_history?: Order_status_historyListRelationFilter
+    pages?: PagesListRelationFilter
     roles?: XOR<RolesScalarRelationFilter, rolesWhereInput>
   }, "id" | "username" | "email">
 
@@ -66159,6 +68777,115 @@ export namespace Prisma {
     last_login_at?: DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
     created_at?: DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
     updated_at?: DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
+  }
+
+  export type projectsWhereInput = {
+    AND?: projectsWhereInput | projectsWhereInput[]
+    OR?: projectsWhereInput[]
+    NOT?: projectsWhereInput | projectsWhereInput[]
+    id?: IntFilter<"projects"> | number
+    title?: StringFilter<"projects"> | string
+    slug?: StringFilter<"projects"> | string
+    excerpt?: StringNullableFilter<"projects"> | string | null
+    content?: StringNullableFilter<"projects"> | string | null
+    featured_image?: StringNullableFilter<"projects"> | string | null
+    images?: StringNullableFilter<"projects"> | string | null
+    client_name?: StringNullableFilter<"projects"> | string | null
+    location?: StringNullableFilter<"projects"> | string | null
+    category?: StringNullableFilter<"projects"> | string | null
+    status?: StringFilter<"projects"> | string
+    view_count?: IntFilter<"projects"> | number
+    sort_order?: IntFilter<"projects"> | number
+    completed_at?: DateTimeNullableFilter<"projects"> | Date | string | null
+    created_at?: DateTimeNullableFilter<"projects"> | Date | string | null
+    updated_at?: DateTimeNullableFilter<"projects"> | Date | string | null
+  }
+
+  export type projectsOrderByWithRelationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    slug?: SortOrder
+    excerpt?: SortOrderInput | SortOrder
+    content?: SortOrderInput | SortOrder
+    featured_image?: SortOrderInput | SortOrder
+    images?: SortOrderInput | SortOrder
+    client_name?: SortOrderInput | SortOrder
+    location?: SortOrderInput | SortOrder
+    category?: SortOrderInput | SortOrder
+    status?: SortOrder
+    view_count?: SortOrder
+    sort_order?: SortOrder
+    completed_at?: SortOrderInput | SortOrder
+    created_at?: SortOrderInput | SortOrder
+    updated_at?: SortOrderInput | SortOrder
+  }
+
+  export type projectsWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    slug?: string
+    AND?: projectsWhereInput | projectsWhereInput[]
+    OR?: projectsWhereInput[]
+    NOT?: projectsWhereInput | projectsWhereInput[]
+    title?: StringFilter<"projects"> | string
+    excerpt?: StringNullableFilter<"projects"> | string | null
+    content?: StringNullableFilter<"projects"> | string | null
+    featured_image?: StringNullableFilter<"projects"> | string | null
+    images?: StringNullableFilter<"projects"> | string | null
+    client_name?: StringNullableFilter<"projects"> | string | null
+    location?: StringNullableFilter<"projects"> | string | null
+    category?: StringNullableFilter<"projects"> | string | null
+    status?: StringFilter<"projects"> | string
+    view_count?: IntFilter<"projects"> | number
+    sort_order?: IntFilter<"projects"> | number
+    completed_at?: DateTimeNullableFilter<"projects"> | Date | string | null
+    created_at?: DateTimeNullableFilter<"projects"> | Date | string | null
+    updated_at?: DateTimeNullableFilter<"projects"> | Date | string | null
+  }, "id" | "slug">
+
+  export type projectsOrderByWithAggregationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    slug?: SortOrder
+    excerpt?: SortOrderInput | SortOrder
+    content?: SortOrderInput | SortOrder
+    featured_image?: SortOrderInput | SortOrder
+    images?: SortOrderInput | SortOrder
+    client_name?: SortOrderInput | SortOrder
+    location?: SortOrderInput | SortOrder
+    category?: SortOrderInput | SortOrder
+    status?: SortOrder
+    view_count?: SortOrder
+    sort_order?: SortOrder
+    completed_at?: SortOrderInput | SortOrder
+    created_at?: SortOrderInput | SortOrder
+    updated_at?: SortOrderInput | SortOrder
+    _count?: projectsCountOrderByAggregateInput
+    _avg?: projectsAvgOrderByAggregateInput
+    _max?: projectsMaxOrderByAggregateInput
+    _min?: projectsMinOrderByAggregateInput
+    _sum?: projectsSumOrderByAggregateInput
+  }
+
+  export type projectsScalarWhereWithAggregatesInput = {
+    AND?: projectsScalarWhereWithAggregatesInput | projectsScalarWhereWithAggregatesInput[]
+    OR?: projectsScalarWhereWithAggregatesInput[]
+    NOT?: projectsScalarWhereWithAggregatesInput | projectsScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"projects"> | number
+    title?: StringWithAggregatesFilter<"projects"> | string
+    slug?: StringWithAggregatesFilter<"projects"> | string
+    excerpt?: StringNullableWithAggregatesFilter<"projects"> | string | null
+    content?: StringNullableWithAggregatesFilter<"projects"> | string | null
+    featured_image?: StringNullableWithAggregatesFilter<"projects"> | string | null
+    images?: StringNullableWithAggregatesFilter<"projects"> | string | null
+    client_name?: StringNullableWithAggregatesFilter<"projects"> | string | null
+    location?: StringNullableWithAggregatesFilter<"projects"> | string | null
+    category?: StringNullableWithAggregatesFilter<"projects"> | string | null
+    status?: StringWithAggregatesFilter<"projects"> | string
+    view_count?: IntWithAggregatesFilter<"projects"> | number
+    sort_order?: IntWithAggregatesFilter<"projects"> | number
+    completed_at?: DateTimeNullableWithAggregatesFilter<"projects"> | Date | string | null
+    created_at?: DateTimeNullableWithAggregatesFilter<"projects"> | Date | string | null
+    updated_at?: DateTimeNullableWithAggregatesFilter<"projects"> | Date | string | null
   }
 
   export type wallet_transactionsWhereInput = {
@@ -66311,8 +69038,8 @@ export namespace Prisma {
     expires_at?: DateTimeFilter<"refresh_tokens"> | Date | string
     revoked_at?: DateTimeNullableFilter<"refresh_tokens"> | Date | string | null
     created_at?: DateTimeNullableFilter<"refresh_tokens"> | Date | string | null
-    users?: XOR<UsersNullableScalarRelationFilter, usersWhereInput> | null
     customers?: XOR<CustomersNullableScalarRelationFilter, customersWhereInput> | null
+    users?: XOR<UsersNullableScalarRelationFilter, usersWhereInput> | null
   }
 
   export type refresh_tokensOrderByWithRelationInput = {
@@ -66326,8 +69053,8 @@ export namespace Prisma {
     expires_at?: SortOrder
     revoked_at?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
-    users?: usersOrderByWithRelationInput
     customers?: customersOrderByWithRelationInput
+    users?: usersOrderByWithRelationInput
   }
 
   export type refresh_tokensWhereUniqueInput = Prisma.AtLeast<{
@@ -66344,8 +69071,8 @@ export namespace Prisma {
     expires_at?: DateTimeFilter<"refresh_tokens"> | Date | string
     revoked_at?: DateTimeNullableFilter<"refresh_tokens"> | Date | string | null
     created_at?: DateTimeNullableFilter<"refresh_tokens"> | Date | string | null
-    users?: XOR<UsersNullableScalarRelationFilter, usersWhereInput> | null
     customers?: XOR<CustomersNullableScalarRelationFilter, customersWhereInput> | null
+    users?: XOR<UsersNullableScalarRelationFilter, usersWhereInput> | null
   }, "id" | "token_hash">
 
   export type refresh_tokensOrderByWithAggregationInput = {
@@ -66595,6 +69322,88 @@ export namespace Prisma {
     is_active?: BoolWithAggregatesFilter<"material_formulas"> | boolean
     created_at?: DateTimeWithAggregatesFilter<"material_formulas"> | Date | string
     updated_at?: DateTimeWithAggregatesFilter<"material_formulas"> | Date | string
+  }
+
+  export type pagesWhereInput = {
+    AND?: pagesWhereInput | pagesWhereInput[]
+    OR?: pagesWhereInput[]
+    NOT?: pagesWhereInput | pagesWhereInput[]
+    id?: IntFilter<"pages"> | number
+    title?: StringFilter<"pages"> | string
+    slug?: StringFilter<"pages"> | string
+    puck_data?: JsonNullableFilter<"pages">
+    status?: StringNullableFilter<"pages"> | string | null
+    meta_title?: StringNullableFilter<"pages"> | string | null
+    meta_description?: StringNullableFilter<"pages"> | string | null
+    author_id?: IntNullableFilter<"pages"> | number | null
+    created_at?: DateTimeNullableFilter<"pages"> | Date | string | null
+    updated_at?: DateTimeNullableFilter<"pages"> | Date | string | null
+    users?: XOR<UsersNullableScalarRelationFilter, usersWhereInput> | null
+  }
+
+  export type pagesOrderByWithRelationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    slug?: SortOrder
+    puck_data?: SortOrderInput | SortOrder
+    status?: SortOrderInput | SortOrder
+    meta_title?: SortOrderInput | SortOrder
+    meta_description?: SortOrderInput | SortOrder
+    author_id?: SortOrderInput | SortOrder
+    created_at?: SortOrderInput | SortOrder
+    updated_at?: SortOrderInput | SortOrder
+    users?: usersOrderByWithRelationInput
+  }
+
+  export type pagesWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    slug?: string
+    AND?: pagesWhereInput | pagesWhereInput[]
+    OR?: pagesWhereInput[]
+    NOT?: pagesWhereInput | pagesWhereInput[]
+    title?: StringFilter<"pages"> | string
+    puck_data?: JsonNullableFilter<"pages">
+    status?: StringNullableFilter<"pages"> | string | null
+    meta_title?: StringNullableFilter<"pages"> | string | null
+    meta_description?: StringNullableFilter<"pages"> | string | null
+    author_id?: IntNullableFilter<"pages"> | number | null
+    created_at?: DateTimeNullableFilter<"pages"> | Date | string | null
+    updated_at?: DateTimeNullableFilter<"pages"> | Date | string | null
+    users?: XOR<UsersNullableScalarRelationFilter, usersWhereInput> | null
+  }, "id" | "slug">
+
+  export type pagesOrderByWithAggregationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    slug?: SortOrder
+    puck_data?: SortOrderInput | SortOrder
+    status?: SortOrderInput | SortOrder
+    meta_title?: SortOrderInput | SortOrder
+    meta_description?: SortOrderInput | SortOrder
+    author_id?: SortOrderInput | SortOrder
+    created_at?: SortOrderInput | SortOrder
+    updated_at?: SortOrderInput | SortOrder
+    _count?: pagesCountOrderByAggregateInput
+    _avg?: pagesAvgOrderByAggregateInput
+    _max?: pagesMaxOrderByAggregateInput
+    _min?: pagesMinOrderByAggregateInput
+    _sum?: pagesSumOrderByAggregateInput
+  }
+
+  export type pagesScalarWhereWithAggregatesInput = {
+    AND?: pagesScalarWhereWithAggregatesInput | pagesScalarWhereWithAggregatesInput[]
+    OR?: pagesScalarWhereWithAggregatesInput[]
+    NOT?: pagesScalarWhereWithAggregatesInput | pagesScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"pages"> | number
+    title?: StringWithAggregatesFilter<"pages"> | string
+    slug?: StringWithAggregatesFilter<"pages"> | string
+    puck_data?: JsonNullableWithAggregatesFilter<"pages">
+    status?: StringNullableWithAggregatesFilter<"pages"> | string | null
+    meta_title?: StringNullableWithAggregatesFilter<"pages"> | string | null
+    meta_description?: StringNullableWithAggregatesFilter<"pages"> | string | null
+    author_id?: IntNullableWithAggregatesFilter<"pages"> | number | null
+    created_at?: DateTimeNullableWithAggregatesFilter<"pages"> | Date | string | null
+    updated_at?: DateTimeNullableWithAggregatesFilter<"pages"> | Date | string | null
   }
 
   export type analytics_eventsCreateInput = {
@@ -66934,6 +69743,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     status?: string | null
     published_at?: Date | string | null
     view_count?: number | null
@@ -66955,6 +69765,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: number | null
     author_id: number
     status?: string | null
@@ -66975,6 +69786,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     status?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     view_count?: NullableIntFieldUpdateOperationsInput | number | null
@@ -66996,6 +69808,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: NullableIntFieldUpdateOperationsInput | number | null
     author_id?: IntFieldUpdateOperationsInput | number
     status?: NullableStringFieldUpdateOperationsInput | string | null
@@ -67017,6 +69830,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: number | null
     author_id: number
     status?: string | null
@@ -67036,6 +69850,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     status?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     view_count?: NullableIntFieldUpdateOperationsInput | number | null
@@ -67054,6 +69869,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: NullableIntFieldUpdateOperationsInput | number | null
     author_id?: IntFieldUpdateOperationsInput | number
     status?: NullableStringFieldUpdateOperationsInput | string | null
@@ -67647,22 +70463,21 @@ export namespace Prisma {
     loyalty_points?: number | null
     referral_code?: string | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     analytics_events?: analytics_eventsCreateNestedManyWithoutCustomersInput
     customer_addresses?: customer_addressesCreateNestedManyWithoutCustomersInput
     customer_wallet?: customer_walletCreateNestedOneWithoutCustomersInput
     customer_wishlist?: customer_wishlistCreateNestedManyWithoutCustomersInput
     customers?: customersCreateNestedOneWithoutOther_customersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
-    orders?: ordersCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
+    orders?: ordersCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
   }
 
   export type customersUncheckedCreateInput = {
@@ -67680,21 +70495,20 @@ export namespace Prisma {
     referral_code?: string | null
     referred_by?: number | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     analytics_events?: analytics_eventsUncheckedCreateNestedManyWithoutCustomersInput
     customer_addresses?: customer_addressesUncheckedCreateNestedManyWithoutCustomersInput
     customer_wallet?: customer_walletUncheckedCreateNestedOneWithoutCustomersInput
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
-    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
+    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
   }
 
   export type customersUpdateInput = {
@@ -67710,22 +70524,21 @@ export namespace Prisma {
     loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     analytics_events?: analytics_eventsUpdateManyWithoutCustomersNestedInput
     customer_addresses?: customer_addressesUpdateManyWithoutCustomersNestedInput
     customer_wallet?: customer_walletUpdateOneWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUpdateManyWithoutCustomersNestedInput
     customers?: customersUpdateOneWithoutOther_customersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
   }
 
   export type customersUncheckedUpdateInput = {
@@ -67743,21 +70556,20 @@ export namespace Prisma {
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     referred_by?: NullableIntFieldUpdateOperationsInput | number | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     analytics_events?: analytics_eventsUncheckedUpdateManyWithoutCustomersNestedInput
     customer_addresses?: customer_addressesUncheckedUpdateManyWithoutCustomersNestedInput
     customer_wallet?: customer_walletUncheckedUpdateOneWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
   }
 
   export type customersCreateManyInput = {
@@ -67775,11 +70587,11 @@ export namespace Prisma {
     referral_code?: string | null
     referred_by?: number | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
   }
 
   export type customersUpdateManyMutationInput = {
@@ -67795,11 +70607,11 @@ export namespace Prisma {
     loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type customersUncheckedUpdateManyInput = {
@@ -67817,11 +70629,11 @@ export namespace Prisma {
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     referred_by?: NullableIntFieldUpdateOperationsInput | number | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type discount_codesCreateInput = {
@@ -68566,15 +71378,16 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsCreateNestedManyWithoutOrdersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutOrdersInput
     users?: usersCreateNestedOneWithoutOrdersInput
     customers: customersCreateNestedOneWithoutOrdersInput
     discount_codes?: discount_codesCreateNestedOneWithoutOrdersInput
     payments?: paymentsCreateNestedOneWithoutOrdersInput
     shipments?: shipmentsCreateNestedOneWithoutOrdersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersUncheckedCreateInput = {
@@ -68598,14 +71411,15 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     assigned_to?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsUncheckedCreateNestedManyWithoutOrdersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
     payments?: paymentsUncheckedCreateNestedOneWithoutOrdersInput
     shipments?: shipmentsUncheckedCreateNestedOneWithoutOrdersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersUpdateInput = {
@@ -68627,15 +71441,16 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUpdateManyWithoutOrdersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutOrdersNestedInput
     users?: usersUpdateOneWithoutOrdersNestedInput
     customers?: customersUpdateOneRequiredWithoutOrdersNestedInput
     discount_codes?: discount_codesUpdateOneWithoutOrdersNestedInput
     payments?: paymentsUpdateOneWithoutOrdersNestedInput
     shipments?: shipmentsUpdateOneWithoutOrdersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersUncheckedUpdateInput = {
@@ -68659,14 +71474,15 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUncheckedUpdateManyWithoutOrdersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
     payments?: paymentsUncheckedUpdateOneWithoutOrdersNestedInput
     shipments?: shipmentsUncheckedUpdateOneWithoutOrdersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersCreateManyInput = {
@@ -68690,6 +71506,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     assigned_to?: number | null
     created_at?: Date | string | null
@@ -68715,6 +71532,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -68740,6 +71558,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -68750,9 +71569,9 @@ export namespace Prisma {
     status: string
     notes?: string | null
     created_at?: Date | string | null
-    orders: ordersCreateNestedOneWithoutOrder_status_historyInput
-    users?: usersCreateNestedOneWithoutOrder_status_historyInput
     customers?: customersCreateNestedOneWithoutOrder_status_historyInput
+    users?: usersCreateNestedOneWithoutOrder_status_historyInput
+    orders: ordersCreateNestedOneWithoutOrder_status_historyInput
   }
 
   export type order_status_historyUncheckedCreateInput = {
@@ -68769,9 +71588,9 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    orders?: ordersUpdateOneRequiredWithoutOrder_status_historyNestedInput
-    users?: usersUpdateOneWithoutOrder_status_historyNestedInput
     customers?: customersUpdateOneWithoutOrder_status_historyNestedInput
+    users?: usersUpdateOneWithoutOrder_status_historyNestedInput
+    orders?: ordersUpdateOneRequiredWithoutOrder_status_historyNestedInput
   }
 
   export type order_status_historyUncheckedUpdateInput = {
@@ -69066,6 +71885,7 @@ export namespace Prisma {
   }
 
   export type product_reviewsCreateInput = {
+    customer_id?: number | null
     reviewer_name: string
     reviewer_email: string
     rating: number
@@ -69076,7 +71896,6 @@ export namespace Prisma {
     helpful_count?: number | null
     created_at?: Date | string | null
     products: productsCreateNestedOneWithoutProduct_reviewsInput
-    customers?: customersCreateNestedOneWithoutProduct_reviewsInput
   }
 
   export type product_reviewsUncheckedCreateInput = {
@@ -69095,6 +71914,7 @@ export namespace Prisma {
   }
 
   export type product_reviewsUpdateInput = {
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
     reviewer_name?: StringFieldUpdateOperationsInput | string
     reviewer_email?: StringFieldUpdateOperationsInput | string
     rating?: IntFieldUpdateOperationsInput | number
@@ -69105,7 +71925,6 @@ export namespace Prisma {
     helpful_count?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     products?: productsUpdateOneRequiredWithoutProduct_reviewsNestedInput
-    customers?: customersUpdateOneWithoutProduct_reviewsNestedInput
   }
 
   export type product_reviewsUncheckedUpdateInput = {
@@ -69139,6 +71958,7 @@ export namespace Prisma {
   }
 
   export type product_reviewsUpdateManyMutationInput = {
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
     reviewer_name?: StringFieldUpdateOperationsInput | string
     reviewer_email?: StringFieldUpdateOperationsInput | string
     rating?: IntFieldUpdateOperationsInput | number
@@ -69168,6 +71988,7 @@ export namespace Prisma {
   export type product_variantsCreateInput = {
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -69184,6 +72005,7 @@ export namespace Prisma {
     product_id: number
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -69197,6 +72019,7 @@ export namespace Prisma {
   export type product_variantsUpdateInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -69213,6 +72036,7 @@ export namespace Prisma {
     product_id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -69228,6 +72052,7 @@ export namespace Prisma {
     product_id: number
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -69239,6 +72064,7 @@ export namespace Prisma {
   export type product_variantsUpdateManyMutationInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -69252,6 +72078,7 @@ export namespace Prisma {
     product_id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -69262,6 +72089,7 @@ export namespace Prisma {
 
   export type productsCreateInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -69301,6 +72129,7 @@ export namespace Prisma {
   export type productsUncheckedCreateInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -69339,6 +72168,7 @@ export namespace Prisma {
 
   export type productsUpdateInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -69378,6 +72208,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -69417,6 +72248,7 @@ export namespace Prisma {
   export type productsCreateManyInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -69446,6 +72278,7 @@ export namespace Prisma {
 
   export type productsUpdateManyMutationInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -69474,6 +72307,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -70471,19 +73305,20 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
     orders?: ordersCreateNestedManyWithoutUsersInput
     promotions?: promotionsCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
     tools?: toolsCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
+    pages?: pagesCreateNestedManyWithoutUsersInput
     roles: rolesCreateNestedOneWithoutUsersInput
   }
 
@@ -70500,19 +73335,20 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsUncheckedCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsUncheckedCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesUncheckedCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesUncheckedCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesUncheckedCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesUncheckedCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
     orders?: ordersUncheckedCreateNestedManyWithoutUsersInput
     promotions?: promotionsUncheckedCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
     tools?: toolsUncheckedCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsUncheckedCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
+    pages?: pagesUncheckedCreateNestedManyWithoutUsersInput
   }
 
   export type usersUpdateInput = {
@@ -70526,19 +73362,20 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
     orders?: ordersUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
     tools?: toolsUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
+    pages?: pagesUpdateManyWithoutUsersNestedInput
     roles?: rolesUpdateOneRequiredWithoutUsersNestedInput
   }
 
@@ -70555,19 +73392,20 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUncheckedUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUncheckedUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUncheckedUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUncheckedUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUncheckedUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUncheckedUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUncheckedUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
     tools?: toolsUncheckedUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUncheckedUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+    pages?: pagesUncheckedUpdateManyWithoutUsersNestedInput
   }
 
   export type usersCreateManyInput = {
@@ -70609,6 +73447,136 @@ export namespace Prisma {
     role_id?: IntFieldUpdateOperationsInput | number
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type projectsCreateInput = {
+    title: string
+    slug: string
+    excerpt?: string | null
+    content?: string | null
+    featured_image?: string | null
+    images?: string | null
+    client_name?: string | null
+    location?: string | null
+    category?: string | null
+    status?: string
+    view_count?: number
+    sort_order?: number
+    completed_at?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+  }
+
+  export type projectsUncheckedCreateInput = {
+    id?: number
+    title: string
+    slug: string
+    excerpt?: string | null
+    content?: string | null
+    featured_image?: string | null
+    images?: string | null
+    client_name?: string | null
+    location?: string | null
+    category?: string | null
+    status?: string
+    view_count?: number
+    sort_order?: number
+    completed_at?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+  }
+
+  export type projectsUpdateInput = {
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    featured_image?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableStringFieldUpdateOperationsInput | string | null
+    client_name?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    view_count?: IntFieldUpdateOperationsInput | number
+    sort_order?: IntFieldUpdateOperationsInput | number
+    completed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type projectsUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    featured_image?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableStringFieldUpdateOperationsInput | string | null
+    client_name?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    view_count?: IntFieldUpdateOperationsInput | number
+    sort_order?: IntFieldUpdateOperationsInput | number
+    completed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type projectsCreateManyInput = {
+    id?: number
+    title: string
+    slug: string
+    excerpt?: string | null
+    content?: string | null
+    featured_image?: string | null
+    images?: string | null
+    client_name?: string | null
+    location?: string | null
+    category?: string | null
+    status?: string
+    view_count?: number
+    sort_order?: number
+    completed_at?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+  }
+
+  export type projectsUpdateManyMutationInput = {
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    featured_image?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableStringFieldUpdateOperationsInput | string | null
+    client_name?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    view_count?: IntFieldUpdateOperationsInput | number
+    sort_order?: IntFieldUpdateOperationsInput | number
+    completed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type projectsUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    featured_image?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableStringFieldUpdateOperationsInput | string | null
+    client_name?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    view_count?: IntFieldUpdateOperationsInput | number
+    sort_order?: IntFieldUpdateOperationsInput | number
+    completed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -70761,8 +73729,8 @@ export namespace Prisma {
     expires_at: Date | string
     revoked_at?: Date | string | null
     created_at?: Date | string | null
-    users?: usersCreateNestedOneWithoutRefresh_tokensInput
     customers?: customersCreateNestedOneWithoutRefresh_tokensInput
+    users?: usersCreateNestedOneWithoutRefresh_tokensInput
   }
 
   export type refresh_tokensUncheckedCreateInput = {
@@ -70786,8 +73754,8 @@ export namespace Prisma {
     expires_at?: DateTimeFieldUpdateOperationsInput | Date | string
     revoked_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    users?: usersUpdateOneWithoutRefresh_tokensNestedInput
     customers?: customersUpdateOneWithoutRefresh_tokensNestedInput
+    users?: usersUpdateOneWithoutRefresh_tokensNestedInput
   }
 
   export type refresh_tokensUncheckedUpdateInput = {
@@ -71065,6 +74033,93 @@ export namespace Prisma {
     is_active?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type pagesCreateInput = {
+    title: string
+    slug: string
+    puck_data?: NullableJsonNullValueInput | InputJsonValue
+    status?: string | null
+    meta_title?: string | null
+    meta_description?: string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+    users?: usersCreateNestedOneWithoutPagesInput
+  }
+
+  export type pagesUncheckedCreateInput = {
+    id?: number
+    title: string
+    slug: string
+    puck_data?: NullableJsonNullValueInput | InputJsonValue
+    status?: string | null
+    meta_title?: string | null
+    meta_description?: string | null
+    author_id?: number | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+  }
+
+  export type pagesUpdateInput = {
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    puck_data?: NullableJsonNullValueInput | InputJsonValue
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    meta_title?: NullableStringFieldUpdateOperationsInput | string | null
+    meta_description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    users?: usersUpdateOneWithoutPagesNestedInput
+  }
+
+  export type pagesUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    puck_data?: NullableJsonNullValueInput | InputJsonValue
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    meta_title?: NullableStringFieldUpdateOperationsInput | string | null
+    meta_description?: NullableStringFieldUpdateOperationsInput | string | null
+    author_id?: NullableIntFieldUpdateOperationsInput | number | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type pagesCreateManyInput = {
+    id?: number
+    title: string
+    slug: string
+    puck_data?: NullableJsonNullValueInput | InputJsonValue
+    status?: string | null
+    meta_title?: string | null
+    meta_description?: string | null
+    author_id?: number | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+  }
+
+  export type pagesUpdateManyMutationInput = {
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    puck_data?: NullableJsonNullValueInput | InputJsonValue
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    meta_title?: NullableStringFieldUpdateOperationsInput | string | null
+    meta_description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type pagesUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    puck_data?: NullableJsonNullValueInput | InputJsonValue
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    meta_title?: NullableStringFieldUpdateOperationsInput | string | null
+    meta_description?: NullableStringFieldUpdateOperationsInput | string | null
+    author_id?: NullableIntFieldUpdateOperationsInput | number | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -71523,6 +74578,7 @@ export namespace Prisma {
     excerpt?: SortOrder
     content?: SortOrder
     featured_image_url?: SortOrder
+    images?: SortOrder
     category_id?: SortOrder
     author_id?: SortOrder
     status?: SortOrder
@@ -72066,22 +75122,16 @@ export namespace Prisma {
     none?: customersWhereInput
   }
 
+  export type Order_status_historyListRelationFilter = {
+    every?: order_status_historyWhereInput
+    some?: order_status_historyWhereInput
+    none?: order_status_historyWhereInput
+  }
+
   export type OrdersListRelationFilter = {
     every?: ordersWhereInput
     some?: ordersWhereInput
     none?: ordersWhereInput
-  }
-
-  export type Product_reviewsListRelationFilter = {
-    every?: product_reviewsWhereInput
-    some?: product_reviewsWhereInput
-    none?: product_reviewsWhereInput
-  }
-
-  export type Shopping_cartsListRelationFilter = {
-    every?: shopping_cartsWhereInput
-    some?: shopping_cartsWhereInput
-    none?: shopping_cartsWhereInput
   }
 
   export type Refresh_tokensListRelationFilter = {
@@ -72090,10 +75140,10 @@ export namespace Prisma {
     none?: refresh_tokensWhereInput
   }
 
-  export type Order_status_historyListRelationFilter = {
-    every?: order_status_historyWhereInput
-    some?: order_status_historyWhereInput
-    none?: order_status_historyWhereInput
+  export type Shopping_cartsListRelationFilter = {
+    every?: shopping_cartsWhereInput
+    some?: shopping_cartsWhereInput
+    none?: shopping_cartsWhereInput
   }
 
   export type analytics_eventsOrderByRelationAggregateInput = {
@@ -72112,15 +75162,11 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type order_status_historyOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type ordersOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type product_reviewsOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type shopping_cartsOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -72128,7 +75174,7 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
-  export type order_status_historyOrderByRelationAggregateInput = {
+  export type shopping_cartsOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -72147,11 +75193,11 @@ export namespace Prisma {
     referral_code?: SortOrder
     referred_by?: SortOrder
     is_active?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
     email_verified_at?: SortOrder
     last_login_at?: SortOrder
     login_provider?: SortOrder
-    created_at?: SortOrder
-    updated_at?: SortOrder
   }
 
   export type customersAvgOrderByAggregateInput = {
@@ -72177,11 +75223,11 @@ export namespace Prisma {
     referral_code?: SortOrder
     referred_by?: SortOrder
     is_active?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
     email_verified_at?: SortOrder
     last_login_at?: SortOrder
     login_provider?: SortOrder
-    created_at?: SortOrder
-    updated_at?: SortOrder
   }
 
   export type customersMinOrderByAggregateInput = {
@@ -72199,11 +75245,11 @@ export namespace Prisma {
     referral_code?: SortOrder
     referred_by?: SortOrder
     is_active?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
     email_verified_at?: SortOrder
     last_login_at?: SortOrder
     login_provider?: SortOrder
-    created_at?: SortOrder
-    updated_at?: SortOrder
   }
 
   export type customersSumOrderByAggregateInput = {
@@ -72756,6 +75802,7 @@ export namespace Prisma {
     shipping_status?: SortOrder
     notes?: SortOrder
     admin_notes?: SortOrder
+    erp_quotation_id?: SortOrder
     discount_code_id?: SortOrder
     assigned_to?: SortOrder
     created_at?: SortOrder
@@ -72795,6 +75842,7 @@ export namespace Prisma {
     shipping_status?: SortOrder
     notes?: SortOrder
     admin_notes?: SortOrder
+    erp_quotation_id?: SortOrder
     discount_code_id?: SortOrder
     assigned_to?: SortOrder
     created_at?: SortOrder
@@ -72822,6 +75870,7 @@ export namespace Prisma {
     shipping_status?: SortOrder
     notes?: SortOrder
     admin_notes?: SortOrder
+    erp_quotation_id?: SortOrder
     discount_code_id?: SortOrder
     assigned_to?: SortOrder
     created_at?: SortOrder
@@ -73104,6 +76153,7 @@ export namespace Prisma {
     product_id?: SortOrder
     name?: SortOrder
     sku?: SortOrder
+    erp_item_code?: SortOrder
     variant_attributes?: SortOrder
     price?: SortOrder
     stock_quantity?: SortOrder
@@ -73124,6 +76174,7 @@ export namespace Prisma {
     product_id?: SortOrder
     name?: SortOrder
     sku?: SortOrder
+    erp_item_code?: SortOrder
     price?: SortOrder
     stock_quantity?: SortOrder
     image_url?: SortOrder
@@ -73136,6 +76187,7 @@ export namespace Prisma {
     product_id?: SortOrder
     name?: SortOrder
     sku?: SortOrder
+    erp_item_code?: SortOrder
     price?: SortOrder
     stock_quantity?: SortOrder
     image_url?: SortOrder
@@ -73162,6 +76214,12 @@ export namespace Prisma {
     none?: product_imagesWhereInput
   }
 
+  export type Product_reviewsListRelationFilter = {
+    every?: product_reviewsWhereInput
+    some?: product_reviewsWhereInput
+    none?: product_reviewsWhereInput
+  }
+
   export type Product_variantsListRelationFilter = {
     every?: product_variantsWhereInput
     some?: product_variantsWhereInput
@@ -73186,6 +76244,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type product_reviewsOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type product_variantsOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -73193,6 +76255,7 @@ export namespace Prisma {
   export type productsCountOrderByAggregateInput = {
     id?: SortOrder
     sku?: SortOrder
+    erp_item_code?: SortOrder
     name?: SortOrder
     slug?: SortOrder
     description?: SortOrder
@@ -73236,6 +76299,7 @@ export namespace Prisma {
   export type productsMaxOrderByAggregateInput = {
     id?: SortOrder
     sku?: SortOrder
+    erp_item_code?: SortOrder
     name?: SortOrder
     slug?: SortOrder
     description?: SortOrder
@@ -73262,6 +76326,7 @@ export namespace Prisma {
   export type productsMinOrderByAggregateInput = {
     id?: SortOrder
     sku?: SortOrder
+    erp_item_code?: SortOrder
     name?: SortOrder
     slug?: SortOrder
     description?: SortOrder
@@ -73943,6 +77008,11 @@ export namespace Prisma {
     user_id?: SortOrder
   }
 
+  export type Admin_two_factorNullableScalarRelationFilter = {
+    is?: admin_two_factorWhereInput | null
+    isNot?: admin_two_factorWhereInput | null
+  }
+
   export type Audit_logsListRelationFilter = {
     every?: audit_logsWhereInput
     some?: audit_logsWhereInput
@@ -73985,9 +77055,10 @@ export namespace Prisma {
     none?: user_permissionsWhereInput
   }
 
-  export type Admin_two_factorNullableScalarRelationFilter = {
-    is?: admin_two_factorWhereInput | null
-    isNot?: admin_two_factorWhereInput | null
+  export type PagesListRelationFilter = {
+    every?: pagesWhereInput
+    some?: pagesWhereInput
+    none?: pagesWhereInput
   }
 
   export type RolesScalarRelationFilter = {
@@ -74020,6 +77091,10 @@ export namespace Prisma {
   }
 
   export type user_permissionsOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type pagesOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -74076,6 +77151,75 @@ export namespace Prisma {
   export type usersSumOrderByAggregateInput = {
     id?: SortOrder
     role_id?: SortOrder
+  }
+
+  export type projectsCountOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    slug?: SortOrder
+    excerpt?: SortOrder
+    content?: SortOrder
+    featured_image?: SortOrder
+    images?: SortOrder
+    client_name?: SortOrder
+    location?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    view_count?: SortOrder
+    sort_order?: SortOrder
+    completed_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type projectsAvgOrderByAggregateInput = {
+    id?: SortOrder
+    view_count?: SortOrder
+    sort_order?: SortOrder
+  }
+
+  export type projectsMaxOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    slug?: SortOrder
+    excerpt?: SortOrder
+    content?: SortOrder
+    featured_image?: SortOrder
+    images?: SortOrder
+    client_name?: SortOrder
+    location?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    view_count?: SortOrder
+    sort_order?: SortOrder
+    completed_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type projectsMinOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    slug?: SortOrder
+    excerpt?: SortOrder
+    content?: SortOrder
+    featured_image?: SortOrder
+    images?: SortOrder
+    client_name?: SortOrder
+    location?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    view_count?: SortOrder
+    sort_order?: SortOrder
+    completed_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type projectsSumOrderByAggregateInput = {
+    id?: SortOrder
+    view_count?: SortOrder
+    sort_order?: SortOrder
   }
 
   export type Customer_walletScalarRelationFilter = {
@@ -74395,6 +77539,53 @@ export namespace Prisma {
     _sum?: NestedFloatFilter<$PrismaModel>
     _min?: NestedFloatFilter<$PrismaModel>
     _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type pagesCountOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    slug?: SortOrder
+    puck_data?: SortOrder
+    status?: SortOrder
+    meta_title?: SortOrder
+    meta_description?: SortOrder
+    author_id?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type pagesAvgOrderByAggregateInput = {
+    id?: SortOrder
+    author_id?: SortOrder
+  }
+
+  export type pagesMaxOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    slug?: SortOrder
+    status?: SortOrder
+    meta_title?: SortOrder
+    meta_description?: SortOrder
+    author_id?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type pagesMinOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    slug?: SortOrder
+    status?: SortOrder
+    meta_title?: SortOrder
+    meta_description?: SortOrder
+    author_id?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type pagesSumOrderByAggregateInput = {
+    id?: SortOrder
+    author_id?: SortOrder
   }
 
   export type customersCreateNestedOneWithoutAnalytics_eventsInput = {
@@ -74961,25 +78152,18 @@ export namespace Prisma {
     connect?: customersWhereUniqueInput | customersWhereUniqueInput[]
   }
 
+  export type order_status_historyCreateNestedManyWithoutCustomersInput = {
+    create?: XOR<order_status_historyCreateWithoutCustomersInput, order_status_historyUncheckedCreateWithoutCustomersInput> | order_status_historyCreateWithoutCustomersInput[] | order_status_historyUncheckedCreateWithoutCustomersInput[]
+    connectOrCreate?: order_status_historyCreateOrConnectWithoutCustomersInput | order_status_historyCreateOrConnectWithoutCustomersInput[]
+    createMany?: order_status_historyCreateManyCustomersInputEnvelope
+    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+  }
+
   export type ordersCreateNestedManyWithoutCustomersInput = {
     create?: XOR<ordersCreateWithoutCustomersInput, ordersUncheckedCreateWithoutCustomersInput> | ordersCreateWithoutCustomersInput[] | ordersUncheckedCreateWithoutCustomersInput[]
     connectOrCreate?: ordersCreateOrConnectWithoutCustomersInput | ordersCreateOrConnectWithoutCustomersInput[]
     createMany?: ordersCreateManyCustomersInputEnvelope
     connect?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
-  }
-
-  export type product_reviewsCreateNestedManyWithoutCustomersInput = {
-    create?: XOR<product_reviewsCreateWithoutCustomersInput, product_reviewsUncheckedCreateWithoutCustomersInput> | product_reviewsCreateWithoutCustomersInput[] | product_reviewsUncheckedCreateWithoutCustomersInput[]
-    connectOrCreate?: product_reviewsCreateOrConnectWithoutCustomersInput | product_reviewsCreateOrConnectWithoutCustomersInput[]
-    createMany?: product_reviewsCreateManyCustomersInputEnvelope
-    connect?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
-  }
-
-  export type shopping_cartsCreateNestedManyWithoutCustomersInput = {
-    create?: XOR<shopping_cartsCreateWithoutCustomersInput, shopping_cartsUncheckedCreateWithoutCustomersInput> | shopping_cartsCreateWithoutCustomersInput[] | shopping_cartsUncheckedCreateWithoutCustomersInput[]
-    connectOrCreate?: shopping_cartsCreateOrConnectWithoutCustomersInput | shopping_cartsCreateOrConnectWithoutCustomersInput[]
-    createMany?: shopping_cartsCreateManyCustomersInputEnvelope
-    connect?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
   }
 
   export type refresh_tokensCreateNestedManyWithoutCustomersInput = {
@@ -74989,11 +78173,11 @@ export namespace Prisma {
     connect?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
   }
 
-  export type order_status_historyCreateNestedManyWithoutCustomersInput = {
-    create?: XOR<order_status_historyCreateWithoutCustomersInput, order_status_historyUncheckedCreateWithoutCustomersInput> | order_status_historyCreateWithoutCustomersInput[] | order_status_historyUncheckedCreateWithoutCustomersInput[]
-    connectOrCreate?: order_status_historyCreateOrConnectWithoutCustomersInput | order_status_historyCreateOrConnectWithoutCustomersInput[]
-    createMany?: order_status_historyCreateManyCustomersInputEnvelope
-    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+  export type shopping_cartsCreateNestedManyWithoutCustomersInput = {
+    create?: XOR<shopping_cartsCreateWithoutCustomersInput, shopping_cartsUncheckedCreateWithoutCustomersInput> | shopping_cartsCreateWithoutCustomersInput[] | shopping_cartsUncheckedCreateWithoutCustomersInput[]
+    connectOrCreate?: shopping_cartsCreateOrConnectWithoutCustomersInput | shopping_cartsCreateOrConnectWithoutCustomersInput[]
+    createMany?: shopping_cartsCreateManyCustomersInputEnvelope
+    connect?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
   }
 
   export type analytics_eventsUncheckedCreateNestedManyWithoutCustomersInput = {
@@ -75030,25 +78214,18 @@ export namespace Prisma {
     connect?: customersWhereUniqueInput | customersWhereUniqueInput[]
   }
 
+  export type order_status_historyUncheckedCreateNestedManyWithoutCustomersInput = {
+    create?: XOR<order_status_historyCreateWithoutCustomersInput, order_status_historyUncheckedCreateWithoutCustomersInput> | order_status_historyCreateWithoutCustomersInput[] | order_status_historyUncheckedCreateWithoutCustomersInput[]
+    connectOrCreate?: order_status_historyCreateOrConnectWithoutCustomersInput | order_status_historyCreateOrConnectWithoutCustomersInput[]
+    createMany?: order_status_historyCreateManyCustomersInputEnvelope
+    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+  }
+
   export type ordersUncheckedCreateNestedManyWithoutCustomersInput = {
     create?: XOR<ordersCreateWithoutCustomersInput, ordersUncheckedCreateWithoutCustomersInput> | ordersCreateWithoutCustomersInput[] | ordersUncheckedCreateWithoutCustomersInput[]
     connectOrCreate?: ordersCreateOrConnectWithoutCustomersInput | ordersCreateOrConnectWithoutCustomersInput[]
     createMany?: ordersCreateManyCustomersInputEnvelope
     connect?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
-  }
-
-  export type product_reviewsUncheckedCreateNestedManyWithoutCustomersInput = {
-    create?: XOR<product_reviewsCreateWithoutCustomersInput, product_reviewsUncheckedCreateWithoutCustomersInput> | product_reviewsCreateWithoutCustomersInput[] | product_reviewsUncheckedCreateWithoutCustomersInput[]
-    connectOrCreate?: product_reviewsCreateOrConnectWithoutCustomersInput | product_reviewsCreateOrConnectWithoutCustomersInput[]
-    createMany?: product_reviewsCreateManyCustomersInputEnvelope
-    connect?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
-  }
-
-  export type shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput = {
-    create?: XOR<shopping_cartsCreateWithoutCustomersInput, shopping_cartsUncheckedCreateWithoutCustomersInput> | shopping_cartsCreateWithoutCustomersInput[] | shopping_cartsUncheckedCreateWithoutCustomersInput[]
-    connectOrCreate?: shopping_cartsCreateOrConnectWithoutCustomersInput | shopping_cartsCreateOrConnectWithoutCustomersInput[]
-    createMany?: shopping_cartsCreateManyCustomersInputEnvelope
-    connect?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
   }
 
   export type refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput = {
@@ -75058,11 +78235,11 @@ export namespace Prisma {
     connect?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
   }
 
-  export type order_status_historyUncheckedCreateNestedManyWithoutCustomersInput = {
-    create?: XOR<order_status_historyCreateWithoutCustomersInput, order_status_historyUncheckedCreateWithoutCustomersInput> | order_status_historyCreateWithoutCustomersInput[] | order_status_historyUncheckedCreateWithoutCustomersInput[]
-    connectOrCreate?: order_status_historyCreateOrConnectWithoutCustomersInput | order_status_historyCreateOrConnectWithoutCustomersInput[]
-    createMany?: order_status_historyCreateManyCustomersInputEnvelope
-    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+  export type shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput = {
+    create?: XOR<shopping_cartsCreateWithoutCustomersInput, shopping_cartsUncheckedCreateWithoutCustomersInput> | shopping_cartsCreateWithoutCustomersInput[] | shopping_cartsUncheckedCreateWithoutCustomersInput[]
+    connectOrCreate?: shopping_cartsCreateOrConnectWithoutCustomersInput | shopping_cartsCreateOrConnectWithoutCustomersInput[]
+    createMany?: shopping_cartsCreateManyCustomersInputEnvelope
+    connect?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
   }
 
   export type analytics_eventsUpdateManyWithoutCustomersNestedInput = {
@@ -75141,6 +78318,20 @@ export namespace Prisma {
     deleteMany?: customersScalarWhereInput | customersScalarWhereInput[]
   }
 
+  export type order_status_historyUpdateManyWithoutCustomersNestedInput = {
+    create?: XOR<order_status_historyCreateWithoutCustomersInput, order_status_historyUncheckedCreateWithoutCustomersInput> | order_status_historyCreateWithoutCustomersInput[] | order_status_historyUncheckedCreateWithoutCustomersInput[]
+    connectOrCreate?: order_status_historyCreateOrConnectWithoutCustomersInput | order_status_historyCreateOrConnectWithoutCustomersInput[]
+    upsert?: order_status_historyUpsertWithWhereUniqueWithoutCustomersInput | order_status_historyUpsertWithWhereUniqueWithoutCustomersInput[]
+    createMany?: order_status_historyCreateManyCustomersInputEnvelope
+    set?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    disconnect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    delete?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    update?: order_status_historyUpdateWithWhereUniqueWithoutCustomersInput | order_status_historyUpdateWithWhereUniqueWithoutCustomersInput[]
+    updateMany?: order_status_historyUpdateManyWithWhereWithoutCustomersInput | order_status_historyUpdateManyWithWhereWithoutCustomersInput[]
+    deleteMany?: order_status_historyScalarWhereInput | order_status_historyScalarWhereInput[]
+  }
+
   export type ordersUpdateManyWithoutCustomersNestedInput = {
     create?: XOR<ordersCreateWithoutCustomersInput, ordersUncheckedCreateWithoutCustomersInput> | ordersCreateWithoutCustomersInput[] | ordersUncheckedCreateWithoutCustomersInput[]
     connectOrCreate?: ordersCreateOrConnectWithoutCustomersInput | ordersCreateOrConnectWithoutCustomersInput[]
@@ -75153,34 +78344,6 @@ export namespace Prisma {
     update?: ordersUpdateWithWhereUniqueWithoutCustomersInput | ordersUpdateWithWhereUniqueWithoutCustomersInput[]
     updateMany?: ordersUpdateManyWithWhereWithoutCustomersInput | ordersUpdateManyWithWhereWithoutCustomersInput[]
     deleteMany?: ordersScalarWhereInput | ordersScalarWhereInput[]
-  }
-
-  export type product_reviewsUpdateManyWithoutCustomersNestedInput = {
-    create?: XOR<product_reviewsCreateWithoutCustomersInput, product_reviewsUncheckedCreateWithoutCustomersInput> | product_reviewsCreateWithoutCustomersInput[] | product_reviewsUncheckedCreateWithoutCustomersInput[]
-    connectOrCreate?: product_reviewsCreateOrConnectWithoutCustomersInput | product_reviewsCreateOrConnectWithoutCustomersInput[]
-    upsert?: product_reviewsUpsertWithWhereUniqueWithoutCustomersInput | product_reviewsUpsertWithWhereUniqueWithoutCustomersInput[]
-    createMany?: product_reviewsCreateManyCustomersInputEnvelope
-    set?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
-    disconnect?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
-    delete?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
-    connect?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
-    update?: product_reviewsUpdateWithWhereUniqueWithoutCustomersInput | product_reviewsUpdateWithWhereUniqueWithoutCustomersInput[]
-    updateMany?: product_reviewsUpdateManyWithWhereWithoutCustomersInput | product_reviewsUpdateManyWithWhereWithoutCustomersInput[]
-    deleteMany?: product_reviewsScalarWhereInput | product_reviewsScalarWhereInput[]
-  }
-
-  export type shopping_cartsUpdateManyWithoutCustomersNestedInput = {
-    create?: XOR<shopping_cartsCreateWithoutCustomersInput, shopping_cartsUncheckedCreateWithoutCustomersInput> | shopping_cartsCreateWithoutCustomersInput[] | shopping_cartsUncheckedCreateWithoutCustomersInput[]
-    connectOrCreate?: shopping_cartsCreateOrConnectWithoutCustomersInput | shopping_cartsCreateOrConnectWithoutCustomersInput[]
-    upsert?: shopping_cartsUpsertWithWhereUniqueWithoutCustomersInput | shopping_cartsUpsertWithWhereUniqueWithoutCustomersInput[]
-    createMany?: shopping_cartsCreateManyCustomersInputEnvelope
-    set?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
-    disconnect?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
-    delete?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
-    connect?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
-    update?: shopping_cartsUpdateWithWhereUniqueWithoutCustomersInput | shopping_cartsUpdateWithWhereUniqueWithoutCustomersInput[]
-    updateMany?: shopping_cartsUpdateManyWithWhereWithoutCustomersInput | shopping_cartsUpdateManyWithWhereWithoutCustomersInput[]
-    deleteMany?: shopping_cartsScalarWhereInput | shopping_cartsScalarWhereInput[]
   }
 
   export type refresh_tokensUpdateManyWithoutCustomersNestedInput = {
@@ -75197,18 +78360,18 @@ export namespace Prisma {
     deleteMany?: refresh_tokensScalarWhereInput | refresh_tokensScalarWhereInput[]
   }
 
-  export type order_status_historyUpdateManyWithoutCustomersNestedInput = {
-    create?: XOR<order_status_historyCreateWithoutCustomersInput, order_status_historyUncheckedCreateWithoutCustomersInput> | order_status_historyCreateWithoutCustomersInput[] | order_status_historyUncheckedCreateWithoutCustomersInput[]
-    connectOrCreate?: order_status_historyCreateOrConnectWithoutCustomersInput | order_status_historyCreateOrConnectWithoutCustomersInput[]
-    upsert?: order_status_historyUpsertWithWhereUniqueWithoutCustomersInput | order_status_historyUpsertWithWhereUniqueWithoutCustomersInput[]
-    createMany?: order_status_historyCreateManyCustomersInputEnvelope
-    set?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    disconnect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    delete?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    update?: order_status_historyUpdateWithWhereUniqueWithoutCustomersInput | order_status_historyUpdateWithWhereUniqueWithoutCustomersInput[]
-    updateMany?: order_status_historyUpdateManyWithWhereWithoutCustomersInput | order_status_historyUpdateManyWithWhereWithoutCustomersInput[]
-    deleteMany?: order_status_historyScalarWhereInput | order_status_historyScalarWhereInput[]
+  export type shopping_cartsUpdateManyWithoutCustomersNestedInput = {
+    create?: XOR<shopping_cartsCreateWithoutCustomersInput, shopping_cartsUncheckedCreateWithoutCustomersInput> | shopping_cartsCreateWithoutCustomersInput[] | shopping_cartsUncheckedCreateWithoutCustomersInput[]
+    connectOrCreate?: shopping_cartsCreateOrConnectWithoutCustomersInput | shopping_cartsCreateOrConnectWithoutCustomersInput[]
+    upsert?: shopping_cartsUpsertWithWhereUniqueWithoutCustomersInput | shopping_cartsUpsertWithWhereUniqueWithoutCustomersInput[]
+    createMany?: shopping_cartsCreateManyCustomersInputEnvelope
+    set?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
+    disconnect?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
+    delete?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
+    connect?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
+    update?: shopping_cartsUpdateWithWhereUniqueWithoutCustomersInput | shopping_cartsUpdateWithWhereUniqueWithoutCustomersInput[]
+    updateMany?: shopping_cartsUpdateManyWithWhereWithoutCustomersInput | shopping_cartsUpdateManyWithWhereWithoutCustomersInput[]
+    deleteMany?: shopping_cartsScalarWhereInput | shopping_cartsScalarWhereInput[]
   }
 
   export type analytics_eventsUncheckedUpdateManyWithoutCustomersNestedInput = {
@@ -75277,6 +78440,20 @@ export namespace Prisma {
     deleteMany?: customersScalarWhereInput | customersScalarWhereInput[]
   }
 
+  export type order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput = {
+    create?: XOR<order_status_historyCreateWithoutCustomersInput, order_status_historyUncheckedCreateWithoutCustomersInput> | order_status_historyCreateWithoutCustomersInput[] | order_status_historyUncheckedCreateWithoutCustomersInput[]
+    connectOrCreate?: order_status_historyCreateOrConnectWithoutCustomersInput | order_status_historyCreateOrConnectWithoutCustomersInput[]
+    upsert?: order_status_historyUpsertWithWhereUniqueWithoutCustomersInput | order_status_historyUpsertWithWhereUniqueWithoutCustomersInput[]
+    createMany?: order_status_historyCreateManyCustomersInputEnvelope
+    set?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    disconnect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    delete?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    update?: order_status_historyUpdateWithWhereUniqueWithoutCustomersInput | order_status_historyUpdateWithWhereUniqueWithoutCustomersInput[]
+    updateMany?: order_status_historyUpdateManyWithWhereWithoutCustomersInput | order_status_historyUpdateManyWithWhereWithoutCustomersInput[]
+    deleteMany?: order_status_historyScalarWhereInput | order_status_historyScalarWhereInput[]
+  }
+
   export type ordersUncheckedUpdateManyWithoutCustomersNestedInput = {
     create?: XOR<ordersCreateWithoutCustomersInput, ordersUncheckedCreateWithoutCustomersInput> | ordersCreateWithoutCustomersInput[] | ordersUncheckedCreateWithoutCustomersInput[]
     connectOrCreate?: ordersCreateOrConnectWithoutCustomersInput | ordersCreateOrConnectWithoutCustomersInput[]
@@ -75289,34 +78466,6 @@ export namespace Prisma {
     update?: ordersUpdateWithWhereUniqueWithoutCustomersInput | ordersUpdateWithWhereUniqueWithoutCustomersInput[]
     updateMany?: ordersUpdateManyWithWhereWithoutCustomersInput | ordersUpdateManyWithWhereWithoutCustomersInput[]
     deleteMany?: ordersScalarWhereInput | ordersScalarWhereInput[]
-  }
-
-  export type product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput = {
-    create?: XOR<product_reviewsCreateWithoutCustomersInput, product_reviewsUncheckedCreateWithoutCustomersInput> | product_reviewsCreateWithoutCustomersInput[] | product_reviewsUncheckedCreateWithoutCustomersInput[]
-    connectOrCreate?: product_reviewsCreateOrConnectWithoutCustomersInput | product_reviewsCreateOrConnectWithoutCustomersInput[]
-    upsert?: product_reviewsUpsertWithWhereUniqueWithoutCustomersInput | product_reviewsUpsertWithWhereUniqueWithoutCustomersInput[]
-    createMany?: product_reviewsCreateManyCustomersInputEnvelope
-    set?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
-    disconnect?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
-    delete?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
-    connect?: product_reviewsWhereUniqueInput | product_reviewsWhereUniqueInput[]
-    update?: product_reviewsUpdateWithWhereUniqueWithoutCustomersInput | product_reviewsUpdateWithWhereUniqueWithoutCustomersInput[]
-    updateMany?: product_reviewsUpdateManyWithWhereWithoutCustomersInput | product_reviewsUpdateManyWithWhereWithoutCustomersInput[]
-    deleteMany?: product_reviewsScalarWhereInput | product_reviewsScalarWhereInput[]
-  }
-
-  export type shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput = {
-    create?: XOR<shopping_cartsCreateWithoutCustomersInput, shopping_cartsUncheckedCreateWithoutCustomersInput> | shopping_cartsCreateWithoutCustomersInput[] | shopping_cartsUncheckedCreateWithoutCustomersInput[]
-    connectOrCreate?: shopping_cartsCreateOrConnectWithoutCustomersInput | shopping_cartsCreateOrConnectWithoutCustomersInput[]
-    upsert?: shopping_cartsUpsertWithWhereUniqueWithoutCustomersInput | shopping_cartsUpsertWithWhereUniqueWithoutCustomersInput[]
-    createMany?: shopping_cartsCreateManyCustomersInputEnvelope
-    set?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
-    disconnect?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
-    delete?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
-    connect?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
-    update?: shopping_cartsUpdateWithWhereUniqueWithoutCustomersInput | shopping_cartsUpdateWithWhereUniqueWithoutCustomersInput[]
-    updateMany?: shopping_cartsUpdateManyWithWhereWithoutCustomersInput | shopping_cartsUpdateManyWithWhereWithoutCustomersInput[]
-    deleteMany?: shopping_cartsScalarWhereInput | shopping_cartsScalarWhereInput[]
   }
 
   export type refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput = {
@@ -75333,18 +78482,18 @@ export namespace Prisma {
     deleteMany?: refresh_tokensScalarWhereInput | refresh_tokensScalarWhereInput[]
   }
 
-  export type order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput = {
-    create?: XOR<order_status_historyCreateWithoutCustomersInput, order_status_historyUncheckedCreateWithoutCustomersInput> | order_status_historyCreateWithoutCustomersInput[] | order_status_historyUncheckedCreateWithoutCustomersInput[]
-    connectOrCreate?: order_status_historyCreateOrConnectWithoutCustomersInput | order_status_historyCreateOrConnectWithoutCustomersInput[]
-    upsert?: order_status_historyUpsertWithWhereUniqueWithoutCustomersInput | order_status_historyUpsertWithWhereUniqueWithoutCustomersInput[]
-    createMany?: order_status_historyCreateManyCustomersInputEnvelope
-    set?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    disconnect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    delete?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    update?: order_status_historyUpdateWithWhereUniqueWithoutCustomersInput | order_status_historyUpdateWithWhereUniqueWithoutCustomersInput[]
-    updateMany?: order_status_historyUpdateManyWithWhereWithoutCustomersInput | order_status_historyUpdateManyWithWhereWithoutCustomersInput[]
-    deleteMany?: order_status_historyScalarWhereInput | order_status_historyScalarWhereInput[]
+  export type shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput = {
+    create?: XOR<shopping_cartsCreateWithoutCustomersInput, shopping_cartsUncheckedCreateWithoutCustomersInput> | shopping_cartsCreateWithoutCustomersInput[] | shopping_cartsUncheckedCreateWithoutCustomersInput[]
+    connectOrCreate?: shopping_cartsCreateOrConnectWithoutCustomersInput | shopping_cartsCreateOrConnectWithoutCustomersInput[]
+    upsert?: shopping_cartsUpsertWithWhereUniqueWithoutCustomersInput | shopping_cartsUpsertWithWhereUniqueWithoutCustomersInput[]
+    createMany?: shopping_cartsCreateManyCustomersInputEnvelope
+    set?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
+    disconnect?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
+    delete?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
+    connect?: shopping_cartsWhereUniqueInput | shopping_cartsWhereUniqueInput[]
+    update?: shopping_cartsUpdateWithWhereUniqueWithoutCustomersInput | shopping_cartsUpdateWithWhereUniqueWithoutCustomersInput[]
+    updateMany?: shopping_cartsUpdateManyWithWhereWithoutCustomersInput | shopping_cartsUpdateManyWithWhereWithoutCustomersInput[]
+    deleteMany?: shopping_cartsScalarWhereInput | shopping_cartsScalarWhereInput[]
   }
 
   export type usersCreateNestedOneWithoutDiscount_codesInput = {
@@ -75636,6 +78785,13 @@ export namespace Prisma {
     connect?: order_itemsWhereUniqueInput | order_itemsWhereUniqueInput[]
   }
 
+  export type order_status_historyCreateNestedManyWithoutOrdersInput = {
+    create?: XOR<order_status_historyCreateWithoutOrdersInput, order_status_historyUncheckedCreateWithoutOrdersInput> | order_status_historyCreateWithoutOrdersInput[] | order_status_historyUncheckedCreateWithoutOrdersInput[]
+    connectOrCreate?: order_status_historyCreateOrConnectWithoutOrdersInput | order_status_historyCreateOrConnectWithoutOrdersInput[]
+    createMany?: order_status_historyCreateManyOrdersInputEnvelope
+    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+  }
+
   export type usersCreateNestedOneWithoutOrdersInput = {
     create?: XOR<usersCreateWithoutOrdersInput, usersUncheckedCreateWithoutOrdersInput>
     connectOrCreate?: usersCreateOrConnectWithoutOrdersInput
@@ -75666,18 +78822,18 @@ export namespace Prisma {
     connect?: shipmentsWhereUniqueInput
   }
 
-  export type order_status_historyCreateNestedManyWithoutOrdersInput = {
-    create?: XOR<order_status_historyCreateWithoutOrdersInput, order_status_historyUncheckedCreateWithoutOrdersInput> | order_status_historyCreateWithoutOrdersInput[] | order_status_historyUncheckedCreateWithoutOrdersInput[]
-    connectOrCreate?: order_status_historyCreateOrConnectWithoutOrdersInput | order_status_historyCreateOrConnectWithoutOrdersInput[]
-    createMany?: order_status_historyCreateManyOrdersInputEnvelope
-    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-  }
-
   export type order_itemsUncheckedCreateNestedManyWithoutOrdersInput = {
     create?: XOR<order_itemsCreateWithoutOrdersInput, order_itemsUncheckedCreateWithoutOrdersInput> | order_itemsCreateWithoutOrdersInput[] | order_itemsUncheckedCreateWithoutOrdersInput[]
     connectOrCreate?: order_itemsCreateOrConnectWithoutOrdersInput | order_itemsCreateOrConnectWithoutOrdersInput[]
     createMany?: order_itemsCreateManyOrdersInputEnvelope
     connect?: order_itemsWhereUniqueInput | order_itemsWhereUniqueInput[]
+  }
+
+  export type order_status_historyUncheckedCreateNestedManyWithoutOrdersInput = {
+    create?: XOR<order_status_historyCreateWithoutOrdersInput, order_status_historyUncheckedCreateWithoutOrdersInput> | order_status_historyCreateWithoutOrdersInput[] | order_status_historyUncheckedCreateWithoutOrdersInput[]
+    connectOrCreate?: order_status_historyCreateOrConnectWithoutOrdersInput | order_status_historyCreateOrConnectWithoutOrdersInput[]
+    createMany?: order_status_historyCreateManyOrdersInputEnvelope
+    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
   }
 
   export type paymentsUncheckedCreateNestedOneWithoutOrdersInput = {
@@ -75692,13 +78848,6 @@ export namespace Prisma {
     connect?: shipmentsWhereUniqueInput
   }
 
-  export type order_status_historyUncheckedCreateNestedManyWithoutOrdersInput = {
-    create?: XOR<order_status_historyCreateWithoutOrdersInput, order_status_historyUncheckedCreateWithoutOrdersInput> | order_status_historyCreateWithoutOrdersInput[] | order_status_historyUncheckedCreateWithoutOrdersInput[]
-    connectOrCreate?: order_status_historyCreateOrConnectWithoutOrdersInput | order_status_historyCreateOrConnectWithoutOrdersInput[]
-    createMany?: order_status_historyCreateManyOrdersInputEnvelope
-    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-  }
-
   export type order_itemsUpdateManyWithoutOrdersNestedInput = {
     create?: XOR<order_itemsCreateWithoutOrdersInput, order_itemsUncheckedCreateWithoutOrdersInput> | order_itemsCreateWithoutOrdersInput[] | order_itemsUncheckedCreateWithoutOrdersInput[]
     connectOrCreate?: order_itemsCreateOrConnectWithoutOrdersInput | order_itemsCreateOrConnectWithoutOrdersInput[]
@@ -75711,6 +78860,20 @@ export namespace Prisma {
     update?: order_itemsUpdateWithWhereUniqueWithoutOrdersInput | order_itemsUpdateWithWhereUniqueWithoutOrdersInput[]
     updateMany?: order_itemsUpdateManyWithWhereWithoutOrdersInput | order_itemsUpdateManyWithWhereWithoutOrdersInput[]
     deleteMany?: order_itemsScalarWhereInput | order_itemsScalarWhereInput[]
+  }
+
+  export type order_status_historyUpdateManyWithoutOrdersNestedInput = {
+    create?: XOR<order_status_historyCreateWithoutOrdersInput, order_status_historyUncheckedCreateWithoutOrdersInput> | order_status_historyCreateWithoutOrdersInput[] | order_status_historyUncheckedCreateWithoutOrdersInput[]
+    connectOrCreate?: order_status_historyCreateOrConnectWithoutOrdersInput | order_status_historyCreateOrConnectWithoutOrdersInput[]
+    upsert?: order_status_historyUpsertWithWhereUniqueWithoutOrdersInput | order_status_historyUpsertWithWhereUniqueWithoutOrdersInput[]
+    createMany?: order_status_historyCreateManyOrdersInputEnvelope
+    set?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    disconnect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    delete?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    update?: order_status_historyUpdateWithWhereUniqueWithoutOrdersInput | order_status_historyUpdateWithWhereUniqueWithoutOrdersInput[]
+    updateMany?: order_status_historyUpdateManyWithWhereWithoutOrdersInput | order_status_historyUpdateManyWithWhereWithoutOrdersInput[]
+    deleteMany?: order_status_historyScalarWhereInput | order_status_historyScalarWhereInput[]
   }
 
   export type usersUpdateOneWithoutOrdersNestedInput = {
@@ -75761,20 +78924,6 @@ export namespace Prisma {
     update?: XOR<XOR<shipmentsUpdateToOneWithWhereWithoutOrdersInput, shipmentsUpdateWithoutOrdersInput>, shipmentsUncheckedUpdateWithoutOrdersInput>
   }
 
-  export type order_status_historyUpdateManyWithoutOrdersNestedInput = {
-    create?: XOR<order_status_historyCreateWithoutOrdersInput, order_status_historyUncheckedCreateWithoutOrdersInput> | order_status_historyCreateWithoutOrdersInput[] | order_status_historyUncheckedCreateWithoutOrdersInput[]
-    connectOrCreate?: order_status_historyCreateOrConnectWithoutOrdersInput | order_status_historyCreateOrConnectWithoutOrdersInput[]
-    upsert?: order_status_historyUpsertWithWhereUniqueWithoutOrdersInput | order_status_historyUpsertWithWhereUniqueWithoutOrdersInput[]
-    createMany?: order_status_historyCreateManyOrdersInputEnvelope
-    set?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    disconnect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    delete?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    update?: order_status_historyUpdateWithWhereUniqueWithoutOrdersInput | order_status_historyUpdateWithWhereUniqueWithoutOrdersInput[]
-    updateMany?: order_status_historyUpdateManyWithWhereWithoutOrdersInput | order_status_historyUpdateManyWithWhereWithoutOrdersInput[]
-    deleteMany?: order_status_historyScalarWhereInput | order_status_historyScalarWhereInput[]
-  }
-
   export type order_itemsUncheckedUpdateManyWithoutOrdersNestedInput = {
     create?: XOR<order_itemsCreateWithoutOrdersInput, order_itemsUncheckedCreateWithoutOrdersInput> | order_itemsCreateWithoutOrdersInput[] | order_itemsUncheckedCreateWithoutOrdersInput[]
     connectOrCreate?: order_itemsCreateOrConnectWithoutOrdersInput | order_itemsCreateOrConnectWithoutOrdersInput[]
@@ -75787,6 +78936,20 @@ export namespace Prisma {
     update?: order_itemsUpdateWithWhereUniqueWithoutOrdersInput | order_itemsUpdateWithWhereUniqueWithoutOrdersInput[]
     updateMany?: order_itemsUpdateManyWithWhereWithoutOrdersInput | order_itemsUpdateManyWithWhereWithoutOrdersInput[]
     deleteMany?: order_itemsScalarWhereInput | order_itemsScalarWhereInput[]
+  }
+
+  export type order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput = {
+    create?: XOR<order_status_historyCreateWithoutOrdersInput, order_status_historyUncheckedCreateWithoutOrdersInput> | order_status_historyCreateWithoutOrdersInput[] | order_status_historyUncheckedCreateWithoutOrdersInput[]
+    connectOrCreate?: order_status_historyCreateOrConnectWithoutOrdersInput | order_status_historyCreateOrConnectWithoutOrdersInput[]
+    upsert?: order_status_historyUpsertWithWhereUniqueWithoutOrdersInput | order_status_historyUpsertWithWhereUniqueWithoutOrdersInput[]
+    createMany?: order_status_historyCreateManyOrdersInputEnvelope
+    set?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    disconnect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    delete?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    update?: order_status_historyUpdateWithWhereUniqueWithoutOrdersInput | order_status_historyUpdateWithWhereUniqueWithoutOrdersInput[]
+    updateMany?: order_status_historyUpdateManyWithWhereWithoutOrdersInput | order_status_historyUpdateManyWithWhereWithoutOrdersInput[]
+    deleteMany?: order_status_historyScalarWhereInput | order_status_historyScalarWhereInput[]
   }
 
   export type paymentsUncheckedUpdateOneWithoutOrdersNestedInput = {
@@ -75809,24 +78972,10 @@ export namespace Prisma {
     update?: XOR<XOR<shipmentsUpdateToOneWithWhereWithoutOrdersInput, shipmentsUpdateWithoutOrdersInput>, shipmentsUncheckedUpdateWithoutOrdersInput>
   }
 
-  export type order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput = {
-    create?: XOR<order_status_historyCreateWithoutOrdersInput, order_status_historyUncheckedCreateWithoutOrdersInput> | order_status_historyCreateWithoutOrdersInput[] | order_status_historyUncheckedCreateWithoutOrdersInput[]
-    connectOrCreate?: order_status_historyCreateOrConnectWithoutOrdersInput | order_status_historyCreateOrConnectWithoutOrdersInput[]
-    upsert?: order_status_historyUpsertWithWhereUniqueWithoutOrdersInput | order_status_historyUpsertWithWhereUniqueWithoutOrdersInput[]
-    createMany?: order_status_historyCreateManyOrdersInputEnvelope
-    set?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    disconnect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    delete?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    update?: order_status_historyUpdateWithWhereUniqueWithoutOrdersInput | order_status_historyUpdateWithWhereUniqueWithoutOrdersInput[]
-    updateMany?: order_status_historyUpdateManyWithWhereWithoutOrdersInput | order_status_historyUpdateManyWithWhereWithoutOrdersInput[]
-    deleteMany?: order_status_historyScalarWhereInput | order_status_historyScalarWhereInput[]
-  }
-
-  export type ordersCreateNestedOneWithoutOrder_status_historyInput = {
-    create?: XOR<ordersCreateWithoutOrder_status_historyInput, ordersUncheckedCreateWithoutOrder_status_historyInput>
-    connectOrCreate?: ordersCreateOrConnectWithoutOrder_status_historyInput
-    connect?: ordersWhereUniqueInput
+  export type customersCreateNestedOneWithoutOrder_status_historyInput = {
+    create?: XOR<customersCreateWithoutOrder_status_historyInput, customersUncheckedCreateWithoutOrder_status_historyInput>
+    connectOrCreate?: customersCreateOrConnectWithoutOrder_status_historyInput
+    connect?: customersWhereUniqueInput
   }
 
   export type usersCreateNestedOneWithoutOrder_status_historyInput = {
@@ -75835,18 +78984,20 @@ export namespace Prisma {
     connect?: usersWhereUniqueInput
   }
 
-  export type customersCreateNestedOneWithoutOrder_status_historyInput = {
-    create?: XOR<customersCreateWithoutOrder_status_historyInput, customersUncheckedCreateWithoutOrder_status_historyInput>
-    connectOrCreate?: customersCreateOrConnectWithoutOrder_status_historyInput
-    connect?: customersWhereUniqueInput
-  }
-
-  export type ordersUpdateOneRequiredWithoutOrder_status_historyNestedInput = {
+  export type ordersCreateNestedOneWithoutOrder_status_historyInput = {
     create?: XOR<ordersCreateWithoutOrder_status_historyInput, ordersUncheckedCreateWithoutOrder_status_historyInput>
     connectOrCreate?: ordersCreateOrConnectWithoutOrder_status_historyInput
-    upsert?: ordersUpsertWithoutOrder_status_historyInput
     connect?: ordersWhereUniqueInput
-    update?: XOR<XOR<ordersUpdateToOneWithWhereWithoutOrder_status_historyInput, ordersUpdateWithoutOrder_status_historyInput>, ordersUncheckedUpdateWithoutOrder_status_historyInput>
+  }
+
+  export type customersUpdateOneWithoutOrder_status_historyNestedInput = {
+    create?: XOR<customersCreateWithoutOrder_status_historyInput, customersUncheckedCreateWithoutOrder_status_historyInput>
+    connectOrCreate?: customersCreateOrConnectWithoutOrder_status_historyInput
+    upsert?: customersUpsertWithoutOrder_status_historyInput
+    disconnect?: customersWhereInput | boolean
+    delete?: customersWhereInput | boolean
+    connect?: customersWhereUniqueInput
+    update?: XOR<XOR<customersUpdateToOneWithWhereWithoutOrder_status_historyInput, customersUpdateWithoutOrder_status_historyInput>, customersUncheckedUpdateWithoutOrder_status_historyInput>
   }
 
   export type usersUpdateOneWithoutOrder_status_historyNestedInput = {
@@ -75859,14 +79010,12 @@ export namespace Prisma {
     update?: XOR<XOR<usersUpdateToOneWithWhereWithoutOrder_status_historyInput, usersUpdateWithoutOrder_status_historyInput>, usersUncheckedUpdateWithoutOrder_status_historyInput>
   }
 
-  export type customersUpdateOneWithoutOrder_status_historyNestedInput = {
-    create?: XOR<customersCreateWithoutOrder_status_historyInput, customersUncheckedCreateWithoutOrder_status_historyInput>
-    connectOrCreate?: customersCreateOrConnectWithoutOrder_status_historyInput
-    upsert?: customersUpsertWithoutOrder_status_historyInput
-    disconnect?: customersWhereInput | boolean
-    delete?: customersWhereInput | boolean
-    connect?: customersWhereUniqueInput
-    update?: XOR<XOR<customersUpdateToOneWithWhereWithoutOrder_status_historyInput, customersUpdateWithoutOrder_status_historyInput>, customersUncheckedUpdateWithoutOrder_status_historyInput>
+  export type ordersUpdateOneRequiredWithoutOrder_status_historyNestedInput = {
+    create?: XOR<ordersCreateWithoutOrder_status_historyInput, ordersUncheckedCreateWithoutOrder_status_historyInput>
+    connectOrCreate?: ordersCreateOrConnectWithoutOrder_status_historyInput
+    upsert?: ordersUpsertWithoutOrder_status_historyInput
+    connect?: ordersWhereUniqueInput
+    update?: XOR<XOR<ordersUpdateToOneWithWhereWithoutOrder_status_historyInput, ordersUpdateWithoutOrder_status_historyInput>, ordersUncheckedUpdateWithoutOrder_status_historyInput>
   }
 
   export type ordersCreateNestedOneWithoutPaymentsInput = {
@@ -75903,28 +79052,12 @@ export namespace Prisma {
     connect?: productsWhereUniqueInput
   }
 
-  export type customersCreateNestedOneWithoutProduct_reviewsInput = {
-    create?: XOR<customersCreateWithoutProduct_reviewsInput, customersUncheckedCreateWithoutProduct_reviewsInput>
-    connectOrCreate?: customersCreateOrConnectWithoutProduct_reviewsInput
-    connect?: customersWhereUniqueInput
-  }
-
   export type productsUpdateOneRequiredWithoutProduct_reviewsNestedInput = {
     create?: XOR<productsCreateWithoutProduct_reviewsInput, productsUncheckedCreateWithoutProduct_reviewsInput>
     connectOrCreate?: productsCreateOrConnectWithoutProduct_reviewsInput
     upsert?: productsUpsertWithoutProduct_reviewsInput
     connect?: productsWhereUniqueInput
     update?: XOR<XOR<productsUpdateToOneWithWhereWithoutProduct_reviewsInput, productsUpdateWithoutProduct_reviewsInput>, productsUncheckedUpdateWithoutProduct_reviewsInput>
-  }
-
-  export type customersUpdateOneWithoutProduct_reviewsNestedInput = {
-    create?: XOR<customersCreateWithoutProduct_reviewsInput, customersUncheckedCreateWithoutProduct_reviewsInput>
-    connectOrCreate?: customersCreateOrConnectWithoutProduct_reviewsInput
-    upsert?: customersUpsertWithoutProduct_reviewsInput
-    disconnect?: customersWhereInput | boolean
-    delete?: customersWhereInput | boolean
-    connect?: customersWhereUniqueInput
-    update?: XOR<XOR<customersUpdateToOneWithWhereWithoutProduct_reviewsInput, customersUpdateWithoutProduct_reviewsInput>, customersUncheckedUpdateWithoutProduct_reviewsInput>
   }
 
   export type cart_itemsCreateNestedManyWithoutProduct_variantsInput = {
@@ -76761,6 +79894,12 @@ export namespace Prisma {
     update?: XOR<XOR<usersUpdateToOneWithWhereWithoutUser_permissionsInput, usersUpdateWithoutUser_permissionsInput>, usersUncheckedUpdateWithoutUser_permissionsInput>
   }
 
+  export type admin_two_factorCreateNestedOneWithoutUsersInput = {
+    create?: XOR<admin_two_factorCreateWithoutUsersInput, admin_two_factorUncheckedCreateWithoutUsersInput>
+    connectOrCreate?: admin_two_factorCreateOrConnectWithoutUsersInput
+    connect?: admin_two_factorWhereUniqueInput
+  }
+
   export type audit_logsCreateNestedManyWithoutUsersInput = {
     create?: XOR<audit_logsCreateWithoutUsersInput, audit_logsUncheckedCreateWithoutUsersInput> | audit_logsCreateWithoutUsersInput[] | audit_logsUncheckedCreateWithoutUsersInput[]
     connectOrCreate?: audit_logsCreateOrConnectWithoutUsersInput | audit_logsCreateOrConnectWithoutUsersInput[]
@@ -76803,6 +79942,13 @@ export namespace Prisma {
     connect?: news_articlesWhereUniqueInput | news_articlesWhereUniqueInput[]
   }
 
+  export type order_status_historyCreateNestedManyWithoutUsersInput = {
+    create?: XOR<order_status_historyCreateWithoutUsersInput, order_status_historyUncheckedCreateWithoutUsersInput> | order_status_historyCreateWithoutUsersInput[] | order_status_historyUncheckedCreateWithoutUsersInput[]
+    connectOrCreate?: order_status_historyCreateOrConnectWithoutUsersInput | order_status_historyCreateOrConnectWithoutUsersInput[]
+    createMany?: order_status_historyCreateManyUsersInputEnvelope
+    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+  }
+
   export type ordersCreateNestedManyWithoutUsersInput = {
     create?: XOR<ordersCreateWithoutUsersInput, ordersUncheckedCreateWithoutUsersInput> | ordersCreateWithoutUsersInput[] | ordersUncheckedCreateWithoutUsersInput[]
     connectOrCreate?: ordersCreateOrConnectWithoutUsersInput | ordersCreateOrConnectWithoutUsersInput[]
@@ -76815,6 +79961,13 @@ export namespace Prisma {
     connectOrCreate?: promotionsCreateOrConnectWithoutUsersInput | promotionsCreateOrConnectWithoutUsersInput[]
     createMany?: promotionsCreateManyUsersInputEnvelope
     connect?: promotionsWhereUniqueInput | promotionsWhereUniqueInput[]
+  }
+
+  export type refresh_tokensCreateNestedManyWithoutUsersInput = {
+    create?: XOR<refresh_tokensCreateWithoutUsersInput, refresh_tokensUncheckedCreateWithoutUsersInput> | refresh_tokensCreateWithoutUsersInput[] | refresh_tokensUncheckedCreateWithoutUsersInput[]
+    connectOrCreate?: refresh_tokensCreateOrConnectWithoutUsersInput | refresh_tokensCreateOrConnectWithoutUsersInput[]
+    createMany?: refresh_tokensCreateManyUsersInputEnvelope
+    connect?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
   }
 
   export type toolsCreateNestedManyWithoutUsersInput = {
@@ -76831,30 +79984,23 @@ export namespace Prisma {
     connect?: user_permissionsWhereUniqueInput | user_permissionsWhereUniqueInput[]
   }
 
-  export type refresh_tokensCreateNestedManyWithoutUsersInput = {
-    create?: XOR<refresh_tokensCreateWithoutUsersInput, refresh_tokensUncheckedCreateWithoutUsersInput> | refresh_tokensCreateWithoutUsersInput[] | refresh_tokensUncheckedCreateWithoutUsersInput[]
-    connectOrCreate?: refresh_tokensCreateOrConnectWithoutUsersInput | refresh_tokensCreateOrConnectWithoutUsersInput[]
-    createMany?: refresh_tokensCreateManyUsersInputEnvelope
-    connect?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
-  }
-
-  export type admin_two_factorCreateNestedOneWithoutUsersInput = {
-    create?: XOR<admin_two_factorCreateWithoutUsersInput, admin_two_factorUncheckedCreateWithoutUsersInput>
-    connectOrCreate?: admin_two_factorCreateOrConnectWithoutUsersInput
-    connect?: admin_two_factorWhereUniqueInput
-  }
-
-  export type order_status_historyCreateNestedManyWithoutUsersInput = {
-    create?: XOR<order_status_historyCreateWithoutUsersInput, order_status_historyUncheckedCreateWithoutUsersInput> | order_status_historyCreateWithoutUsersInput[] | order_status_historyUncheckedCreateWithoutUsersInput[]
-    connectOrCreate?: order_status_historyCreateOrConnectWithoutUsersInput | order_status_historyCreateOrConnectWithoutUsersInput[]
-    createMany?: order_status_historyCreateManyUsersInputEnvelope
-    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+  export type pagesCreateNestedManyWithoutUsersInput = {
+    create?: XOR<pagesCreateWithoutUsersInput, pagesUncheckedCreateWithoutUsersInput> | pagesCreateWithoutUsersInput[] | pagesUncheckedCreateWithoutUsersInput[]
+    connectOrCreate?: pagesCreateOrConnectWithoutUsersInput | pagesCreateOrConnectWithoutUsersInput[]
+    createMany?: pagesCreateManyUsersInputEnvelope
+    connect?: pagesWhereUniqueInput | pagesWhereUniqueInput[]
   }
 
   export type rolesCreateNestedOneWithoutUsersInput = {
     create?: XOR<rolesCreateWithoutUsersInput, rolesUncheckedCreateWithoutUsersInput>
     connectOrCreate?: rolesCreateOrConnectWithoutUsersInput
     connect?: rolesWhereUniqueInput
+  }
+
+  export type admin_two_factorUncheckedCreateNestedOneWithoutUsersInput = {
+    create?: XOR<admin_two_factorCreateWithoutUsersInput, admin_two_factorUncheckedCreateWithoutUsersInput>
+    connectOrCreate?: admin_two_factorCreateOrConnectWithoutUsersInput
+    connect?: admin_two_factorWhereUniqueInput
   }
 
   export type audit_logsUncheckedCreateNestedManyWithoutUsersInput = {
@@ -76899,6 +80045,13 @@ export namespace Prisma {
     connect?: news_articlesWhereUniqueInput | news_articlesWhereUniqueInput[]
   }
 
+  export type order_status_historyUncheckedCreateNestedManyWithoutUsersInput = {
+    create?: XOR<order_status_historyCreateWithoutUsersInput, order_status_historyUncheckedCreateWithoutUsersInput> | order_status_historyCreateWithoutUsersInput[] | order_status_historyUncheckedCreateWithoutUsersInput[]
+    connectOrCreate?: order_status_historyCreateOrConnectWithoutUsersInput | order_status_historyCreateOrConnectWithoutUsersInput[]
+    createMany?: order_status_historyCreateManyUsersInputEnvelope
+    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+  }
+
   export type ordersUncheckedCreateNestedManyWithoutUsersInput = {
     create?: XOR<ordersCreateWithoutUsersInput, ordersUncheckedCreateWithoutUsersInput> | ordersCreateWithoutUsersInput[] | ordersUncheckedCreateWithoutUsersInput[]
     connectOrCreate?: ordersCreateOrConnectWithoutUsersInput | ordersCreateOrConnectWithoutUsersInput[]
@@ -76911,6 +80064,13 @@ export namespace Prisma {
     connectOrCreate?: promotionsCreateOrConnectWithoutUsersInput | promotionsCreateOrConnectWithoutUsersInput[]
     createMany?: promotionsCreateManyUsersInputEnvelope
     connect?: promotionsWhereUniqueInput | promotionsWhereUniqueInput[]
+  }
+
+  export type refresh_tokensUncheckedCreateNestedManyWithoutUsersInput = {
+    create?: XOR<refresh_tokensCreateWithoutUsersInput, refresh_tokensUncheckedCreateWithoutUsersInput> | refresh_tokensCreateWithoutUsersInput[] | refresh_tokensUncheckedCreateWithoutUsersInput[]
+    connectOrCreate?: refresh_tokensCreateOrConnectWithoutUsersInput | refresh_tokensCreateOrConnectWithoutUsersInput[]
+    createMany?: refresh_tokensCreateManyUsersInputEnvelope
+    connect?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
   }
 
   export type toolsUncheckedCreateNestedManyWithoutUsersInput = {
@@ -76927,24 +80087,21 @@ export namespace Prisma {
     connect?: user_permissionsWhereUniqueInput | user_permissionsWhereUniqueInput[]
   }
 
-  export type refresh_tokensUncheckedCreateNestedManyWithoutUsersInput = {
-    create?: XOR<refresh_tokensCreateWithoutUsersInput, refresh_tokensUncheckedCreateWithoutUsersInput> | refresh_tokensCreateWithoutUsersInput[] | refresh_tokensUncheckedCreateWithoutUsersInput[]
-    connectOrCreate?: refresh_tokensCreateOrConnectWithoutUsersInput | refresh_tokensCreateOrConnectWithoutUsersInput[]
-    createMany?: refresh_tokensCreateManyUsersInputEnvelope
-    connect?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
+  export type pagesUncheckedCreateNestedManyWithoutUsersInput = {
+    create?: XOR<pagesCreateWithoutUsersInput, pagesUncheckedCreateWithoutUsersInput> | pagesCreateWithoutUsersInput[] | pagesUncheckedCreateWithoutUsersInput[]
+    connectOrCreate?: pagesCreateOrConnectWithoutUsersInput | pagesCreateOrConnectWithoutUsersInput[]
+    createMany?: pagesCreateManyUsersInputEnvelope
+    connect?: pagesWhereUniqueInput | pagesWhereUniqueInput[]
   }
 
-  export type admin_two_factorUncheckedCreateNestedOneWithoutUsersInput = {
+  export type admin_two_factorUpdateOneWithoutUsersNestedInput = {
     create?: XOR<admin_two_factorCreateWithoutUsersInput, admin_two_factorUncheckedCreateWithoutUsersInput>
     connectOrCreate?: admin_two_factorCreateOrConnectWithoutUsersInput
+    upsert?: admin_two_factorUpsertWithoutUsersInput
+    disconnect?: admin_two_factorWhereInput | boolean
+    delete?: admin_two_factorWhereInput | boolean
     connect?: admin_two_factorWhereUniqueInput
-  }
-
-  export type order_status_historyUncheckedCreateNestedManyWithoutUsersInput = {
-    create?: XOR<order_status_historyCreateWithoutUsersInput, order_status_historyUncheckedCreateWithoutUsersInput> | order_status_historyCreateWithoutUsersInput[] | order_status_historyUncheckedCreateWithoutUsersInput[]
-    connectOrCreate?: order_status_historyCreateOrConnectWithoutUsersInput | order_status_historyCreateOrConnectWithoutUsersInput[]
-    createMany?: order_status_historyCreateManyUsersInputEnvelope
-    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    update?: XOR<XOR<admin_two_factorUpdateToOneWithWhereWithoutUsersInput, admin_two_factorUpdateWithoutUsersInput>, admin_two_factorUncheckedUpdateWithoutUsersInput>
   }
 
   export type audit_logsUpdateManyWithoutUsersNestedInput = {
@@ -77031,6 +80188,20 @@ export namespace Prisma {
     deleteMany?: news_articlesScalarWhereInput | news_articlesScalarWhereInput[]
   }
 
+  export type order_status_historyUpdateManyWithoutUsersNestedInput = {
+    create?: XOR<order_status_historyCreateWithoutUsersInput, order_status_historyUncheckedCreateWithoutUsersInput> | order_status_historyCreateWithoutUsersInput[] | order_status_historyUncheckedCreateWithoutUsersInput[]
+    connectOrCreate?: order_status_historyCreateOrConnectWithoutUsersInput | order_status_historyCreateOrConnectWithoutUsersInput[]
+    upsert?: order_status_historyUpsertWithWhereUniqueWithoutUsersInput | order_status_historyUpsertWithWhereUniqueWithoutUsersInput[]
+    createMany?: order_status_historyCreateManyUsersInputEnvelope
+    set?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    disconnect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    delete?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    update?: order_status_historyUpdateWithWhereUniqueWithoutUsersInput | order_status_historyUpdateWithWhereUniqueWithoutUsersInput[]
+    updateMany?: order_status_historyUpdateManyWithWhereWithoutUsersInput | order_status_historyUpdateManyWithWhereWithoutUsersInput[]
+    deleteMany?: order_status_historyScalarWhereInput | order_status_historyScalarWhereInput[]
+  }
+
   export type ordersUpdateManyWithoutUsersNestedInput = {
     create?: XOR<ordersCreateWithoutUsersInput, ordersUncheckedCreateWithoutUsersInput> | ordersCreateWithoutUsersInput[] | ordersUncheckedCreateWithoutUsersInput[]
     connectOrCreate?: ordersCreateOrConnectWithoutUsersInput | ordersCreateOrConnectWithoutUsersInput[]
@@ -77057,6 +80228,20 @@ export namespace Prisma {
     update?: promotionsUpdateWithWhereUniqueWithoutUsersInput | promotionsUpdateWithWhereUniqueWithoutUsersInput[]
     updateMany?: promotionsUpdateManyWithWhereWithoutUsersInput | promotionsUpdateManyWithWhereWithoutUsersInput[]
     deleteMany?: promotionsScalarWhereInput | promotionsScalarWhereInput[]
+  }
+
+  export type refresh_tokensUpdateManyWithoutUsersNestedInput = {
+    create?: XOR<refresh_tokensCreateWithoutUsersInput, refresh_tokensUncheckedCreateWithoutUsersInput> | refresh_tokensCreateWithoutUsersInput[] | refresh_tokensUncheckedCreateWithoutUsersInput[]
+    connectOrCreate?: refresh_tokensCreateOrConnectWithoutUsersInput | refresh_tokensCreateOrConnectWithoutUsersInput[]
+    upsert?: refresh_tokensUpsertWithWhereUniqueWithoutUsersInput | refresh_tokensUpsertWithWhereUniqueWithoutUsersInput[]
+    createMany?: refresh_tokensCreateManyUsersInputEnvelope
+    set?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
+    disconnect?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
+    delete?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
+    connect?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
+    update?: refresh_tokensUpdateWithWhereUniqueWithoutUsersInput | refresh_tokensUpdateWithWhereUniqueWithoutUsersInput[]
+    updateMany?: refresh_tokensUpdateManyWithWhereWithoutUsersInput | refresh_tokensUpdateManyWithWhereWithoutUsersInput[]
+    deleteMany?: refresh_tokensScalarWhereInput | refresh_tokensScalarWhereInput[]
   }
 
   export type toolsUpdateManyWithoutUsersNestedInput = {
@@ -77087,42 +80272,18 @@ export namespace Prisma {
     deleteMany?: user_permissionsScalarWhereInput | user_permissionsScalarWhereInput[]
   }
 
-  export type refresh_tokensUpdateManyWithoutUsersNestedInput = {
-    create?: XOR<refresh_tokensCreateWithoutUsersInput, refresh_tokensUncheckedCreateWithoutUsersInput> | refresh_tokensCreateWithoutUsersInput[] | refresh_tokensUncheckedCreateWithoutUsersInput[]
-    connectOrCreate?: refresh_tokensCreateOrConnectWithoutUsersInput | refresh_tokensCreateOrConnectWithoutUsersInput[]
-    upsert?: refresh_tokensUpsertWithWhereUniqueWithoutUsersInput | refresh_tokensUpsertWithWhereUniqueWithoutUsersInput[]
-    createMany?: refresh_tokensCreateManyUsersInputEnvelope
-    set?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
-    disconnect?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
-    delete?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
-    connect?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
-    update?: refresh_tokensUpdateWithWhereUniqueWithoutUsersInput | refresh_tokensUpdateWithWhereUniqueWithoutUsersInput[]
-    updateMany?: refresh_tokensUpdateManyWithWhereWithoutUsersInput | refresh_tokensUpdateManyWithWhereWithoutUsersInput[]
-    deleteMany?: refresh_tokensScalarWhereInput | refresh_tokensScalarWhereInput[]
-  }
-
-  export type admin_two_factorUpdateOneWithoutUsersNestedInput = {
-    create?: XOR<admin_two_factorCreateWithoutUsersInput, admin_two_factorUncheckedCreateWithoutUsersInput>
-    connectOrCreate?: admin_two_factorCreateOrConnectWithoutUsersInput
-    upsert?: admin_two_factorUpsertWithoutUsersInput
-    disconnect?: admin_two_factorWhereInput | boolean
-    delete?: admin_two_factorWhereInput | boolean
-    connect?: admin_two_factorWhereUniqueInput
-    update?: XOR<XOR<admin_two_factorUpdateToOneWithWhereWithoutUsersInput, admin_two_factorUpdateWithoutUsersInput>, admin_two_factorUncheckedUpdateWithoutUsersInput>
-  }
-
-  export type order_status_historyUpdateManyWithoutUsersNestedInput = {
-    create?: XOR<order_status_historyCreateWithoutUsersInput, order_status_historyUncheckedCreateWithoutUsersInput> | order_status_historyCreateWithoutUsersInput[] | order_status_historyUncheckedCreateWithoutUsersInput[]
-    connectOrCreate?: order_status_historyCreateOrConnectWithoutUsersInput | order_status_historyCreateOrConnectWithoutUsersInput[]
-    upsert?: order_status_historyUpsertWithWhereUniqueWithoutUsersInput | order_status_historyUpsertWithWhereUniqueWithoutUsersInput[]
-    createMany?: order_status_historyCreateManyUsersInputEnvelope
-    set?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    disconnect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    delete?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    update?: order_status_historyUpdateWithWhereUniqueWithoutUsersInput | order_status_historyUpdateWithWhereUniqueWithoutUsersInput[]
-    updateMany?: order_status_historyUpdateManyWithWhereWithoutUsersInput | order_status_historyUpdateManyWithWhereWithoutUsersInput[]
-    deleteMany?: order_status_historyScalarWhereInput | order_status_historyScalarWhereInput[]
+  export type pagesUpdateManyWithoutUsersNestedInput = {
+    create?: XOR<pagesCreateWithoutUsersInput, pagesUncheckedCreateWithoutUsersInput> | pagesCreateWithoutUsersInput[] | pagesUncheckedCreateWithoutUsersInput[]
+    connectOrCreate?: pagesCreateOrConnectWithoutUsersInput | pagesCreateOrConnectWithoutUsersInput[]
+    upsert?: pagesUpsertWithWhereUniqueWithoutUsersInput | pagesUpsertWithWhereUniqueWithoutUsersInput[]
+    createMany?: pagesCreateManyUsersInputEnvelope
+    set?: pagesWhereUniqueInput | pagesWhereUniqueInput[]
+    disconnect?: pagesWhereUniqueInput | pagesWhereUniqueInput[]
+    delete?: pagesWhereUniqueInput | pagesWhereUniqueInput[]
+    connect?: pagesWhereUniqueInput | pagesWhereUniqueInput[]
+    update?: pagesUpdateWithWhereUniqueWithoutUsersInput | pagesUpdateWithWhereUniqueWithoutUsersInput[]
+    updateMany?: pagesUpdateManyWithWhereWithoutUsersInput | pagesUpdateManyWithWhereWithoutUsersInput[]
+    deleteMany?: pagesScalarWhereInput | pagesScalarWhereInput[]
   }
 
   export type rolesUpdateOneRequiredWithoutUsersNestedInput = {
@@ -77131,6 +80292,16 @@ export namespace Prisma {
     upsert?: rolesUpsertWithoutUsersInput
     connect?: rolesWhereUniqueInput
     update?: XOR<XOR<rolesUpdateToOneWithWhereWithoutUsersInput, rolesUpdateWithoutUsersInput>, rolesUncheckedUpdateWithoutUsersInput>
+  }
+
+  export type admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput = {
+    create?: XOR<admin_two_factorCreateWithoutUsersInput, admin_two_factorUncheckedCreateWithoutUsersInput>
+    connectOrCreate?: admin_two_factorCreateOrConnectWithoutUsersInput
+    upsert?: admin_two_factorUpsertWithoutUsersInput
+    disconnect?: admin_two_factorWhereInput | boolean
+    delete?: admin_two_factorWhereInput | boolean
+    connect?: admin_two_factorWhereUniqueInput
+    update?: XOR<XOR<admin_two_factorUpdateToOneWithWhereWithoutUsersInput, admin_two_factorUpdateWithoutUsersInput>, admin_two_factorUncheckedUpdateWithoutUsersInput>
   }
 
   export type audit_logsUncheckedUpdateManyWithoutUsersNestedInput = {
@@ -77217,6 +80388,20 @@ export namespace Prisma {
     deleteMany?: news_articlesScalarWhereInput | news_articlesScalarWhereInput[]
   }
 
+  export type order_status_historyUncheckedUpdateManyWithoutUsersNestedInput = {
+    create?: XOR<order_status_historyCreateWithoutUsersInput, order_status_historyUncheckedCreateWithoutUsersInput> | order_status_historyCreateWithoutUsersInput[] | order_status_historyUncheckedCreateWithoutUsersInput[]
+    connectOrCreate?: order_status_historyCreateOrConnectWithoutUsersInput | order_status_historyCreateOrConnectWithoutUsersInput[]
+    upsert?: order_status_historyUpsertWithWhereUniqueWithoutUsersInput | order_status_historyUpsertWithWhereUniqueWithoutUsersInput[]
+    createMany?: order_status_historyCreateManyUsersInputEnvelope
+    set?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    disconnect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    delete?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
+    update?: order_status_historyUpdateWithWhereUniqueWithoutUsersInput | order_status_historyUpdateWithWhereUniqueWithoutUsersInput[]
+    updateMany?: order_status_historyUpdateManyWithWhereWithoutUsersInput | order_status_historyUpdateManyWithWhereWithoutUsersInput[]
+    deleteMany?: order_status_historyScalarWhereInput | order_status_historyScalarWhereInput[]
+  }
+
   export type ordersUncheckedUpdateManyWithoutUsersNestedInput = {
     create?: XOR<ordersCreateWithoutUsersInput, ordersUncheckedCreateWithoutUsersInput> | ordersCreateWithoutUsersInput[] | ordersUncheckedCreateWithoutUsersInput[]
     connectOrCreate?: ordersCreateOrConnectWithoutUsersInput | ordersCreateOrConnectWithoutUsersInput[]
@@ -77243,6 +80428,20 @@ export namespace Prisma {
     update?: promotionsUpdateWithWhereUniqueWithoutUsersInput | promotionsUpdateWithWhereUniqueWithoutUsersInput[]
     updateMany?: promotionsUpdateManyWithWhereWithoutUsersInput | promotionsUpdateManyWithWhereWithoutUsersInput[]
     deleteMany?: promotionsScalarWhereInput | promotionsScalarWhereInput[]
+  }
+
+  export type refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput = {
+    create?: XOR<refresh_tokensCreateWithoutUsersInput, refresh_tokensUncheckedCreateWithoutUsersInput> | refresh_tokensCreateWithoutUsersInput[] | refresh_tokensUncheckedCreateWithoutUsersInput[]
+    connectOrCreate?: refresh_tokensCreateOrConnectWithoutUsersInput | refresh_tokensCreateOrConnectWithoutUsersInput[]
+    upsert?: refresh_tokensUpsertWithWhereUniqueWithoutUsersInput | refresh_tokensUpsertWithWhereUniqueWithoutUsersInput[]
+    createMany?: refresh_tokensCreateManyUsersInputEnvelope
+    set?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
+    disconnect?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
+    delete?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
+    connect?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
+    update?: refresh_tokensUpdateWithWhereUniqueWithoutUsersInput | refresh_tokensUpdateWithWhereUniqueWithoutUsersInput[]
+    updateMany?: refresh_tokensUpdateManyWithWhereWithoutUsersInput | refresh_tokensUpdateManyWithWhereWithoutUsersInput[]
+    deleteMany?: refresh_tokensScalarWhereInput | refresh_tokensScalarWhereInput[]
   }
 
   export type toolsUncheckedUpdateManyWithoutUsersNestedInput = {
@@ -77273,42 +80472,18 @@ export namespace Prisma {
     deleteMany?: user_permissionsScalarWhereInput | user_permissionsScalarWhereInput[]
   }
 
-  export type refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput = {
-    create?: XOR<refresh_tokensCreateWithoutUsersInput, refresh_tokensUncheckedCreateWithoutUsersInput> | refresh_tokensCreateWithoutUsersInput[] | refresh_tokensUncheckedCreateWithoutUsersInput[]
-    connectOrCreate?: refresh_tokensCreateOrConnectWithoutUsersInput | refresh_tokensCreateOrConnectWithoutUsersInput[]
-    upsert?: refresh_tokensUpsertWithWhereUniqueWithoutUsersInput | refresh_tokensUpsertWithWhereUniqueWithoutUsersInput[]
-    createMany?: refresh_tokensCreateManyUsersInputEnvelope
-    set?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
-    disconnect?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
-    delete?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
-    connect?: refresh_tokensWhereUniqueInput | refresh_tokensWhereUniqueInput[]
-    update?: refresh_tokensUpdateWithWhereUniqueWithoutUsersInput | refresh_tokensUpdateWithWhereUniqueWithoutUsersInput[]
-    updateMany?: refresh_tokensUpdateManyWithWhereWithoutUsersInput | refresh_tokensUpdateManyWithWhereWithoutUsersInput[]
-    deleteMany?: refresh_tokensScalarWhereInput | refresh_tokensScalarWhereInput[]
-  }
-
-  export type admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput = {
-    create?: XOR<admin_two_factorCreateWithoutUsersInput, admin_two_factorUncheckedCreateWithoutUsersInput>
-    connectOrCreate?: admin_two_factorCreateOrConnectWithoutUsersInput
-    upsert?: admin_two_factorUpsertWithoutUsersInput
-    disconnect?: admin_two_factorWhereInput | boolean
-    delete?: admin_two_factorWhereInput | boolean
-    connect?: admin_two_factorWhereUniqueInput
-    update?: XOR<XOR<admin_two_factorUpdateToOneWithWhereWithoutUsersInput, admin_two_factorUpdateWithoutUsersInput>, admin_two_factorUncheckedUpdateWithoutUsersInput>
-  }
-
-  export type order_status_historyUncheckedUpdateManyWithoutUsersNestedInput = {
-    create?: XOR<order_status_historyCreateWithoutUsersInput, order_status_historyUncheckedCreateWithoutUsersInput> | order_status_historyCreateWithoutUsersInput[] | order_status_historyUncheckedCreateWithoutUsersInput[]
-    connectOrCreate?: order_status_historyCreateOrConnectWithoutUsersInput | order_status_historyCreateOrConnectWithoutUsersInput[]
-    upsert?: order_status_historyUpsertWithWhereUniqueWithoutUsersInput | order_status_historyUpsertWithWhereUniqueWithoutUsersInput[]
-    createMany?: order_status_historyCreateManyUsersInputEnvelope
-    set?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    disconnect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    delete?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    connect?: order_status_historyWhereUniqueInput | order_status_historyWhereUniqueInput[]
-    update?: order_status_historyUpdateWithWhereUniqueWithoutUsersInput | order_status_historyUpdateWithWhereUniqueWithoutUsersInput[]
-    updateMany?: order_status_historyUpdateManyWithWhereWithoutUsersInput | order_status_historyUpdateManyWithWhereWithoutUsersInput[]
-    deleteMany?: order_status_historyScalarWhereInput | order_status_historyScalarWhereInput[]
+  export type pagesUncheckedUpdateManyWithoutUsersNestedInput = {
+    create?: XOR<pagesCreateWithoutUsersInput, pagesUncheckedCreateWithoutUsersInput> | pagesCreateWithoutUsersInput[] | pagesUncheckedCreateWithoutUsersInput[]
+    connectOrCreate?: pagesCreateOrConnectWithoutUsersInput | pagesCreateOrConnectWithoutUsersInput[]
+    upsert?: pagesUpsertWithWhereUniqueWithoutUsersInput | pagesUpsertWithWhereUniqueWithoutUsersInput[]
+    createMany?: pagesCreateManyUsersInputEnvelope
+    set?: pagesWhereUniqueInput | pagesWhereUniqueInput[]
+    disconnect?: pagesWhereUniqueInput | pagesWhereUniqueInput[]
+    delete?: pagesWhereUniqueInput | pagesWhereUniqueInput[]
+    connect?: pagesWhereUniqueInput | pagesWhereUniqueInput[]
+    update?: pagesUpdateWithWhereUniqueWithoutUsersInput | pagesUpdateWithWhereUniqueWithoutUsersInput[]
+    updateMany?: pagesUpdateManyWithWhereWithoutUsersInput | pagesUpdateManyWithWhereWithoutUsersInput[]
+    deleteMany?: pagesScalarWhereInput | pagesScalarWhereInput[]
   }
 
   export type customer_walletCreateNestedOneWithoutWallet_transactionsInput = {
@@ -77325,26 +80500,16 @@ export namespace Prisma {
     update?: XOR<XOR<customer_walletUpdateToOneWithWhereWithoutWallet_transactionsInput, customer_walletUpdateWithoutWallet_transactionsInput>, customer_walletUncheckedUpdateWithoutWallet_transactionsInput>
   }
 
-  export type usersCreateNestedOneWithoutRefresh_tokensInput = {
-    create?: XOR<usersCreateWithoutRefresh_tokensInput, usersUncheckedCreateWithoutRefresh_tokensInput>
-    connectOrCreate?: usersCreateOrConnectWithoutRefresh_tokensInput
-    connect?: usersWhereUniqueInput
-  }
-
   export type customersCreateNestedOneWithoutRefresh_tokensInput = {
     create?: XOR<customersCreateWithoutRefresh_tokensInput, customersUncheckedCreateWithoutRefresh_tokensInput>
     connectOrCreate?: customersCreateOrConnectWithoutRefresh_tokensInput
     connect?: customersWhereUniqueInput
   }
 
-  export type usersUpdateOneWithoutRefresh_tokensNestedInput = {
+  export type usersCreateNestedOneWithoutRefresh_tokensInput = {
     create?: XOR<usersCreateWithoutRefresh_tokensInput, usersUncheckedCreateWithoutRefresh_tokensInput>
     connectOrCreate?: usersCreateOrConnectWithoutRefresh_tokensInput
-    upsert?: usersUpsertWithoutRefresh_tokensInput
-    disconnect?: usersWhereInput | boolean
-    delete?: usersWhereInput | boolean
     connect?: usersWhereUniqueInput
-    update?: XOR<XOR<usersUpdateToOneWithWhereWithoutRefresh_tokensInput, usersUpdateWithoutRefresh_tokensInput>, usersUncheckedUpdateWithoutRefresh_tokensInput>
   }
 
   export type customersUpdateOneWithoutRefresh_tokensNestedInput = {
@@ -77355,6 +80520,16 @@ export namespace Prisma {
     delete?: customersWhereInput | boolean
     connect?: customersWhereUniqueInput
     update?: XOR<XOR<customersUpdateToOneWithWhereWithoutRefresh_tokensInput, customersUpdateWithoutRefresh_tokensInput>, customersUncheckedUpdateWithoutRefresh_tokensInput>
+  }
+
+  export type usersUpdateOneWithoutRefresh_tokensNestedInput = {
+    create?: XOR<usersCreateWithoutRefresh_tokensInput, usersUncheckedCreateWithoutRefresh_tokensInput>
+    connectOrCreate?: usersCreateOrConnectWithoutRefresh_tokensInput
+    upsert?: usersUpsertWithoutRefresh_tokensInput
+    disconnect?: usersWhereInput | boolean
+    delete?: usersWhereInput | boolean
+    connect?: usersWhereUniqueInput
+    update?: XOR<XOR<usersUpdateToOneWithWhereWithoutRefresh_tokensInput, usersUpdateWithoutRefresh_tokensInput>, usersUncheckedUpdateWithoutRefresh_tokensInput>
   }
 
   export type BoolFieldUpdateOperationsInput = {
@@ -77381,6 +80556,22 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type usersCreateNestedOneWithoutPagesInput = {
+    create?: XOR<usersCreateWithoutPagesInput, usersUncheckedCreateWithoutPagesInput>
+    connectOrCreate?: usersCreateOrConnectWithoutPagesInput
+    connect?: usersWhereUniqueInput
+  }
+
+  export type usersUpdateOneWithoutPagesNestedInput = {
+    create?: XOR<usersCreateWithoutPagesInput, usersUncheckedCreateWithoutPagesInput>
+    connectOrCreate?: usersCreateOrConnectWithoutPagesInput
+    upsert?: usersUpsertWithoutPagesInput
+    disconnect?: usersWhereInput | boolean
+    delete?: usersWhereInput | boolean
+    connect?: usersWhereUniqueInput
+    update?: XOR<XOR<usersUpdateToOneWithWhereWithoutPagesInput, usersUpdateWithoutPagesInput>, usersUncheckedUpdateWithoutPagesInput>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -77726,21 +80917,20 @@ export namespace Prisma {
     loyalty_points?: number | null
     referral_code?: string | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     customer_addresses?: customer_addressesCreateNestedManyWithoutCustomersInput
     customer_wallet?: customer_walletCreateNestedOneWithoutCustomersInput
     customer_wishlist?: customer_wishlistCreateNestedManyWithoutCustomersInput
     customers?: customersCreateNestedOneWithoutOther_customersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
-    orders?: ordersCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
+    orders?: ordersCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
   }
 
   export type customersUncheckedCreateWithoutAnalytics_eventsInput = {
@@ -77758,20 +80948,19 @@ export namespace Prisma {
     referral_code?: string | null
     referred_by?: number | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     customer_addresses?: customer_addressesUncheckedCreateNestedManyWithoutCustomersInput
     customer_wallet?: customer_walletUncheckedCreateNestedOneWithoutCustomersInput
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
-    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
+    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
   }
 
   export type customersCreateOrConnectWithoutAnalytics_eventsInput = {
@@ -77781,6 +80970,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutAnalytics_eventsInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -77819,6 +81009,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutAnalytics_eventsInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -77883,21 +81074,20 @@ export namespace Prisma {
     loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customer_addresses?: customer_addressesUpdateManyWithoutCustomersNestedInput
     customer_wallet?: customer_walletUpdateOneWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUpdateManyWithoutCustomersNestedInput
     customers?: customersUpdateOneWithoutOther_customersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
   }
 
   export type customersUncheckedUpdateWithoutAnalytics_eventsInput = {
@@ -77915,20 +81105,19 @@ export namespace Prisma {
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     referred_by?: NullableIntFieldUpdateOperationsInput | number | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customer_addresses?: customer_addressesUncheckedUpdateManyWithoutCustomersNestedInput
     customer_wallet?: customer_walletUncheckedUpdateOneWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
   }
 
   export type productsUpsertWithoutAnalytics_eventsInput = {
@@ -77944,6 +81133,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutAnalytics_eventsInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -77982,6 +81172,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutAnalytics_eventsInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -78028,18 +81219,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
     blog_posts?: blog_postsCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
     orders?: ordersCreateNestedManyWithoutUsersInput
     promotions?: promotionsCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
     tools?: toolsCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
+    pages?: pagesCreateNestedManyWithoutUsersInput
     roles: rolesCreateNestedOneWithoutUsersInput
   }
 
@@ -78056,18 +81248,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
     blog_posts?: blog_postsUncheckedCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesUncheckedCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesUncheckedCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesUncheckedCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesUncheckedCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
     orders?: ordersUncheckedCreateNestedManyWithoutUsersInput
     promotions?: promotionsUncheckedCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
     tools?: toolsUncheckedCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsUncheckedCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
+    pages?: pagesUncheckedCreateNestedManyWithoutUsersInput
   }
 
   export type usersCreateOrConnectWithoutAudit_logsInput = {
@@ -78097,18 +81290,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
     blog_posts?: blog_postsUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
     orders?: ordersUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
     tools?: toolsUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
+    pages?: pagesUpdateManyWithoutUsersNestedInput
     roles?: rolesUpdateOneRequiredWithoutUsersNestedInput
   }
 
@@ -78125,18 +81319,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
     blog_posts?: blog_postsUncheckedUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUncheckedUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUncheckedUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUncheckedUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUncheckedUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUncheckedUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
     tools?: toolsUncheckedUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUncheckedUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+    pages?: pagesUncheckedUpdateManyWithoutUsersNestedInput
   }
 
   export type blog_postsCreateWithoutBlog_categoriesInput = {
@@ -78145,6 +81340,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     status?: string | null
     published_at?: Date | string | null
     view_count?: number | null
@@ -78165,6 +81361,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     author_id: number
     status?: string | null
     published_at?: Date | string | null
@@ -78214,6 +81411,7 @@ export namespace Prisma {
     excerpt?: StringNullableFilter<"blog_posts"> | string | null
     content?: StringFilter<"blog_posts"> | string
     featured_image_url?: StringNullableFilter<"blog_posts"> | string | null
+    images?: JsonNullableFilter<"blog_posts">
     category_id?: IntNullableFilter<"blog_posts"> | number | null
     author_id?: IntFilter<"blog_posts"> | number
     status?: StringNullableFilter<"blog_posts"> | string | null
@@ -78233,6 +81431,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     status?: string | null
     published_at?: Date | string | null
     view_count?: number | null
@@ -78253,6 +81452,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: number | null
     author_id: number
     status?: string | null
@@ -78288,6 +81488,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     status?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     view_count?: NullableIntFieldUpdateOperationsInput | number | null
@@ -78308,6 +81509,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: NullableIntFieldUpdateOperationsInput | number | null
     author_id?: IntFieldUpdateOperationsInput | number
     status?: NullableStringFieldUpdateOperationsInput | string | null
@@ -78359,18 +81561,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
     orders?: ordersCreateNestedManyWithoutUsersInput
     promotions?: promotionsCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
     tools?: toolsCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
+    pages?: pagesCreateNestedManyWithoutUsersInput
     roles: rolesCreateNestedOneWithoutUsersInput
   }
 
@@ -78387,18 +81590,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsUncheckedCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesUncheckedCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesUncheckedCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesUncheckedCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesUncheckedCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
     orders?: ordersUncheckedCreateNestedManyWithoutUsersInput
     promotions?: promotionsUncheckedCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
     tools?: toolsUncheckedCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsUncheckedCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
+    pages?: pagesUncheckedCreateNestedManyWithoutUsersInput
   }
 
   export type usersCreateOrConnectWithoutBlog_postsInput = {
@@ -78489,18 +81693,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
     orders?: ordersUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
     tools?: toolsUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
+    pages?: pagesUpdateManyWithoutUsersNestedInput
     roles?: rolesUpdateOneRequiredWithoutUsersNestedInput
   }
 
@@ -78517,18 +81722,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUncheckedUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUncheckedUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUncheckedUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUncheckedUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUncheckedUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUncheckedUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
     tools?: toolsUncheckedUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUncheckedUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+    pages?: pagesUncheckedUpdateManyWithoutUsersNestedInput
   }
 
   export type blog_categoriesUpsertWithoutBlog_postsInput = {
@@ -78571,6 +81777,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutBrandsInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -78609,6 +81816,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutBrandsInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -78676,6 +81884,7 @@ export namespace Prisma {
     NOT?: productsScalarWhereInput | productsScalarWhereInput[]
     id?: IntFilter<"products"> | number
     sku?: StringFilter<"products"> | string
+    erp_item_code?: StringNullableFilter<"products"> | string | null
     name?: StringFilter<"products"> | string
     slug?: StringFilter<"products"> | string
     description?: StringFilter<"products"> | string
@@ -78733,6 +81942,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutCart_itemsInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -78771,6 +81981,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutCart_itemsInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -78814,6 +82025,7 @@ export namespace Prisma {
   export type product_variantsCreateWithoutCart_itemsInput = {
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -78829,6 +82041,7 @@ export namespace Prisma {
     product_id: number
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -78890,6 +82103,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutCart_itemsInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -78928,6 +82142,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutCart_itemsInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -78977,6 +82192,7 @@ export namespace Prisma {
   export type product_variantsUpdateWithoutCart_itemsInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -78992,6 +82208,7 @@ export namespace Prisma {
     product_id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -79084,6 +82301,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutCategoriesInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -79122,6 +82340,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutCategoriesInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -79273,18 +82492,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
     orders?: ordersCreateNestedManyWithoutUsersInput
     promotions?: promotionsCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
     tools?: toolsCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
+    pages?: pagesCreateNestedManyWithoutUsersInput
     roles: rolesCreateNestedOneWithoutUsersInput
   }
 
@@ -79301,18 +82521,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsUncheckedCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsUncheckedCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesUncheckedCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesUncheckedCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesUncheckedCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
     orders?: ordersUncheckedCreateNestedManyWithoutUsersInput
     promotions?: promotionsUncheckedCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
     tools?: toolsUncheckedCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsUncheckedCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
+    pages?: pagesUncheckedCreateNestedManyWithoutUsersInput
   }
 
   export type usersCreateOrConnectWithoutContact_messagesInput = {
@@ -79342,18 +82563,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
     orders?: ordersUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
     tools?: toolsUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
+    pages?: pagesUpdateManyWithoutUsersNestedInput
     roles?: rolesUpdateOneRequiredWithoutUsersNestedInput
   }
 
@@ -79370,18 +82592,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUncheckedUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUncheckedUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUncheckedUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUncheckedUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUncheckedUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUncheckedUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
     tools?: toolsUncheckedUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUncheckedUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+    pages?: pagesUncheckedUpdateManyWithoutUsersNestedInput
   }
 
   export type customersCreateWithoutCustomer_addressesInput = {
@@ -79397,21 +82620,20 @@ export namespace Prisma {
     loyalty_points?: number | null
     referral_code?: string | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     analytics_events?: analytics_eventsCreateNestedManyWithoutCustomersInput
     customer_wallet?: customer_walletCreateNestedOneWithoutCustomersInput
     customer_wishlist?: customer_wishlistCreateNestedManyWithoutCustomersInput
     customers?: customersCreateNestedOneWithoutOther_customersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
-    orders?: ordersCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
+    orders?: ordersCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
   }
 
   export type customersUncheckedCreateWithoutCustomer_addressesInput = {
@@ -79429,20 +82651,19 @@ export namespace Prisma {
     referral_code?: string | null
     referred_by?: number | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     analytics_events?: analytics_eventsUncheckedCreateNestedManyWithoutCustomersInput
     customer_wallet?: customer_walletUncheckedCreateNestedOneWithoutCustomersInput
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
-    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
+    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
   }
 
   export type customersCreateOrConnectWithoutCustomer_addressesInput = {
@@ -79474,21 +82695,20 @@ export namespace Prisma {
     loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     analytics_events?: analytics_eventsUpdateManyWithoutCustomersNestedInput
     customer_wallet?: customer_walletUpdateOneWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUpdateManyWithoutCustomersNestedInput
     customers?: customersUpdateOneWithoutOther_customersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
   }
 
   export type customersUncheckedUpdateWithoutCustomer_addressesInput = {
@@ -79506,20 +82726,19 @@ export namespace Prisma {
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     referred_by?: NullableIntFieldUpdateOperationsInput | number | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     analytics_events?: analytics_eventsUncheckedUpdateManyWithoutCustomersNestedInput
     customer_wallet?: customer_walletUncheckedUpdateOneWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
   }
 
   export type customersCreateWithoutCustomer_walletInput = {
@@ -79535,21 +82754,20 @@ export namespace Prisma {
     loyalty_points?: number | null
     referral_code?: string | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     analytics_events?: analytics_eventsCreateNestedManyWithoutCustomersInput
     customer_addresses?: customer_addressesCreateNestedManyWithoutCustomersInput
     customer_wishlist?: customer_wishlistCreateNestedManyWithoutCustomersInput
     customers?: customersCreateNestedOneWithoutOther_customersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
-    orders?: ordersCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
+    orders?: ordersCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
   }
 
   export type customersUncheckedCreateWithoutCustomer_walletInput = {
@@ -79567,20 +82785,19 @@ export namespace Prisma {
     referral_code?: string | null
     referred_by?: number | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     analytics_events?: analytics_eventsUncheckedCreateNestedManyWithoutCustomersInput
     customer_addresses?: customer_addressesUncheckedCreateNestedManyWithoutCustomersInput
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
-    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
+    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
   }
 
   export type customersCreateOrConnectWithoutCustomer_walletInput = {
@@ -79639,21 +82856,20 @@ export namespace Prisma {
     loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     analytics_events?: analytics_eventsUpdateManyWithoutCustomersNestedInput
     customer_addresses?: customer_addressesUpdateManyWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUpdateManyWithoutCustomersNestedInput
     customers?: customersUpdateOneWithoutOther_customersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
   }
 
   export type customersUncheckedUpdateWithoutCustomer_walletInput = {
@@ -79671,20 +82887,19 @@ export namespace Prisma {
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     referred_by?: NullableIntFieldUpdateOperationsInput | number | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     analytics_events?: analytics_eventsUncheckedUpdateManyWithoutCustomersNestedInput
     customer_addresses?: customer_addressesUncheckedUpdateManyWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
   }
 
   export type wallet_transactionsUpsertWithWhereUniqueWithoutCustomer_walletInput = {
@@ -79729,21 +82944,20 @@ export namespace Prisma {
     loyalty_points?: number | null
     referral_code?: string | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     analytics_events?: analytics_eventsCreateNestedManyWithoutCustomersInput
     customer_addresses?: customer_addressesCreateNestedManyWithoutCustomersInput
     customer_wallet?: customer_walletCreateNestedOneWithoutCustomersInput
     customers?: customersCreateNestedOneWithoutOther_customersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
-    orders?: ordersCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
+    orders?: ordersCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
   }
 
   export type customersUncheckedCreateWithoutCustomer_wishlistInput = {
@@ -79761,20 +82975,19 @@ export namespace Prisma {
     referral_code?: string | null
     referred_by?: number | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     analytics_events?: analytics_eventsUncheckedCreateNestedManyWithoutCustomersInput
     customer_addresses?: customer_addressesUncheckedCreateNestedManyWithoutCustomersInput
     customer_wallet?: customer_walletUncheckedCreateNestedOneWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
-    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
+    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
   }
 
   export type customersCreateOrConnectWithoutCustomer_wishlistInput = {
@@ -79784,6 +82997,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutCustomer_wishlistInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -79822,6 +83036,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutCustomer_wishlistInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -79886,21 +83101,20 @@ export namespace Prisma {
     loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     analytics_events?: analytics_eventsUpdateManyWithoutCustomersNestedInput
     customer_addresses?: customer_addressesUpdateManyWithoutCustomersNestedInput
     customer_wallet?: customer_walletUpdateOneWithoutCustomersNestedInput
     customers?: customersUpdateOneWithoutOther_customersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
   }
 
   export type customersUncheckedUpdateWithoutCustomer_wishlistInput = {
@@ -79918,20 +83132,19 @@ export namespace Prisma {
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     referred_by?: NullableIntFieldUpdateOperationsInput | number | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     analytics_events?: analytics_eventsUncheckedUpdateManyWithoutCustomersNestedInput
     customer_addresses?: customer_addressesUncheckedUpdateManyWithoutCustomersNestedInput
     customer_wallet?: customer_walletUncheckedUpdateOneWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
   }
 
   export type productsUpsertWithoutCustomer_wishlistInput = {
@@ -79947,6 +83160,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutCustomer_wishlistInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -79985,6 +83199,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutCustomer_wishlistInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -80144,21 +83359,20 @@ export namespace Prisma {
     loyalty_points?: number | null
     referral_code?: string | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     analytics_events?: analytics_eventsCreateNestedManyWithoutCustomersInput
     customer_addresses?: customer_addressesCreateNestedManyWithoutCustomersInput
     customer_wallet?: customer_walletCreateNestedOneWithoutCustomersInput
     customer_wishlist?: customer_wishlistCreateNestedManyWithoutCustomersInput
     customers?: customersCreateNestedOneWithoutOther_customersInput
-    orders?: ordersCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
+    orders?: ordersCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
   }
 
   export type customersUncheckedCreateWithoutOther_customersInput = {
@@ -80176,20 +83390,19 @@ export namespace Prisma {
     referral_code?: string | null
     referred_by?: number | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     analytics_events?: analytics_eventsUncheckedCreateNestedManyWithoutCustomersInput
     customer_addresses?: customer_addressesUncheckedCreateNestedManyWithoutCustomersInput
     customer_wallet?: customer_walletUncheckedCreateNestedOneWithoutCustomersInput
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
-    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
+    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
   }
 
   export type customersCreateOrConnectWithoutOther_customersInput = {
@@ -80210,21 +83423,20 @@ export namespace Prisma {
     loyalty_points?: number | null
     referral_code?: string | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     analytics_events?: analytics_eventsCreateNestedManyWithoutCustomersInput
     customer_addresses?: customer_addressesCreateNestedManyWithoutCustomersInput
     customer_wallet?: customer_walletCreateNestedOneWithoutCustomersInput
     customer_wishlist?: customer_wishlistCreateNestedManyWithoutCustomersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
-    orders?: ordersCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
+    orders?: ordersCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
   }
 
   export type customersUncheckedCreateWithoutCustomersInput = {
@@ -80241,21 +83453,20 @@ export namespace Prisma {
     loyalty_points?: number | null
     referral_code?: string | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     analytics_events?: analytics_eventsUncheckedCreateNestedManyWithoutCustomersInput
     customer_addresses?: customer_addressesUncheckedCreateNestedManyWithoutCustomersInput
     customer_wallet?: customer_walletUncheckedCreateNestedOneWithoutCustomersInput
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
-    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
+    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
   }
 
   export type customersCreateOrConnectWithoutCustomersInput = {
@@ -80265,6 +83476,33 @@ export namespace Prisma {
 
   export type customersCreateManyCustomersInputEnvelope = {
     data: customersCreateManyCustomersInput | customersCreateManyCustomersInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type order_status_historyCreateWithoutCustomersInput = {
+    status: string
+    notes?: string | null
+    created_at?: Date | string | null
+    users?: usersCreateNestedOneWithoutOrder_status_historyInput
+    orders: ordersCreateNestedOneWithoutOrder_status_historyInput
+  }
+
+  export type order_status_historyUncheckedCreateWithoutCustomersInput = {
+    id?: number
+    order_id: number
+    status: string
+    notes?: string | null
+    created_by_user?: number | null
+    created_at?: Date | string | null
+  }
+
+  export type order_status_historyCreateOrConnectWithoutCustomersInput = {
+    where: order_status_historyWhereUniqueInput
+    create: XOR<order_status_historyCreateWithoutCustomersInput, order_status_historyUncheckedCreateWithoutCustomersInput>
+  }
+
+  export type order_status_historyCreateManyCustomersInputEnvelope = {
+    data: order_status_historyCreateManyCustomersInput | order_status_historyCreateManyCustomersInput[]
     skipDuplicates?: boolean
   }
 
@@ -80287,14 +83525,15 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsCreateNestedManyWithoutOrdersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutOrdersInput
     users?: usersCreateNestedOneWithoutOrdersInput
     discount_codes?: discount_codesCreateNestedOneWithoutOrdersInput
     payments?: paymentsCreateNestedOneWithoutOrdersInput
     shipments?: shipmentsCreateNestedOneWithoutOrdersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersUncheckedCreateWithoutCustomersInput = {
@@ -80317,14 +83556,15 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     assigned_to?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsUncheckedCreateNestedManyWithoutOrdersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
     payments?: paymentsUncheckedCreateNestedOneWithoutOrdersInput
     shipments?: shipmentsUncheckedCreateNestedOneWithoutOrdersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersCreateOrConnectWithoutCustomersInput = {
@@ -80334,76 +83574,6 @@ export namespace Prisma {
 
   export type ordersCreateManyCustomersInputEnvelope = {
     data: ordersCreateManyCustomersInput | ordersCreateManyCustomersInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type product_reviewsCreateWithoutCustomersInput = {
-    reviewer_name: string
-    reviewer_email: string
-    rating: number
-    title?: string | null
-    content: string
-    is_verified_purchase?: boolean | null
-    is_approved?: boolean | null
-    helpful_count?: number | null
-    created_at?: Date | string | null
-    products: productsCreateNestedOneWithoutProduct_reviewsInput
-  }
-
-  export type product_reviewsUncheckedCreateWithoutCustomersInput = {
-    id?: number
-    product_id: number
-    reviewer_name: string
-    reviewer_email: string
-    rating: number
-    title?: string | null
-    content: string
-    is_verified_purchase?: boolean | null
-    is_approved?: boolean | null
-    helpful_count?: number | null
-    created_at?: Date | string | null
-  }
-
-  export type product_reviewsCreateOrConnectWithoutCustomersInput = {
-    where: product_reviewsWhereUniqueInput
-    create: XOR<product_reviewsCreateWithoutCustomersInput, product_reviewsUncheckedCreateWithoutCustomersInput>
-  }
-
-  export type product_reviewsCreateManyCustomersInputEnvelope = {
-    data: product_reviewsCreateManyCustomersInput | product_reviewsCreateManyCustomersInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type shopping_cartsCreateWithoutCustomersInput = {
-    session_id?: string | null
-    total_items?: number | null
-    subtotal?: Decimal | DecimalJsLike | number | string | null
-    discount_amount?: Decimal | DecimalJsLike | number | string | null
-    total_price?: Decimal | DecimalJsLike | number | string | null
-    expires_at?: Date | string | null
-    created_at?: Date | string | null
-    cart_items?: cart_itemsCreateNestedManyWithoutShopping_cartsInput
-  }
-
-  export type shopping_cartsUncheckedCreateWithoutCustomersInput = {
-    id?: number
-    session_id?: string | null
-    total_items?: number | null
-    subtotal?: Decimal | DecimalJsLike | number | string | null
-    discount_amount?: Decimal | DecimalJsLike | number | string | null
-    total_price?: Decimal | DecimalJsLike | number | string | null
-    expires_at?: Date | string | null
-    created_at?: Date | string | null
-    cart_items?: cart_itemsUncheckedCreateNestedManyWithoutShopping_cartsInput
-  }
-
-  export type shopping_cartsCreateOrConnectWithoutCustomersInput = {
-    where: shopping_cartsWhereUniqueInput
-    create: XOR<shopping_cartsCreateWithoutCustomersInput, shopping_cartsUncheckedCreateWithoutCustomersInput>
-  }
-
-  export type shopping_cartsCreateManyCustomersInputEnvelope = {
-    data: shopping_cartsCreateManyCustomersInput | shopping_cartsCreateManyCustomersInput[]
     skipDuplicates?: boolean
   }
 
@@ -80440,30 +83610,36 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type order_status_historyCreateWithoutCustomersInput = {
-    status: string
-    notes?: string | null
+  export type shopping_cartsCreateWithoutCustomersInput = {
+    session_id?: string | null
+    total_items?: number | null
+    subtotal?: Decimal | DecimalJsLike | number | string | null
+    discount_amount?: Decimal | DecimalJsLike | number | string | null
+    total_price?: Decimal | DecimalJsLike | number | string | null
+    expires_at?: Date | string | null
     created_at?: Date | string | null
-    orders: ordersCreateNestedOneWithoutOrder_status_historyInput
-    users?: usersCreateNestedOneWithoutOrder_status_historyInput
+    cart_items?: cart_itemsCreateNestedManyWithoutShopping_cartsInput
   }
 
-  export type order_status_historyUncheckedCreateWithoutCustomersInput = {
+  export type shopping_cartsUncheckedCreateWithoutCustomersInput = {
     id?: number
-    order_id: number
-    status: string
-    notes?: string | null
-    created_by_user?: number | null
+    session_id?: string | null
+    total_items?: number | null
+    subtotal?: Decimal | DecimalJsLike | number | string | null
+    discount_amount?: Decimal | DecimalJsLike | number | string | null
+    total_price?: Decimal | DecimalJsLike | number | string | null
+    expires_at?: Date | string | null
     created_at?: Date | string | null
+    cart_items?: cart_itemsUncheckedCreateNestedManyWithoutShopping_cartsInput
   }
 
-  export type order_status_historyCreateOrConnectWithoutCustomersInput = {
-    where: order_status_historyWhereUniqueInput
-    create: XOR<order_status_historyCreateWithoutCustomersInput, order_status_historyUncheckedCreateWithoutCustomersInput>
+  export type shopping_cartsCreateOrConnectWithoutCustomersInput = {
+    where: shopping_cartsWhereUniqueInput
+    create: XOR<shopping_cartsCreateWithoutCustomersInput, shopping_cartsUncheckedCreateWithoutCustomersInput>
   }
 
-  export type order_status_historyCreateManyCustomersInputEnvelope = {
-    data: order_status_historyCreateManyCustomersInput | order_status_historyCreateManyCustomersInput[]
+  export type shopping_cartsCreateManyCustomersInputEnvelope = {
+    data: shopping_cartsCreateManyCustomersInput | shopping_cartsCreateManyCustomersInput[]
     skipDuplicates?: boolean
   }
 
@@ -80609,21 +83785,20 @@ export namespace Prisma {
     loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     analytics_events?: analytics_eventsUpdateManyWithoutCustomersNestedInput
     customer_addresses?: customer_addressesUpdateManyWithoutCustomersNestedInput
     customer_wallet?: customer_walletUpdateOneWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUpdateManyWithoutCustomersNestedInput
     customers?: customersUpdateOneWithoutOther_customersNestedInput
-    orders?: ordersUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
   }
 
   export type customersUncheckedUpdateWithoutOther_customersInput = {
@@ -80641,20 +83816,19 @@ export namespace Prisma {
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     referred_by?: NullableIntFieldUpdateOperationsInput | number | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     analytics_events?: analytics_eventsUncheckedUpdateManyWithoutCustomersNestedInput
     customer_addresses?: customer_addressesUncheckedUpdateManyWithoutCustomersNestedInput
     customer_wallet?: customer_walletUncheckedUpdateOneWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
   }
 
   export type customersUpsertWithWhereUniqueWithoutCustomersInput = {
@@ -80691,11 +83865,40 @@ export namespace Prisma {
     referral_code?: StringNullableFilter<"customers"> | string | null
     referred_by?: IntNullableFilter<"customers"> | number | null
     is_active?: BoolNullableFilter<"customers"> | boolean | null
+    created_at?: DateTimeNullableFilter<"customers"> | Date | string | null
+    updated_at?: DateTimeNullableFilter<"customers"> | Date | string | null
     email_verified_at?: DateTimeNullableFilter<"customers"> | Date | string | null
     last_login_at?: DateTimeNullableFilter<"customers"> | Date | string | null
     login_provider?: StringNullableFilter<"customers"> | string | null
-    created_at?: DateTimeNullableFilter<"customers"> | Date | string | null
-    updated_at?: DateTimeNullableFilter<"customers"> | Date | string | null
+  }
+
+  export type order_status_historyUpsertWithWhereUniqueWithoutCustomersInput = {
+    where: order_status_historyWhereUniqueInput
+    update: XOR<order_status_historyUpdateWithoutCustomersInput, order_status_historyUncheckedUpdateWithoutCustomersInput>
+    create: XOR<order_status_historyCreateWithoutCustomersInput, order_status_historyUncheckedCreateWithoutCustomersInput>
+  }
+
+  export type order_status_historyUpdateWithWhereUniqueWithoutCustomersInput = {
+    where: order_status_historyWhereUniqueInput
+    data: XOR<order_status_historyUpdateWithoutCustomersInput, order_status_historyUncheckedUpdateWithoutCustomersInput>
+  }
+
+  export type order_status_historyUpdateManyWithWhereWithoutCustomersInput = {
+    where: order_status_historyScalarWhereInput
+    data: XOR<order_status_historyUpdateManyMutationInput, order_status_historyUncheckedUpdateManyWithoutCustomersInput>
+  }
+
+  export type order_status_historyScalarWhereInput = {
+    AND?: order_status_historyScalarWhereInput | order_status_historyScalarWhereInput[]
+    OR?: order_status_historyScalarWhereInput[]
+    NOT?: order_status_historyScalarWhereInput | order_status_historyScalarWhereInput[]
+    id?: IntFilter<"order_status_history"> | number
+    order_id?: IntFilter<"order_status_history"> | number
+    status?: StringFilter<"order_status_history"> | string
+    notes?: StringNullableFilter<"order_status_history"> | string | null
+    created_by_user?: IntNullableFilter<"order_status_history"> | number | null
+    created_by_cust?: IntNullableFilter<"order_status_history"> | number | null
+    created_at?: DateTimeNullableFilter<"order_status_history"> | Date | string | null
   }
 
   export type ordersUpsertWithWhereUniqueWithoutCustomersInput = {
@@ -80738,75 +83941,11 @@ export namespace Prisma {
     shipping_status?: StringNullableFilter<"orders"> | string | null
     notes?: StringNullableFilter<"orders"> | string | null
     admin_notes?: StringNullableFilter<"orders"> | string | null
+    erp_quotation_id?: StringNullableFilter<"orders"> | string | null
     discount_code_id?: IntNullableFilter<"orders"> | number | null
     assigned_to?: IntNullableFilter<"orders"> | number | null
     created_at?: DateTimeNullableFilter<"orders"> | Date | string | null
     updated_at?: DateTimeNullableFilter<"orders"> | Date | string | null
-  }
-
-  export type product_reviewsUpsertWithWhereUniqueWithoutCustomersInput = {
-    where: product_reviewsWhereUniqueInput
-    update: XOR<product_reviewsUpdateWithoutCustomersInput, product_reviewsUncheckedUpdateWithoutCustomersInput>
-    create: XOR<product_reviewsCreateWithoutCustomersInput, product_reviewsUncheckedCreateWithoutCustomersInput>
-  }
-
-  export type product_reviewsUpdateWithWhereUniqueWithoutCustomersInput = {
-    where: product_reviewsWhereUniqueInput
-    data: XOR<product_reviewsUpdateWithoutCustomersInput, product_reviewsUncheckedUpdateWithoutCustomersInput>
-  }
-
-  export type product_reviewsUpdateManyWithWhereWithoutCustomersInput = {
-    where: product_reviewsScalarWhereInput
-    data: XOR<product_reviewsUpdateManyMutationInput, product_reviewsUncheckedUpdateManyWithoutCustomersInput>
-  }
-
-  export type product_reviewsScalarWhereInput = {
-    AND?: product_reviewsScalarWhereInput | product_reviewsScalarWhereInput[]
-    OR?: product_reviewsScalarWhereInput[]
-    NOT?: product_reviewsScalarWhereInput | product_reviewsScalarWhereInput[]
-    id?: IntFilter<"product_reviews"> | number
-    product_id?: IntFilter<"product_reviews"> | number
-    customer_id?: IntNullableFilter<"product_reviews"> | number | null
-    reviewer_name?: StringFilter<"product_reviews"> | string
-    reviewer_email?: StringFilter<"product_reviews"> | string
-    rating?: IntFilter<"product_reviews"> | number
-    title?: StringNullableFilter<"product_reviews"> | string | null
-    content?: StringFilter<"product_reviews"> | string
-    is_verified_purchase?: BoolNullableFilter<"product_reviews"> | boolean | null
-    is_approved?: BoolNullableFilter<"product_reviews"> | boolean | null
-    helpful_count?: IntNullableFilter<"product_reviews"> | number | null
-    created_at?: DateTimeNullableFilter<"product_reviews"> | Date | string | null
-  }
-
-  export type shopping_cartsUpsertWithWhereUniqueWithoutCustomersInput = {
-    where: shopping_cartsWhereUniqueInput
-    update: XOR<shopping_cartsUpdateWithoutCustomersInput, shopping_cartsUncheckedUpdateWithoutCustomersInput>
-    create: XOR<shopping_cartsCreateWithoutCustomersInput, shopping_cartsUncheckedCreateWithoutCustomersInput>
-  }
-
-  export type shopping_cartsUpdateWithWhereUniqueWithoutCustomersInput = {
-    where: shopping_cartsWhereUniqueInput
-    data: XOR<shopping_cartsUpdateWithoutCustomersInput, shopping_cartsUncheckedUpdateWithoutCustomersInput>
-  }
-
-  export type shopping_cartsUpdateManyWithWhereWithoutCustomersInput = {
-    where: shopping_cartsScalarWhereInput
-    data: XOR<shopping_cartsUpdateManyMutationInput, shopping_cartsUncheckedUpdateManyWithoutCustomersInput>
-  }
-
-  export type shopping_cartsScalarWhereInput = {
-    AND?: shopping_cartsScalarWhereInput | shopping_cartsScalarWhereInput[]
-    OR?: shopping_cartsScalarWhereInput[]
-    NOT?: shopping_cartsScalarWhereInput | shopping_cartsScalarWhereInput[]
-    id?: IntFilter<"shopping_carts"> | number
-    session_id?: StringNullableFilter<"shopping_carts"> | string | null
-    customer_id?: IntNullableFilter<"shopping_carts"> | number | null
-    total_items?: IntNullableFilter<"shopping_carts"> | number | null
-    subtotal?: DecimalNullableFilter<"shopping_carts"> | Decimal | DecimalJsLike | number | string | null
-    discount_amount?: DecimalNullableFilter<"shopping_carts"> | Decimal | DecimalJsLike | number | string | null
-    total_price?: DecimalNullableFilter<"shopping_carts"> | Decimal | DecimalJsLike | number | string | null
-    expires_at?: DateTimeNullableFilter<"shopping_carts"> | Date | string | null
-    created_at?: DateTimeNullableFilter<"shopping_carts"> | Date | string | null
   }
 
   export type refresh_tokensUpsertWithWhereUniqueWithoutCustomersInput = {
@@ -80841,33 +83980,35 @@ export namespace Prisma {
     created_at?: DateTimeNullableFilter<"refresh_tokens"> | Date | string | null
   }
 
-  export type order_status_historyUpsertWithWhereUniqueWithoutCustomersInput = {
-    where: order_status_historyWhereUniqueInput
-    update: XOR<order_status_historyUpdateWithoutCustomersInput, order_status_historyUncheckedUpdateWithoutCustomersInput>
-    create: XOR<order_status_historyCreateWithoutCustomersInput, order_status_historyUncheckedCreateWithoutCustomersInput>
+  export type shopping_cartsUpsertWithWhereUniqueWithoutCustomersInput = {
+    where: shopping_cartsWhereUniqueInput
+    update: XOR<shopping_cartsUpdateWithoutCustomersInput, shopping_cartsUncheckedUpdateWithoutCustomersInput>
+    create: XOR<shopping_cartsCreateWithoutCustomersInput, shopping_cartsUncheckedCreateWithoutCustomersInput>
   }
 
-  export type order_status_historyUpdateWithWhereUniqueWithoutCustomersInput = {
-    where: order_status_historyWhereUniqueInput
-    data: XOR<order_status_historyUpdateWithoutCustomersInput, order_status_historyUncheckedUpdateWithoutCustomersInput>
+  export type shopping_cartsUpdateWithWhereUniqueWithoutCustomersInput = {
+    where: shopping_cartsWhereUniqueInput
+    data: XOR<shopping_cartsUpdateWithoutCustomersInput, shopping_cartsUncheckedUpdateWithoutCustomersInput>
   }
 
-  export type order_status_historyUpdateManyWithWhereWithoutCustomersInput = {
-    where: order_status_historyScalarWhereInput
-    data: XOR<order_status_historyUpdateManyMutationInput, order_status_historyUncheckedUpdateManyWithoutCustomersInput>
+  export type shopping_cartsUpdateManyWithWhereWithoutCustomersInput = {
+    where: shopping_cartsScalarWhereInput
+    data: XOR<shopping_cartsUpdateManyMutationInput, shopping_cartsUncheckedUpdateManyWithoutCustomersInput>
   }
 
-  export type order_status_historyScalarWhereInput = {
-    AND?: order_status_historyScalarWhereInput | order_status_historyScalarWhereInput[]
-    OR?: order_status_historyScalarWhereInput[]
-    NOT?: order_status_historyScalarWhereInput | order_status_historyScalarWhereInput[]
-    id?: IntFilter<"order_status_history"> | number
-    order_id?: IntFilter<"order_status_history"> | number
-    status?: StringFilter<"order_status_history"> | string
-    notes?: StringNullableFilter<"order_status_history"> | string | null
-    created_by_user?: IntNullableFilter<"order_status_history"> | number | null
-    created_by_cust?: IntNullableFilter<"order_status_history"> | number | null
-    created_at?: DateTimeNullableFilter<"order_status_history"> | Date | string | null
+  export type shopping_cartsScalarWhereInput = {
+    AND?: shopping_cartsScalarWhereInput | shopping_cartsScalarWhereInput[]
+    OR?: shopping_cartsScalarWhereInput[]
+    NOT?: shopping_cartsScalarWhereInput | shopping_cartsScalarWhereInput[]
+    id?: IntFilter<"shopping_carts"> | number
+    session_id?: StringNullableFilter<"shopping_carts"> | string | null
+    customer_id?: IntNullableFilter<"shopping_carts"> | number | null
+    total_items?: IntNullableFilter<"shopping_carts"> | number | null
+    subtotal?: DecimalNullableFilter<"shopping_carts"> | Decimal | DecimalJsLike | number | string | null
+    discount_amount?: DecimalNullableFilter<"shopping_carts"> | Decimal | DecimalJsLike | number | string | null
+    total_price?: DecimalNullableFilter<"shopping_carts"> | Decimal | DecimalJsLike | number | string | null
+    expires_at?: DateTimeNullableFilter<"shopping_carts"> | Date | string | null
+    created_at?: DateTimeNullableFilter<"shopping_carts"> | Date | string | null
   }
 
   export type usersCreateWithoutDiscount_codesInput = {
@@ -80881,18 +84022,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
     orders?: ordersCreateNestedManyWithoutUsersInput
     promotions?: promotionsCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
     tools?: toolsCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
+    pages?: pagesCreateNestedManyWithoutUsersInput
     roles: rolesCreateNestedOneWithoutUsersInput
   }
 
@@ -80909,18 +84051,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsUncheckedCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsUncheckedCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesUncheckedCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesUncheckedCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesUncheckedCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
     orders?: ordersUncheckedCreateNestedManyWithoutUsersInput
     promotions?: promotionsUncheckedCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
     tools?: toolsUncheckedCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsUncheckedCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
+    pages?: pagesUncheckedCreateNestedManyWithoutUsersInput
   }
 
   export type usersCreateOrConnectWithoutDiscount_codesInput = {
@@ -80947,14 +84090,15 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsCreateNestedManyWithoutOrdersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutOrdersInput
     users?: usersCreateNestedOneWithoutOrdersInput
     customers: customersCreateNestedOneWithoutOrdersInput
     payments?: paymentsCreateNestedOneWithoutOrdersInput
     shipments?: shipmentsCreateNestedOneWithoutOrdersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersUncheckedCreateWithoutDiscount_codesInput = {
@@ -80978,13 +84122,14 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     assigned_to?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsUncheckedCreateNestedManyWithoutOrdersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
     payments?: paymentsUncheckedCreateNestedOneWithoutOrdersInput
     shipments?: shipmentsUncheckedCreateNestedOneWithoutOrdersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersCreateOrConnectWithoutDiscount_codesInput = {
@@ -81019,18 +84164,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
     orders?: ordersUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
     tools?: toolsUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
+    pages?: pagesUpdateManyWithoutUsersNestedInput
     roles?: rolesUpdateOneRequiredWithoutUsersNestedInput
   }
 
@@ -81047,18 +84193,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUncheckedUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUncheckedUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUncheckedUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUncheckedUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUncheckedUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUncheckedUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
     tools?: toolsUncheckedUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUncheckedUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+    pages?: pagesUncheckedUpdateManyWithoutUsersNestedInput
   }
 
   export type ordersUpsertWithWhereUniqueWithoutDiscount_codesInput = {
@@ -81079,6 +84226,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutFaqsInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -81117,6 +84265,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutFaqsInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -81170,6 +84319,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutFaqsInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -81208,6 +84358,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutFaqsInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -81287,6 +84438,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutFlash_sale_productsInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -81325,6 +84477,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutFlash_sale_productsInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -81426,6 +84579,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutFlash_sale_productsInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -81464,6 +84618,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutFlash_sale_productsInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -81539,18 +84694,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
     orders?: ordersCreateNestedManyWithoutUsersInput
     promotions?: promotionsCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
     tools?: toolsCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
+    pages?: pagesCreateNestedManyWithoutUsersInput
     roles: rolesCreateNestedOneWithoutUsersInput
   }
 
@@ -81567,18 +84723,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsUncheckedCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsUncheckedCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesUncheckedCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesUncheckedCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesUncheckedCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
     orders?: ordersUncheckedCreateNestedManyWithoutUsersInput
     promotions?: promotionsUncheckedCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
     tools?: toolsUncheckedCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsUncheckedCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
+    pages?: pagesUncheckedCreateNestedManyWithoutUsersInput
   }
 
   export type usersCreateOrConnectWithoutFlash_salesInput = {
@@ -81638,18 +84795,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
     orders?: ordersUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
     tools?: toolsUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
+    pages?: pagesUpdateManyWithoutUsersNestedInput
     roles?: rolesUpdateOneRequiredWithoutUsersNestedInput
   }
 
@@ -81666,18 +84824,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUncheckedUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUncheckedUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUncheckedUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUncheckedUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUncheckedUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUncheckedUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
     tools?: toolsUncheckedUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUncheckedUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+    pages?: pagesUncheckedUpdateManyWithoutUsersNestedInput
   }
 
   export type usersCreateWithoutNews_articlesInput = {
@@ -81691,18 +84850,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
     orders?: ordersCreateNestedManyWithoutUsersInput
     promotions?: promotionsCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
     tools?: toolsCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
+    pages?: pagesCreateNestedManyWithoutUsersInput
     roles: rolesCreateNestedOneWithoutUsersInput
   }
 
@@ -81719,18 +84879,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsUncheckedCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsUncheckedCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesUncheckedCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesUncheckedCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesUncheckedCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
     orders?: ordersUncheckedCreateNestedManyWithoutUsersInput
     promotions?: promotionsUncheckedCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
     tools?: toolsUncheckedCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsUncheckedCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
+    pages?: pagesUncheckedCreateNestedManyWithoutUsersInput
   }
 
   export type usersCreateOrConnectWithoutNews_articlesInput = {
@@ -81786,18 +84947,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
     orders?: ordersUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
     tools?: toolsUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
+    pages?: pagesUpdateManyWithoutUsersNestedInput
     roles?: rolesUpdateOneRequiredWithoutUsersNestedInput
   }
 
@@ -81814,18 +84976,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUncheckedUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUncheckedUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUncheckedUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUncheckedUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUncheckedUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUncheckedUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
     tools?: toolsUncheckedUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUncheckedUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+    pages?: pagesUncheckedUpdateManyWithoutUsersNestedInput
   }
 
   export type news_categoriesUpsertWithoutNews_articlesInput = {
@@ -81968,14 +85131,15 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    order_status_history?: order_status_historyCreateNestedManyWithoutOrdersInput
     users?: usersCreateNestedOneWithoutOrdersInput
     customers: customersCreateNestedOneWithoutOrdersInput
     discount_codes?: discount_codesCreateNestedOneWithoutOrdersInput
     payments?: paymentsCreateNestedOneWithoutOrdersInput
     shipments?: shipmentsCreateNestedOneWithoutOrdersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersUncheckedCreateWithoutOrder_itemsInput = {
@@ -81999,13 +85163,14 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     assigned_to?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
     payments?: paymentsUncheckedCreateNestedOneWithoutOrdersInput
     shipments?: shipmentsUncheckedCreateNestedOneWithoutOrdersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersCreateOrConnectWithoutOrder_itemsInput = {
@@ -82015,6 +85180,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutOrder_itemsInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -82053,6 +85219,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutOrder_itemsInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -82096,6 +85263,7 @@ export namespace Prisma {
   export type product_variantsCreateWithoutOrder_itemsInput = {
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -82111,6 +85279,7 @@ export namespace Prisma {
     product_id: number
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -82155,14 +85324,15 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    order_status_history?: order_status_historyUpdateManyWithoutOrdersNestedInput
     users?: usersUpdateOneWithoutOrdersNestedInput
     customers?: customersUpdateOneRequiredWithoutOrdersNestedInput
     discount_codes?: discount_codesUpdateOneWithoutOrdersNestedInput
     payments?: paymentsUpdateOneWithoutOrdersNestedInput
     shipments?: shipmentsUpdateOneWithoutOrdersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersUncheckedUpdateWithoutOrder_itemsInput = {
@@ -82186,13 +85356,14 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
     payments?: paymentsUncheckedUpdateOneWithoutOrdersNestedInput
     shipments?: shipmentsUncheckedUpdateOneWithoutOrdersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
   }
 
   export type productsUpsertWithoutOrder_itemsInput = {
@@ -82208,6 +85379,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutOrder_itemsInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -82246,6 +85418,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutOrder_itemsInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -82295,6 +85468,7 @@ export namespace Prisma {
   export type product_variantsUpdateWithoutOrder_itemsInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -82310,6 +85484,7 @@ export namespace Prisma {
     product_id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -82354,6 +85529,33 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type order_status_historyCreateWithoutOrdersInput = {
+    status: string
+    notes?: string | null
+    created_at?: Date | string | null
+    customers?: customersCreateNestedOneWithoutOrder_status_historyInput
+    users?: usersCreateNestedOneWithoutOrder_status_historyInput
+  }
+
+  export type order_status_historyUncheckedCreateWithoutOrdersInput = {
+    id?: number
+    status: string
+    notes?: string | null
+    created_by_user?: number | null
+    created_by_cust?: number | null
+    created_at?: Date | string | null
+  }
+
+  export type order_status_historyCreateOrConnectWithoutOrdersInput = {
+    where: order_status_historyWhereUniqueInput
+    create: XOR<order_status_historyCreateWithoutOrdersInput, order_status_historyUncheckedCreateWithoutOrdersInput>
+  }
+
+  export type order_status_historyCreateManyOrdersInputEnvelope = {
+    data: order_status_historyCreateManyOrdersInput | order_status_historyCreateManyOrdersInput[]
+    skipDuplicates?: boolean
+  }
+
   export type usersCreateWithoutOrdersInput = {
     username: string
     email: string
@@ -82365,18 +85567,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
     promotions?: promotionsCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
     tools?: toolsCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
+    pages?: pagesCreateNestedManyWithoutUsersInput
     roles: rolesCreateNestedOneWithoutUsersInput
   }
 
@@ -82393,18 +85596,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsUncheckedCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsUncheckedCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesUncheckedCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesUncheckedCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesUncheckedCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesUncheckedCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
     promotions?: promotionsUncheckedCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
     tools?: toolsUncheckedCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsUncheckedCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
+    pages?: pagesUncheckedCreateNestedManyWithoutUsersInput
   }
 
   export type usersCreateOrConnectWithoutOrdersInput = {
@@ -82425,21 +85629,20 @@ export namespace Prisma {
     loyalty_points?: number | null
     referral_code?: string | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     analytics_events?: analytics_eventsCreateNestedManyWithoutCustomersInput
     customer_addresses?: customer_addressesCreateNestedManyWithoutCustomersInput
     customer_wallet?: customer_walletCreateNestedOneWithoutCustomersInput
     customer_wishlist?: customer_wishlistCreateNestedManyWithoutCustomersInput
     customers?: customersCreateNestedOneWithoutOther_customersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
   }
 
   export type customersUncheckedCreateWithoutOrdersInput = {
@@ -82457,20 +85660,19 @@ export namespace Prisma {
     referral_code?: string | null
     referred_by?: number | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     analytics_events?: analytics_eventsUncheckedCreateNestedManyWithoutCustomersInput
     customer_addresses?: customer_addressesUncheckedCreateNestedManyWithoutCustomersInput
     customer_wallet?: customer_walletUncheckedCreateNestedOneWithoutCustomersInput
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
   }
 
   export type customersCreateOrConnectWithoutOrdersInput = {
@@ -82574,33 +85776,6 @@ export namespace Prisma {
     create: XOR<shipmentsCreateWithoutOrdersInput, shipmentsUncheckedCreateWithoutOrdersInput>
   }
 
-  export type order_status_historyCreateWithoutOrdersInput = {
-    status: string
-    notes?: string | null
-    created_at?: Date | string | null
-    users?: usersCreateNestedOneWithoutOrder_status_historyInput
-    customers?: customersCreateNestedOneWithoutOrder_status_historyInput
-  }
-
-  export type order_status_historyUncheckedCreateWithoutOrdersInput = {
-    id?: number
-    status: string
-    notes?: string | null
-    created_by_user?: number | null
-    created_by_cust?: number | null
-    created_at?: Date | string | null
-  }
-
-  export type order_status_historyCreateOrConnectWithoutOrdersInput = {
-    where: order_status_historyWhereUniqueInput
-    create: XOR<order_status_historyCreateWithoutOrdersInput, order_status_historyUncheckedCreateWithoutOrdersInput>
-  }
-
-  export type order_status_historyCreateManyOrdersInputEnvelope = {
-    data: order_status_historyCreateManyOrdersInput | order_status_historyCreateManyOrdersInput[]
-    skipDuplicates?: boolean
-  }
-
   export type order_itemsUpsertWithWhereUniqueWithoutOrdersInput = {
     where: order_itemsWhereUniqueInput
     update: XOR<order_itemsUpdateWithoutOrdersInput, order_itemsUncheckedUpdateWithoutOrdersInput>
@@ -82634,6 +85809,22 @@ export namespace Prisma {
     created_at?: DateTimeNullableFilter<"order_items"> | Date | string | null
   }
 
+  export type order_status_historyUpsertWithWhereUniqueWithoutOrdersInput = {
+    where: order_status_historyWhereUniqueInput
+    update: XOR<order_status_historyUpdateWithoutOrdersInput, order_status_historyUncheckedUpdateWithoutOrdersInput>
+    create: XOR<order_status_historyCreateWithoutOrdersInput, order_status_historyUncheckedCreateWithoutOrdersInput>
+  }
+
+  export type order_status_historyUpdateWithWhereUniqueWithoutOrdersInput = {
+    where: order_status_historyWhereUniqueInput
+    data: XOR<order_status_historyUpdateWithoutOrdersInput, order_status_historyUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type order_status_historyUpdateManyWithWhereWithoutOrdersInput = {
+    where: order_status_historyScalarWhereInput
+    data: XOR<order_status_historyUpdateManyMutationInput, order_status_historyUncheckedUpdateManyWithoutOrdersInput>
+  }
+
   export type usersUpsertWithoutOrdersInput = {
     update: XOR<usersUpdateWithoutOrdersInput, usersUncheckedUpdateWithoutOrdersInput>
     create: XOR<usersCreateWithoutOrdersInput, usersUncheckedCreateWithoutOrdersInput>
@@ -82656,18 +85847,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
     tools?: toolsUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
+    pages?: pagesUpdateManyWithoutUsersNestedInput
     roles?: rolesUpdateOneRequiredWithoutUsersNestedInput
   }
 
@@ -82684,18 +85876,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUncheckedUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUncheckedUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUncheckedUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUncheckedUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUncheckedUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUncheckedUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUncheckedUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
     tools?: toolsUncheckedUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUncheckedUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+    pages?: pagesUncheckedUpdateManyWithoutUsersNestedInput
   }
 
   export type customersUpsertWithoutOrdersInput = {
@@ -82722,21 +85915,20 @@ export namespace Prisma {
     loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     analytics_events?: analytics_eventsUpdateManyWithoutCustomersNestedInput
     customer_addresses?: customer_addressesUpdateManyWithoutCustomersNestedInput
     customer_wallet?: customer_walletUpdateOneWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUpdateManyWithoutCustomersNestedInput
     customers?: customersUpdateOneWithoutOther_customersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
   }
 
   export type customersUncheckedUpdateWithoutOrdersInput = {
@@ -82754,20 +85946,19 @@ export namespace Prisma {
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     referred_by?: NullableIntFieldUpdateOperationsInput | number | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     analytics_events?: analytics_eventsUncheckedUpdateManyWithoutCustomersNestedInput
     customer_addresses?: customer_addressesUncheckedUpdateManyWithoutCustomersNestedInput
     customer_wallet?: customer_walletUncheckedUpdateOneWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
   }
 
   export type discount_codesUpsertWithoutOrdersInput = {
@@ -82884,20 +86075,128 @@ export namespace Prisma {
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type order_status_historyUpsertWithWhereUniqueWithoutOrdersInput = {
-    where: order_status_historyWhereUniqueInput
-    update: XOR<order_status_historyUpdateWithoutOrdersInput, order_status_historyUncheckedUpdateWithoutOrdersInput>
-    create: XOR<order_status_historyCreateWithoutOrdersInput, order_status_historyUncheckedCreateWithoutOrdersInput>
+  export type customersCreateWithoutOrder_status_historyInput = {
+    email: string
+    phone?: string | null
+    full_name: string
+    password_hash?: string | null
+    avatar_url?: string | null
+    company_name?: string | null
+    tax_number?: string | null
+    total_orders?: number | null
+    total_spent?: Decimal | DecimalJsLike | number | string | null
+    loyalty_points?: number | null
+    referral_code?: string | null
+    is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+    email_verified_at?: Date | string | null
+    last_login_at?: Date | string | null
+    login_provider?: string | null
+    analytics_events?: analytics_eventsCreateNestedManyWithoutCustomersInput
+    customer_addresses?: customer_addressesCreateNestedManyWithoutCustomersInput
+    customer_wallet?: customer_walletCreateNestedOneWithoutCustomersInput
+    customer_wishlist?: customer_wishlistCreateNestedManyWithoutCustomersInput
+    customers?: customersCreateNestedOneWithoutOther_customersInput
+    other_customers?: customersCreateNestedManyWithoutCustomersInput
+    orders?: ordersCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
   }
 
-  export type order_status_historyUpdateWithWhereUniqueWithoutOrdersInput = {
-    where: order_status_historyWhereUniqueInput
-    data: XOR<order_status_historyUpdateWithoutOrdersInput, order_status_historyUncheckedUpdateWithoutOrdersInput>
+  export type customersUncheckedCreateWithoutOrder_status_historyInput = {
+    id?: number
+    email: string
+    phone?: string | null
+    full_name: string
+    password_hash?: string | null
+    avatar_url?: string | null
+    company_name?: string | null
+    tax_number?: string | null
+    total_orders?: number | null
+    total_spent?: Decimal | DecimalJsLike | number | string | null
+    loyalty_points?: number | null
+    referral_code?: string | null
+    referred_by?: number | null
+    is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+    email_verified_at?: Date | string | null
+    last_login_at?: Date | string | null
+    login_provider?: string | null
+    analytics_events?: analytics_eventsUncheckedCreateNestedManyWithoutCustomersInput
+    customer_addresses?: customer_addressesUncheckedCreateNestedManyWithoutCustomersInput
+    customer_wallet?: customer_walletUncheckedCreateNestedOneWithoutCustomersInput
+    customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
+    other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
+    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
   }
 
-  export type order_status_historyUpdateManyWithWhereWithoutOrdersInput = {
-    where: order_status_historyScalarWhereInput
-    data: XOR<order_status_historyUpdateManyMutationInput, order_status_historyUncheckedUpdateManyWithoutOrdersInput>
+  export type customersCreateOrConnectWithoutOrder_status_historyInput = {
+    where: customersWhereUniqueInput
+    create: XOR<customersCreateWithoutOrder_status_historyInput, customersUncheckedCreateWithoutOrder_status_historyInput>
+  }
+
+  export type usersCreateWithoutOrder_status_historyInput = {
+    username: string
+    email: string
+    password_hash: string
+    full_name: string
+    avatar_url?: string | null
+    phone?: string | null
+    is_active?: boolean | null
+    last_login_at?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
+    audit_logs?: audit_logsCreateNestedManyWithoutUsersInput
+    blog_posts?: blog_postsCreateNestedManyWithoutUsersInput
+    contact_messages?: contact_messagesCreateNestedManyWithoutUsersInput
+    discount_codes?: discount_codesCreateNestedManyWithoutUsersInput
+    flash_sales?: flash_salesCreateNestedManyWithoutUsersInput
+    news_articles?: news_articlesCreateNestedManyWithoutUsersInput
+    orders?: ordersCreateNestedManyWithoutUsersInput
+    promotions?: promotionsCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
+    tools?: toolsCreateNestedManyWithoutUsersInput
+    user_permissions?: user_permissionsCreateNestedManyWithoutUsersInput
+    pages?: pagesCreateNestedManyWithoutUsersInput
+    roles: rolesCreateNestedOneWithoutUsersInput
+  }
+
+  export type usersUncheckedCreateWithoutOrder_status_historyInput = {
+    id?: number
+    username: string
+    email: string
+    password_hash: string
+    full_name: string
+    avatar_url?: string | null
+    phone?: string | null
+    role_id: number
+    is_active?: boolean | null
+    last_login_at?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
+    audit_logs?: audit_logsUncheckedCreateNestedManyWithoutUsersInput
+    blog_posts?: blog_postsUncheckedCreateNestedManyWithoutUsersInput
+    contact_messages?: contact_messagesUncheckedCreateNestedManyWithoutUsersInput
+    discount_codes?: discount_codesUncheckedCreateNestedManyWithoutUsersInput
+    flash_sales?: flash_salesUncheckedCreateNestedManyWithoutUsersInput
+    news_articles?: news_articlesUncheckedCreateNestedManyWithoutUsersInput
+    orders?: ordersUncheckedCreateNestedManyWithoutUsersInput
+    promotions?: promotionsUncheckedCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
+    tools?: toolsUncheckedCreateNestedManyWithoutUsersInput
+    user_permissions?: user_permissionsUncheckedCreateNestedManyWithoutUsersInput
+    pages?: pagesUncheckedCreateNestedManyWithoutUsersInput
+  }
+
+  export type usersCreateOrConnectWithoutOrder_status_historyInput = {
+    where: usersWhereUniqueInput
+    create: XOR<usersCreateWithoutOrder_status_historyInput, usersUncheckedCreateWithoutOrder_status_historyInput>
   }
 
   export type ordersCreateWithoutOrder_status_historyInput = {
@@ -82919,6 +86218,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsCreateNestedManyWithoutOrdersInput
@@ -82950,6 +86250,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     assigned_to?: number | null
     created_at?: Date | string | null
@@ -82964,128 +86265,140 @@ export namespace Prisma {
     create: XOR<ordersCreateWithoutOrder_status_historyInput, ordersUncheckedCreateWithoutOrder_status_historyInput>
   }
 
-  export type usersCreateWithoutOrder_status_historyInput = {
-    username: string
-    email: string
-    password_hash: string
-    full_name: string
-    avatar_url?: string | null
-    phone?: string | null
-    is_active?: boolean | null
-    last_login_at?: Date | string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
-    audit_logs?: audit_logsCreateNestedManyWithoutUsersInput
-    blog_posts?: blog_postsCreateNestedManyWithoutUsersInput
-    contact_messages?: contact_messagesCreateNestedManyWithoutUsersInput
-    discount_codes?: discount_codesCreateNestedManyWithoutUsersInput
-    flash_sales?: flash_salesCreateNestedManyWithoutUsersInput
-    news_articles?: news_articlesCreateNestedManyWithoutUsersInput
-    orders?: ordersCreateNestedManyWithoutUsersInput
-    promotions?: promotionsCreateNestedManyWithoutUsersInput
-    tools?: toolsCreateNestedManyWithoutUsersInput
-    user_permissions?: user_permissionsCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
-    roles: rolesCreateNestedOneWithoutUsersInput
-  }
-
-  export type usersUncheckedCreateWithoutOrder_status_historyInput = {
-    id?: number
-    username: string
-    email: string
-    password_hash: string
-    full_name: string
-    avatar_url?: string | null
-    phone?: string | null
-    role_id: number
-    is_active?: boolean | null
-    last_login_at?: Date | string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
-    audit_logs?: audit_logsUncheckedCreateNestedManyWithoutUsersInput
-    blog_posts?: blog_postsUncheckedCreateNestedManyWithoutUsersInput
-    contact_messages?: contact_messagesUncheckedCreateNestedManyWithoutUsersInput
-    discount_codes?: discount_codesUncheckedCreateNestedManyWithoutUsersInput
-    flash_sales?: flash_salesUncheckedCreateNestedManyWithoutUsersInput
-    news_articles?: news_articlesUncheckedCreateNestedManyWithoutUsersInput
-    orders?: ordersUncheckedCreateNestedManyWithoutUsersInput
-    promotions?: promotionsUncheckedCreateNestedManyWithoutUsersInput
-    tools?: toolsUncheckedCreateNestedManyWithoutUsersInput
-    user_permissions?: user_permissionsUncheckedCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
-  }
-
-  export type usersCreateOrConnectWithoutOrder_status_historyInput = {
-    where: usersWhereUniqueInput
-    create: XOR<usersCreateWithoutOrder_status_historyInput, usersUncheckedCreateWithoutOrder_status_historyInput>
-  }
-
-  export type customersCreateWithoutOrder_status_historyInput = {
-    email: string
-    phone?: string | null
-    full_name: string
-    password_hash?: string | null
-    avatar_url?: string | null
-    company_name?: string | null
-    tax_number?: string | null
-    total_orders?: number | null
-    total_spent?: Decimal | DecimalJsLike | number | string | null
-    loyalty_points?: number | null
-    referral_code?: string | null
-    is_active?: boolean | null
-    email_verified_at?: Date | string | null
-    last_login_at?: Date | string | null
-    login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
-    analytics_events?: analytics_eventsCreateNestedManyWithoutCustomersInput
-    customer_addresses?: customer_addressesCreateNestedManyWithoutCustomersInput
-    customer_wallet?: customer_walletCreateNestedOneWithoutCustomersInput
-    customer_wishlist?: customer_wishlistCreateNestedManyWithoutCustomersInput
-    customers?: customersCreateNestedOneWithoutOther_customersInput
-    other_customers?: customersCreateNestedManyWithoutCustomersInput
-    orders?: ordersCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
-  }
-
-  export type customersUncheckedCreateWithoutOrder_status_historyInput = {
-    id?: number
-    email: string
-    phone?: string | null
-    full_name: string
-    password_hash?: string | null
-    avatar_url?: string | null
-    company_name?: string | null
-    tax_number?: string | null
-    total_orders?: number | null
-    total_spent?: Decimal | DecimalJsLike | number | string | null
-    loyalty_points?: number | null
-    referral_code?: string | null
-    referred_by?: number | null
-    is_active?: boolean | null
-    email_verified_at?: Date | string | null
-    last_login_at?: Date | string | null
-    login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
-    analytics_events?: analytics_eventsUncheckedCreateNestedManyWithoutCustomersInput
-    customer_addresses?: customer_addressesUncheckedCreateNestedManyWithoutCustomersInput
-    customer_wallet?: customer_walletUncheckedCreateNestedOneWithoutCustomersInput
-    customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
-    other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
-    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
-  }
-
-  export type customersCreateOrConnectWithoutOrder_status_historyInput = {
-    where: customersWhereUniqueInput
+  export type customersUpsertWithoutOrder_status_historyInput = {
+    update: XOR<customersUpdateWithoutOrder_status_historyInput, customersUncheckedUpdateWithoutOrder_status_historyInput>
     create: XOR<customersCreateWithoutOrder_status_historyInput, customersUncheckedCreateWithoutOrder_status_historyInput>
+    where?: customersWhereInput
+  }
+
+  export type customersUpdateToOneWithWhereWithoutOrder_status_historyInput = {
+    where?: customersWhereInput
+    data: XOR<customersUpdateWithoutOrder_status_historyInput, customersUncheckedUpdateWithoutOrder_status_historyInput>
+  }
+
+  export type customersUpdateWithoutOrder_status_historyInput = {
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
+    company_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tax_number?: NullableStringFieldUpdateOperationsInput | string | null
+    total_orders?: NullableIntFieldUpdateOperationsInput | number | null
+    total_spent?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
+    referral_code?: NullableStringFieldUpdateOperationsInput | string | null
+    is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    analytics_events?: analytics_eventsUpdateManyWithoutCustomersNestedInput
+    customer_addresses?: customer_addressesUpdateManyWithoutCustomersNestedInput
+    customer_wallet?: customer_walletUpdateOneWithoutCustomersNestedInput
+    customer_wishlist?: customer_wishlistUpdateManyWithoutCustomersNestedInput
+    customers?: customersUpdateOneWithoutOther_customersNestedInput
+    other_customers?: customersUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
+  }
+
+  export type customersUncheckedUpdateWithoutOrder_status_historyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
+    company_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tax_number?: NullableStringFieldUpdateOperationsInput | string | null
+    total_orders?: NullableIntFieldUpdateOperationsInput | number | null
+    total_spent?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
+    referral_code?: NullableStringFieldUpdateOperationsInput | string | null
+    referred_by?: NullableIntFieldUpdateOperationsInput | number | null
+    is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    analytics_events?: analytics_eventsUncheckedUpdateManyWithoutCustomersNestedInput
+    customer_addresses?: customer_addressesUncheckedUpdateManyWithoutCustomersNestedInput
+    customer_wallet?: customer_walletUncheckedUpdateOneWithoutCustomersNestedInput
+    customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
+    other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
+  }
+
+  export type usersUpsertWithoutOrder_status_historyInput = {
+    update: XOR<usersUpdateWithoutOrder_status_historyInput, usersUncheckedUpdateWithoutOrder_status_historyInput>
+    create: XOR<usersCreateWithoutOrder_status_historyInput, usersUncheckedCreateWithoutOrder_status_historyInput>
+    where?: usersWhereInput
+  }
+
+  export type usersUpdateToOneWithWhereWithoutOrder_status_historyInput = {
+    where?: usersWhereInput
+    data: XOR<usersUpdateWithoutOrder_status_historyInput, usersUncheckedUpdateWithoutOrder_status_historyInput>
+  }
+
+  export type usersUpdateWithoutOrder_status_historyInput = {
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password_hash?: StringFieldUpdateOperationsInput | string
+    full_name?: StringFieldUpdateOperationsInput | string
+    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
+    audit_logs?: audit_logsUpdateManyWithoutUsersNestedInput
+    blog_posts?: blog_postsUpdateManyWithoutUsersNestedInput
+    contact_messages?: contact_messagesUpdateManyWithoutUsersNestedInput
+    discount_codes?: discount_codesUpdateManyWithoutUsersNestedInput
+    flash_sales?: flash_salesUpdateManyWithoutUsersNestedInput
+    news_articles?: news_articlesUpdateManyWithoutUsersNestedInput
+    orders?: ordersUpdateManyWithoutUsersNestedInput
+    promotions?: promotionsUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
+    tools?: toolsUpdateManyWithoutUsersNestedInput
+    user_permissions?: user_permissionsUpdateManyWithoutUsersNestedInput
+    pages?: pagesUpdateManyWithoutUsersNestedInput
+    roles?: rolesUpdateOneRequiredWithoutUsersNestedInput
+  }
+
+  export type usersUncheckedUpdateWithoutOrder_status_historyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password_hash?: StringFieldUpdateOperationsInput | string
+    full_name?: StringFieldUpdateOperationsInput | string
+    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    role_id?: IntFieldUpdateOperationsInput | number
+    is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
+    audit_logs?: audit_logsUncheckedUpdateManyWithoutUsersNestedInput
+    blog_posts?: blog_postsUncheckedUpdateManyWithoutUsersNestedInput
+    contact_messages?: contact_messagesUncheckedUpdateManyWithoutUsersNestedInput
+    discount_codes?: discount_codesUncheckedUpdateManyWithoutUsersNestedInput
+    flash_sales?: flash_salesUncheckedUpdateManyWithoutUsersNestedInput
+    news_articles?: news_articlesUncheckedUpdateManyWithoutUsersNestedInput
+    orders?: ordersUncheckedUpdateManyWithoutUsersNestedInput
+    promotions?: promotionsUncheckedUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
+    tools?: toolsUncheckedUpdateManyWithoutUsersNestedInput
+    user_permissions?: user_permissionsUncheckedUpdateManyWithoutUsersNestedInput
+    pages?: pagesUncheckedUpdateManyWithoutUsersNestedInput
   }
 
   export type ordersUpsertWithoutOrder_status_historyInput = {
@@ -83118,6 +86431,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUpdateManyWithoutOrdersNestedInput
@@ -83149,6 +86463,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -83156,142 +86471,6 @@ export namespace Prisma {
     order_items?: order_itemsUncheckedUpdateManyWithoutOrdersNestedInput
     payments?: paymentsUncheckedUpdateOneWithoutOrdersNestedInput
     shipments?: shipmentsUncheckedUpdateOneWithoutOrdersNestedInput
-  }
-
-  export type usersUpsertWithoutOrder_status_historyInput = {
-    update: XOR<usersUpdateWithoutOrder_status_historyInput, usersUncheckedUpdateWithoutOrder_status_historyInput>
-    create: XOR<usersCreateWithoutOrder_status_historyInput, usersUncheckedCreateWithoutOrder_status_historyInput>
-    where?: usersWhereInput
-  }
-
-  export type usersUpdateToOneWithWhereWithoutOrder_status_historyInput = {
-    where?: usersWhereInput
-    data: XOR<usersUpdateWithoutOrder_status_historyInput, usersUncheckedUpdateWithoutOrder_status_historyInput>
-  }
-
-  export type usersUpdateWithoutOrder_status_historyInput = {
-    username?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
-    full_name?: StringFieldUpdateOperationsInput | string
-    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
-    is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
-    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    audit_logs?: audit_logsUpdateManyWithoutUsersNestedInput
-    blog_posts?: blog_postsUpdateManyWithoutUsersNestedInput
-    contact_messages?: contact_messagesUpdateManyWithoutUsersNestedInput
-    discount_codes?: discount_codesUpdateManyWithoutUsersNestedInput
-    flash_sales?: flash_salesUpdateManyWithoutUsersNestedInput
-    news_articles?: news_articlesUpdateManyWithoutUsersNestedInput
-    orders?: ordersUpdateManyWithoutUsersNestedInput
-    promotions?: promotionsUpdateManyWithoutUsersNestedInput
-    tools?: toolsUpdateManyWithoutUsersNestedInput
-    user_permissions?: user_permissionsUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
-    roles?: rolesUpdateOneRequiredWithoutUsersNestedInput
-  }
-
-  export type usersUncheckedUpdateWithoutOrder_status_historyInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
-    full_name?: StringFieldUpdateOperationsInput | string
-    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
-    role_id?: IntFieldUpdateOperationsInput | number
-    is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
-    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    audit_logs?: audit_logsUncheckedUpdateManyWithoutUsersNestedInput
-    blog_posts?: blog_postsUncheckedUpdateManyWithoutUsersNestedInput
-    contact_messages?: contact_messagesUncheckedUpdateManyWithoutUsersNestedInput
-    discount_codes?: discount_codesUncheckedUpdateManyWithoutUsersNestedInput
-    flash_sales?: flash_salesUncheckedUpdateManyWithoutUsersNestedInput
-    news_articles?: news_articlesUncheckedUpdateManyWithoutUsersNestedInput
-    orders?: ordersUncheckedUpdateManyWithoutUsersNestedInput
-    promotions?: promotionsUncheckedUpdateManyWithoutUsersNestedInput
-    tools?: toolsUncheckedUpdateManyWithoutUsersNestedInput
-    user_permissions?: user_permissionsUncheckedUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
-  }
-
-  export type customersUpsertWithoutOrder_status_historyInput = {
-    update: XOR<customersUpdateWithoutOrder_status_historyInput, customersUncheckedUpdateWithoutOrder_status_historyInput>
-    create: XOR<customersCreateWithoutOrder_status_historyInput, customersUncheckedCreateWithoutOrder_status_historyInput>
-    where?: customersWhereInput
-  }
-
-  export type customersUpdateToOneWithWhereWithoutOrder_status_historyInput = {
-    where?: customersWhereInput
-    data: XOR<customersUpdateWithoutOrder_status_historyInput, customersUncheckedUpdateWithoutOrder_status_historyInput>
-  }
-
-  export type customersUpdateWithoutOrder_status_historyInput = {
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
-    full_name?: StringFieldUpdateOperationsInput | string
-    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
-    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
-    company_name?: NullableStringFieldUpdateOperationsInput | string | null
-    tax_number?: NullableStringFieldUpdateOperationsInput | string | null
-    total_orders?: NullableIntFieldUpdateOperationsInput | number | null
-    total_spent?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
-    referral_code?: NullableStringFieldUpdateOperationsInput | string | null
-    is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
-    email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    analytics_events?: analytics_eventsUpdateManyWithoutCustomersNestedInput
-    customer_addresses?: customer_addressesUpdateManyWithoutCustomersNestedInput
-    customer_wallet?: customer_walletUpdateOneWithoutCustomersNestedInput
-    customer_wishlist?: customer_wishlistUpdateManyWithoutCustomersNestedInput
-    customers?: customersUpdateOneWithoutOther_customersNestedInput
-    other_customers?: customersUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
-  }
-
-  export type customersUncheckedUpdateWithoutOrder_status_historyInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
-    full_name?: StringFieldUpdateOperationsInput | string
-    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
-    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
-    company_name?: NullableStringFieldUpdateOperationsInput | string | null
-    tax_number?: NullableStringFieldUpdateOperationsInput | string | null
-    total_orders?: NullableIntFieldUpdateOperationsInput | number | null
-    total_spent?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
-    referral_code?: NullableStringFieldUpdateOperationsInput | string | null
-    referred_by?: NullableIntFieldUpdateOperationsInput | number | null
-    is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
-    email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    analytics_events?: analytics_eventsUncheckedUpdateManyWithoutCustomersNestedInput
-    customer_addresses?: customer_addressesUncheckedUpdateManyWithoutCustomersNestedInput
-    customer_wallet?: customer_walletUncheckedUpdateOneWithoutCustomersNestedInput
-    customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
-    other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
   }
 
   export type ordersCreateWithoutPaymentsInput = {
@@ -83313,14 +86492,15 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsCreateNestedManyWithoutOrdersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutOrdersInput
     users?: usersCreateNestedOneWithoutOrdersInput
     customers: customersCreateNestedOneWithoutOrdersInput
     discount_codes?: discount_codesCreateNestedOneWithoutOrdersInput
     shipments?: shipmentsCreateNestedOneWithoutOrdersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersUncheckedCreateWithoutPaymentsInput = {
@@ -83344,13 +86524,14 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     assigned_to?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsUncheckedCreateNestedManyWithoutOrdersInput
-    shipments?: shipmentsUncheckedCreateNestedOneWithoutOrdersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
+    shipments?: shipmentsUncheckedCreateNestedOneWithoutOrdersInput
   }
 
   export type ordersCreateOrConnectWithoutPaymentsInput = {
@@ -83388,14 +86569,15 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUpdateManyWithoutOrdersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutOrdersNestedInput
     users?: usersUpdateOneWithoutOrdersNestedInput
     customers?: customersUpdateOneRequiredWithoutOrdersNestedInput
     discount_codes?: discount_codesUpdateOneWithoutOrdersNestedInput
     shipments?: shipmentsUpdateOneWithoutOrdersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersUncheckedUpdateWithoutPaymentsInput = {
@@ -83419,17 +86601,19 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUncheckedUpdateManyWithoutOrdersNestedInput
-    shipments?: shipmentsUncheckedUpdateOneWithoutOrdersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
+    shipments?: shipmentsUncheckedUpdateOneWithoutOrdersNestedInput
   }
 
   export type productsCreateWithoutProduct_imagesInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -83468,6 +86652,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutProduct_imagesInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -83521,6 +86706,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutProduct_imagesInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -83559,6 +86745,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutProduct_imagesInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -83596,6 +86783,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutProduct_reviewsInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -83634,6 +86822,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutProduct_reviewsInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -83674,72 +86863,6 @@ export namespace Prisma {
     create: XOR<productsCreateWithoutProduct_reviewsInput, productsUncheckedCreateWithoutProduct_reviewsInput>
   }
 
-  export type customersCreateWithoutProduct_reviewsInput = {
-    email: string
-    phone?: string | null
-    full_name: string
-    password_hash?: string | null
-    avatar_url?: string | null
-    company_name?: string | null
-    tax_number?: string | null
-    total_orders?: number | null
-    total_spent?: Decimal | DecimalJsLike | number | string | null
-    loyalty_points?: number | null
-    referral_code?: string | null
-    is_active?: boolean | null
-    email_verified_at?: Date | string | null
-    last_login_at?: Date | string | null
-    login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
-    analytics_events?: analytics_eventsCreateNestedManyWithoutCustomersInput
-    customer_addresses?: customer_addressesCreateNestedManyWithoutCustomersInput
-    customer_wallet?: customer_walletCreateNestedOneWithoutCustomersInput
-    customer_wishlist?: customer_wishlistCreateNestedManyWithoutCustomersInput
-    customers?: customersCreateNestedOneWithoutOther_customersInput
-    other_customers?: customersCreateNestedManyWithoutCustomersInput
-    orders?: ordersCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
-  }
-
-  export type customersUncheckedCreateWithoutProduct_reviewsInput = {
-    id?: number
-    email: string
-    phone?: string | null
-    full_name: string
-    password_hash?: string | null
-    avatar_url?: string | null
-    company_name?: string | null
-    tax_number?: string | null
-    total_orders?: number | null
-    total_spent?: Decimal | DecimalJsLike | number | string | null
-    loyalty_points?: number | null
-    referral_code?: string | null
-    referred_by?: number | null
-    is_active?: boolean | null
-    email_verified_at?: Date | string | null
-    last_login_at?: Date | string | null
-    login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
-    analytics_events?: analytics_eventsUncheckedCreateNestedManyWithoutCustomersInput
-    customer_addresses?: customer_addressesUncheckedCreateNestedManyWithoutCustomersInput
-    customer_wallet?: customer_walletUncheckedCreateNestedOneWithoutCustomersInput
-    customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
-    other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
-    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
-  }
-
-  export type customersCreateOrConnectWithoutProduct_reviewsInput = {
-    where: customersWhereUniqueInput
-    create: XOR<customersCreateWithoutProduct_reviewsInput, customersUncheckedCreateWithoutProduct_reviewsInput>
-  }
-
   export type productsUpsertWithoutProduct_reviewsInput = {
     update: XOR<productsUpdateWithoutProduct_reviewsInput, productsUncheckedUpdateWithoutProduct_reviewsInput>
     create: XOR<productsCreateWithoutProduct_reviewsInput, productsUncheckedCreateWithoutProduct_reviewsInput>
@@ -83753,6 +86876,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutProduct_reviewsInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -83791,6 +86915,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutProduct_reviewsInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -83824,78 +86949,6 @@ export namespace Prisma {
     order_items?: order_itemsUncheckedUpdateManyWithoutProductsNestedInput
     product_images?: product_imagesUncheckedUpdateManyWithoutProductsNestedInput
     product_variants?: product_variantsUncheckedUpdateManyWithoutProductsNestedInput
-  }
-
-  export type customersUpsertWithoutProduct_reviewsInput = {
-    update: XOR<customersUpdateWithoutProduct_reviewsInput, customersUncheckedUpdateWithoutProduct_reviewsInput>
-    create: XOR<customersCreateWithoutProduct_reviewsInput, customersUncheckedCreateWithoutProduct_reviewsInput>
-    where?: customersWhereInput
-  }
-
-  export type customersUpdateToOneWithWhereWithoutProduct_reviewsInput = {
-    where?: customersWhereInput
-    data: XOR<customersUpdateWithoutProduct_reviewsInput, customersUncheckedUpdateWithoutProduct_reviewsInput>
-  }
-
-  export type customersUpdateWithoutProduct_reviewsInput = {
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
-    full_name?: StringFieldUpdateOperationsInput | string
-    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
-    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
-    company_name?: NullableStringFieldUpdateOperationsInput | string | null
-    tax_number?: NullableStringFieldUpdateOperationsInput | string | null
-    total_orders?: NullableIntFieldUpdateOperationsInput | number | null
-    total_spent?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
-    referral_code?: NullableStringFieldUpdateOperationsInput | string | null
-    is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
-    email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    analytics_events?: analytics_eventsUpdateManyWithoutCustomersNestedInput
-    customer_addresses?: customer_addressesUpdateManyWithoutCustomersNestedInput
-    customer_wallet?: customer_walletUpdateOneWithoutCustomersNestedInput
-    customer_wishlist?: customer_wishlistUpdateManyWithoutCustomersNestedInput
-    customers?: customersUpdateOneWithoutOther_customersNestedInput
-    other_customers?: customersUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
-  }
-
-  export type customersUncheckedUpdateWithoutProduct_reviewsInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
-    full_name?: StringFieldUpdateOperationsInput | string
-    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
-    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
-    company_name?: NullableStringFieldUpdateOperationsInput | string | null
-    tax_number?: NullableStringFieldUpdateOperationsInput | string | null
-    total_orders?: NullableIntFieldUpdateOperationsInput | number | null
-    total_spent?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
-    referral_code?: NullableStringFieldUpdateOperationsInput | string | null
-    referred_by?: NullableIntFieldUpdateOperationsInput | number | null
-    is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
-    email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    analytics_events?: analytics_eventsUncheckedUpdateManyWithoutCustomersNestedInput
-    customer_addresses?: customer_addressesUncheckedUpdateManyWithoutCustomersNestedInput
-    customer_wallet?: customer_walletUncheckedUpdateOneWithoutCustomersNestedInput
-    customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
-    other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
   }
 
   export type cart_itemsCreateWithoutProduct_variantsInput = {
@@ -83964,6 +87017,7 @@ export namespace Prisma {
 
   export type productsCreateWithoutProduct_variantsInput = {
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -84002,6 +87056,7 @@ export namespace Prisma {
   export type productsUncheckedCreateWithoutProduct_variantsInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -84101,6 +87156,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutProduct_variantsInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -84139,6 +87195,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutProduct_variantsInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -84380,6 +87437,7 @@ export namespace Prisma {
   }
 
   export type product_reviewsCreateWithoutProductsInput = {
+    customer_id?: number | null
     reviewer_name: string
     reviewer_email: string
     rating: number
@@ -84389,7 +87447,6 @@ export namespace Prisma {
     is_approved?: boolean | null
     helpful_count?: number | null
     created_at?: Date | string | null
-    customers?: customersCreateNestedOneWithoutProduct_reviewsInput
   }
 
   export type product_reviewsUncheckedCreateWithoutProductsInput = {
@@ -84419,6 +87476,7 @@ export namespace Prisma {
   export type product_variantsCreateWithoutProductsInput = {
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -84433,6 +87491,7 @@ export namespace Prisma {
     id?: number
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -84673,6 +87732,24 @@ export namespace Prisma {
     data: XOR<product_reviewsUpdateManyMutationInput, product_reviewsUncheckedUpdateManyWithoutProductsInput>
   }
 
+  export type product_reviewsScalarWhereInput = {
+    AND?: product_reviewsScalarWhereInput | product_reviewsScalarWhereInput[]
+    OR?: product_reviewsScalarWhereInput[]
+    NOT?: product_reviewsScalarWhereInput | product_reviewsScalarWhereInput[]
+    id?: IntFilter<"product_reviews"> | number
+    product_id?: IntFilter<"product_reviews"> | number
+    customer_id?: IntNullableFilter<"product_reviews"> | number | null
+    reviewer_name?: StringFilter<"product_reviews"> | string
+    reviewer_email?: StringFilter<"product_reviews"> | string
+    rating?: IntFilter<"product_reviews"> | number
+    title?: StringNullableFilter<"product_reviews"> | string | null
+    content?: StringFilter<"product_reviews"> | string
+    is_verified_purchase?: BoolNullableFilter<"product_reviews"> | boolean | null
+    is_approved?: BoolNullableFilter<"product_reviews"> | boolean | null
+    helpful_count?: IntNullableFilter<"product_reviews"> | number | null
+    created_at?: DateTimeNullableFilter<"product_reviews"> | Date | string | null
+  }
+
   export type product_variantsUpsertWithWhereUniqueWithoutProductsInput = {
     where: product_variantsWhereUniqueInput
     update: XOR<product_variantsUpdateWithoutProductsInput, product_variantsUncheckedUpdateWithoutProductsInput>
@@ -84697,6 +87774,7 @@ export namespace Prisma {
     product_id?: IntFilter<"product_variants"> | number
     name?: StringNullableFilter<"product_variants"> | string | null
     sku?: StringNullableFilter<"product_variants"> | string | null
+    erp_item_code?: StringNullableFilter<"product_variants"> | string | null
     variant_attributes?: JsonNullableFilter<"product_variants">
     price?: DecimalNullableFilter<"product_variants"> | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: IntNullableFilter<"product_variants"> | number | null
@@ -84792,18 +87870,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
     orders?: ordersCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
     tools?: toolsCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
+    pages?: pagesCreateNestedManyWithoutUsersInput
     roles: rolesCreateNestedOneWithoutUsersInput
   }
 
@@ -84820,18 +87899,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsUncheckedCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsUncheckedCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesUncheckedCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesUncheckedCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesUncheckedCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesUncheckedCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
     orders?: ordersUncheckedCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
     tools?: toolsUncheckedCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsUncheckedCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
+    pages?: pagesUncheckedCreateNestedManyWithoutUsersInput
   }
 
   export type usersCreateOrConnectWithoutPromotionsInput = {
@@ -84861,18 +87941,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
     orders?: ordersUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
     tools?: toolsUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
+    pages?: pagesUpdateManyWithoutUsersNestedInput
     roles?: rolesUpdateOneRequiredWithoutUsersNestedInput
   }
 
@@ -84889,18 +87970,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUncheckedUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUncheckedUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUncheckedUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUncheckedUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUncheckedUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUncheckedUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
     tools?: toolsUncheckedUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUncheckedUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+    pages?: pagesUncheckedUpdateManyWithoutUsersNestedInput
   }
 
   export type usersCreateWithoutRolesInput = {
@@ -84914,19 +87996,20 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
     orders?: ordersCreateNestedManyWithoutUsersInput
     promotions?: promotionsCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
     tools?: toolsCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
+    pages?: pagesCreateNestedManyWithoutUsersInput
   }
 
   export type usersUncheckedCreateWithoutRolesInput = {
@@ -84941,19 +88024,20 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsUncheckedCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsUncheckedCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesUncheckedCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesUncheckedCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesUncheckedCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesUncheckedCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
     orders?: ordersUncheckedCreateNestedManyWithoutUsersInput
     promotions?: promotionsUncheckedCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
     tools?: toolsUncheckedCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsUncheckedCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
+    pages?: pagesUncheckedCreateNestedManyWithoutUsersInput
   }
 
   export type usersCreateOrConnectWithoutRolesInput = {
@@ -85019,14 +88103,15 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsCreateNestedManyWithoutOrdersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutOrdersInput
     users?: usersCreateNestedOneWithoutOrdersInput
     customers: customersCreateNestedOneWithoutOrdersInput
     discount_codes?: discount_codesCreateNestedOneWithoutOrdersInput
     payments?: paymentsCreateNestedOneWithoutOrdersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersUncheckedCreateWithoutShipmentsInput = {
@@ -85050,13 +88135,14 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     assigned_to?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsUncheckedCreateNestedManyWithoutOrdersInput
-    payments?: paymentsUncheckedCreateNestedOneWithoutOrdersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
+    payments?: paymentsUncheckedCreateNestedOneWithoutOrdersInput
   }
 
   export type ordersCreateOrConnectWithoutShipmentsInput = {
@@ -85094,14 +88180,15 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUpdateManyWithoutOrdersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutOrdersNestedInput
     users?: usersUpdateOneWithoutOrdersNestedInput
     customers?: customersUpdateOneRequiredWithoutOrdersNestedInput
     discount_codes?: discount_codesUpdateOneWithoutOrdersNestedInput
     payments?: paymentsUpdateOneWithoutOrdersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersUncheckedUpdateWithoutShipmentsInput = {
@@ -85125,13 +88212,14 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUncheckedUpdateManyWithoutOrdersNestedInput
-    payments?: paymentsUncheckedUpdateOneWithoutOrdersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
+    payments?: paymentsUncheckedUpdateOneWithoutOrdersNestedInput
   }
 
   export type cart_itemsCreateWithoutShopping_cartsInput = {
@@ -85176,21 +88264,20 @@ export namespace Prisma {
     loyalty_points?: number | null
     referral_code?: string | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     analytics_events?: analytics_eventsCreateNestedManyWithoutCustomersInput
     customer_addresses?: customer_addressesCreateNestedManyWithoutCustomersInput
     customer_wallet?: customer_walletCreateNestedOneWithoutCustomersInput
     customer_wishlist?: customer_wishlistCreateNestedManyWithoutCustomersInput
     customers?: customersCreateNestedOneWithoutOther_customersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
-    orders?: ordersCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
+    orders?: ordersCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutCustomersInput
   }
 
   export type customersUncheckedCreateWithoutShopping_cartsInput = {
@@ -85208,20 +88295,19 @@ export namespace Prisma {
     referral_code?: string | null
     referred_by?: number | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     analytics_events?: analytics_eventsUncheckedCreateNestedManyWithoutCustomersInput
     customer_addresses?: customer_addressesUncheckedCreateNestedManyWithoutCustomersInput
     customer_wallet?: customer_walletUncheckedCreateNestedOneWithoutCustomersInput
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
-    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
+    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutCustomersInput
   }
 
   export type customersCreateOrConnectWithoutShopping_cartsInput = {
@@ -85269,21 +88355,20 @@ export namespace Prisma {
     loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     analytics_events?: analytics_eventsUpdateManyWithoutCustomersNestedInput
     customer_addresses?: customer_addressesUpdateManyWithoutCustomersNestedInput
     customer_wallet?: customer_walletUpdateOneWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUpdateManyWithoutCustomersNestedInput
     customers?: customersUpdateOneWithoutOther_customersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
   }
 
   export type customersUncheckedUpdateWithoutShopping_cartsInput = {
@@ -85301,20 +88386,19 @@ export namespace Prisma {
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     referred_by?: NullableIntFieldUpdateOperationsInput | number | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     analytics_events?: analytics_eventsUncheckedUpdateManyWithoutCustomersNestedInput
     customer_addresses?: customer_addressesUncheckedUpdateManyWithoutCustomersNestedInput
     customer_wallet?: customer_walletUncheckedUpdateOneWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
   }
 
   export type toolsCreateWithoutTool_calculationsInput = {
@@ -85719,18 +88803,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
     orders?: ordersCreateNestedManyWithoutUsersInput
     promotions?: promotionsCreateNestedManyWithoutUsersInput
-    user_permissions?: user_permissionsCreateNestedManyWithoutUsersInput
     refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
+    user_permissions?: user_permissionsCreateNestedManyWithoutUsersInput
+    pages?: pagesCreateNestedManyWithoutUsersInput
     roles: rolesCreateNestedOneWithoutUsersInput
   }
 
@@ -85747,18 +88832,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsUncheckedCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsUncheckedCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesUncheckedCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesUncheckedCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesUncheckedCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesUncheckedCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
     orders?: ordersUncheckedCreateNestedManyWithoutUsersInput
     promotions?: promotionsUncheckedCreateNestedManyWithoutUsersInput
-    user_permissions?: user_permissionsUncheckedCreateNestedManyWithoutUsersInput
     refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
+    user_permissions?: user_permissionsUncheckedCreateNestedManyWithoutUsersInput
+    pages?: pagesUncheckedCreateNestedManyWithoutUsersInput
   }
 
   export type usersCreateOrConnectWithoutToolsInput = {
@@ -85883,18 +88969,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
     orders?: ordersUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUpdateManyWithoutUsersNestedInput
-    user_permissions?: user_permissionsUpdateManyWithoutUsersNestedInput
     refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
+    user_permissions?: user_permissionsUpdateManyWithoutUsersNestedInput
+    pages?: pagesUpdateManyWithoutUsersNestedInput
     roles?: rolesUpdateOneRequiredWithoutUsersNestedInput
   }
 
@@ -85911,18 +88998,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUncheckedUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUncheckedUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUncheckedUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUncheckedUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUncheckedUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUncheckedUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUncheckedUpdateManyWithoutUsersNestedInput
-    user_permissions?: user_permissionsUncheckedUpdateManyWithoutUsersNestedInput
     refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+    user_permissions?: user_permissionsUncheckedUpdateManyWithoutUsersNestedInput
+    pages?: pagesUncheckedUpdateManyWithoutUsersNestedInput
   }
 
   export type usersCreateWithoutUser_permissionsInput = {
@@ -85936,18 +89024,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
     orders?: ordersCreateNestedManyWithoutUsersInput
     promotions?: promotionsCreateNestedManyWithoutUsersInput
-    tools?: toolsCreateNestedManyWithoutUsersInput
     refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
+    tools?: toolsCreateNestedManyWithoutUsersInput
+    pages?: pagesCreateNestedManyWithoutUsersInput
     roles: rolesCreateNestedOneWithoutUsersInput
   }
 
@@ -85964,18 +89053,19 @@ export namespace Prisma {
     last_login_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
     audit_logs?: audit_logsUncheckedCreateNestedManyWithoutUsersInput
     blog_posts?: blog_postsUncheckedCreateNestedManyWithoutUsersInput
     contact_messages?: contact_messagesUncheckedCreateNestedManyWithoutUsersInput
     discount_codes?: discount_codesUncheckedCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesUncheckedCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesUncheckedCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
     orders?: ordersUncheckedCreateNestedManyWithoutUsersInput
     promotions?: promotionsUncheckedCreateNestedManyWithoutUsersInput
-    tools?: toolsUncheckedCreateNestedManyWithoutUsersInput
     refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
+    tools?: toolsUncheckedCreateNestedManyWithoutUsersInput
+    pages?: pagesUncheckedCreateNestedManyWithoutUsersInput
   }
 
   export type usersCreateOrConnectWithoutUser_permissionsInput = {
@@ -86005,18 +89095,19 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
     orders?: ordersUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUpdateManyWithoutUsersNestedInput
-    tools?: toolsUpdateManyWithoutUsersNestedInput
     refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
+    tools?: toolsUpdateManyWithoutUsersNestedInput
+    pages?: pagesUpdateManyWithoutUsersNestedInput
     roles?: rolesUpdateOneRequiredWithoutUsersNestedInput
   }
 
@@ -86033,18 +89124,43 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUncheckedUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUncheckedUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUncheckedUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUncheckedUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUncheckedUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUncheckedUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUncheckedUpdateManyWithoutUsersNestedInput
-    tools?: toolsUncheckedUpdateManyWithoutUsersNestedInput
     refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+    tools?: toolsUncheckedUpdateManyWithoutUsersNestedInput
+    pages?: pagesUncheckedUpdateManyWithoutUsersNestedInput
+  }
+
+  export type admin_two_factorCreateWithoutUsersInput = {
+    secret: string
+    backup_codes: JsonNullValueInput | InputJsonValue
+    is_enabled?: boolean
+    enabled_at?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+  }
+
+  export type admin_two_factorUncheckedCreateWithoutUsersInput = {
+    id?: number
+    secret: string
+    backup_codes: JsonNullValueInput | InputJsonValue
+    is_enabled?: boolean
+    enabled_at?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+  }
+
+  export type admin_two_factorCreateOrConnectWithoutUsersInput = {
+    where: admin_two_factorWhereUniqueInput
+    create: XOR<admin_two_factorCreateWithoutUsersInput, admin_two_factorUncheckedCreateWithoutUsersInput>
   }
 
   export type audit_logsCreateWithoutUsersInput = {
@@ -86084,6 +89200,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     status?: string | null
     published_at?: Date | string | null
     view_count?: number | null
@@ -86104,6 +89221,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: number | null
     status?: string | null
     published_at?: Date | string | null
@@ -86305,6 +89423,33 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type order_status_historyCreateWithoutUsersInput = {
+    status: string
+    notes?: string | null
+    created_at?: Date | string | null
+    customers?: customersCreateNestedOneWithoutOrder_status_historyInput
+    orders: ordersCreateNestedOneWithoutOrder_status_historyInput
+  }
+
+  export type order_status_historyUncheckedCreateWithoutUsersInput = {
+    id?: number
+    order_id: number
+    status: string
+    notes?: string | null
+    created_by_cust?: number | null
+    created_at?: Date | string | null
+  }
+
+  export type order_status_historyCreateOrConnectWithoutUsersInput = {
+    where: order_status_historyWhereUniqueInput
+    create: XOR<order_status_historyCreateWithoutUsersInput, order_status_historyUncheckedCreateWithoutUsersInput>
+  }
+
+  export type order_status_historyCreateManyUsersInputEnvelope = {
+    data: order_status_historyCreateManyUsersInput | order_status_historyCreateManyUsersInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ordersCreateWithoutUsersInput = {
     order_number: string
     customer_name: string
@@ -86324,14 +89469,15 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsCreateNestedManyWithoutOrdersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutOrdersInput
     customers: customersCreateNestedOneWithoutOrdersInput
     discount_codes?: discount_codesCreateNestedOneWithoutOrdersInput
     payments?: paymentsCreateNestedOneWithoutOrdersInput
     shipments?: shipmentsCreateNestedOneWithoutOrdersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersUncheckedCreateWithoutUsersInput = {
@@ -86355,13 +89501,14 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     order_items?: order_itemsUncheckedCreateNestedManyWithoutOrdersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
     payments?: paymentsUncheckedCreateNestedOneWithoutOrdersInput
     shipments?: shipmentsUncheckedCreateNestedOneWithoutOrdersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersCreateOrConnectWithoutUsersInput = {
@@ -86418,6 +89565,39 @@ export namespace Prisma {
 
   export type promotionsCreateManyUsersInputEnvelope = {
     data: promotionsCreateManyUsersInput | promotionsCreateManyUsersInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type refresh_tokensCreateWithoutUsersInput = {
+    token_hash: string
+    user_type: string
+    device_info?: string | null
+    ip_address?: string | null
+    expires_at: Date | string
+    revoked_at?: Date | string | null
+    created_at?: Date | string | null
+    customers?: customersCreateNestedOneWithoutRefresh_tokensInput
+  }
+
+  export type refresh_tokensUncheckedCreateWithoutUsersInput = {
+    id?: number
+    token_hash: string
+    user_type: string
+    customer_id?: number | null
+    device_info?: string | null
+    ip_address?: string | null
+    expires_at: Date | string
+    revoked_at?: Date | string | null
+    created_at?: Date | string | null
+  }
+
+  export type refresh_tokensCreateOrConnectWithoutUsersInput = {
+    where: refresh_tokensWhereUniqueInput
+    create: XOR<refresh_tokensCreateWithoutUsersInput, refresh_tokensUncheckedCreateWithoutUsersInput>
+  }
+
+  export type refresh_tokensCreateManyUsersInputEnvelope = {
+    data: refresh_tokensCreateManyUsersInput | refresh_tokensCreateManyUsersInput[]
     skipDuplicates?: boolean
   }
 
@@ -86493,87 +89673,36 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type refresh_tokensCreateWithoutUsersInput = {
-    token_hash: string
-    user_type: string
-    device_info?: string | null
-    ip_address?: string | null
-    expires_at: Date | string
-    revoked_at?: Date | string | null
-    created_at?: Date | string | null
-    customers?: customersCreateNestedOneWithoutRefresh_tokensInput
-  }
-
-  export type refresh_tokensUncheckedCreateWithoutUsersInput = {
-    id?: number
-    token_hash: string
-    user_type: string
-    customer_id?: number | null
-    device_info?: string | null
-    ip_address?: string | null
-    expires_at: Date | string
-    revoked_at?: Date | string | null
-    created_at?: Date | string | null
-  }
-
-  export type refresh_tokensCreateOrConnectWithoutUsersInput = {
-    where: refresh_tokensWhereUniqueInput
-    create: XOR<refresh_tokensCreateWithoutUsersInput, refresh_tokensUncheckedCreateWithoutUsersInput>
-  }
-
-  export type refresh_tokensCreateManyUsersInputEnvelope = {
-    data: refresh_tokensCreateManyUsersInput | refresh_tokensCreateManyUsersInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type admin_two_factorCreateWithoutUsersInput = {
-    secret: string
-    backup_codes: JsonNullValueInput | InputJsonValue
-    is_enabled?: boolean
-    enabled_at?: Date | string | null
+  export type pagesCreateWithoutUsersInput = {
+    title: string
+    slug: string
+    puck_data?: NullableJsonNullValueInput | InputJsonValue
+    status?: string | null
+    meta_title?: string | null
+    meta_description?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
   }
 
-  export type admin_two_factorUncheckedCreateWithoutUsersInput = {
+  export type pagesUncheckedCreateWithoutUsersInput = {
     id?: number
-    secret: string
-    backup_codes: JsonNullValueInput | InputJsonValue
-    is_enabled?: boolean
-    enabled_at?: Date | string | null
+    title: string
+    slug: string
+    puck_data?: NullableJsonNullValueInput | InputJsonValue
+    status?: string | null
+    meta_title?: string | null
+    meta_description?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
   }
 
-  export type admin_two_factorCreateOrConnectWithoutUsersInput = {
-    where: admin_two_factorWhereUniqueInput
-    create: XOR<admin_two_factorCreateWithoutUsersInput, admin_two_factorUncheckedCreateWithoutUsersInput>
+  export type pagesCreateOrConnectWithoutUsersInput = {
+    where: pagesWhereUniqueInput
+    create: XOR<pagesCreateWithoutUsersInput, pagesUncheckedCreateWithoutUsersInput>
   }
 
-  export type order_status_historyCreateWithoutUsersInput = {
-    status: string
-    notes?: string | null
-    created_at?: Date | string | null
-    orders: ordersCreateNestedOneWithoutOrder_status_historyInput
-    customers?: customersCreateNestedOneWithoutOrder_status_historyInput
-  }
-
-  export type order_status_historyUncheckedCreateWithoutUsersInput = {
-    id?: number
-    order_id: number
-    status: string
-    notes?: string | null
-    created_by_cust?: number | null
-    created_at?: Date | string | null
-  }
-
-  export type order_status_historyCreateOrConnectWithoutUsersInput = {
-    where: order_status_historyWhereUniqueInput
-    create: XOR<order_status_historyCreateWithoutUsersInput, order_status_historyUncheckedCreateWithoutUsersInput>
-  }
-
-  export type order_status_historyCreateManyUsersInputEnvelope = {
-    data: order_status_historyCreateManyUsersInput | order_status_historyCreateManyUsersInput[]
+  export type pagesCreateManyUsersInputEnvelope = {
+    data: pagesCreateManyUsersInput | pagesCreateManyUsersInput[]
     skipDuplicates?: boolean
   }
 
@@ -86595,6 +89724,36 @@ export namespace Prisma {
   export type rolesCreateOrConnectWithoutUsersInput = {
     where: rolesWhereUniqueInput
     create: XOR<rolesCreateWithoutUsersInput, rolesUncheckedCreateWithoutUsersInput>
+  }
+
+  export type admin_two_factorUpsertWithoutUsersInput = {
+    update: XOR<admin_two_factorUpdateWithoutUsersInput, admin_two_factorUncheckedUpdateWithoutUsersInput>
+    create: XOR<admin_two_factorCreateWithoutUsersInput, admin_two_factorUncheckedCreateWithoutUsersInput>
+    where?: admin_two_factorWhereInput
+  }
+
+  export type admin_two_factorUpdateToOneWithWhereWithoutUsersInput = {
+    where?: admin_two_factorWhereInput
+    data: XOR<admin_two_factorUpdateWithoutUsersInput, admin_two_factorUncheckedUpdateWithoutUsersInput>
+  }
+
+  export type admin_two_factorUpdateWithoutUsersInput = {
+    secret?: StringFieldUpdateOperationsInput | string
+    backup_codes?: JsonNullValueInput | InputJsonValue
+    is_enabled?: BoolFieldUpdateOperationsInput | boolean
+    enabled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type admin_two_factorUncheckedUpdateWithoutUsersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    secret?: StringFieldUpdateOperationsInput | string
+    backup_codes?: JsonNullValueInput | InputJsonValue
+    is_enabled?: BoolFieldUpdateOperationsInput | boolean
+    enabled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type audit_logsUpsertWithWhereUniqueWithoutUsersInput = {
@@ -86769,6 +89928,22 @@ export namespace Prisma {
     data: XOR<news_articlesUpdateManyMutationInput, news_articlesUncheckedUpdateManyWithoutUsersInput>
   }
 
+  export type order_status_historyUpsertWithWhereUniqueWithoutUsersInput = {
+    where: order_status_historyWhereUniqueInput
+    update: XOR<order_status_historyUpdateWithoutUsersInput, order_status_historyUncheckedUpdateWithoutUsersInput>
+    create: XOR<order_status_historyCreateWithoutUsersInput, order_status_historyUncheckedCreateWithoutUsersInput>
+  }
+
+  export type order_status_historyUpdateWithWhereUniqueWithoutUsersInput = {
+    where: order_status_historyWhereUniqueInput
+    data: XOR<order_status_historyUpdateWithoutUsersInput, order_status_historyUncheckedUpdateWithoutUsersInput>
+  }
+
+  export type order_status_historyUpdateManyWithWhereWithoutUsersInput = {
+    where: order_status_historyScalarWhereInput
+    data: XOR<order_status_historyUpdateManyMutationInput, order_status_historyUncheckedUpdateManyWithoutUsersInput>
+  }
+
   export type ordersUpsertWithWhereUniqueWithoutUsersInput = {
     where: ordersWhereUniqueInput
     update: XOR<ordersUpdateWithoutUsersInput, ordersUncheckedUpdateWithoutUsersInput>
@@ -86822,6 +89997,22 @@ export namespace Prisma {
     is_active?: BoolNullableFilter<"promotions"> | boolean | null
     created_by?: IntNullableFilter<"promotions"> | number | null
     created_at?: DateTimeNullableFilter<"promotions"> | Date | string | null
+  }
+
+  export type refresh_tokensUpsertWithWhereUniqueWithoutUsersInput = {
+    where: refresh_tokensWhereUniqueInput
+    update: XOR<refresh_tokensUpdateWithoutUsersInput, refresh_tokensUncheckedUpdateWithoutUsersInput>
+    create: XOR<refresh_tokensCreateWithoutUsersInput, refresh_tokensUncheckedCreateWithoutUsersInput>
+  }
+
+  export type refresh_tokensUpdateWithWhereUniqueWithoutUsersInput = {
+    where: refresh_tokensWhereUniqueInput
+    data: XOR<refresh_tokensUpdateWithoutUsersInput, refresh_tokensUncheckedUpdateWithoutUsersInput>
+  }
+
+  export type refresh_tokensUpdateManyWithWhereWithoutUsersInput = {
+    where: refresh_tokensScalarWhereInput
+    data: XOR<refresh_tokensUpdateManyMutationInput, refresh_tokensUncheckedUpdateManyWithoutUsersInput>
   }
 
   export type toolsUpsertWithWhereUniqueWithoutUsersInput = {
@@ -86888,66 +90079,36 @@ export namespace Prisma {
     granted_at?: DateTimeNullableFilter<"user_permissions"> | Date | string | null
   }
 
-  export type refresh_tokensUpsertWithWhereUniqueWithoutUsersInput = {
-    where: refresh_tokensWhereUniqueInput
-    update: XOR<refresh_tokensUpdateWithoutUsersInput, refresh_tokensUncheckedUpdateWithoutUsersInput>
-    create: XOR<refresh_tokensCreateWithoutUsersInput, refresh_tokensUncheckedCreateWithoutUsersInput>
+  export type pagesUpsertWithWhereUniqueWithoutUsersInput = {
+    where: pagesWhereUniqueInput
+    update: XOR<pagesUpdateWithoutUsersInput, pagesUncheckedUpdateWithoutUsersInput>
+    create: XOR<pagesCreateWithoutUsersInput, pagesUncheckedCreateWithoutUsersInput>
   }
 
-  export type refresh_tokensUpdateWithWhereUniqueWithoutUsersInput = {
-    where: refresh_tokensWhereUniqueInput
-    data: XOR<refresh_tokensUpdateWithoutUsersInput, refresh_tokensUncheckedUpdateWithoutUsersInput>
+  export type pagesUpdateWithWhereUniqueWithoutUsersInput = {
+    where: pagesWhereUniqueInput
+    data: XOR<pagesUpdateWithoutUsersInput, pagesUncheckedUpdateWithoutUsersInput>
   }
 
-  export type refresh_tokensUpdateManyWithWhereWithoutUsersInput = {
-    where: refresh_tokensScalarWhereInput
-    data: XOR<refresh_tokensUpdateManyMutationInput, refresh_tokensUncheckedUpdateManyWithoutUsersInput>
+  export type pagesUpdateManyWithWhereWithoutUsersInput = {
+    where: pagesScalarWhereInput
+    data: XOR<pagesUpdateManyMutationInput, pagesUncheckedUpdateManyWithoutUsersInput>
   }
 
-  export type admin_two_factorUpsertWithoutUsersInput = {
-    update: XOR<admin_two_factorUpdateWithoutUsersInput, admin_two_factorUncheckedUpdateWithoutUsersInput>
-    create: XOR<admin_two_factorCreateWithoutUsersInput, admin_two_factorUncheckedCreateWithoutUsersInput>
-    where?: admin_two_factorWhereInput
-  }
-
-  export type admin_two_factorUpdateToOneWithWhereWithoutUsersInput = {
-    where?: admin_two_factorWhereInput
-    data: XOR<admin_two_factorUpdateWithoutUsersInput, admin_two_factorUncheckedUpdateWithoutUsersInput>
-  }
-
-  export type admin_two_factorUpdateWithoutUsersInput = {
-    secret?: StringFieldUpdateOperationsInput | string
-    backup_codes?: JsonNullValueInput | InputJsonValue
-    is_enabled?: BoolFieldUpdateOperationsInput | boolean
-    enabled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type admin_two_factorUncheckedUpdateWithoutUsersInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    secret?: StringFieldUpdateOperationsInput | string
-    backup_codes?: JsonNullValueInput | InputJsonValue
-    is_enabled?: BoolFieldUpdateOperationsInput | boolean
-    enabled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type order_status_historyUpsertWithWhereUniqueWithoutUsersInput = {
-    where: order_status_historyWhereUniqueInput
-    update: XOR<order_status_historyUpdateWithoutUsersInput, order_status_historyUncheckedUpdateWithoutUsersInput>
-    create: XOR<order_status_historyCreateWithoutUsersInput, order_status_historyUncheckedCreateWithoutUsersInput>
-  }
-
-  export type order_status_historyUpdateWithWhereUniqueWithoutUsersInput = {
-    where: order_status_historyWhereUniqueInput
-    data: XOR<order_status_historyUpdateWithoutUsersInput, order_status_historyUncheckedUpdateWithoutUsersInput>
-  }
-
-  export type order_status_historyUpdateManyWithWhereWithoutUsersInput = {
-    where: order_status_historyScalarWhereInput
-    data: XOR<order_status_historyUpdateManyMutationInput, order_status_historyUncheckedUpdateManyWithoutUsersInput>
+  export type pagesScalarWhereInput = {
+    AND?: pagesScalarWhereInput | pagesScalarWhereInput[]
+    OR?: pagesScalarWhereInput[]
+    NOT?: pagesScalarWhereInput | pagesScalarWhereInput[]
+    id?: IntFilter<"pages"> | number
+    title?: StringFilter<"pages"> | string
+    slug?: StringFilter<"pages"> | string
+    puck_data?: JsonNullableFilter<"pages">
+    status?: StringNullableFilter<"pages"> | string | null
+    meta_title?: StringNullableFilter<"pages"> | string | null
+    meta_description?: StringNullableFilter<"pages"> | string | null
+    author_id?: IntNullableFilter<"pages"> | number | null
+    created_at?: DateTimeNullableFilter<"pages"> | Date | string | null
+    updated_at?: DateTimeNullableFilter<"pages"> | Date | string | null
   }
 
   export type rolesUpsertWithoutUsersInput = {
@@ -87022,64 +90183,6 @@ export namespace Prisma {
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type usersCreateWithoutRefresh_tokensInput = {
-    username: string
-    email: string
-    password_hash: string
-    full_name: string
-    avatar_url?: string | null
-    phone?: string | null
-    is_active?: boolean | null
-    last_login_at?: Date | string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
-    audit_logs?: audit_logsCreateNestedManyWithoutUsersInput
-    blog_posts?: blog_postsCreateNestedManyWithoutUsersInput
-    contact_messages?: contact_messagesCreateNestedManyWithoutUsersInput
-    discount_codes?: discount_codesCreateNestedManyWithoutUsersInput
-    flash_sales?: flash_salesCreateNestedManyWithoutUsersInput
-    news_articles?: news_articlesCreateNestedManyWithoutUsersInput
-    orders?: ordersCreateNestedManyWithoutUsersInput
-    promotions?: promotionsCreateNestedManyWithoutUsersInput
-    tools?: toolsCreateNestedManyWithoutUsersInput
-    user_permissions?: user_permissionsCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
-    roles: rolesCreateNestedOneWithoutUsersInput
-  }
-
-  export type usersUncheckedCreateWithoutRefresh_tokensInput = {
-    id?: number
-    username: string
-    email: string
-    password_hash: string
-    full_name: string
-    avatar_url?: string | null
-    phone?: string | null
-    role_id: number
-    is_active?: boolean | null
-    last_login_at?: Date | string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
-    audit_logs?: audit_logsUncheckedCreateNestedManyWithoutUsersInput
-    blog_posts?: blog_postsUncheckedCreateNestedManyWithoutUsersInput
-    contact_messages?: contact_messagesUncheckedCreateNestedManyWithoutUsersInput
-    discount_codes?: discount_codesUncheckedCreateNestedManyWithoutUsersInput
-    flash_sales?: flash_salesUncheckedCreateNestedManyWithoutUsersInput
-    news_articles?: news_articlesUncheckedCreateNestedManyWithoutUsersInput
-    orders?: ordersUncheckedCreateNestedManyWithoutUsersInput
-    promotions?: promotionsUncheckedCreateNestedManyWithoutUsersInput
-    tools?: toolsUncheckedCreateNestedManyWithoutUsersInput
-    user_permissions?: user_permissionsUncheckedCreateNestedManyWithoutUsersInput
-    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
-  }
-
-  export type usersCreateOrConnectWithoutRefresh_tokensInput = {
-    where: usersWhereUniqueInput
-    create: XOR<usersCreateWithoutRefresh_tokensInput, usersUncheckedCreateWithoutRefresh_tokensInput>
-  }
-
   export type customersCreateWithoutRefresh_tokensInput = {
     email: string
     phone?: string | null
@@ -87093,21 +90196,20 @@ export namespace Prisma {
     loyalty_points?: number | null
     referral_code?: string | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     analytics_events?: analytics_eventsCreateNestedManyWithoutCustomersInput
     customer_addresses?: customer_addressesCreateNestedManyWithoutCustomersInput
     customer_wallet?: customer_walletCreateNestedOneWithoutCustomersInput
     customer_wishlist?: customer_wishlistCreateNestedManyWithoutCustomersInput
     customers?: customersCreateNestedOneWithoutOther_customersInput
     other_customers?: customersCreateNestedManyWithoutCustomersInput
-    orders?: ordersCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyCreateNestedManyWithoutCustomersInput
+    orders?: ordersCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsCreateNestedManyWithoutCustomersInput
   }
 
   export type customersUncheckedCreateWithoutRefresh_tokensInput = {
@@ -87125,20 +90227,19 @@ export namespace Prisma {
     referral_code?: string | null
     referred_by?: number | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
-    created_at?: Date | string | null
-    updated_at?: Date | string | null
     analytics_events?: analytics_eventsUncheckedCreateNestedManyWithoutCustomersInput
     customer_addresses?: customer_addressesUncheckedCreateNestedManyWithoutCustomersInput
     customer_wallet?: customer_walletUncheckedCreateNestedOneWithoutCustomersInput
     customer_wishlist?: customer_wishlistUncheckedCreateNestedManyWithoutCustomersInput
     other_customers?: customersUncheckedCreateNestedManyWithoutCustomersInput
-    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
-    product_reviews?: product_reviewsUncheckedCreateNestedManyWithoutCustomersInput
-    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
     order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutCustomersInput
+    orders?: ordersUncheckedCreateNestedManyWithoutCustomersInput
+    shopping_carts?: shopping_cartsUncheckedCreateNestedManyWithoutCustomersInput
   }
 
   export type customersCreateOrConnectWithoutRefresh_tokensInput = {
@@ -87146,68 +90247,64 @@ export namespace Prisma {
     create: XOR<customersCreateWithoutRefresh_tokensInput, customersUncheckedCreateWithoutRefresh_tokensInput>
   }
 
-  export type usersUpsertWithoutRefresh_tokensInput = {
-    update: XOR<usersUpdateWithoutRefresh_tokensInput, usersUncheckedUpdateWithoutRefresh_tokensInput>
+  export type usersCreateWithoutRefresh_tokensInput = {
+    username: string
+    email: string
+    password_hash: string
+    full_name: string
+    avatar_url?: string | null
+    phone?: string | null
+    is_active?: boolean | null
+    last_login_at?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
+    audit_logs?: audit_logsCreateNestedManyWithoutUsersInput
+    blog_posts?: blog_postsCreateNestedManyWithoutUsersInput
+    contact_messages?: contact_messagesCreateNestedManyWithoutUsersInput
+    discount_codes?: discount_codesCreateNestedManyWithoutUsersInput
+    flash_sales?: flash_salesCreateNestedManyWithoutUsersInput
+    news_articles?: news_articlesCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
+    orders?: ordersCreateNestedManyWithoutUsersInput
+    promotions?: promotionsCreateNestedManyWithoutUsersInput
+    tools?: toolsCreateNestedManyWithoutUsersInput
+    user_permissions?: user_permissionsCreateNestedManyWithoutUsersInput
+    pages?: pagesCreateNestedManyWithoutUsersInput
+    roles: rolesCreateNestedOneWithoutUsersInput
+  }
+
+  export type usersUncheckedCreateWithoutRefresh_tokensInput = {
+    id?: number
+    username: string
+    email: string
+    password_hash: string
+    full_name: string
+    avatar_url?: string | null
+    phone?: string | null
+    role_id: number
+    is_active?: boolean | null
+    last_login_at?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
+    audit_logs?: audit_logsUncheckedCreateNestedManyWithoutUsersInput
+    blog_posts?: blog_postsUncheckedCreateNestedManyWithoutUsersInput
+    contact_messages?: contact_messagesUncheckedCreateNestedManyWithoutUsersInput
+    discount_codes?: discount_codesUncheckedCreateNestedManyWithoutUsersInput
+    flash_sales?: flash_salesUncheckedCreateNestedManyWithoutUsersInput
+    news_articles?: news_articlesUncheckedCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
+    orders?: ordersUncheckedCreateNestedManyWithoutUsersInput
+    promotions?: promotionsUncheckedCreateNestedManyWithoutUsersInput
+    tools?: toolsUncheckedCreateNestedManyWithoutUsersInput
+    user_permissions?: user_permissionsUncheckedCreateNestedManyWithoutUsersInput
+    pages?: pagesUncheckedCreateNestedManyWithoutUsersInput
+  }
+
+  export type usersCreateOrConnectWithoutRefresh_tokensInput = {
+    where: usersWhereUniqueInput
     create: XOR<usersCreateWithoutRefresh_tokensInput, usersUncheckedCreateWithoutRefresh_tokensInput>
-    where?: usersWhereInput
-  }
-
-  export type usersUpdateToOneWithWhereWithoutRefresh_tokensInput = {
-    where?: usersWhereInput
-    data: XOR<usersUpdateWithoutRefresh_tokensInput, usersUncheckedUpdateWithoutRefresh_tokensInput>
-  }
-
-  export type usersUpdateWithoutRefresh_tokensInput = {
-    username?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
-    full_name?: StringFieldUpdateOperationsInput | string
-    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
-    is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
-    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    audit_logs?: audit_logsUpdateManyWithoutUsersNestedInput
-    blog_posts?: blog_postsUpdateManyWithoutUsersNestedInput
-    contact_messages?: contact_messagesUpdateManyWithoutUsersNestedInput
-    discount_codes?: discount_codesUpdateManyWithoutUsersNestedInput
-    flash_sales?: flash_salesUpdateManyWithoutUsersNestedInput
-    news_articles?: news_articlesUpdateManyWithoutUsersNestedInput
-    orders?: ordersUpdateManyWithoutUsersNestedInput
-    promotions?: promotionsUpdateManyWithoutUsersNestedInput
-    tools?: toolsUpdateManyWithoutUsersNestedInput
-    user_permissions?: user_permissionsUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
-    roles?: rolesUpdateOneRequiredWithoutUsersNestedInput
-  }
-
-  export type usersUncheckedUpdateWithoutRefresh_tokensInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
-    full_name?: StringFieldUpdateOperationsInput | string
-    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
-    role_id?: IntFieldUpdateOperationsInput | number
-    is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
-    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    audit_logs?: audit_logsUncheckedUpdateManyWithoutUsersNestedInput
-    blog_posts?: blog_postsUncheckedUpdateManyWithoutUsersNestedInput
-    contact_messages?: contact_messagesUncheckedUpdateManyWithoutUsersNestedInput
-    discount_codes?: discount_codesUncheckedUpdateManyWithoutUsersNestedInput
-    flash_sales?: flash_salesUncheckedUpdateManyWithoutUsersNestedInput
-    news_articles?: news_articlesUncheckedUpdateManyWithoutUsersNestedInput
-    orders?: ordersUncheckedUpdateManyWithoutUsersNestedInput
-    promotions?: promotionsUncheckedUpdateManyWithoutUsersNestedInput
-    tools?: toolsUncheckedUpdateManyWithoutUsersNestedInput
-    user_permissions?: user_permissionsUncheckedUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
   }
 
   export type customersUpsertWithoutRefresh_tokensInput = {
@@ -87234,21 +90331,20 @@ export namespace Prisma {
     loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     analytics_events?: analytics_eventsUpdateManyWithoutCustomersNestedInput
     customer_addresses?: customer_addressesUpdateManyWithoutCustomersNestedInput
     customer_wallet?: customer_walletUpdateOneWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUpdateManyWithoutCustomersNestedInput
     customers?: customersUpdateOneWithoutOther_customersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
   }
 
   export type customersUncheckedUpdateWithoutRefresh_tokensInput = {
@@ -87266,20 +90362,85 @@ export namespace Prisma {
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     referred_by?: NullableIntFieldUpdateOperationsInput | number | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     analytics_events?: analytics_eventsUncheckedUpdateManyWithoutCustomersNestedInput
     customer_addresses?: customer_addressesUncheckedUpdateManyWithoutCustomersNestedInput
     customer_wallet?: customer_walletUncheckedUpdateOneWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
+  }
+
+  export type usersUpsertWithoutRefresh_tokensInput = {
+    update: XOR<usersUpdateWithoutRefresh_tokensInput, usersUncheckedUpdateWithoutRefresh_tokensInput>
+    create: XOR<usersCreateWithoutRefresh_tokensInput, usersUncheckedCreateWithoutRefresh_tokensInput>
+    where?: usersWhereInput
+  }
+
+  export type usersUpdateToOneWithWhereWithoutRefresh_tokensInput = {
+    where?: usersWhereInput
+    data: XOR<usersUpdateWithoutRefresh_tokensInput, usersUncheckedUpdateWithoutRefresh_tokensInput>
+  }
+
+  export type usersUpdateWithoutRefresh_tokensInput = {
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password_hash?: StringFieldUpdateOperationsInput | string
+    full_name?: StringFieldUpdateOperationsInput | string
+    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
+    audit_logs?: audit_logsUpdateManyWithoutUsersNestedInput
+    blog_posts?: blog_postsUpdateManyWithoutUsersNestedInput
+    contact_messages?: contact_messagesUpdateManyWithoutUsersNestedInput
+    discount_codes?: discount_codesUpdateManyWithoutUsersNestedInput
+    flash_sales?: flash_salesUpdateManyWithoutUsersNestedInput
+    news_articles?: news_articlesUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
+    orders?: ordersUpdateManyWithoutUsersNestedInput
+    promotions?: promotionsUpdateManyWithoutUsersNestedInput
+    tools?: toolsUpdateManyWithoutUsersNestedInput
+    user_permissions?: user_permissionsUpdateManyWithoutUsersNestedInput
+    pages?: pagesUpdateManyWithoutUsersNestedInput
+    roles?: rolesUpdateOneRequiredWithoutUsersNestedInput
+  }
+
+  export type usersUncheckedUpdateWithoutRefresh_tokensInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password_hash?: StringFieldUpdateOperationsInput | string
+    full_name?: StringFieldUpdateOperationsInput | string
+    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    role_id?: IntFieldUpdateOperationsInput | number
+    is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
+    audit_logs?: audit_logsUncheckedUpdateManyWithoutUsersNestedInput
+    blog_posts?: blog_postsUncheckedUpdateManyWithoutUsersNestedInput
+    contact_messages?: contact_messagesUncheckedUpdateManyWithoutUsersNestedInput
+    discount_codes?: discount_codesUncheckedUpdateManyWithoutUsersNestedInput
+    flash_sales?: flash_salesUncheckedUpdateManyWithoutUsersNestedInput
+    news_articles?: news_articlesUncheckedUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+    orders?: ordersUncheckedUpdateManyWithoutUsersNestedInput
+    promotions?: promotionsUncheckedUpdateManyWithoutUsersNestedInput
+    tools?: toolsUncheckedUpdateManyWithoutUsersNestedInput
+    user_permissions?: user_permissionsUncheckedUpdateManyWithoutUsersNestedInput
+    pages?: pagesUncheckedUpdateManyWithoutUsersNestedInput
   }
 
   export type usersCreateWithoutAdmin_two_factorInput = {
@@ -87299,12 +90460,13 @@ export namespace Prisma {
     discount_codes?: discount_codesCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
     orders?: ordersCreateNestedManyWithoutUsersInput
     promotions?: promotionsCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
     tools?: toolsCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
-    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
+    pages?: pagesCreateNestedManyWithoutUsersInput
     roles: rolesCreateNestedOneWithoutUsersInput
   }
 
@@ -87327,12 +90489,13 @@ export namespace Prisma {
     discount_codes?: discount_codesUncheckedCreateNestedManyWithoutUsersInput
     flash_sales?: flash_salesUncheckedCreateNestedManyWithoutUsersInput
     news_articles?: news_articlesUncheckedCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
     orders?: ordersUncheckedCreateNestedManyWithoutUsersInput
     promotions?: promotionsUncheckedCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
     tools?: toolsUncheckedCreateNestedManyWithoutUsersInput
     user_permissions?: user_permissionsUncheckedCreateNestedManyWithoutUsersInput
-    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
-    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
+    pages?: pagesUncheckedCreateNestedManyWithoutUsersInput
   }
 
   export type usersCreateOrConnectWithoutAdmin_two_factorInput = {
@@ -87368,12 +90531,13 @@ export namespace Prisma {
     discount_codes?: discount_codesUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
     orders?: ordersUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
     tools?: toolsUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
+    pages?: pagesUpdateManyWithoutUsersNestedInput
     roles?: rolesUpdateOneRequiredWithoutUsersNestedInput
   }
 
@@ -87396,12 +90560,139 @@ export namespace Prisma {
     discount_codes?: discount_codesUncheckedUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUncheckedUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUncheckedUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUncheckedUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
     tools?: toolsUncheckedUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUncheckedUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
+    pages?: pagesUncheckedUpdateManyWithoutUsersNestedInput
+  }
+
+  export type usersCreateWithoutPagesInput = {
+    username: string
+    email: string
+    password_hash: string
+    full_name: string
+    avatar_url?: string | null
+    phone?: string | null
+    is_active?: boolean | null
+    last_login_at?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorCreateNestedOneWithoutUsersInput
+    audit_logs?: audit_logsCreateNestedManyWithoutUsersInput
+    blog_posts?: blog_postsCreateNestedManyWithoutUsersInput
+    contact_messages?: contact_messagesCreateNestedManyWithoutUsersInput
+    discount_codes?: discount_codesCreateNestedManyWithoutUsersInput
+    flash_sales?: flash_salesCreateNestedManyWithoutUsersInput
+    news_articles?: news_articlesCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyCreateNestedManyWithoutUsersInput
+    orders?: ordersCreateNestedManyWithoutUsersInput
+    promotions?: promotionsCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensCreateNestedManyWithoutUsersInput
+    tools?: toolsCreateNestedManyWithoutUsersInput
+    user_permissions?: user_permissionsCreateNestedManyWithoutUsersInput
+    roles: rolesCreateNestedOneWithoutUsersInput
+  }
+
+  export type usersUncheckedCreateWithoutPagesInput = {
+    id?: number
+    username: string
+    email: string
+    password_hash: string
+    full_name: string
+    avatar_url?: string | null
+    phone?: string | null
+    role_id: number
+    is_active?: boolean | null
+    last_login_at?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedCreateNestedOneWithoutUsersInput
+    audit_logs?: audit_logsUncheckedCreateNestedManyWithoutUsersInput
+    blog_posts?: blog_postsUncheckedCreateNestedManyWithoutUsersInput
+    contact_messages?: contact_messagesUncheckedCreateNestedManyWithoutUsersInput
+    discount_codes?: discount_codesUncheckedCreateNestedManyWithoutUsersInput
+    flash_sales?: flash_salesUncheckedCreateNestedManyWithoutUsersInput
+    news_articles?: news_articlesUncheckedCreateNestedManyWithoutUsersInput
+    order_status_history?: order_status_historyUncheckedCreateNestedManyWithoutUsersInput
+    orders?: ordersUncheckedCreateNestedManyWithoutUsersInput
+    promotions?: promotionsUncheckedCreateNestedManyWithoutUsersInput
+    refresh_tokens?: refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
+    tools?: toolsUncheckedCreateNestedManyWithoutUsersInput
+    user_permissions?: user_permissionsUncheckedCreateNestedManyWithoutUsersInput
+  }
+
+  export type usersCreateOrConnectWithoutPagesInput = {
+    where: usersWhereUniqueInput
+    create: XOR<usersCreateWithoutPagesInput, usersUncheckedCreateWithoutPagesInput>
+  }
+
+  export type usersUpsertWithoutPagesInput = {
+    update: XOR<usersUpdateWithoutPagesInput, usersUncheckedUpdateWithoutPagesInput>
+    create: XOR<usersCreateWithoutPagesInput, usersUncheckedCreateWithoutPagesInput>
+    where?: usersWhereInput
+  }
+
+  export type usersUpdateToOneWithWhereWithoutPagesInput = {
+    where?: usersWhereInput
+    data: XOR<usersUpdateWithoutPagesInput, usersUncheckedUpdateWithoutPagesInput>
+  }
+
+  export type usersUpdateWithoutPagesInput = {
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password_hash?: StringFieldUpdateOperationsInput | string
+    full_name?: StringFieldUpdateOperationsInput | string
+    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
+    audit_logs?: audit_logsUpdateManyWithoutUsersNestedInput
+    blog_posts?: blog_postsUpdateManyWithoutUsersNestedInput
+    contact_messages?: contact_messagesUpdateManyWithoutUsersNestedInput
+    discount_codes?: discount_codesUpdateManyWithoutUsersNestedInput
+    flash_sales?: flash_salesUpdateManyWithoutUsersNestedInput
+    news_articles?: news_articlesUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
+    orders?: ordersUpdateManyWithoutUsersNestedInput
+    promotions?: promotionsUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
+    tools?: toolsUpdateManyWithoutUsersNestedInput
+    user_permissions?: user_permissionsUpdateManyWithoutUsersNestedInput
+    roles?: rolesUpdateOneRequiredWithoutUsersNestedInput
+  }
+
+  export type usersUncheckedUpdateWithoutPagesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password_hash?: StringFieldUpdateOperationsInput | string
+    full_name?: StringFieldUpdateOperationsInput | string
+    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    role_id?: IntFieldUpdateOperationsInput | number
+    is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
+    audit_logs?: audit_logsUncheckedUpdateManyWithoutUsersNestedInput
+    blog_posts?: blog_postsUncheckedUpdateManyWithoutUsersNestedInput
+    contact_messages?: contact_messagesUncheckedUpdateManyWithoutUsersNestedInput
+    discount_codes?: discount_codesUncheckedUpdateManyWithoutUsersNestedInput
+    flash_sales?: flash_salesUncheckedUpdateManyWithoutUsersNestedInput
+    news_articles?: news_articlesUncheckedUpdateManyWithoutUsersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+    orders?: ordersUncheckedUpdateManyWithoutUsersNestedInput
+    promotions?: promotionsUncheckedUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
+    tools?: toolsUncheckedUpdateManyWithoutUsersNestedInput
+    user_permissions?: user_permissionsUncheckedUpdateManyWithoutUsersNestedInput
   }
 
   export type blog_postsCreateManyBlog_categoriesInput = {
@@ -87411,6 +90702,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     author_id: number
     status?: string | null
     published_at?: Date | string | null
@@ -87429,6 +90721,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     status?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     view_count?: NullableIntFieldUpdateOperationsInput | number | null
@@ -87449,6 +90742,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     author_id?: IntFieldUpdateOperationsInput | number
     status?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -87469,6 +90763,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     author_id?: IntFieldUpdateOperationsInput | number
     status?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -87519,6 +90814,7 @@ export namespace Prisma {
   export type productsCreateManyBrandsInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -87547,6 +90843,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutBrandsInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -87585,6 +90882,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutBrandsInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -87623,6 +90921,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateManyWithoutBrandsInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -87667,6 +90966,7 @@ export namespace Prisma {
   export type productsCreateManyCategoriesInput = {
     id?: number
     sku: string
+    erp_item_code?: string | null
     name: string
     slug: string
     description: string
@@ -87743,6 +91043,7 @@ export namespace Prisma {
 
   export type productsUpdateWithoutCategoriesInput = {
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -87781,6 +91082,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateWithoutCategoriesInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -87819,6 +91121,7 @@ export namespace Prisma {
   export type productsUncheckedUpdateManyWithoutCategoriesInput = {
     id?: IntFieldUpdateOperationsInput | number
     sku?: StringFieldUpdateOperationsInput | string
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -87926,11 +91229,20 @@ export namespace Prisma {
     loyalty_points?: number | null
     referral_code?: string | null
     is_active?: boolean | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
     email_verified_at?: Date | string | null
     last_login_at?: Date | string | null
     login_provider?: string | null
+  }
+
+  export type order_status_historyCreateManyCustomersInput = {
+    id?: number
+    order_id: number
+    status: string
+    notes?: string | null
+    created_by_user?: number | null
     created_at?: Date | string | null
-    updated_at?: Date | string | null
   }
 
   export type ordersCreateManyCustomersInput = {
@@ -87953,35 +91265,11 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     assigned_to?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-  }
-
-  export type product_reviewsCreateManyCustomersInput = {
-    id?: number
-    product_id: number
-    reviewer_name: string
-    reviewer_email: string
-    rating: number
-    title?: string | null
-    content: string
-    is_verified_purchase?: boolean | null
-    is_approved?: boolean | null
-    helpful_count?: number | null
-    created_at?: Date | string | null
-  }
-
-  export type shopping_cartsCreateManyCustomersInput = {
-    id?: number
-    session_id?: string | null
-    total_items?: number | null
-    subtotal?: Decimal | DecimalJsLike | number | string | null
-    discount_amount?: Decimal | DecimalJsLike | number | string | null
-    total_price?: Decimal | DecimalJsLike | number | string | null
-    expires_at?: Date | string | null
-    created_at?: Date | string | null
   }
 
   export type refresh_tokensCreateManyCustomersInput = {
@@ -87996,12 +91284,14 @@ export namespace Prisma {
     created_at?: Date | string | null
   }
 
-  export type order_status_historyCreateManyCustomersInput = {
+  export type shopping_cartsCreateManyCustomersInput = {
     id?: number
-    order_id: number
-    status: string
-    notes?: string | null
-    created_by_user?: number | null
+    session_id?: string | null
+    total_items?: number | null
+    subtotal?: Decimal | DecimalJsLike | number | string | null
+    discount_amount?: Decimal | DecimalJsLike | number | string | null
+    total_price?: Decimal | DecimalJsLike | number | string | null
+    expires_at?: Date | string | null
     created_at?: Date | string | null
   }
 
@@ -88111,21 +91401,20 @@ export namespace Prisma {
     loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     analytics_events?: analytics_eventsUpdateManyWithoutCustomersNestedInput
     customer_addresses?: customer_addressesUpdateManyWithoutCustomersNestedInput
     customer_wallet?: customer_walletUpdateOneWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUpdateManyWithoutCustomersNestedInput
   }
 
   export type customersUncheckedUpdateWithoutCustomersInput = {
@@ -88142,21 +91431,20 @@ export namespace Prisma {
     loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     analytics_events?: analytics_eventsUncheckedUpdateManyWithoutCustomersNestedInput
     customer_addresses?: customer_addressesUncheckedUpdateManyWithoutCustomersNestedInput
     customer_wallet?: customer_walletUncheckedUpdateOneWithoutCustomersNestedInput
     customer_wishlist?: customer_wishlistUncheckedUpdateManyWithoutCustomersNestedInput
     other_customers?: customersUncheckedUpdateManyWithoutCustomersNestedInput
-    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
-    product_reviews?: product_reviewsUncheckedUpdateManyWithoutCustomersNestedInput
-    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
     order_status_history?: order_status_historyUncheckedUpdateManyWithoutCustomersNestedInput
+    orders?: ordersUncheckedUpdateManyWithoutCustomersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutCustomersNestedInput
+    shopping_carts?: shopping_cartsUncheckedUpdateManyWithoutCustomersNestedInput
   }
 
   export type customersUncheckedUpdateManyWithoutCustomersInput = {
@@ -88173,11 +91461,37 @@ export namespace Prisma {
     loyalty_points?: NullableIntFieldUpdateOperationsInput | number | null
     referral_code?: NullableStringFieldUpdateOperationsInput | string | null
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     email_verified_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_provider?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type order_status_historyUpdateWithoutCustomersInput = {
+    status?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    users?: usersUpdateOneWithoutOrder_status_historyNestedInput
+    orders?: ordersUpdateOneRequiredWithoutOrder_status_historyNestedInput
+  }
+
+  export type order_status_historyUncheckedUpdateWithoutCustomersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    order_id?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    created_by_user?: NullableIntFieldUpdateOperationsInput | number | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type order_status_historyUncheckedUpdateManyWithoutCustomersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    order_id?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    created_by_user?: NullableIntFieldUpdateOperationsInput | number | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ordersUpdateWithoutCustomersInput = {
@@ -88199,14 +91513,15 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUpdateManyWithoutOrdersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutOrdersNestedInput
     users?: usersUpdateOneWithoutOrdersNestedInput
     discount_codes?: discount_codesUpdateOneWithoutOrdersNestedInput
     payments?: paymentsUpdateOneWithoutOrdersNestedInput
     shipments?: shipmentsUpdateOneWithoutOrdersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersUncheckedUpdateWithoutCustomersInput = {
@@ -88229,14 +91544,15 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUncheckedUpdateManyWithoutOrdersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
     payments?: paymentsUncheckedUpdateOneWithoutOrdersNestedInput
     shipments?: shipmentsUncheckedUpdateOneWithoutOrdersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersUncheckedUpdateManyWithoutCustomersInput = {
@@ -88259,85 +91575,11 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type product_reviewsUpdateWithoutCustomersInput = {
-    reviewer_name?: StringFieldUpdateOperationsInput | string
-    reviewer_email?: StringFieldUpdateOperationsInput | string
-    rating?: IntFieldUpdateOperationsInput | number
-    title?: NullableStringFieldUpdateOperationsInput | string | null
-    content?: StringFieldUpdateOperationsInput | string
-    is_verified_purchase?: NullableBoolFieldUpdateOperationsInput | boolean | null
-    is_approved?: NullableBoolFieldUpdateOperationsInput | boolean | null
-    helpful_count?: NullableIntFieldUpdateOperationsInput | number | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    products?: productsUpdateOneRequiredWithoutProduct_reviewsNestedInput
-  }
-
-  export type product_reviewsUncheckedUpdateWithoutCustomersInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    product_id?: IntFieldUpdateOperationsInput | number
-    reviewer_name?: StringFieldUpdateOperationsInput | string
-    reviewer_email?: StringFieldUpdateOperationsInput | string
-    rating?: IntFieldUpdateOperationsInput | number
-    title?: NullableStringFieldUpdateOperationsInput | string | null
-    content?: StringFieldUpdateOperationsInput | string
-    is_verified_purchase?: NullableBoolFieldUpdateOperationsInput | boolean | null
-    is_approved?: NullableBoolFieldUpdateOperationsInput | boolean | null
-    helpful_count?: NullableIntFieldUpdateOperationsInput | number | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type product_reviewsUncheckedUpdateManyWithoutCustomersInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    product_id?: IntFieldUpdateOperationsInput | number
-    reviewer_name?: StringFieldUpdateOperationsInput | string
-    reviewer_email?: StringFieldUpdateOperationsInput | string
-    rating?: IntFieldUpdateOperationsInput | number
-    title?: NullableStringFieldUpdateOperationsInput | string | null
-    content?: StringFieldUpdateOperationsInput | string
-    is_verified_purchase?: NullableBoolFieldUpdateOperationsInput | boolean | null
-    is_approved?: NullableBoolFieldUpdateOperationsInput | boolean | null
-    helpful_count?: NullableIntFieldUpdateOperationsInput | number | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type shopping_cartsUpdateWithoutCustomersInput = {
-    session_id?: NullableStringFieldUpdateOperationsInput | string | null
-    total_items?: NullableIntFieldUpdateOperationsInput | number | null
-    subtotal?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    discount_amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    total_price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    expires_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    cart_items?: cart_itemsUpdateManyWithoutShopping_cartsNestedInput
-  }
-
-  export type shopping_cartsUncheckedUpdateWithoutCustomersInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    session_id?: NullableStringFieldUpdateOperationsInput | string | null
-    total_items?: NullableIntFieldUpdateOperationsInput | number | null
-    subtotal?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    discount_amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    total_price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    expires_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    cart_items?: cart_itemsUncheckedUpdateManyWithoutShopping_cartsNestedInput
-  }
-
-  export type shopping_cartsUncheckedUpdateManyWithoutCustomersInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    session_id?: NullableStringFieldUpdateOperationsInput | string | null
-    total_items?: NullableIntFieldUpdateOperationsInput | number | null
-    subtotal?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    discount_amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    total_price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    expires_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type refresh_tokensUpdateWithoutCustomersInput = {
@@ -88375,29 +91617,37 @@ export namespace Prisma {
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type order_status_historyUpdateWithoutCustomersInput = {
-    status?: StringFieldUpdateOperationsInput | string
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
+  export type shopping_cartsUpdateWithoutCustomersInput = {
+    session_id?: NullableStringFieldUpdateOperationsInput | string | null
+    total_items?: NullableIntFieldUpdateOperationsInput | number | null
+    subtotal?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    discount_amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    total_price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    expires_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    orders?: ordersUpdateOneRequiredWithoutOrder_status_historyNestedInput
-    users?: usersUpdateOneWithoutOrder_status_historyNestedInput
+    cart_items?: cart_itemsUpdateManyWithoutShopping_cartsNestedInput
   }
 
-  export type order_status_historyUncheckedUpdateWithoutCustomersInput = {
+  export type shopping_cartsUncheckedUpdateWithoutCustomersInput = {
     id?: IntFieldUpdateOperationsInput | number
-    order_id?: IntFieldUpdateOperationsInput | number
-    status?: StringFieldUpdateOperationsInput | string
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-    created_by_user?: NullableIntFieldUpdateOperationsInput | number | null
+    session_id?: NullableStringFieldUpdateOperationsInput | string | null
+    total_items?: NullableIntFieldUpdateOperationsInput | number | null
+    subtotal?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    discount_amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    total_price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    expires_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cart_items?: cart_itemsUncheckedUpdateManyWithoutShopping_cartsNestedInput
   }
 
-  export type order_status_historyUncheckedUpdateManyWithoutCustomersInput = {
+  export type shopping_cartsUncheckedUpdateManyWithoutCustomersInput = {
     id?: IntFieldUpdateOperationsInput | number
-    order_id?: IntFieldUpdateOperationsInput | number
-    status?: StringFieldUpdateOperationsInput | string
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-    created_by_user?: NullableIntFieldUpdateOperationsInput | number | null
+    session_id?: NullableStringFieldUpdateOperationsInput | string | null
+    total_items?: NullableIntFieldUpdateOperationsInput | number | null
+    subtotal?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    discount_amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    total_price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    expires_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
@@ -88422,6 +91672,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     assigned_to?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -88446,14 +91697,15 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUpdateManyWithoutOrdersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutOrdersNestedInput
     users?: usersUpdateOneWithoutOrdersNestedInput
     customers?: customersUpdateOneRequiredWithoutOrdersNestedInput
     payments?: paymentsUpdateOneWithoutOrdersNestedInput
     shipments?: shipmentsUpdateOneWithoutOrdersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersUncheckedUpdateWithoutDiscount_codesInput = {
@@ -88477,13 +91729,14 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUncheckedUpdateManyWithoutOrdersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
     payments?: paymentsUncheckedUpdateOneWithoutOrdersNestedInput
     shipments?: shipmentsUncheckedUpdateOneWithoutOrdersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersUncheckedUpdateManyWithoutDiscount_codesInput = {
@@ -88507,6 +91760,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     assigned_to?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -88694,8 +91948,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    users?: usersUpdateOneWithoutOrder_status_historyNestedInput
     customers?: customersUpdateOneWithoutOrder_status_historyNestedInput
+    users?: usersUpdateOneWithoutOrder_status_historyNestedInput
   }
 
   export type order_status_historyUncheckedUpdateWithoutOrdersInput = {
@@ -88895,6 +92149,7 @@ export namespace Prisma {
     id?: number
     name?: string | null
     sku?: string | null
+    erp_item_code?: string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: Decimal | DecimalJsLike | number | string | null
     stock_quantity?: number | null
@@ -89110,6 +92365,7 @@ export namespace Prisma {
   }
 
   export type product_reviewsUpdateWithoutProductsInput = {
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
     reviewer_name?: StringFieldUpdateOperationsInput | string
     reviewer_email?: StringFieldUpdateOperationsInput | string
     rating?: IntFieldUpdateOperationsInput | number
@@ -89119,7 +92375,6 @@ export namespace Prisma {
     is_approved?: NullableBoolFieldUpdateOperationsInput | boolean | null
     helpful_count?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    customers?: customersUpdateOneWithoutProduct_reviewsNestedInput
   }
 
   export type product_reviewsUncheckedUpdateWithoutProductsInput = {
@@ -89153,6 +92408,7 @@ export namespace Prisma {
   export type product_variantsUpdateWithoutProductsInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -89167,6 +92423,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -89181,6 +92438,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_item_code?: NullableStringFieldUpdateOperationsInput | string | null
     variant_attributes?: NullableJsonNullValueInput | InputJsonValue
     price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     stock_quantity?: NullableIntFieldUpdateOperationsInput | number | null
@@ -89214,19 +92472,20 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
     orders?: ordersUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
     tools?: toolsUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutUsersNestedInput
+    pages?: pagesUpdateManyWithoutUsersNestedInput
   }
 
   export type usersUncheckedUpdateWithoutRolesInput = {
@@ -89241,19 +92500,20 @@ export namespace Prisma {
     last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
     audit_logs?: audit_logsUncheckedUpdateManyWithoutUsersNestedInput
     blog_posts?: blog_postsUncheckedUpdateManyWithoutUsersNestedInput
     contact_messages?: contact_messagesUncheckedUpdateManyWithoutUsersNestedInput
     discount_codes?: discount_codesUncheckedUpdateManyWithoutUsersNestedInput
     flash_sales?: flash_salesUncheckedUpdateManyWithoutUsersNestedInput
     news_articles?: news_articlesUncheckedUpdateManyWithoutUsersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
     orders?: ordersUncheckedUpdateManyWithoutUsersNestedInput
     promotions?: promotionsUncheckedUpdateManyWithoutUsersNestedInput
+    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
     tools?: toolsUncheckedUpdateManyWithoutUsersNestedInput
     user_permissions?: user_permissionsUncheckedUpdateManyWithoutUsersNestedInput
-    refresh_tokens?: refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
-    admin_two_factor?: admin_two_factorUncheckedUpdateOneWithoutUsersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+    pages?: pagesUncheckedUpdateManyWithoutUsersNestedInput
   }
 
   export type usersUncheckedUpdateManyWithoutRolesInput = {
@@ -89464,6 +92724,7 @@ export namespace Prisma {
     excerpt?: string | null
     content: string
     featured_image_url?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: number | null
     status?: string | null
     published_at?: Date | string | null
@@ -89545,6 +92806,15 @@ export namespace Prisma {
     updated_at?: Date | string | null
   }
 
+  export type order_status_historyCreateManyUsersInput = {
+    id?: number
+    order_id: number
+    status: string
+    notes?: string | null
+    created_by_cust?: number | null
+    created_at?: Date | string | null
+  }
+
   export type ordersCreateManyUsersInput = {
     id?: number
     order_number: string
@@ -89566,6 +92836,7 @@ export namespace Prisma {
     shipping_status?: string | null
     notes?: string | null
     admin_notes?: string | null
+    erp_quotation_id?: string | null
     discount_code_id?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -89587,6 +92858,18 @@ export namespace Prisma {
     start_date: Date | string
     end_date: Date | string
     is_active?: boolean | null
+    created_at?: Date | string | null
+  }
+
+  export type refresh_tokensCreateManyUsersInput = {
+    id?: number
+    token_hash: string
+    user_type: string
+    customer_id?: number | null
+    device_info?: string | null
+    ip_address?: string | null
+    expires_at: Date | string
+    revoked_at?: Date | string | null
     created_at?: Date | string | null
   }
 
@@ -89614,25 +92897,16 @@ export namespace Prisma {
     granted_at?: Date | string | null
   }
 
-  export type refresh_tokensCreateManyUsersInput = {
+  export type pagesCreateManyUsersInput = {
     id?: number
-    token_hash: string
-    user_type: string
-    customer_id?: number | null
-    device_info?: string | null
-    ip_address?: string | null
-    expires_at: Date | string
-    revoked_at?: Date | string | null
+    title: string
+    slug: string
+    puck_data?: NullableJsonNullValueInput | InputJsonValue
+    status?: string | null
+    meta_title?: string | null
+    meta_description?: string | null
     created_at?: Date | string | null
-  }
-
-  export type order_status_historyCreateManyUsersInput = {
-    id?: number
-    order_id: number
-    status: string
-    notes?: string | null
-    created_by_cust?: number | null
-    created_at?: Date | string | null
+    updated_at?: Date | string | null
   }
 
   export type audit_logsUpdateWithoutUsersInput = {
@@ -89673,6 +92947,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     status?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     view_count?: NullableIntFieldUpdateOperationsInput | number | null
@@ -89693,6 +92968,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: NullableIntFieldUpdateOperationsInput | number | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -89713,6 +92989,7 @@ export namespace Prisma {
     excerpt?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     featured_image_url?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
     category_id?: NullableIntFieldUpdateOperationsInput | number | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -89932,6 +93209,32 @@ export namespace Prisma {
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
+  export type order_status_historyUpdateWithoutUsersInput = {
+    status?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    customers?: customersUpdateOneWithoutOrder_status_historyNestedInput
+    orders?: ordersUpdateOneRequiredWithoutOrder_status_historyNestedInput
+  }
+
+  export type order_status_historyUncheckedUpdateWithoutUsersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    order_id?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    created_by_cust?: NullableIntFieldUpdateOperationsInput | number | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type order_status_historyUncheckedUpdateManyWithoutUsersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    order_id?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    created_by_cust?: NullableIntFieldUpdateOperationsInput | number | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
   export type ordersUpdateWithoutUsersInput = {
     order_number?: StringFieldUpdateOperationsInput | string
     customer_name?: StringFieldUpdateOperationsInput | string
@@ -89951,14 +93254,15 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUpdateManyWithoutOrdersNestedInput
+    order_status_history?: order_status_historyUpdateManyWithoutOrdersNestedInput
     customers?: customersUpdateOneRequiredWithoutOrdersNestedInput
     discount_codes?: discount_codesUpdateOneWithoutOrdersNestedInput
     payments?: paymentsUpdateOneWithoutOrdersNestedInput
     shipments?: shipmentsUpdateOneWithoutOrdersNestedInput
-    order_status_history?: order_status_historyUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersUncheckedUpdateWithoutUsersInput = {
@@ -89982,13 +93286,14 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order_items?: order_itemsUncheckedUpdateManyWithoutOrdersNestedInput
+    order_status_history?: order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
     payments?: paymentsUncheckedUpdateOneWithoutOrdersNestedInput
     shipments?: shipmentsUncheckedUpdateOneWithoutOrdersNestedInput
-    order_status_history?: order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersUncheckedUpdateManyWithoutUsersInput = {
@@ -90012,6 +93317,7 @@ export namespace Prisma {
     shipping_status?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     admin_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    erp_quotation_id?: NullableStringFieldUpdateOperationsInput | string | null
     discount_code_id?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -90070,6 +93376,41 @@ export namespace Prisma {
     start_date?: DateTimeFieldUpdateOperationsInput | Date | string
     end_date?: DateTimeFieldUpdateOperationsInput | Date | string
     is_active?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type refresh_tokensUpdateWithoutUsersInput = {
+    token_hash?: StringFieldUpdateOperationsInput | string
+    user_type?: StringFieldUpdateOperationsInput | string
+    device_info?: NullableStringFieldUpdateOperationsInput | string | null
+    ip_address?: NullableStringFieldUpdateOperationsInput | string | null
+    expires_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    revoked_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    customers?: customersUpdateOneWithoutRefresh_tokensNestedInput
+  }
+
+  export type refresh_tokensUncheckedUpdateWithoutUsersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    token_hash?: StringFieldUpdateOperationsInput | string
+    user_type?: StringFieldUpdateOperationsInput | string
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
+    device_info?: NullableStringFieldUpdateOperationsInput | string | null
+    ip_address?: NullableStringFieldUpdateOperationsInput | string | null
+    expires_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    revoked_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type refresh_tokensUncheckedUpdateManyWithoutUsersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    token_hash?: StringFieldUpdateOperationsInput | string
+    user_type?: StringFieldUpdateOperationsInput | string
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
+    device_info?: NullableStringFieldUpdateOperationsInput | string | null
+    ip_address?: NullableStringFieldUpdateOperationsInput | string | null
+    expires_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    revoked_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
@@ -90149,65 +93490,39 @@ export namespace Prisma {
     granted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type refresh_tokensUpdateWithoutUsersInput = {
-    token_hash?: StringFieldUpdateOperationsInput | string
-    user_type?: StringFieldUpdateOperationsInput | string
-    device_info?: NullableStringFieldUpdateOperationsInput | string | null
-    ip_address?: NullableStringFieldUpdateOperationsInput | string | null
-    expires_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    revoked_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  export type pagesUpdateWithoutUsersInput = {
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    puck_data?: NullableJsonNullValueInput | InputJsonValue
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    meta_title?: NullableStringFieldUpdateOperationsInput | string | null
+    meta_description?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    customers?: customersUpdateOneWithoutRefresh_tokensNestedInput
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type refresh_tokensUncheckedUpdateWithoutUsersInput = {
+  export type pagesUncheckedUpdateWithoutUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
-    token_hash?: StringFieldUpdateOperationsInput | string
-    user_type?: StringFieldUpdateOperationsInput | string
-    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
-    device_info?: NullableStringFieldUpdateOperationsInput | string | null
-    ip_address?: NullableStringFieldUpdateOperationsInput | string | null
-    expires_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    revoked_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    puck_data?: NullableJsonNullValueInput | InputJsonValue
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    meta_title?: NullableStringFieldUpdateOperationsInput | string | null
+    meta_description?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type refresh_tokensUncheckedUpdateManyWithoutUsersInput = {
+  export type pagesUncheckedUpdateManyWithoutUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
-    token_hash?: StringFieldUpdateOperationsInput | string
-    user_type?: StringFieldUpdateOperationsInput | string
-    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
-    device_info?: NullableStringFieldUpdateOperationsInput | string | null
-    ip_address?: NullableStringFieldUpdateOperationsInput | string | null
-    expires_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    revoked_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    puck_data?: NullableJsonNullValueInput | InputJsonValue
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    meta_title?: NullableStringFieldUpdateOperationsInput | string | null
+    meta_description?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type order_status_historyUpdateWithoutUsersInput = {
-    status?: StringFieldUpdateOperationsInput | string
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    orders?: ordersUpdateOneRequiredWithoutOrder_status_historyNestedInput
-    customers?: customersUpdateOneWithoutOrder_status_historyNestedInput
-  }
-
-  export type order_status_historyUncheckedUpdateWithoutUsersInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    order_id?: IntFieldUpdateOperationsInput | number
-    status?: StringFieldUpdateOperationsInput | string
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-    created_by_cust?: NullableIntFieldUpdateOperationsInput | number | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type order_status_historyUncheckedUpdateManyWithoutUsersInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    order_id?: IntFieldUpdateOperationsInput | number
-    status?: StringFieldUpdateOperationsInput | string
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-    created_by_cust?: NullableIntFieldUpdateOperationsInput | number | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
 

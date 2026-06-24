@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException, ConflictException } from '@nestjs/common';
+import { Injectable, UnauthorizedException, ConflictException, BadRequestException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { prisma } from '@remak/database';
 import * as bcrypt from 'bcryptjs';
@@ -33,22 +33,46 @@ export class AuthService {
     };
   }
 
-  async registerCustomer(data: { email: string; password: string; fullName: string; phone?: string }) {
+  async registerCustomer(data: { email: string; password: string; fullName: string; phone?: string; companyName?: string; taxNumber?: string }) {
     const existing = await prisma.customers.findUnique({ where: { email: data.email } });
     if (existing?.password_hash) throw new ConflictException('Email này đã được đăng ký');
 
     const hash = await bcrypt.hash(data.password, 10);
     let customer;
 
-    if (existing) {
-      customer = await prisma.customers.update({
-        where: { id: existing.id },
-        data: { password_hash: hash, full_name: data.fullName, phone: data.phone ?? existing.phone, is_active: true },
-      });
-    } else {
-      customer = await prisma.customers.create({
-        data: { email: data.email, password_hash: hash, full_name: data.fullName, phone: data.phone ?? null, is_active: true },
-      });
+    try {
+      if (existing) {
+        customer = await prisma.customers.update({
+          where: { id: existing.id },
+          data: { 
+            password_hash: hash, 
+            full_name: data.fullName, 
+            phone: data.phone ?? existing.phone,
+            ...(data.companyName && { company_name: data.companyName }),
+            ...(data.taxNumber && { tax_number: data.taxNumber }),
+            is_active: true 
+          },
+        });
+      } else {
+        customer = await prisma.customers.create({
+          data: { 
+            email: data.email, 
+            password_hash: hash, 
+            full_name: data.fullName, 
+            phone: data.phone ?? null,
+            company_name: data.companyName ?? null,
+            tax_number: data.taxNumber ?? null,
+            is_active: true 
+          },
+        });
+      }
+    } catch (e: any) {
+      if (e?.code === 'P2002') {
+        const field = e?.meta?.target?.[0];
+        if (field === 'phone') throw new BadRequestException('Số điện thoại này đã được sử dụng.');
+        throw new BadRequestException(`${field} đã tồn tại.`);
+      }
+      throw e;
     }
 
     const token = await this.sign(customer.id, customer.email, 'customer', '7d', { fullName: customer.full_name, phone: customer.phone ?? '' });

@@ -18,13 +18,22 @@ const cache_manager_1 = require("@nestjs/cache-manager");
 const database_1 = require("@remak/database");
 const TTL_LIST = 300_000;
 const TTL_DETAIL = 600_000;
+function removeAccents(s) {
+    if (!s)
+        return '';
+    return s
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D');
+}
 let ArticlesService = class ArticlesService {
     cache;
     constructor(cache) {
         this.cache = cache;
     }
     async findAll(opts) {
-        const { page = 1, limit = 12, category } = opts;
+        const { page = 1, limit = 12, category, q } = opts;
         const cacheKey = `articles:list:${JSON.stringify(opts)}`;
         const cached = await this.cache.get(cacheKey);
         if (cached)
@@ -32,19 +41,64 @@ let ArticlesService = class ArticlesService {
         const where = { status: 'published' };
         if (category)
             where.blog_categories = { slug: category };
-        const [items, total] = await Promise.all([
-            database_1.prisma.blog_posts.findMany({
+        let items = [];
+        let total = 0;
+        if (q) {
+            const allPosts = await database_1.prisma.blog_posts.findMany({
                 where,
                 include: {
                     blog_categories: { select: { id: true, name: true, slug: true } },
                     users: { select: { id: true, full_name: true, avatar_url: true } },
                 },
                 orderBy: { published_at: 'desc' },
-                skip: (page - 1) * limit,
-                take: limit,
-            }),
-            database_1.prisma.blog_posts.count({ where }),
-        ]);
+            });
+            const qNorm = removeAccents(q).toLowerCase().trim();
+            const qWords = qNorm.split(/\s+/).filter(Boolean);
+            const itemsWithScore = allPosts
+                .map((post) => {
+                const titleNorm = removeAccents(post.title || '').toLowerCase();
+                const excerptNorm = removeAccents(post.excerpt || '').toLowerCase();
+                const contentNorm = removeAccents(post.content || '').toLowerCase();
+                let score = 0;
+                if (titleNorm.includes(qNorm)) {
+                    score += 1000 + (titleNorm.startsWith(qNorm) ? 500 : 0) - titleNorm.indexOf(qNorm);
+                }
+                else if (excerptNorm.includes(qNorm) || contentNorm.includes(qNorm)) {
+                    score += 200;
+                }
+                else if (qWords.length > 1 && qWords.every(word => titleNorm.includes(word))) {
+                    score += 100;
+                }
+                else if (qWords.every(word => titleNorm.includes(word) ||
+                    excerptNorm.includes(word) ||
+                    contentNorm.includes(word))) {
+                    score += 10;
+                }
+                return { post, score };
+            })
+                .filter((item) => item.score > 0);
+            itemsWithScore.sort((a, b) => b.score - a.score);
+            const filtered = itemsWithScore.map((item) => item.post);
+            total = filtered.length;
+            items = filtered.slice((page - 1) * limit, page * limit);
+        }
+        else {
+            const [dbItems, dbTotal] = await Promise.all([
+                database_1.prisma.blog_posts.findMany({
+                    where,
+                    include: {
+                        blog_categories: { select: { id: true, name: true, slug: true } },
+                        users: { select: { id: true, full_name: true, avatar_url: true } },
+                    },
+                    orderBy: { published_at: 'desc' },
+                    skip: (page - 1) * limit,
+                    take: limit,
+                }),
+                database_1.prisma.blog_posts.count({ where }),
+            ]);
+            items = dbItems;
+            total = dbTotal;
+        }
         const result = {
             data: items.map(this.format),
             meta: { total, page, limit, totalPages: Math.ceil(total / limit) },
@@ -59,26 +113,40 @@ let ArticlesService = class ArticlesService {
             return cached;
         const article = await database_1.prisma.blog_posts.findUnique({
             where: { slug, status: 'published' },
+            select: { id: true }
+        });
+        if (!article)
+            throw new common_1.NotFoundException('Bài viết không tồn tại');
+        const updatedArticle = await database_1.prisma.blog_posts.update({
+            where: { id: article.id },
+            data: { view_count: { increment: 1 } },
             include: {
                 blog_categories: { select: { id: true, name: true, slug: true } },
                 users: { select: { id: true, full_name: true, avatar_url: true } },
             },
         });
-        if (!article)
-            throw new common_1.NotFoundException('Bài viết không tồn tại');
-        await database_1.prisma.blog_posts.update({
-            where: { id: article.id },
-            data: { view_count: { increment: 1 } },
-        });
-        const result = this.format(article);
+        const result = this.format(updatedArticle);
         await this.cache.set(cacheKey, result, TTL_DETAIL);
         return result;
     }
+    async findCategories() {
+        return database_1.prisma.blog_categories.findMany({
+            where: { is_active: true },
+            orderBy: { display_order: 'asc' },
+            select: { id: true, name: true, slug: true },
+        });
+    }
     async adminFindAll(opts) {
-        const { page = 1, limit = 20, status } = opts;
+        const { page = 1, limit = 20, status, q } = opts;
         const where = {};
         if (status)
             where.status = status;
+        if (q) {
+            where.OR = [
+                { title: { contains: q, mode: 'insensitive' } },
+                { slug: { contains: q, mode: 'insensitive' } },
+            ];
+        }
         const [items, total] = await Promise.all([
             database_1.prisma.blog_posts.findMany({
                 where,
@@ -110,58 +178,90 @@ let ArticlesService = class ArticlesService {
         return this.format(article);
     }
     async adminCreate(data) {
-        const article = await database_1.prisma.blog_posts.create({
-            data: {
-                title: data.title,
-                slug: data.slug,
-                excerpt: data.excerpt ?? null,
-                content: data.content,
-                featured_image_url: data.featuredImage ?? null,
-                category_id: data.categoryId ? Number(data.categoryId) : null,
-                author_id: data.authorId ? Number(data.authorId) : 1,
-                status: data.status ?? 'draft',
-                published_at: data.status === 'published' ? new Date() : null,
-                meta_title: data.metaTitle ?? null,
-                meta_description: data.metaDescription ?? null,
-            },
-        });
-        return this.format(article);
+        try {
+            const article = await database_1.prisma.blog_posts.create({
+                data: {
+                    title: data.title,
+                    slug: data.slug,
+                    excerpt: data.excerpt ?? null,
+                    content: data.content,
+                    featured_image_url: data.featuredImage ?? null,
+                    images: data.images ?? null,
+                    category_id: data.categoryId ? Number(data.categoryId) : null,
+                    author_id: data.authorId ? Number(data.authorId) : 1,
+                    status: data.status ?? 'draft',
+                    published_at: data.status === 'published' ? new Date() : null,
+                    meta_title: data.metaTitle ?? null,
+                    meta_description: data.metaDescription ?? null,
+                },
+            });
+            return this.format(article);
+        }
+        catch (e) {
+            this.handlePrismaError(e);
+        }
     }
     async adminUpdate(id, data) {
         const existing = await database_1.prisma.blog_posts.findUnique({ where: { id } });
         if (!existing)
             throw new common_1.NotFoundException('Bài viết không tồn tại');
-        const updated = await database_1.prisma.blog_posts.update({
-            where: { id },
-            data: {
-                ...(data.title !== undefined && { title: data.title }),
-                ...(data.slug !== undefined && { slug: data.slug }),
-                ...(data.excerpt !== undefined && { excerpt: data.excerpt }),
-                ...(data.content !== undefined && { content: data.content }),
-                ...(data.featuredImage !== undefined && { featured_image_url: data.featuredImage }),
-                ...(data.categoryId !== undefined && {
-                    category_id: data.categoryId ? Number(data.categoryId) : null,
-                }),
-                ...(data.status !== undefined && { status: data.status }),
-                ...(data.status === 'published' && !existing.published_at && { published_at: new Date() }),
-                ...(data.metaTitle !== undefined && { meta_title: data.metaTitle }),
-                ...(data.metaDescription !== undefined && { meta_description: data.metaDescription }),
-                updated_at: new Date(),
-            },
-            include: {
-                blog_categories: { select: { id: true, name: true, slug: true } },
-                users: { select: { id: true, full_name: true } },
-            },
-        });
-        await this.cache.del(`articles:slug:${existing.slug}`);
-        return this.format(updated);
+        try {
+            const updated = await database_1.prisma.blog_posts.update({
+                where: { id },
+                data: {
+                    ...(data.title !== undefined && { title: data.title }),
+                    ...(data.slug !== undefined && { slug: data.slug }),
+                    ...(data.excerpt !== undefined && { excerpt: data.excerpt }),
+                    ...(data.content !== undefined && { content: data.content }),
+                    ...(data.featuredImage !== undefined && { featured_image_url: data.featuredImage }),
+                    ...(data.images !== undefined && { images: data.images }),
+                    ...(data.categoryId !== undefined && {
+                        category_id: data.categoryId ? Number(data.categoryId) : null,
+                    }),
+                    ...(data.status !== undefined && { status: data.status }),
+                    ...(data.status === 'published' && !existing.published_at && { published_at: new Date() }),
+                    ...(data.metaTitle !== undefined && { meta_title: data.metaTitle }),
+                    ...(data.metaDescription !== undefined && { meta_description: data.metaDescription }),
+                    updated_at: new Date(),
+                },
+                include: {
+                    blog_categories: { select: { id: true, name: true, slug: true } },
+                    users: { select: { id: true, full_name: true } },
+                },
+            });
+            await this.cache.del(`articles:slug:${existing.slug}`);
+            if (data.slug && data.slug !== existing.slug) {
+                await this.cache.del(`articles:slug:${data.slug}`);
+            }
+            try {
+                await this.cache.reset();
+            }
+            catch { }
+            return this.format(updated);
+        }
+        catch (e) {
+            this.handlePrismaError(e);
+        }
     }
     async adminDelete(id) {
         const existing = await database_1.prisma.blog_posts.findUnique({ where: { id } });
         if (!existing)
             throw new common_1.NotFoundException('Bài viết không tồn tại');
         await this.cache.del(`articles:slug:${existing.slug}`);
+        try {
+            await this.cache.reset();
+        }
+        catch { }
         await database_1.prisma.blog_posts.delete({ where: { id } });
+    }
+    handlePrismaError(e) {
+        if (e?.code === 'P2002') {
+            import('@nestjs/common').then(({ BadRequestException }) => {
+                throw new BadRequestException('Đường dẫn (slug) đã tồn tại. Vui lòng dùng giá trị khác.');
+            });
+            throw new Error('Đường dẫn (slug) đã tồn tại. Vui lòng dùng giá trị khác.');
+        }
+        throw e;
     }
     format(a) {
         return {
@@ -171,6 +271,22 @@ let ArticlesService = class ArticlesService {
             excerpt: a.excerpt,
             content: a.content,
             featuredImage: a.featured_image_url,
+            images: (() => {
+                if (!a.images)
+                    return [];
+                if (Array.isArray(a.images))
+                    return a.images;
+                if (typeof a.images === 'string') {
+                    try {
+                        const parsed = JSON.parse(a.images);
+                        return Array.isArray(parsed) ? parsed : [];
+                    }
+                    catch {
+                        return [];
+                    }
+                }
+                return [];
+            })(),
             category: a.blog_categories
                 ? { id: a.blog_categories.id, name: a.blog_categories.name, slug: a.blog_categories.slug }
                 : null,

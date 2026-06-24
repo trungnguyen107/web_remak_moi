@@ -5,6 +5,8 @@ import {
   UseInterceptors,
   UseGuards,
   BadRequestException,
+  InternalServerErrorException,
+  Logger,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { memoryStorage } from 'multer';
@@ -14,6 +16,8 @@ import { JwtGuard } from '../auth/jwt.guard';
 @Controller('upload')
 @UseGuards(JwtGuard)
 export class UploadController {
+  private readonly logger = new Logger(UploadController.name);
+
   constructor(private readonly uploadService: UploadService) {}
 
   @Post('image')
@@ -31,7 +35,12 @@ export class UploadController {
   )
   async uploadImage(@UploadedFile() file: Express.Multer.File) {
     if (!file) throw new BadRequestException('Không có file được gửi lên');
-    const url = await this.uploadService.processAndSave(file);
-    return { url };
+    try {
+      const url = await this.uploadService.processAndSave(file);
+      return { url };
+    } catch (err: any) {
+      this.logger.error('Upload failed:', err?.message || err);
+      throw new InternalServerErrorException('Xử lý ảnh thất bại: ' + (err?.message || 'Unknown error'));
+    }
   }
 }

@@ -19,4 +19,12 @@ export class RegisterDto {
   @IsString()
   @Matches(/^(0[0-9]{9}|\+84[0-9]{9})$/, { message: 'Số điện thoại phải đúng 10 số (VD: 0912345678)' })
   phone?: string;
+
+  @IsOptional()
+  @IsString()
+  companyName?: string;
+
+  @IsOptional()
+  @IsString()
+  taxNumber?: string;
 }

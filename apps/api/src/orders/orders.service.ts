@@ -10,8 +10,11 @@ export class CheckoutDto {
   note?: string;
   paymentMethod: string;
   discountCode?: string;
+  companyName?: string;
+  taxNumber?: string;
   items: Array<{
     id: number;
+    variantId?: number;
     name: string;
     quantity: number;
     price: number;
@@ -50,15 +53,35 @@ export class OrdersService {
             email: guestEmail,
             phone: dto.phone,
             full_name: dto.fullName,
+            company_name: dto.companyName,
+            tax_number: dto.taxNumber,
           }
         });
+      } else {
+        await prisma.customers.update({
+          where: { id: customer.id },
+          data: {
+            company_name: dto.companyName || customer.company_name,
+            tax_number: dto.taxNumber || customer.tax_number,
+          }
+        }).catch(() => {});
       }
       customerId = customer.id;
+    } else {
+      if (dto.companyName || dto.taxNumber) {
+        await prisma.customers.update({
+          where: { id: customerId },
+          data: {
+            company_name: dto.companyName,
+            tax_number: dto.taxNumber,
+          }
+        }).catch(() => {});
+      }
     }
 
-    // 2. Validate discount code nếu có
+    // 2. Validate discount code (chỉ validate, chưa tính amount)
     let discountCodeId: number | null = null;
-    let discountAmount = 0;
+    let discountRecord: any = null;
     if (dto.discountCode) {
       const dc = await prisma.discount_codes.findFirst({
         where: { code: { equals: dto.discountCode, mode: 'insensitive' }, is_active: true },
@@ -70,22 +93,112 @@ export class OrdersService {
                       (!dc.usage_limit || (dc.used_count ?? 0) < dc.usage_limit);
         if (valid) {
           discountCodeId = dc.id;
-          const rawSubtotal = dto.items.reduce((a, i) => a + ((i.price || 0) * (i.quantity || 1)), 0);
-          if (dc.discount_type === 'percent' && dc.discount_percent) {
-            discountAmount = Math.round(rawSubtotal * Number(dc.discount_percent) / 100);
-            if (dc.max_discount_amount) discountAmount = Math.min(discountAmount, Number(dc.max_discount_amount));
-          } else if (dc.discount_value) {
-            discountAmount = Number(dc.discount_value);
-          }
+          discountRecord = dc;
         }
       }
     }
 
-    // 3. Calculate totals
-    const items = dto.items || [];
-    const subtotal = items.reduce((acc, item) => acc + ((item.price || 0) * (item.quantity || 1)), 0);
+    // 3. Apply flash sale prices (server-side override)
+    const rawItems = dto.items || [];
+    const productIds = rawItems.map(i => parseInt(i.id as any, 10));
+    const now2 = new Date();
+    const flashSaleProducts = await prisma.flash_sale_products.findMany({
+      where: {
+        product_id: { in: productIds },
+        flash_sales: { is_active: true, start_time: { lte: now2 }, end_time: { gte: now2 } },
+      },
+      select: { product_id: true, flash_price: true },
+    });
+    const flashPriceMap = new Map<number, number>();
+    for (const fsp of flashSaleProducts) {
+      if (fsp.flash_price !== null && fsp.flash_price !== undefined) {
+        flashPriceMap.set(fsp.product_id, Number(fsp.flash_price));
+      }
+    }
+
+    const items: Array<{ id: number; variantId?: number; name: string; quantity: number; price: number }> = rawItems.map(item => {
+      const pid = parseInt(item.id as any, 10);
+      const flash = flashPriceMap.get(pid);
+      return { id: item.id, variantId: item.variantId, name: item.name, quantity: item.quantity, price: flash !== undefined ? flash : (item.price || 0) };
+    });
+
+    // 4. Calculate totals (discount trên subtotal sau khi áp flash price)
+    const subtotal = items.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+    let discountAmount = 0;
+    if (discountRecord) {
+      if (discountRecord.discount_type === 'percent' && discountRecord.discount_percent) {
+        discountAmount = Math.round(subtotal * Number(discountRecord.discount_percent) / 100);
+        if (discountRecord.max_discount_amount) discountAmount = Math.min(discountAmount, Number(discountRecord.max_discount_amount));
+      } else if (discountRecord.discount_value) {
+        discountAmount = Number(discountRecord.discount_value);
+      }
+    }
     const totalAmount = Math.max(0, subtotal - discountAmount);
-    const orderNumber = `ORD-${Date.now()}`;
+
+    // ── Pre-fetch ERP item codes ────────────────────────────────────────────
+    const products = await prisma.products.findMany({
+      where: { id: { in: productIds } },
+      select: { id: true, sku: true, erp_item_code: true }
+    });
+    const variantIds = items.map(i => i.variantId).filter((v): v is number => typeof v === 'number');
+    const variants = variantIds.length > 0 ? await prisma.product_variants.findMany({
+      where: { id: { in: variantIds } },
+      select: { id: true, sku: true, erp_item_code: true }
+    }) : [];
+
+    const erpItems = items
+      .map(item => {
+        let erpCode: string | null | undefined = null;
+        if (item.variantId) {
+          const dbVariant = variants.find((v: any) => v.id === item.variantId);
+          erpCode = dbVariant?.erp_item_code;
+        }
+        if (!erpCode) {
+          const dbProduct = products.find((p: any) => p.id === parseInt(item.id as any, 10));
+          erpCode = dbProduct?.erp_item_code;
+        }
+        if (!erpCode) return null;
+        return { item_code: erpCode, qty: item.quantity, uom: 'Kiện', rate: Number(item.price) || 0, discount_percentage: 0 };
+      })
+      .filter((x): x is NonNullable<typeof x> => x !== null);
+
+    // ── Push to ERP first to get BG quotation number ────────────────────────
+    let erpQuotationId: string | null = null;
+    if (erpItems.length > 0) {
+      try {
+        const erpPayload = {
+          customer_name: dto.fullName,
+          company_name: dto.companyName,
+          tax_number: dto.taxNumber,
+          phone: dto.phone,
+          email: dto.email,
+          items: erpItems,
+          note: dto.note,
+          delivery_address: dto.address,
+          transaction_date: new Date().toISOString().split('T')[0],
+          payment_method: dto.paymentMethod,
+          total_amount: totalAmount,
+        };
+        const erpResult = await this.erpService.pushQuotationToErp(erpPayload);
+        // Response: { message: { quotation: "BG260623xxx", ... } }
+        const msg = erpResult?.message;
+        if (msg && typeof msg === 'object' && typeof msg.quotation === 'string') {
+          erpQuotationId = msg.quotation;
+        } else if (typeof msg === 'string') {
+          erpQuotationId = msg;
+        }
+        if (erpQuotationId) {
+          this.logger.log(`ERP báo giá: ${erpQuotationId}`);
+        } else {
+          this.logger.warn(`pushQuotationToErp: không lấy được BG number, result=${JSON.stringify(erpResult)}`);
+        }
+      } catch (error) {
+        this.logger.error('Lỗi khi push ERP (tiếp tục tạo đơn):', error);
+      }
+    }
+
+    // Dùng BG number nếu có, fallback về ORD-xxx
+    const orderNumber = erpQuotationId ?? `ORD-${Date.now()}`;
 
     try {
       // 3. Create order in database
@@ -104,9 +217,11 @@ export class OrdersService {
           payment_status: 'unpaid',
           status: 'pending',
           ...(discountCodeId && { discount_code_id: discountCodeId }),
+          ...(erpQuotationId && { erp_quotation_id: erpQuotationId }),
           order_items: {
             create: items.map(item => ({
               product_id: parseInt(item.id as any, 10),
+              variant_id: item.variantId ? parseInt(item.variantId as any, 10) : null,
               product_name: item.name,
               quantity: parseInt(item.quantity as any, 10),
               unit_price: parseFloat(item.price as any) || 0,
@@ -131,45 +246,10 @@ export class OrdersService {
 
       this.logger.log(`Tạo đơn hàng thành công: ${orderNumber}`);
 
-      // 5. Post-processing: cập nhật stock + customer stats (fire-and-forget)
+      // Post-processing: cập nhật stock + customer stats (fire-and-forget)
       this.postCheckout(customerId!, items, totalAmount, discountCodeId).catch(e =>
         this.logger.error('post-checkout error', e),
       );
-
-      // 6. Fetch full product info for ERP Sync (need SKU/item_code)
-      const productIds = items.map(i => parseInt(i.id as any, 10));
-      const products = await prisma.products.findMany({
-        where: { id: { in: productIds } },
-        select: { id: true, sku: true }
-      });
-
-      const erpItems = items.map(item => {
-        const dbProduct = products.find((p: any) => p.id === parseInt(item.id as any, 10));
-        return {
-          item_code: dbProduct?.sku || item.id.toString(),
-          qty: item.quantity,
-          uom: 'Cái', // Default UOM
-          rate: item.price,
-          discount_percentage: 0
-        };
-      });
-
-      // 6. Push to ERP
-      const erpPayload = {
-        customer_name: dto.fullName,
-        phone: dto.phone,
-        email: dto.email,
-        items: erpItems,
-        note: dto.note,
-        delivery_address: dto.address,
-        transaction_date: new Date().toISOString().split('T')[0],
-      };
-
-      try {
-        await this.erpService.pushQuotationToErp(erpPayload);
-      } catch (error) {
-        this.logger.error(`Lỗi khi đồng bộ đơn ${orderNumber} sang ERP:`, error);
-      }
 
       return {
         success: true,
@@ -193,12 +273,19 @@ export class OrdersService {
     }
     // Trừ stock
     await Promise.all(
-      items.map(item =>
-        prisma.products.updateMany({
-          where: { id: parseInt(item.id as any, 10) },
-          data: { stock_quantity: { decrement: parseInt(item.quantity as any, 10) } },
-        }).catch(() => {}),
-      ),
+      items.map(item => {
+        if (item.variantId) {
+          return prisma.product_variants.updateMany({
+            where: { id: parseInt(item.variantId as any, 10) },
+            data: { stock_quantity: { decrement: parseInt(item.quantity as any, 10) } },
+          }).catch(() => {});
+        } else {
+          return prisma.products.updateMany({
+            where: { id: parseInt(item.id as any, 10) },
+            data: { stock_quantity: { decrement: parseInt(item.quantity as any, 10) } },
+          }).catch(() => {});
+        }
+      }),
     );
     // Cập nhật stats khách hàng
     await prisma.customers.update({

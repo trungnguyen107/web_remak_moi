@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Eye, EyeOff, Mail, Lock, AlertCircle } from 'lucide-react';
-import { useCartStore } from '../store/cartStore';
 
 function validate(email: string, password: string) {
   const errs: { email?: string; password?: string } = {};
@@ -44,9 +43,7 @@ export default function LoginPage() {
         const { loginCustomer } = await import('../actions/auth');
         const res = await loginCustomer({ email, password });
         if (res.success) {
-          const hasCart = useCartStore.getState().items.length > 0;
-          router.push(hasCart ? '/checkout' : '/account');
-          router.refresh();
+          window.location.href = '/';
         } else { setServerError(res.error || 'Email hoặc mật khẩu không đúng'); setLoading(false); }
       }
     } catch {

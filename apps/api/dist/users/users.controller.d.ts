@@ -2,7 +2,18 @@ import { UsersService } from './users.service';
 export declare class UsersController {
     private readonly usersService;
     constructor(usersService: UsersService);
-    adminList(): Promise<any>;
+    adminList(): Promise<{
+        id: any;
+        username: any;
+        email: any;
+        fullName: any;
+        avatarUrl: any;
+        phone: any;
+        isActive: any;
+        createdAt: any;
+        role: any;
+        roleCode: any;
+    }[]>;
     adminCreate(body: {
         username: string;
         email: string;
@@ -10,13 +21,13 @@ export declare class UsersController {
         fullName: string;
         phone?: string;
     }): Promise<{
-        id: any;
-        username: any;
-        email: any;
-        fullName: any;
-        phone: any;
-        isActive: any;
-        createdAt: any;
+        id: number;
+        username: string;
+        email: string;
+        fullName: string;
+        phone: string | null;
+        isActive: boolean | null;
+        createdAt: Date | null;
         role: any;
     }>;
     adminUpdate(id: number, body: {
@@ -26,19 +37,19 @@ export declare class UsersController {
         password?: string;
         isActive?: boolean;
     }): Promise<{
-        id: any;
-        username: any;
-        email: any;
-        fullName: any;
-        phone: any;
-        isActive: any;
-        createdAt: any;
+        id: number;
+        username: string;
+        email: string;
+        fullName: string;
+        phone: string | null;
+        isActive: boolean | null;
+        createdAt: Date | null;
         role: any;
     }>;
     adminDelete(id: number): Promise<{
         success: boolean;
     }>;
     toggleActive(id: number): Promise<{
-        isActive: any;
+        isActive: boolean | null;
     }>;
 }

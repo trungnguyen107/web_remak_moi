@@ -116,7 +116,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     } else if (lang === 'ZH') {
       return `¥${(numPrice / 3500).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
-    return `${numPrice.toLocaleString('vi-VN')} đ`;
+    return `${numPrice.toLocaleString('vi-VN', { maximumFractionDigits: 0 })} đ`;
   };
 
   return (
@@ -126,10 +126,19 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+const fallbackI18n: I18nContextType = {
+  lang: 'VN',
+  setLang: () => {},
+  t: (key: string) => vi[key as keyof typeof vi] ?? key,
+  formatPrice: (price) => {
+    if (price === 'Liên hệ') return 'Liên hệ';
+    const n = Number(price);
+    if (isNaN(n)) return String(price);
+    return `${n.toLocaleString('vi-VN')} đ`;
+  },
+};
+
 export function useI18n() {
   const context = useContext(I18nContext);
-  if (!context) {
-    throw new Error('useI18n must be used within an I18nProvider');
-  }
-  return context;
+  return context ?? fallbackI18n;
 }

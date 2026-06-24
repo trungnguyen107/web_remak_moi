@@ -1,13 +1,15 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ShieldCheck, Truck, Clock, Star, Package, ChevronRight } from 'lucide-react';
-import { getProducts, type Product } from '../lib/api/products';
+import { getProducts, getFlashSaleProducts, type Product } from '../lib/api/products';
 
 import HeroAccordion from './components/home/HeroAccordion';
-import QuickAddOverlay from './components/ui/QuickAddOverlay';
+import HomeProductCard from './components/ui/HomeProductCard';
 import { getTranslation } from './i18n/server';
+import FlashSaleSection from './components/home/FlashSaleSection';
+import FadeIn from './components/ui/FadeIn';
 
-export const revalidate = 60;
+export const revalidate = 0;
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
@@ -33,14 +35,140 @@ const CATEGORIES = [
 
 // ─── page ───────────────────────────────────────────────────────────────────
 
-export default async function Home() {
+import { Render } from "@measured/puck";
+import { config } from "./components/puck/config";
+import "@measured/puck/puck.css";
+import LiveEditor from "./components/puck/LiveEditor";
+import { cookies } from "next/headers";
+
+export default async function Home({ searchParams }: { searchParams: Promise<{ edit?: string }> }) {
   const t = await getTranslation();
-  let products: Product[] = [];
+  let products: any[] = [];
+  let settings: any = {};
+  let pageData: any = null;
+  let flashSaleProducts: any[] = [];
   try {
-    const r = await getProducts({ featured: true, limit: 8 });
+    const [r, sRes, pRes, fsRes] = await Promise.all([
+      getProducts({ featured: true, limit: 8 }),
+      fetch('http://localhost:4000/api/settings', { cache: 'no-store' }),
+      fetch('http://localhost:4000/api/pages/home', { cache: 'no-store' }),
+      getFlashSaleProducts(8).catch(() => [])
+    ]);
     products = r?.data ?? [];
+    if (sRes.ok) settings = await sRes.json();
+    if (pRes.ok) pageData = await pRes.json();
+    flashSaleProducts = fsRes || [];
   } catch { /* silent */ }
 
+  const alignClass = (align: string = 'left') => align === 'center' ? 'text-center items-center mx-auto' : align === 'right' ? 'text-right items-end ml-auto' : 'text-left items-start mr-auto';
+  const flexJustifyClass = (align: string = 'left') => align === 'center' ? 'justify-center' : align === 'right' ? 'justify-end' : 'justify-start';
+
+  const params = await searchParams;
+  const isEditMode = params?.edit === 'true';
+  const cookieStore = await cookies();
+  const isVisitorPreview = cookieStore.has('visitor_preview');
+  const isAdmin = !isVisitorPreview && !!cookieStore.get('admin_token')?.value;
+  const token = cookieStore.get('admin_token')?.value || '';
+
+  // Render Puck Live Editor if edit=true and user is admin
+  if (isEditMode && isAdmin) {
+    let initialData = { 
+      content: [
+        {
+          type: "HeaderBlock",
+          props: { bgColor: "bg-white/95 dark:bg-[#020617]/95", textColor: "text-gray-700 dark:text-slate-300", menuAlign: "center", id: "default-header" }
+        },
+        {
+          type: "HeroAccordion",
+          props: {
+            title: "BẢO VỆ CÔNG TRÌNH",
+            subtitle: "Cách Nhiệt Toàn Diện",
+            text: "Bảo vệ công trình khỏi sự khắc nghiệt của thời tiết với xốp XPS, PE Foam...",
+            bgImage: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1920",
+            overlayOpacity: 60,
+            id: "default-hero"
+          }
+        },
+        {
+          type: "ProductGrid",
+          props: {
+            subtitle: "BỘ SƯU TẬP NỔI BẬT",
+            title: "Sản Phẩm Của Chúng Tôi",
+            align: "center",
+            bgColor: "bg-zinc-50 dark:bg-[#111]",
+            id: "default-products"
+          }
+        },
+        {
+          type: "FooterBlock",
+          props: { bgColor: "bg-slate-900", textColor: "text-slate-300", id: "default-footer" }
+        }
+      ], 
+      root: {} 
+    };
+    if (pageData && pageData.puck_data) {
+      try {
+        const parsed = typeof pageData.puck_data === 'string' ? JSON.parse(pageData.puck_data) : pageData.puck_data;
+        if (parsed?.content?.length > 0) initialData = parsed;
+      } catch {}
+    } else if (settings.home_builder_data) {
+      try { 
+        const parsed = JSON.parse(settings.home_builder_data); 
+        if (parsed?.content?.length > 0) {
+          initialData = parsed;
+        }
+      } catch {}
+    }
+    return <LiveEditor initialData={initialData} products={products} flashSaleProducts={flashSaleProducts} token={token} pageSlug="home" />;
+  }
+
+  let finalPuckData = null;
+  if (pageData && pageData.puck_data) {
+    try {
+      finalPuckData = typeof pageData.puck_data === 'string' ? JSON.parse(pageData.puck_data) : pageData.puck_data;
+    } catch {}
+  } else if (settings.home_builder_data) {
+    try {
+      finalPuckData = JSON.parse(settings.home_builder_data);
+    } catch {}
+  }
+
+  // Render Puck Builder Data if available
+  if (finalPuckData && finalPuckData.content && finalPuckData.content.length > 0) {
+    try {
+      // Strip HeaderBlock & FooterBlock — LayoutShell renders them globally
+      const viewData = {
+        ...finalPuckData,
+        content: (finalPuckData.content ?? []).filter(
+          (b: any) => b.type !== 'HeaderBlock' && b.type !== 'FooterBlock'
+        ),
+      };
+      const frontendConfig = {
+        ...config,
+        components: {
+          ...config.components,
+          ProductGrid: {
+            ...config.components.ProductGrid,
+            render: (props: any) =>
+              config.components.ProductGrid.render({ ...props, _products: products } as any),
+          },
+          FlashSaleBlock: {
+            ...config.components.FlashSaleBlock,
+            render: (props: any) =>
+              config.components.FlashSaleBlock.render({ ...props, _products: flashSaleProducts } as any),
+          },
+        }
+      };
+
+      return (
+        <main className="bg-white dark:bg-[#0a0a0a] text-slate-900 dark:text-slate-100 selection:bg-brand-green selection:text-white min-h-screen">
+          <Render config={frontendConfig as any} data={viewData} />
+        </main>
+      );
+    } catch {}
+  }
+
+  // Fallback to legacy homepage template
   return (
     <main className="bg-white dark:bg-[#0a0a0a] text-slate-900 dark:text-slate-100 selection:bg-brand-green selection:text-white">
 
@@ -60,155 +188,135 @@ export default async function Home() {
         panel3_desc: t('panel3_desc'),
       }} />
 
+      <FadeIn direction="left">
+        <FlashSaleSection products={flashSaleProducts} />
+      </FadeIn>
+
       {/* ════════════════════════════════════════════════
           2. FEATURED PRODUCTS (Thietkenhadep Minimal Style)
       ════════════════════════════════════════════════ */}
-      <section className="py-24 bg-zinc-50 dark:bg-[#111]">
-        <div className="container mx-auto px-6 max-w-[1400px]">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-            <div className="max-w-2xl">
-              <h2 className="text-sm font-bold tracking-[0.2em] text-brand-green uppercase mb-3">{t('feat_collection')}</h2>
-              <h3 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white">{t('feat_heading')}</h3>
+      <FadeIn direction="down">
+        <section className="py-24 bg-zinc-50 dark:bg-[#111]">
+          <div className="container mx-auto px-6 max-w-[1400px]">
+            <div className={`flex flex-col mb-16 gap-6 ${flexJustifyClass(settings.home_product_align)}`}>
+              <div className={`max-w-2xl flex flex-col ${alignClass(settings.home_product_align)}`}>
+                <h2 className="text-sm font-bold tracking-[0.2em] text-brand-green uppercase mb-3">{t('feat_collection')}</h2>
+                <h3 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white">{settings.home_product_title || t('feat_heading')}</h3>
+              </div>
+            </div>
+
+            {products.filter((p: Product) => p.price && Number(p.price) > 0).length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                {products.filter((p: Product) => p.price && Number(p.price) > 0).map((p: Product) => {
+                  const img = resolveImage(p);
+                  const price = fmtVND(p.price);
+                  const origPrice = p.originalPrice && p.originalPrice > p.price ? fmtVND(p.originalPrice) : null;
+                  const disc = p.discountPercent ?? (origPrice ? Math.round((1 - p.price / (p.originalPrice ?? 1)) * 100) : null);
+                  
+                  return (
+                    <HomeProductCard 
+                      key={p.id} 
+                      p={p} 
+                      img={img} 
+                      price={price} 
+                      origPrice={origPrice} 
+                      disc={disc} 
+                      unit={p.unit || p.attributes?.unit} 
+                    />
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="text-center py-20">
+                <p className="text-slate-500 uppercase tracking-widest text-sm">{t('updating')}</p>
+              </div>
+            )}
+
+            <div className="mt-12 text-center">
+              <Link 
+                href="/san-pham"
+                className="inline-flex items-center justify-center px-8 py-3 text-sm font-bold uppercase tracking-widest text-brand-green border-2 border-brand-green hover:bg-brand-green hover:text-white transition-colors duration-300 rounded-sm"
+              >
+                Xem tất cả sản phẩm
+              </Link>
             </div>
           </div>
-
-          {products.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {products.map((p: Product) => {
-                const img = resolveImage(p);
-                const price = fmtVND(p.price);
-                const origPrice = p.originalPrice && p.originalPrice > p.price ? fmtVND(p.originalPrice) : null;
-                const disc = p.discountPercent ?? (origPrice ? Math.round((1 - p.price / (p.originalPrice ?? 1)) * 100) : null);
-                
-                return (
-                  <div key={p.id} className="group block relative">
-                    <div className="relative aspect-[3/4] overflow-hidden mb-6 bg-slate-200 dark:bg-slate-800 rounded-sm">
-                      <Link href={`/san-pham/${p.slug}`} className="block relative w-full h-full">
-                        <Image 
-                          src={img} 
-                          alt={p.name} 
-                          fill 
-                          className="object-cover transition-transform duration-700 group-hover:scale-110" 
-                          sizes="(max-width:768px) 100vw, (max-width:1200px) 50vw, 25vw"
-                        />
-                      </Link>
-                      {/* Sale Badge overlay */}
-                      {disc && (
-                        <div className="absolute top-4 right-4 bg-red-600 text-white text-xs font-black px-3 py-1 uppercase tracking-widest shadow-lg pointer-events-none">
-                          Sale {disc}%
-                        </div>
-                      )}
-                      {/* Category overlay */}
-                      {p.category?.name && (
-                        <div className="absolute bottom-4 left-4 bg-white/90 dark:bg-black/80 backdrop-blur-md px-3 py-1 text-[10px] uppercase tracking-widest font-bold text-slate-900 dark:text-white pointer-events-none">
-                          {p.category.name}
-                        </div>
-                      )}
-                      <QuickAddOverlay product={p} image={img} />
-                    </div>
-
-                    <Link href={`/san-pham/${p.slug}`} className="block">
-                      <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2 group-hover:text-brand-green transition-colors line-clamp-1">
-                        {p.name}
-                      </h4>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-sm font-bold text-slate-900 dark:text-white">{price}</span>
-                        {(p.unit || p.attributes?.unit) && (
-                          <span className="text-xs text-slate-500 font-medium whitespace-nowrap">/ {p.unit || p.attributes?.unit}</span>
-                        )}
-                        {origPrice && <span className="text-xs text-slate-400 line-through whitespace-nowrap">{origPrice}</span>}
-                      </div>
-                    </Link>
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="text-center py-20">
-              <p className="text-slate-500 uppercase tracking-widest text-sm">{t('updating')}</p>
-            </div>
-          )}
-
-          <div className="mt-12 text-center">
-            <Link 
-              href="/san-pham"
-              className="inline-flex items-center justify-center px-8 py-3 text-sm font-bold uppercase tracking-widest text-brand-green border-2 border-brand-green hover:bg-brand-green hover:text-white transition-colors duration-300 rounded-sm"
-            >
-              Xem tất cả sản phẩm
-            </Link>
-          </div>
-        </div>
-      </section>
+        </section>
+      </FadeIn>
 
       {/* ════════════════════════════════════════════════
           3. BENTO GRID CATEGORIES (Architecture layout)
       ════════════════════════════════════════════════ */}
-      <section className="py-24 bg-white dark:bg-[#0a0a0a]">
-        <div className="container mx-auto px-6 max-w-[1400px]">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-sm font-bold tracking-[0.2em] text-brand-green uppercase mb-3">{t('app_diverse')}</h2>
-            <h3 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white">{t('app_heading')}</h3>
-          </div>
+      <FadeIn direction="left">
+        <section className="py-24 bg-white dark:bg-[#0a0a0a]">
+          <div className="container mx-auto px-6 max-w-[1400px]">
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <h2 className="text-sm font-bold tracking-[0.2em] text-brand-green uppercase mb-3">{t('app_diverse')}</h2>
+              <h3 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white">{t('app_heading')}</h3>
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:h-[600px]">
-            {/* Large Feature Category */}
-            <Link href="/san-pham?category=cach-am" className="group relative lg:col-span-8 overflow-hidden rounded-sm">
-              <Image src={CATEGORIES[0].img} alt="Cách Âm" fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors" />
-              <div className="absolute bottom-8 left-8">
-                <span className="inline-block px-3 py-1 bg-white text-black text-xs font-bold uppercase tracking-widest mb-3">{t('main_cat')}</span>
-                <h4 className="text-3xl md:text-4xl font-black text-white">{CATEGORIES[0].name}</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:h-[600px]">
+              {/* Large Feature Category */}
+              <Link href="/san-pham?category=cach-am" className="group relative lg:col-span-8 overflow-hidden rounded-sm">
+                <Image src={CATEGORIES[0].img} alt="Cách Âm" fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors" />
+                <div className="absolute bottom-8 left-8">
+                  <span className="inline-block px-3 py-1 bg-white text-black text-xs font-bold uppercase tracking-widest mb-3">{t('main_cat')}</span>
+                  <h4 className="text-3xl md:text-4xl font-black text-white">{CATEGORIES[0].name}</h4>
+                </div>
+              </Link>
+
+              {/* Side Column */}
+              <div className="lg:col-span-4 flex flex-col gap-6 h-full">
+                {CATEGORIES.slice(1, 3).map((cat) => (
+                  <Link key={cat.slug} href={`/san-pham?category=${cat.slug}`} className="group relative flex-1 overflow-hidden rounded-sm min-h-[250px]">
+                    <Image src={cat.img} alt={cat.name} fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors" />
+                    <div className="absolute bottom-6 left-6">
+                      <h4 className="text-xl md:text-2xl font-black text-white">{cat.name}</h4>
+                    </div>
+                  </Link>
+                ))}
               </div>
-            </Link>
-
-            {/* Side Column */}
-            <div className="lg:col-span-4 flex flex-col gap-6 h-full">
-              {CATEGORIES.slice(1, 3).map((cat) => (
-                <Link key={cat.slug} href={`/san-pham?category=${cat.slug}`} className="group relative flex-1 overflow-hidden rounded-sm min-h-[250px]">
-                  <Image src={cat.img} alt={cat.name} fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors" />
-                  <div className="absolute bottom-6 left-6">
-                    <h4 className="text-xl md:text-2xl font-black text-white">{cat.name}</h4>
-                  </div>
-                </Link>
-              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </FadeIn>
 
       {/* ════════════════════════════════════════════════
           4. BRAND PHILOSOPHY
       ════════════════════════════════════════════════ */}
-      <section className="py-32 bg-slate-50 dark:bg-black text-slate-900 dark:text-white transition-colors duration-500">
-        <div className="container mx-auto px-6 max-w-5xl text-center">
-          <ShieldCheck className="w-16 h-16 mx-auto text-brand-green mb-8 opacity-80" />
-          <h2 className="text-3xl md:text-5xl font-black tracking-tight mb-8 leading-tight">
-            {t('philosophy_quote') || '"Không Gian Sống Hoàn Hảo Bắt Đầu Từ Nền Tảng Vật Liệu Vững Chắc."'}
-          </h2>
-          <p className="text-lg text-slate-600 dark:text-white/60 font-light max-w-2xl mx-auto mb-12">
-            {t('philosophy_desc') || 'Remak® Vietnam tự hào là nhà tiên phong trong việc cung cấp các vật liệu tiêu âm, cách âm, cách nhiệt chuẩn quốc tế. Giao hàng toàn quốc.'}
-          </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-slate-200 dark:border-white/10 pt-12">
-            <div>
-              <p className="text-4xl font-black text-brand-green mb-2">15+</p>
-              <p className="text-sm uppercase tracking-widest text-slate-500 dark:text-white/50">{t('phil_exp') || 'Năm Kinh Nghiệm'}</p>
-            </div>
-            <div>
-              <p className="text-4xl font-black text-brand-green mb-2">10k+</p>
-              <p className="text-sm uppercase tracking-widest text-slate-500 dark:text-white/50">{t('phil_projects') || 'Dự Án Thành Công'}</p>
-            </div>
-            <div>
-              <p className="text-4xl font-black text-brand-green mb-2">ISO</p>
-              <p className="text-sm uppercase tracking-widest text-slate-500 dark:text-white/50">9001:2015</p>
-            </div>
-            <div>
-              <p className="text-4xl font-black text-brand-green mb-2">63</p>
-              <p className="text-sm uppercase tracking-widest text-slate-500 dark:text-white/50">{t('phil_provinces') || 'Tỉnh Thành'}</p>
+      <FadeIn direction="right">
+        <section className="py-32 bg-slate-50 dark:bg-black text-slate-900 dark:text-white transition-colors duration-500">
+          <div className="container mx-auto px-6 max-w-5xl text-center">
+            <ShieldCheck className="w-16 h-16 mx-auto text-brand-green mb-8 opacity-80" />
+            <h2 className="text-3xl md:text-5xl font-black tracking-tight mb-8 leading-tight">
+              {t('philosophy_quote') || '"Không Gian Sống Hoàn Hảo Bắt Đầu Từ Nền Tảng Vật Liệu Vững Chắc."'}
+            </h2>
+            <p className="text-lg text-slate-600 dark:text-white/60 font-light max-w-2xl mx-auto mb-12">
+              {t('philosophy_desc') || 'Remak® Vietnam tự hào là nhà tiên phong trong việc cung cấp các vật liệu tiêu âm, cách âm, cách nhiệt chuẩn quốc tế. Giao hàng toàn quốc.'}
+            </p>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-slate-200 dark:border-white/10 pt-12">
+              <div>
+                <p className="text-4xl font-black text-brand-green mb-2">15+</p>
+                <p className="text-sm uppercase tracking-widest text-slate-500 dark:text-white/50">{t('phil_exp') || 'Năm Kinh Nghiệm'}</p>
+              </div>
+              <div>
+                <p className="text-4xl font-black text-brand-green mb-2">10k+</p>
+                <p className="text-sm uppercase tracking-widest text-slate-500 dark:text-white/50">{t('phil_projects') || 'Dự Án Thành Công'}</p>
+              </div>
+              <div>
+                <p className="text-4xl font-black text-brand-green mb-2">ISO</p>
+                <p className="text-sm uppercase tracking-widest text-slate-500 dark:text-white/50">9001:2015</p>
+              </div>
+              <div>
+                <p className="text-4xl font-black text-brand-green mb-2">63</p>
+                <p className="text-sm uppercase tracking-widest text-slate-500 dark:text-white/50">{t('phil_provinces') || 'Tỉnh Thành'}</p>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </FadeIn>
 
     </main>
   );

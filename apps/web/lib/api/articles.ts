@@ -37,3 +37,8 @@ export function getArticles(params?: {
 export function getArticleBySlug(slug: string): Promise<Article> {
   return apiFetch<Article>(`/articles/${slug}`);
 }
+
+export function getCategories(): Promise<any[]> {
+  return apiFetch<any[]>('/articles/categories');
+}
+

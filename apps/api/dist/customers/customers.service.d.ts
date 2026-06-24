@@ -4,9 +4,21 @@ export declare class CustomersService {
         limit?: number;
         q?: string;
     }): Promise<{
-        data: any;
+        data: {
+            id: any;
+            email: any;
+            phone: any;
+            fullName: any;
+            companyName: any;
+            taxNumber: any;
+            totalOrders: any;
+            totalSpent: number;
+            loyaltyPoints: any;
+            isActive: any;
+            createdAt: any;
+        }[];
         meta: {
-            total: any;
+            total: number;
             page: number;
             limit: number;
             totalPages: number;
@@ -18,20 +30,21 @@ export declare class CustomersService {
         fullName: string;
         companyName?: string;
         taxNumber?: string;
+        password?: string;
     }): Promise<{
-        id: any;
-        email: any;
-        phone: any;
-        fullName: any;
-        companyName: any;
-        isActive: any;
-        createdAt: any;
+        id: number;
+        email: string;
+        phone: string | null;
+        fullName: string;
+        companyName: string | null;
+        isActive: boolean | null;
+        createdAt: Date | null;
     }>;
     toggleActive(id: number): Promise<{
-        id: any;
-        isActive: any;
-        fullName: any;
-        email: any;
+        id: number;
+        isActive: boolean | null;
+        fullName: string;
+        email: string;
     }>;
     updateCustomer(id: number, data: {
         email?: string;
@@ -40,28 +53,28 @@ export declare class CustomersService {
         companyName?: string;
         taxNumber?: string;
     }): Promise<{
-        id: any;
-        email: any;
-        phone: any;
-        fullName: any;
-        companyName: any;
-        taxNumber: any;
-        isActive: any;
-        createdAt: any;
+        id: number;
+        email: string;
+        phone: string | null;
+        fullName: string;
+        companyName: string | null;
+        taxNumber: string | null;
+        isActive: boolean | null;
+        createdAt: Date | null;
     }>;
     getProfile(id: number): Promise<{
-        id: any;
-        email: any;
-        phone: any;
-        fullName: any;
-        companyName: any;
-        taxNumber: any;
-        avatarUrl: any;
-        totalOrders: any;
+        id: number;
+        email: string;
+        phone: string | null;
+        fullName: string;
+        companyName: string | null;
+        taxNumber: string | null;
+        avatarUrl: string | null;
+        totalOrders: number;
         totalSpent: number;
-        loyaltyPoints: any;
-        isActive: any;
-        createdAt: any;
+        loyaltyPoints: number;
+        isActive: boolean | null;
+        createdAt: Date | null;
     }>;
     updateProfile(id: number, data: {
         fullName?: string;
@@ -69,13 +82,19 @@ export declare class CustomersService {
         companyName?: string;
         taxNumber?: string;
     }): Promise<{
-        id: any;
-        email: any;
-        phone: any;
-        fullName: any;
-        companyName: any;
-        taxNumber: any;
-        isActive: any;
+        id: number;
+        email: string;
+        phone: string | null;
+        fullName: string;
+        companyName: string | null;
+        taxNumber: string | null;
+        isActive: boolean | null;
+    }>;
+    changeMyPassword(id: number, currentPassword: string, newPassword: string): Promise<{
+        success: boolean;
+    }>;
+    adminChangePassword(id: number, newPassword: string): Promise<{
+        success: boolean;
     }>;
     deleteCustomer(id: number): Promise<{
         success: boolean;

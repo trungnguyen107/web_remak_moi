@@ -5,16 +5,46 @@ export declare class ArticlesService {
         page?: number;
         limit?: number;
         category?: string;
+        q?: string;
     }): Promise<any>;
     findBySlug(slug: string): Promise<any>;
+    findCategories(): Promise<{
+        id: number;
+        name: string;
+        slug: string;
+    }[]>;
     adminFindAll(opts: {
         page?: number;
         limit?: number;
         status?: string;
+        q?: string;
     }): Promise<{
-        data: any;
+        data: {
+            id: any;
+            title: any;
+            slug: any;
+            excerpt: any;
+            content: any;
+            featuredImage: any;
+            images: any;
+            category: {
+                id: any;
+                name: any;
+                slug: any;
+            } | null;
+            author: {
+                id: any;
+                fullName: any;
+                avatarUrl: any;
+            } | null;
+            status: any;
+            publishedAt: any;
+            viewCount: any;
+            metaTitle: any;
+            metaDescription: any;
+        }[];
         meta: {
-            total: any;
+            total: number;
             page: number;
             limit: number;
             totalPages: number;
@@ -27,6 +57,7 @@ export declare class ArticlesService {
         excerpt: any;
         content: any;
         featuredImage: any;
+        images: any;
         category: {
             id: any;
             name: any;
@@ -50,6 +81,7 @@ export declare class ArticlesService {
         excerpt: any;
         content: any;
         featuredImage: any;
+        images: any;
         category: {
             id: any;
             name: any;
@@ -73,6 +105,7 @@ export declare class ArticlesService {
         excerpt: any;
         content: any;
         featuredImage: any;
+        images: any;
         category: {
             id: any;
             name: any;
@@ -90,5 +123,6 @@ export declare class ArticlesService {
         metaDescription: any;
     }>;
     adminDelete(id: number): Promise<void>;
+    private handlePrismaError;
     private format;
 }

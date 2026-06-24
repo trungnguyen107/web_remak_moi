@@ -32,11 +32,19 @@ let CustomersController = class CustomersController {
             throw new common_1.ForbiddenException('Chỉ dành cho khách hàng');
         return this.customersService.updateProfile(req.user.sub, body);
     }
+    changeMyPassword(req, body) {
+        if (req.user?.role !== 'customer')
+            throw new common_1.ForbiddenException('Chỉ dành cho khách hàng');
+        return this.customersService.changeMyPassword(req.user.sub, body.currentPassword, body.newPassword);
+    }
     adminList(page, limit, q) {
         return this.customersService.findAll({ page, limit, q });
     }
     adminCreate(body) {
         return this.customersService.create(body);
+    }
+    adminChangePassword(id, body) {
+        return this.customersService.adminChangePassword(id, body.password);
     }
     updateCustomer(id, body) {
         return this.customersService.updateCustomer(id, body);
@@ -67,6 +75,15 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], CustomersController.prototype, "updateMyProfile", null);
 __decorate([
+    (0, common_1.Patch)('me/password'),
+    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:returntype", void 0)
+], CustomersController.prototype, "changeMyPassword", null);
+__decorate([
     (0, common_1.Get)('admin/list'),
     (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
     __param(0, (0, common_1.Query)('page', new common_1.DefaultValuePipe(1), common_1.ParseIntPipe)),
@@ -84,6 +101,15 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", void 0)
 ], CustomersController.prototype, "adminCreate", null);
+__decorate([
+    (0, common_1.Patch)('admin/:id/password'),
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number, Object]),
+    __metadata("design:returntype", void 0)
+], CustomersController.prototype, "adminChangePassword", null);
 __decorate([
     (0, common_1.Patch)('admin/:id'),
     (0, common_1.UseGuards)(admin_guard_1.AdminGuard),

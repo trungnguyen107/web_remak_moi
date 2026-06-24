@@ -3,54 +3,60 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #fafaf9; /* Fresher, warmer light bg */
-  --foreground: #1c1917; /* Darker text for contrast */
+  --background: #f7f6f0; /* Ultra-premium warm cream background */
+  --foreground: #1c1a17; /* Sophisticated deep charcoal ink */
   --card-bg: #ffffff;
-  --section-alt: #f5f5f4;
-  --muted: #78716c;
-  --border: #e7e5e4;
+  --section-alt: #f0eee7;
+  --muted: #6e6761;
+  --border: #e3decb; /* Smooth warm border */
 }
 
 .dark {
-  --background: #09090b; /* Deep rich dark bg */
-  --foreground: #fafafa;
-  --card-bg: #18181b; /* Slightly lighter card bg for depth */
-  --section-alt: #121214;
-  --muted: #a1a1aa;
-  --border: rgba(255,255,255,0.08);
+  --background: #0b0a0a; /* Premium soft pitch dark background */
+  --foreground: #f2f1ec;
+  --card-bg: #121110;
+  --section-alt: #0a0909;
+  --muted: #94938f;
+  --border: rgba(255,255,255,0.06);
   color-scheme: dark;
-}
-
-@theme inline {
+}@theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
-  --color-brand-green: #22c55e;
-  --color-brand-green-hover: #16a34a;
-  --color-brand-orange: #f97316;
-  /* Warm editorial palette */
-  --color-cream:   #faf8f4;
-  --color-cream-2: #f0ebe3;
-  --color-ink:     #1c1a16;
-  --color-ink-2:   #2e2b24;
-  --color-warm-border: #e4ddd4;
-  --color-warm-muted:  #8b8279;
+  --font-sans: var(--font-be-vietnam-pro), "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-be-vietnam-pro), "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+  --color-brand-green: #0f3d2f; /* Deep, rich premium forest green */
+  --color-brand-green-hover: #0a261d;
+  --color-brand-orange: #d1643c; /* Energetic premium terracotta/orange */
+  --color-cream:   #f7f6f0;
+  --color-cream-2: #ece6d9;
+  --color-ink:     #1c1a17;
+  --color-ink-2:   #2a2721;
+  --color-warm-border: #e3decb;
+  --color-warm-muted:  #857d74;
 }
-
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   margin: 0;
   transition: background-color 0.25s, color 0.25s;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 a { color: inherit; text-decoration: none; }
 button, input, textarea { font: inherit; }
+
+/* ── Admin panel: always stay in light mode regardless of user's system/toggle ── */
+.admin-layout {
+  color-scheme: light;
+}
+/* Restore dark-class overrides back to light values inside admin */
+.dark .admin-layout { --background: #f8fafc; --foreground: #0f172a; }
 
 @layer utilities {
   .glass {
@@ -75,6 +81,26 @@ button, input, textarea { font: inherit; }
   .dark .premium-shadow {
     box-shadow: 0 2px 16px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
   }
+  /* Full width flat Header style like remak.vn */
+  .header-float {
+    @apply sticky top-0 left-0 w-full border-b border-warm-border/20 dark:border-white/5 bg-white/95 dark:bg-black/95 backdrop-blur-md shadow-sm transition-all duration-300 z-50;
+  }
+  
+  /* Smooth slide line effect for menu items */
+  .menu-link-effect {
+    @apply relative py-1.5 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-brand-orange after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Smooth page transition class */
+  .page-transition {
+    animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
   .animate-fade-in-up {
     animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
@@ -83,11 +109,6 @@ button, input, textarea { font: inherit; }
   .stagger-3 { animation-delay: 300ms; }
   .stagger-4 { animation-delay: 400ms; }
   .stagger-5 { animation-delay: 500ms; }
-
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
 
   /* Hero entrance — fires once on page load */
   .hero-enter {

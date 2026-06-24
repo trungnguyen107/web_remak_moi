@@ -1,8 +1,8 @@
 'use client';
 
-import { Save, Building2, Mail, Phone, Shield, Loader2, CheckCircle, AlertCircle, User } from 'lucide-react';
+import { Save, Building2, Mail, Phone, Shield, Loader2, CheckCircle, AlertCircle, User, Eye, EyeOff, KeyRound } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { getCustomerProfile, updateCustomerProfileAction } from '../../actions/auth';
+import { getCustomerProfile, updateCustomerProfileAction, changeMyPasswordAction } from '../../actions/auth';
 
 interface Profile {
   id: number; email: string; phone?: string; fullName: string;
@@ -19,6 +19,11 @@ export default function ProfilePage() {
   const [msg, setMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
   const [form, setForm] = useState({ fullName: '', phone: '', companyName: '', taxNumber: '' });
+
+  const [pwForm, setPwForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' });
+  const [pwSaving, setPwSaving] = useState(false);
+  const [pwMsg, setPwMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+  const [pwShow, setPwShow] = useState({ current: false, next: false, confirm: false });
 
   useEffect(() => {
     getCustomerProfile().then(p => {
@@ -43,6 +48,30 @@ export default function ProfilePage() {
       setMsg({ type: 'err', text: res.error || 'Lỗi cập nhật' });
     }
     setTimeout(() => setMsg(null), 4000);
+  };
+
+  const handleChangePassword = async () => {
+    if (pwForm.newPassword.length < 8) {
+      setPwMsg({ type: 'err', text: 'Mật khẩu mới phải có ít nhất 8 ký tự' });
+      setTimeout(() => setPwMsg(null), 4000);
+      return;
+    }
+    if (pwForm.newPassword !== pwForm.confirmPassword) {
+      setPwMsg({ type: 'err', text: 'Xác nhận mật khẩu không khớp' });
+      setTimeout(() => setPwMsg(null), 4000);
+      return;
+    }
+    setPwSaving(true);
+    setPwMsg(null);
+    const res = await changeMyPasswordAction({ currentPassword: pwForm.currentPassword, newPassword: pwForm.newPassword });
+    setPwSaving(false);
+    if (res.success) {
+      setPwForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
+      setPwMsg({ type: 'ok', text: 'Đổi mật khẩu thành công!' });
+    } else {
+      setPwMsg({ type: 'err', text: res.error || 'Lỗi đổi mật khẩu' });
+    }
+    setTimeout(() => setPwMsg(null), 4000);
   };
 
   const handleCancel = () => {
@@ -178,6 +207,95 @@ export default function ProfilePage() {
                   className="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-green disabled:bg-slate-50 dark:disabled:bg-slate-800 disabled:text-slate-500 text-sm" />
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Đổi mật khẩu */}
+      <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div className="p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex items-center gap-3">
+          <KeyRound className="w-5 h-5 text-slate-500 dark:text-slate-400" />
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">Đổi mật khẩu</h2>
+        </div>
+
+        <div className="p-6 space-y-4">
+          {pwMsg && (
+            <div className={`flex items-center gap-2 p-3 rounded-lg text-sm font-medium ${pwMsg.type === 'ok' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200'}`}>
+              {pwMsg.type === 'ok' ? <CheckCircle className="w-4 h-4 shrink-0" /> : <AlertCircle className="w-4 h-4 shrink-0" />}
+              {pwMsg.text}
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* Mật khẩu hiện tại */}
+            <div>
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Mật khẩu hiện tại</label>
+              <div className="relative">
+                <input
+                  type={pwShow.current ? 'text' : 'password'}
+                  value={pwForm.currentPassword}
+                  onChange={e => setPwForm(f => ({ ...f, currentPassword: e.target.value }))}
+                  placeholder="••••••••"
+                  className="w-full px-4 py-2.5 pr-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-green text-sm"
+                />
+                <button type="button" onClick={() => setPwShow(s => ({ ...s, current: !s.current }))}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
+                  {pwShow.current ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+
+            {/* Mật khẩu mới */}
+            <div>
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Mật khẩu mới</label>
+              <div className="relative">
+                <input
+                  type={pwShow.next ? 'text' : 'password'}
+                  value={pwForm.newPassword}
+                  onChange={e => setPwForm(f => ({ ...f, newPassword: e.target.value }))}
+                  placeholder="Tối thiểu 8 ký tự"
+                  className="w-full px-4 py-2.5 pr-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-green text-sm"
+                />
+                <button type="button" onClick={() => setPwShow(s => ({ ...s, next: !s.next }))}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
+                  {pwShow.next ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+              {pwForm.newPassword.length > 0 && pwForm.newPassword.length < 8 && (
+                <p className="text-xs text-red-500 mt-1">Ít nhất 8 ký tự</p>
+              )}
+            </div>
+
+            {/* Xác nhận mật khẩu */}
+            <div>
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Xác nhận mật khẩu mới</label>
+              <div className="relative">
+                <input
+                  type={pwShow.confirm ? 'text' : 'password'}
+                  value={pwForm.confirmPassword}
+                  onChange={e => setPwForm(f => ({ ...f, confirmPassword: e.target.value }))}
+                  placeholder="Nhập lại mật khẩu mới"
+                  className="w-full px-4 py-2.5 pr-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-green text-sm"
+                />
+                <button type="button" onClick={() => setPwShow(s => ({ ...s, confirm: !s.confirm }))}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
+                  {pwShow.confirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+              {pwForm.confirmPassword.length > 0 && pwForm.newPassword !== pwForm.confirmPassword && (
+                <p className="text-xs text-red-500 mt-1">Mật khẩu không khớp</p>
+              )}
+            </div>
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              onClick={handleChangePassword}
+              disabled={pwSaving || !pwForm.currentPassword || !pwForm.newPassword || !pwForm.confirmPassword}
+              className="px-5 py-2.5 rounded-lg text-sm font-medium bg-brand-green text-white hover:bg-brand-green-hover disabled:opacity-60 flex items-center gap-2 transition-colors">
+              {pwSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />}
+              {pwSaving ? 'Đang lưu...' : 'Đổi mật khẩu'}
+            </button>
           </div>
         </div>
       </div>

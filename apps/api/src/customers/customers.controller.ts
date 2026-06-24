@@ -23,6 +23,13 @@ export class CustomersController {
     return this.customersService.updateProfile(req.user.sub, body);
   }
 
+  @Patch('me/password')
+  @UseGuards(JwtGuard)
+  changeMyPassword(@Req() req: any, @Body() body: { currentPassword: string; newPassword: string }) {
+    if (req.user?.role !== 'customer') throw new ForbiddenException('Chỉ dành cho khách hàng');
+    return this.customersService.changeMyPassword(req.user.sub, body.currentPassword, body.newPassword);
+  }
+
   // ── Admin CRUD ────────────────────────────────────────────────────────────
 
   @Get('admin/list')
@@ -38,9 +45,18 @@ export class CustomersController {
   @Post('admin/create')
   @UseGuards(AdminGuard)
   adminCreate(@Body() body: {
-    email: string; phone?: string; fullName: string; companyName?: string; taxNumber?: string;
+    email: string; phone?: string; fullName: string; companyName?: string; taxNumber?: string; password?: string;
   }) {
     return this.customersService.create(body);
+  }
+
+  @Patch('admin/:id/password')
+  @UseGuards(AdminGuard)
+  adminChangePassword(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() body: { password: string },
+  ) {
+    return this.customersService.adminChangePassword(id, body.password);
   }
 
   @Patch('admin/:id')

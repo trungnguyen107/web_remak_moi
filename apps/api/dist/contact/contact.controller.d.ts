@@ -5,17 +5,29 @@ export declare class ContactController {
     constructor(contactService: ContactService);
     submitContact(body: ContactDto): Promise<{
         success: boolean;
-        id: any;
+        id: number;
     }>;
     submitQuotation(body: QuotationDto): Promise<{
         success: boolean;
-        id: any;
+        id: number;
         refCode: string;
     }>;
     adminList(page: number, limit: number, status?: string): Promise<{
-        data: any;
+        data: {
+            id: any;
+            name: any;
+            email: any;
+            phone: any;
+            subject: any;
+            message: any;
+            status: any;
+            priority: any;
+            replyMessage: any;
+            createdAt: any;
+            repliedAt: any;
+        }[];
         meta: {
-            total: any;
+            total: number;
             page: number;
             limit: number;
             totalPages: number;
@@ -25,7 +37,7 @@ export declare class ContactController {
         status: string;
         replyMessage?: string;
     }): Promise<{
-        id: any;
-        status: any;
+        id: number;
+        status: string | null;
     }>;
 }

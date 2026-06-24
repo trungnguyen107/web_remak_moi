@@ -77,16 +77,42 @@ let AuthService = class AuthService {
             throw new common_1.ConflictException('Email này đã được đăng ký');
         const hash = await bcrypt.hash(data.password, 10);
         let customer;
-        if (existing) {
-            customer = await database_1.prisma.customers.update({
-                where: { id: existing.id },
-                data: { password_hash: hash, full_name: data.fullName, phone: data.phone ?? existing.phone, is_active: true },
-            });
+        try {
+            if (existing) {
+                customer = await database_1.prisma.customers.update({
+                    where: { id: existing.id },
+                    data: {
+                        password_hash: hash,
+                        full_name: data.fullName,
+                        phone: data.phone ?? existing.phone,
+                        ...(data.companyName && { company_name: data.companyName }),
+                        ...(data.taxNumber && { tax_number: data.taxNumber }),
+                        is_active: true
+                    },
+                });
+            }
+            else {
+                customer = await database_1.prisma.customers.create({
+                    data: {
+                        email: data.email,
+                        password_hash: hash,
+                        full_name: data.fullName,
+                        phone: data.phone ?? null,
+                        company_name: data.companyName ?? null,
+                        tax_number: data.taxNumber ?? null,
+                        is_active: true
+                    },
+                });
+            }
         }
-        else {
-            customer = await database_1.prisma.customers.create({
-                data: { email: data.email, password_hash: hash, full_name: data.fullName, phone: data.phone ?? null, is_active: true },
-            });
+        catch (e) {
+            if (e?.code === 'P2002') {
+                const field = e?.meta?.target?.[0];
+                if (field === 'phone')
+                    throw new common_1.BadRequestException('Số điện thoại này đã được sử dụng.');
+                throw new common_1.BadRequestException(`${field} đã tồn tại.`);
+            }
+            throw e;
         }
         const token = await this.sign(customer.id, customer.email, 'customer', '7d', { fullName: customer.full_name, phone: customer.phone ?? '' });
         return {

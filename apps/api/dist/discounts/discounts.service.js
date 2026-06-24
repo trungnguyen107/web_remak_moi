@@ -43,7 +43,7 @@ let DiscountsService = class DiscountsService {
             throw new common_1.BadRequestException('Mã chưa có hiệu lực');
         if (discount.valid_until && discount.valid_until < now)
             throw new common_1.BadRequestException('Mã đã hết hạn');
-        if (discount.usage_limit && discount.used_count >= discount.usage_limit)
+        if (discount.usage_limit && (discount.used_count ?? 0) >= discount.usage_limit)
             throw new common_1.BadRequestException('Mã đã được dùng hết lượt');
         return this.format(discount);
     }

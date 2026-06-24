@@ -69,10 +69,34 @@ export class ProductsController {
     return this.productsService.adminFindById(id);
   }
 
+  @Get('admin/variant/:id')
+  @UseGuards(AdminGuard)
+  adminFindVariant(@Param('id', ParseIntPipe) id: number) {
+    return this.productsService.adminFindVariantById(id);
+  }
+
   @Patch('admin/:id')
   @UseGuards(AdminGuard)
   adminUpdate(@Param('id', ParseIntPipe) id: number, @Body() body: any) {
     return this.productsService.adminUpdate(id, body);
+  }
+
+  @Patch('admin/variant/:id')
+  @UseGuards(AdminGuard)
+  adminUpdateVariant(@Param('id', ParseIntPipe) id: number, @Body() body: any) {
+    return this.productsService.adminUpdateVariant(id, body);
+  }
+
+  @Post('admin/:id/variants')
+  @UseGuards(AdminGuard)
+  adminAddVariant(@Param('id', ParseIntPipe) id: number, @Body() body: any) {
+    return this.productsService.adminAddVariant(id, body);
+  }
+
+  @Delete('admin/variants/:variantId')
+  @UseGuards(AdminGuard)
+  adminDeleteVariant(@Param('variantId', ParseIntPipe) variantId: number) {
+    return this.productsService.adminDeleteVariant(variantId);
   }
 
   @Put('admin/:id/images')

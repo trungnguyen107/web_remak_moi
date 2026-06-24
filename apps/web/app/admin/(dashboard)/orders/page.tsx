@@ -67,7 +67,8 @@ export default function AdminOrders() {
     o.order_number?.toLowerCase().includes(search.toLowerCase()) ||
     o.customer_name?.toLowerCase().includes(search.toLowerCase()) ||
     o.customer_email?.toLowerCase().includes(search.toLowerCase()) ||
-    o.customer_phone?.includes(search)
+    o.customer_phone?.includes(search) ||
+    o.erp_quotation_id?.toLowerCase().includes(search.toLowerCase())
   );
 
   const handleStatusUpdate = (orderId: number, newStatus: string) => {
@@ -150,7 +151,7 @@ export default function AdminOrders() {
             <table className="w-full text-sm min-w-[800px]">
               <thead className="bg-slate-50 dark:bg-slate-800/60 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide border-b border-slate-200 dark:border-slate-700">
                 <tr>
-                  <th className="px-4 py-3 text-left">Mã đơn</th>
+                  <th className="px-4 py-3 text-left">Mã đơn / ERP</th>
                   <th className="px-4 py-3 text-left">Khách hàng</th>
                   <th className="px-4 py-3 text-left">Ngày đặt</th>
                   <th className="px-4 py-3 text-right">Tổng tiền</th>
@@ -168,7 +169,14 @@ export default function AdminOrders() {
                   return (
                     <tr key={o.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
                       <td className="px-4 py-3">
-                        <span className="font-bold text-slate-900 dark:text-white text-xs">#{o.order_number}</span>
+                        {o.erp_quotation_id ? (
+                          <>
+                            <span className="font-bold text-indigo-700 dark:text-indigo-400 text-xs">{o.erp_quotation_id}</span>
+                            <p className="text-[10px] text-slate-400 mt-0.5">#{o.order_number}</p>
+                          </>
+                        ) : (
+                          <span className="font-bold text-slate-900 dark:text-white text-xs">#{o.order_number}</span>
+                        )}
                       </td>
                       <td className="px-4 py-3">
                         <p className="font-medium text-slate-800 dark:text-slate-200 text-xs">{o.customer_name}</p>
@@ -231,8 +239,17 @@ export default function AdminOrders() {
             {/* Modal header */}
             <div className="sticky top-0 bg-white dark:bg-slate-900 px-6 py-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
               <div>
-                <h2 className="font-black text-slate-900 dark:text-white">#{selected.order_number}</h2>
-                <p className="text-xs text-slate-400 mt-0.5">{fmtDate(selected.created_at)}</p>
+                {selected.erp_quotation_id ? (
+                  <>
+                    <h2 className="font-black text-indigo-700 dark:text-indigo-400">{selected.erp_quotation_id}</h2>
+                    <p className="text-xs text-slate-400 mt-0.5">#{selected.order_number} · {fmtDate(selected.created_at)}</p>
+                  </>
+                ) : (
+                  <>
+                    <h2 className="font-black text-slate-900 dark:text-white">#{selected.order_number}</h2>
+                    <p className="text-xs text-slate-400 mt-0.5">{fmtDate(selected.created_at)}</p>
+                  </>
+                )}
               </div>
               <button onClick={() => setSelected(null)} className="text-slate-400 hover:text-slate-700 dark:hover:text-white text-lg font-bold px-2">✕</button>
             </div>
@@ -317,6 +334,14 @@ export default function AdminOrders() {
                   </span>
                 </p>
               </div>
+
+              {/* ERP Quotation */}
+              {selected.erp_quotation_id && (
+                <div className="flex items-center gap-2 p-3 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 text-sm">
+                  <span className="text-indigo-500 font-semibold text-xs uppercase tracking-wide">ERPNext:</span>
+                  <span className="font-bold text-indigo-700 dark:text-indigo-300">{selected.erp_quotation_id}</span>
+                </div>
+              )}
 
               {/* Notes */}
               {selected.notes && (

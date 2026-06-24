@@ -7,8 +7,8 @@ import { Mail, Lock, User, Phone, Eye, EyeOff, AlertCircle, CheckCircle2 } from 
 import { registerCustomer } from '../actions/auth';
 import { useCartStore } from '../store/cartStore';
 
-interface Fields { fullName: string; email: string; phone: string; password: string; confirm: string; }
-interface Errs { fullName?: string; email?: string; phone?: string; password?: string; confirm?: string; }
+interface Fields { fullName: string; email: string; phone: string; password: string; confirm: string; companyName: string; taxNumber: string; }
+interface Errs { fullName?: string; email?: string; phone?: string; password?: string; confirm?: string; companyName?: string; taxNumber?: string; }
 
 function validatePassword(pw: string): string | undefined {
   if (!pw) return 'Vui lòng nhập mật khẩu';
@@ -39,6 +39,15 @@ function validate(f: Fields): Errs {
   return e;
 }
 
+function validateWithCompany(f: Fields, customerType: 'personal' | 'company'): Errs {
+  const e = validate(f);
+  if (customerType === 'company') {
+    if (!f.companyName.trim()) e.companyName = 'Vui lòng nhập tên công ty';
+    if (!f.taxNumber.trim()) e.taxNumber = 'Vui lòng nhập mã số thuế';
+  }
+  return e;
+}
+
 const pwStrength = (pw: string) => {
   if (!pw) return 0;
   let s = 0;
@@ -55,15 +64,16 @@ const strengthColor = ['', 'bg-red-500', 'bg-orange-400', 'bg-yellow-400', 'bg-b
 
 export default function RegisterPage() {
   const router = useRouter();
-  const [fields, setFields] = useState<Fields>({ fullName: '', email: '', phone: '', password: '', confirm: '' });
+  const [fields, setFields] = useState<Fields>({ fullName: '', email: '', phone: '', password: '', confirm: '', companyName: '', taxNumber: '' });
   const [showPw, setShowPw] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [touched, setTouched] = useState<Partial<Record<keyof Fields, boolean>>>({});
+  const [customerType, setCustomerType] = useState<'personal' | 'company'>('personal');
 
-  const errs = validate(fields);
+  const errs = validateWithCompany(fields, customerType);
   const showErr = (f: keyof Fields) => (submitted || touched[f]) && !!errs[f];
   const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement>) => setFields(p => ({ ...p, [k]: e.target.value }));
   const blur = (k: keyof Fields) => () => setTouched(t => ({ ...t, [k]: true }));
@@ -75,10 +85,16 @@ export default function RegisterPage() {
     if (Object.keys(errs).length) return;
     setLoading(true);
     setServerError('');
-    const res = await registerCustomer({ email: fields.email, password: fields.password, fullName: fields.fullName, phone: fields.phone || undefined });
+    const res = await registerCustomer({ 
+      email: fields.email, 
+      password: fields.password, 
+      fullName: fields.fullName, 
+      phone: fields.phone || undefined,
+      companyName: customerType === 'company' ? fields.companyName : undefined,
+      taxNumber: customerType === 'company' ? fields.taxNumber : undefined
+    });
     if (res.success) {
-      const hasCart = useCartStore.getState().items.length > 0;
-      router.push(hasCart ? '/checkout' : '/account');
+      router.push('/');
       router.refresh();
     }
     else { setServerError(res.error || 'Đăng ký thất bại, vui lòng thử lại'); setLoading(false); }
@@ -143,6 +159,51 @@ export default function RegisterPage() {
           )}
 
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
+
+            {/* Segmented control for personal vs company customer */}
+            <div className="grid grid-cols-2 gap-4 p-1.5 bg-slate-100 dark:bg-slate-800 rounded-xl mb-6">
+              <button
+                type="button"
+                onClick={() => setCustomerType('personal')}
+                className={`py-2 text-center font-bold text-sm rounded-lg transition-all ${
+                  customerType === 'personal'
+                    ? 'bg-white dark:bg-slate-700 text-brand-green shadow-sm'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800'
+                }`}
+              >
+                Khách hàng cá nhân
+              </button>
+              <button
+                type="button"
+                onClick={() => setCustomerType('company')}
+                className={`py-2 text-center font-bold text-sm rounded-lg transition-all ${
+                  customerType === 'company'
+                    ? 'bg-white dark:bg-slate-700 text-brand-green shadow-sm'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800'
+                }`}
+              >
+                Doanh nghiệp
+              </button>
+            </div>
+
+            {customerType === 'company' && (
+              <div className="space-y-4 p-4 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl mb-4">
+                <div>
+                  <label className="block text-sm font-semibold text-ink dark:text-slate-200 mb-1.5">Tên công ty <span className="text-red-500">*</span></label>
+                  <input type="text" value={fields.companyName} onChange={set('companyName')} onBlur={blur('companyName')}
+                    className={`w-full px-4 py-3 border bg-white dark:bg-slate-800 dark:text-slate-100 outline-none text-sm transition-all ${showErr('companyName') ? 'border-red-400 focus:ring-2 focus:ring-red-200' : 'border-warm-border dark:border-slate-600 focus:border-brand-green focus:ring-2 focus:ring-brand-green/15'}`}
+                    placeholder="Công ty CP Remak Việt Nam" />
+                  {showErr('companyName') && <p className="flex items-center gap-1.5 text-red-500 text-xs mt-1.5"><AlertCircle className="w-3 h-3" />{errs.companyName}</p>}
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold text-ink dark:text-slate-200 mb-1.5">Mã số thuế <span className="text-red-500">*</span></label>
+                  <input type="text" value={fields.taxNumber} onChange={set('taxNumber')} onBlur={blur('taxNumber')}
+                    className={`w-full px-4 py-3 border bg-white dark:bg-slate-800 dark:text-slate-100 outline-none text-sm transition-all ${showErr('taxNumber') ? 'border-red-400 focus:ring-2 focus:ring-red-200' : 'border-warm-border dark:border-slate-600 focus:border-brand-green focus:ring-2 focus:ring-brand-green/15'}`}
+                    placeholder="0107283928" />
+                  {showErr('taxNumber') && <p className="flex items-center gap-1.5 text-red-500 text-xs mt-1.5"><AlertCircle className="w-3 h-3" />{errs.taxNumber}</p>}
+                </div>
+              </div>
+            )}
 
             {/* Full name */}
             <div>

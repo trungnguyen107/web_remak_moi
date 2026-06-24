@@ -3,8 +3,12 @@ import Link from 'next/link';
 import { Check, ChevronRight, Home, Star } from 'lucide-react';
 import { Metadata, ResolvingMetadata } from 'next';
 import { getTranslation } from '../../i18n/server';
-import DetailAddToCartButton from '../../components/ui/DetailAddToCartButton';
-import { getProductBySlug } from '../../../lib/api/products';
+import ProductPurchaseSection from '../../components/ui/ProductPurchaseSection';
+import { getProductBySlug, getProducts } from '../../../lib/api/products';
+import { getCategories } from '../../../lib/api/categories';
+import FlashSaleCountdown from '../../components/ui/FlashSaleCountdown';
+import ProductTabs from '../../components/ui/ProductTabs';
+import ProductImageGallery from '../../components/ui/ProductImageGallery';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -42,8 +46,27 @@ export default async function ProductDetailPage({ params }: Props) {
   const t = await getTranslation();
 
   let product: any = null;
+  let categories: any[] = [];
+  let relatedProducts: any[] = [];
+  const headings: { text: string; id: string }[] = [];
   try {
     product = await getProductBySlug(slug);
+    if (product) {
+      if (product.description) {
+        let index = 1;
+        product.description = product.description.replace(/<h2([^>]*)>(.*?)<\/h2>/g, (match: string, attrs: string, text: string) => {
+          const plainText = text.replace(/<[^>]*>/g, '').trim();
+          const id = `heading-${index++}`;
+          headings.push({ text: plainText, id });
+          return `<h2${attrs} id="${id}">${text}</h2>`;
+        });
+      }
+      if (product.category?.slug) {
+        const relatedRes = await getProducts({ category: product.category.slug, limit: 6 });
+        relatedProducts = relatedRes.data.filter((p: any) => p.id !== product.id).slice(0, 5);
+      }
+    }
+    categories = await getCategories().catch(() => []);
   } catch {
     /* handled below */
   }
@@ -105,50 +128,21 @@ export default async function ProductDetailPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
       <div className="container mx-auto px-4 max-w-7xl">
-        {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-8 font-medium">
-          <Link href="/" className="hover:text-brand-green flex items-center gap-1"><Home className="w-4 h-4" /> {t('home')}</Link>
-          <ChevronRight className="w-4 h-4" />
-          <Link href="/san-pham" className="hover:text-brand-green">{t('products')}</Link>
-          {product.category && (
-            <>
-              <ChevronRight className="w-4 h-4" />
-              <Link href={`/san-pham?category=${product.category.slug}`} className="hover:text-brand-green">
-                {product.category.name}
-              </Link>
-            </>
-          )}
-          <ChevronRight className="w-4 h-4" />
-          <span className="text-slate-800 dark:text-slate-200 line-clamp-1">{product.name}</span>
-        </nav>
+
 
         {/* Main card */}
         <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-lg border border-brand-green/20 dark:border-brand-green/10 overflow-hidden relative">
           <div className="grid md:grid-cols-2 gap-0">
             {/* Image */}
-            <div className="relative w-full min-h-[400px] md:min-h-full border-b md:border-b-0 md:border-r border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900">
-              {discount && (
-                <div className="absolute top-6 left-6 z-10 bg-red-500 text-white text-base font-black px-4 py-2 rounded-xl shadow-lg transform -rotate-3">
-                  GIẢM {discount}%
-                </div>
-              )}
-              {product.isFeatured && (
-                <div className="absolute top-6 right-6 z-10 bg-brand-orange text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md uppercase tracking-widest">
-                  HOT SALE
-                </div>
-              )}
-              <Image
-                src={images[0]}
-                alt={product.name}
-                fill
-                className="object-contain p-4 md:p-12 hover:scale-105 transition-transform duration-500"
-                sizes="(max-width: 768px) 100vw, 50vw"
-                priority
-              />
+            <div className="relative w-full border-b md:border-b-0 md:border-r border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col">
+              <ProductImageGallery images={images} name={product.name} discount={discount} isFeatured={product.isFeatured} />
             </div>
 
             {/* Info */}
             <div className="p-8 lg:p-12 bg-slate-50/50 dark:bg-slate-800/20">
+              {product.flashSale && (
+                <FlashSaleCountdown endTime={product.flashSale.endTime} />
+              )}
               {product.category && (
                 <div className="inline-block px-4 py-1.5 bg-brand-green/10 text-brand-green rounded-full text-xs font-black uppercase tracking-widest mb-4">
                   {product.category.name}
@@ -176,20 +170,20 @@ export default async function ProductDetailPage({ params }: Props) {
                 <div className="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">Giá Tốt Nhất</div>
                 <div className="flex flex-col sm:flex-row sm:items-end gap-3">
                   <div className="text-4xl font-black text-red-500 leading-none flex items-baseline gap-1">
-                    {product.price ? `${new Intl.NumberFormat('vi-VN').format(product.price)} ₫` : t('price_contact')}
-                    {(product.unit || product.attributes?.unit) && (
+                    {product.price ? `${new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 }).format(product.price)} ₫` : t('price_contact')}
+                    {!!(product.unit || product.attributes?.unit) && (
                       <span className="text-xl font-medium text-slate-500 dark:text-slate-400">/ {product.unit || product.attributes?.unit}</span>
                     )}
                   </div>
                   {product.originalPrice && product.originalPrice > product.price && (
                     <div className="text-lg font-medium text-slate-400 dark:text-slate-500 line-through pb-1">
-                      {new Intl.NumberFormat('vi-VN').format(product.originalPrice)} ₫
+                      {new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 }).format(product.originalPrice)} ₫
                     </div>
                   )}
                 </div>
               </div>
 
-              <div className="space-y-4 mb-8 bg-brand-green/5 dark:bg-brand-green/10 p-6 rounded-2xl border border-brand-green/10 dark:border-brand-green/20">
+              <div className="space-y-4 mb-6 bg-brand-green/5 dark:bg-brand-green/10 p-6 rounded-2xl border border-brand-green/10 dark:border-brand-green/20">
                 <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <span className="w-2 h-2 bg-brand-green rounded-full"></span> Đặc tính nổi bật
                 </h3>
@@ -210,11 +204,19 @@ export default async function ProductDetailPage({ params }: Props) {
                 </div>
               </div>
 
-              <DetailAddToCartButton product={{
+              <ProductPurchaseSection product={{
                 id: product.id,
                 name: product.name,
-                price: product.price || t('price_contact'),
-                image: images[0],
+                price: product.price || 0,
+                originalPrice: product.originalPrice,
+                images,
+                sku: product.sku,
+                unit: product.unit || product.attributes?.unit,
+                attributes: product.attributes,
+                shortDescription: product.shortDescription,
+                description: product.description,
+                stockQuantity: product.stockQuantity,
+                variants: product.variants ?? [],
               }} />
             </div>
           </div>
@@ -238,111 +240,135 @@ export default async function ProductDetailPage({ params }: Props) {
           </div>
         </div>
 
-        {/* Nội dung chi tiết */}
-        <div className="mt-8 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 p-8 lg:p-12">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-8 pb-4 border-b border-slate-100 dark:border-slate-800">{t('product_details')}</h2>
-          <div
-            className="prose prose-lg prose-slate dark:prose-invert max-w-none prose-headings:font-heading prose-headings:text-slate-900 dark:prose-headings:text-white prose-a:text-brand-green mb-12"
-            dangerouslySetInnerHTML={{ __html: product.description || '<p>Đang cập nhật thông tin chi tiết...</p>' }}
-          />
-
-          <div className="flex flex-wrap gap-2 mb-12">
-            <span className="text-sm font-semibold text-slate-500 dark:text-slate-400 mr-2 flex items-center">Tags:</span>
-            {['Vật liệu cách âm', 'Remak', product.category?.name || 'Cách âm', 'Vật liệu xây dựng'].map(tag => (
-              <Link key={tag} href={`/tim-kiem?q=${encodeURIComponent(tag)}`}
-                className="px-3 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-brand-green/10 dark:hover:bg-brand-green/20 text-slate-600 dark:text-slate-300 hover:text-brand-green rounded-full text-xs font-medium transition-colors border border-slate-200 dark:border-slate-700 hover:border-brand-green/30">
-                #{tag}
-              </Link>
-            ))}
+        {/* Two Column Layout: Main Content + Sidebar */}
+        <div className="grid lg:grid-cols-12 gap-8 mt-12">
+          {/* Main Column: Tabs & Detailed Article Description */}
+          <div className="lg:col-span-8 space-y-8">
+            <ProductTabs 
+              description={product.description}
+              attributes={product.attributes || {}}
+              reviews={product.reviews || []}
+              reviewCount={product.reviewCount || 0}
+              avgRating={product.avgRating || 0}
+              productName={product.name}
+              categoryName={product.category?.name}
+              headings={headings}
+            />
           </div>
 
-          {/* Reviews */}
-          <div className="mt-12 border-t border-slate-100 dark:border-slate-800 pt-12">
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-8 flex items-center gap-2">
-              <Star className="w-6 h-6 text-yellow-400 fill-current" /> Đánh giá từ khách hàng
-            </h3>
+          {/* Sidebar Column */}
+          <div className="lg:col-span-4 space-y-6">
+            {/* Category List */}
+            {categories.length > 0 && (
+              <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-100 dark:border-slate-800/60 shadow-sm">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                  <span className="w-1.5 h-4 bg-brand-green rounded-full"></span>
+                  Danh mục vật liệu
+                </h3>
+                <ul className="space-y-1">
+                  {categories.map((cat: any) => (
+                    <li key={cat.id}>
+                      <Link 
+                        href={`/san-pham?category=${cat.slug}`} 
+                        className={`flex justify-between items-center text-sm px-3 py-2 rounded-xl transition-all hover:bg-slate-50 dark:hover:bg-slate-800/40 ${
+                          product.category?.slug === cat.slug 
+                            ? 'text-brand-green font-bold bg-brand-green/5 dark:bg-brand-green/10' 
+                            : 'text-slate-600 dark:text-slate-300'
+                        }`}
+                      >
+                        <span>{cat.name}</span>
+                        <span className="text-xs bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 px-2 py-0.5 rounded-full">
+                          {cat._count?.products ?? cat.productCount ?? 0}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
-            {product.reviewCount > 0 ? (
-              <div className="grid md:grid-cols-3 gap-8 mb-8">
-                <div className="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl flex flex-col items-center justify-center border border-slate-100 dark:border-slate-800">
-                  <div className="text-5xl font-black text-slate-900 dark:text-white mb-2">{product.avgRating.toFixed(1)}</div>
-                  <div className="flex text-yellow-400 mb-2">
-                    {[1, 2, 3, 4, 5].map(s => (
-                      <Star key={s} className={`w-5 h-5 ${s <= Math.round(product.avgRating) ? 'fill-current' : 'text-slate-200 dark:text-slate-700'}`} />
-                    ))}
-                  </div>
-                  <div className="text-sm text-slate-500 dark:text-slate-400">Dựa trên {product.reviewCount} đánh giá</div>
-                </div>
-
-                <div className="md:col-span-2 space-y-3">
-                  {[5, 4, 3, 2, 1].map(star => {
-                    const count = product.reviews?.filter((r: any) => Math.round(r.rating) === star).length ?? 0;
-                    const pct = product.reviewCount > 0 ? (count / product.reviewCount) * 100 : 0;
+            {/* Related Products */}
+            {relatedProducts.length > 0 && (
+              <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-100 dark:border-slate-800/60 shadow-sm">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                  <span className="w-1.5 h-4 bg-brand-green rounded-full"></span>
+                  Sản phẩm cùng loại
+                </h3>
+                <div className="space-y-4">
+                  {relatedProducts.map((p: any) => {
+                    const pImages = resolveImages(p);
                     return (
-                      <div key={star} className="flex items-center text-sm">
-                        <span className="w-12 text-slate-600 dark:text-slate-400 font-medium">{star} Sao</span>
-                        <div className="flex-1 h-3 mx-4 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                          <div className="h-full bg-yellow-400 rounded-full transition-all" style={{ width: `${pct}%` }} />
+                      <Link key={p.id} href={`/san-pham/${p.slug}`} className="flex gap-3 group">
+                        <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-800 flex-shrink-0 border border-slate-100 dark:border-slate-800">
+                          <Image 
+                            src={pImages[0]} 
+                            alt={p.name} 
+                            fill 
+                            className="object-cover group-hover:scale-105 transition-transform duration-350" 
+                          />
                         </div>
-                        <span className="w-8 text-right text-slate-500 dark:text-slate-400">{count}</span>
-                      </div>
+                        <div className="flex-1 min-w-0 flex flex-col justify-center">
+                          <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-brand-green transition-colors line-clamp-2 leading-snug">
+                            {p.name}
+                          </h4>
+                          <p className="text-xs text-brand-orange font-bold mt-1">
+                            {p.price ? `${new Intl.NumberFormat('vi-VN').format(p.price)} ₫` : 'Báo giá sỉ'}
+                          </p>
+                        </div>
+                      </Link>
                     );
                   })}
                 </div>
               </div>
-            ) : (
-              <p className="text-slate-500 dark:text-slate-400 mb-8">Chưa có đánh giá. Hãy là người đầu tiên!</p>
             )}
 
-            {product.reviews?.length > 0 && (
-              <div className="space-y-6">
-                {product.reviews.slice(0, 5).map((review: any) => (
-                  <div key={review.id} className="p-6 border border-slate-100 dark:border-slate-800 rounded-2xl hover:shadow-md transition-shadow bg-white dark:bg-slate-800/50">
-                    <div className="flex justify-between items-start mb-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-brand-green/10 text-brand-green rounded-full flex items-center justify-center font-bold uppercase">
-                          {(review.reviewerName || 'K').charAt(0)}
-                        </div>
-                        <div>
-                          <div className="font-bold text-slate-900 dark:text-white">{review.reviewerName || 'Khách hàng'}</div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400">Đã mua hàng tại Remak</div>
-                        </div>
-                      </div>
-                      <div className="flex text-yellow-400 text-sm">
-                        {[1, 2, 3, 4, 5].map(s => (
-                          <Star key={s} className={`w-4 h-4 ${s <= review.rating ? 'fill-current' : 'text-slate-200 dark:text-slate-700'}`} />
-                        ))}
-                      </div>
-                    </div>
-                    <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{review.comment}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Zalo CTA */}
-          <div className="mt-16 border-t border-slate-100 dark:border-slate-800 pt-12">
-            <div className="rounded-2xl bg-gradient-to-br from-[#0068FF]/10 to-brand-green/10 dark:from-[#0068FF]/20 dark:to-brand-green/20 border border-[#0068FF]/20 dark:border-[#0068FF]/30 p-8 text-center">
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">Cần Tư Vấn Kỹ Thuật Cho Công Trình?</h3>
-              <p className="text-slate-600 dark:text-slate-300 mb-6 max-w-xl mx-auto">
-                Gửi bản vẽ hoặc mô tả yêu cầu qua Zalo — kỹ sư Remak phản hồi trong vòng 30 phút và bóc tách khối lượng miễn phí.
+            {/* Wholesale Quote Banner */}
+            <div className="bg-gradient-to-br from-brand-green to-brand-green-hover text-white rounded-3xl p-6 shadow-md border border-brand-green/10">
+              <h4 className="font-bold text-lg mb-2">Mua hàng số lượng lớn?</h4>
+              <p className="text-xs text-white/85 mb-4 leading-relaxed">
+                Nhận ngay báo giá đại lý chiết khấu cao từ nhà máy Remak Vietnam. Hỗ trợ tư vấn kỹ thuật & giao hàng toàn quốc.
               </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="https://zalo.me/84938993665" target="_blank" rel="noopener noreferrer"
-                  className="bg-[#0068FF] text-white px-8 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-[#0052cc] transition-colors shadow-lg shadow-[#0068FF]/30">
-                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M21 11.5C21 16.1944 16.9706 20 12 20C10.7962 20 9.64687 19.7821 8.59997 19.3871C8.2435 19.2526 7.85437 19.2559 7.49842 19.3957L4.69837 20.496C4.15064 20.7112 3.61461 20.1873 3.82098 19.6385L4.85816 16.8805C4.98687 16.5383 4.98184 16.1585 4.84478 15.8202C4.30561 14.4893 4 13.0287 4 11.5C4 6.80558 8.02944 3 13 3C17.9706 3 22 6.80558 22 11.5Z"/>
-                  </svg>
-                  Nhắn Zalo — Tư Vấn Ngay
+              <div className="space-y-2">
+                <a 
+                  href="https://zalo.me/746953828635673162" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="flex items-center justify-center gap-2 w-full py-2.5 bg-white text-brand-green font-bold text-xs rounded-xl hover:bg-slate-50 transition-colors shadow-sm uppercase tracking-wider"
+                >
+                  Báo giá sỉ qua Zalo OA
                 </a>
-                <Link href="/giai-phap"
-                  className="inline-flex items-center gap-2 border-2 border-brand-green text-brand-green dark:border-emerald-500 dark:text-emerald-500 px-8 py-3 rounded-xl font-bold hover:bg-brand-green hover:text-white dark:hover:bg-emerald-500 dark:hover:text-white transition-colors">
-                  Xem Giải Pháp Phù Hợp
-                </Link>
+                <a 
+                  href="tel:0936106338" 
+                  className="flex items-center justify-center gap-2 w-full py-2.5 bg-white/10 text-white font-bold text-xs rounded-xl hover:bg-white/20 transition-colors border border-white/25 uppercase tracking-wider"
+                >
+                  Hotline: 0936.106.338
+                </a>
               </div>
-              <p className="mt-4 text-xs text-slate-400">Phản hồi trong 30 phút · Miễn phí tư vấn & bóc tách khối lượng</p>
             </div>
+          </div>
+        </div>
+
+        {/* Zalo CTA */}
+        <div className="mt-16 border-t border-slate-100 dark:border-slate-800 pt-12">
+          <div className="rounded-2xl bg-gradient-to-br from-[#0068FF]/10 to-brand-green/10 dark:from-[#0068FF]/20 dark:to-brand-green/20 border border-[#0068FF]/20 dark:border-[#0068FF]/30 p-8 text-center">
+            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">Cần Tư Vấn Kỹ Thuật Cho Công Trình?</h3>
+            <p className="text-slate-600 dark:text-slate-300 mb-6 max-w-xl mx-auto">
+              Gửi bản vẽ hoặc mô tả yêu cầu qua Zalo — kỹ sư Remak phản hồi trong vòng 30 phút và bóc tách khối lượng miễn phí.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a href="https://zalo.me/746953828635673162" target="_blank" rel="noopener noreferrer"
+                className="bg-[#0068FF] text-white px-8 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-[#0052cc] transition-colors shadow-lg shadow-[#0068FF]/30">
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M21 11.5C21 16.1944 16.9706 20 12 20C10.7962 20 9.64687 19.7821 8.59997 19.3871C8.2435 19.2526 7.85437 19.2559 7.49842 19.3957L4.69837 20.496C4.15064 20.7112 3.61461 20.1873 3.82098 19.6385L4.85816 16.8805C4.98687 16.5383 4.98184 16.1585 4.84478 15.8202C4.30561 14.4893 4 13.0287 4 11.5C4 6.80558 8.02944 3 13 3C17.9706 3 22 6.80558 22 11.5Z"/>
+                </svg>
+                Nhắn Zalo — Tư Vấn Ngay
+              </a>
+              <Link href="/giai-phap"
+                className="inline-flex items-center gap-2 border-2 border-brand-green text-brand-green dark:border-emerald-500 dark:text-emerald-500 px-8 py-3 rounded-xl font-bold hover:bg-brand-green hover:text-white dark:hover:bg-emerald-500 dark:hover:text-white transition-colors">
+                Xem Giải Pháp Phù Hợp
+              </Link>
+            </div>
+            <p className="mt-4 text-xs text-slate-400">Phản hồi trong 30 phút · Miễn phí tư vấn & bóc tách khối lượng</p>
           </div>
         </div>
       </div>

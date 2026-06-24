@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useEffect, useCallback } from 'react';
-import { Search, UserPlus, Building2, Loader2, X, Phone, Mail, CheckCircle, XCircle, ChevronLeft, ChevronRight, Pencil, Trash2 } from 'lucide-react';
+import { Search, UserPlus, Building2, Loader2, X, Phone, Mail, CheckCircle, XCircle, ChevronLeft, ChevronRight, Pencil, Trash2, KeyRound } from 'lucide-react';
 import {
   getAdminCustomers, toggleCustomerActiveAction,
   createCustomerAction, updateCustomerAction, deleteCustomerAction,
+  changeCustomerPasswordAction,
 } from '../../../actions/auth';
 
 interface Customer {
@@ -23,22 +24,25 @@ interface Customer {
 interface Meta { total: number; page: number; limit: number; totalPages: number; }
 
 type FormData = { email: string; phone: string; fullName: string; companyName: string; taxNumber: string };
+type CreateFormData = FormData & { password: string };
 const emptyForm: FormData = { email: '', phone: '', fullName: '', companyName: '', taxNumber: '' };
+const emptyCreateForm: CreateFormData = { email: '', phone: '', fullName: '', companyName: '', taxNumber: '', password: '' };
 
 function CustomerModal({
-  title, initial, loading, error,
+  title, initial, loading, error, isCreate,
   onClose, onSubmit,
 }: {
   title: string;
-  initial: FormData;
+  initial: FormData | CreateFormData;
   loading: boolean;
   error: string;
+  isCreate?: boolean;
   onClose: () => void;
-  onSubmit: (f: FormData) => void;
+  onSubmit: (f: any) => void;
 }) {
-  const [form, setForm] = useState<FormData>(initial);
-  const set = (k: keyof FormData) => (e: React.ChangeEvent<HTMLInputElement>) =>
-    setForm(prev => ({ ...prev, [k]: e.target.value }));
+  const [form, setForm] = useState<any>(initial);
+  const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement>) =>
+    setForm((prev: any) => ({ ...prev, [k]: e.target.value }));
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
@@ -51,7 +55,7 @@ function CustomerModal({
           {error && <div className="bg-red-50 text-red-600 text-sm p-3 rounded-lg border border-red-100">{error}</div>}
           <div>
             <label className="block text-sm font-semibold text-slate-700 mb-1">Tên khách hàng *</label>
-            <input required value={form.fullName} onChange={set('fullName')}
+            <input required minLength={2} value={form.fullName} onChange={set('fullName')}
               className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-green-500/20 focus:border-green-500 outline-none text-sm" placeholder="Nguyễn Văn A"/>
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -62,10 +66,18 @@ function CustomerModal({
             </div>
             <div>
               <label className="block text-sm font-semibold text-slate-700 mb-1">Số điện thoại</label>
-              <input value={form.phone} onChange={set('phone')}
+              <input value={form.phone} onChange={set('phone')} pattern="[0-9+\-\s]{8,15}"
+                title="Số điện thoại hợp lệ (8–15 chữ số)"
                 className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-green-500/20 focus:border-green-500 outline-none text-sm" placeholder="0909..."/>
             </div>
           </div>
+          {isCreate && (
+            <div>
+              <label className="block text-sm font-semibold text-slate-700 mb-1">Mật khẩu *</label>
+              <input required type="password" minLength={8} value={form.password} onChange={set('password')}
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-green-500/20 focus:border-green-500 outline-none text-sm" placeholder="Tối thiểu 8 ký tự"/>
+            </div>
+          )}
           <div>
             <label className="block text-sm font-semibold text-slate-700 mb-1">Tên công ty</label>
             <input value={form.companyName} onChange={set('companyName')}
@@ -83,6 +95,52 @@ function CustomerModal({
               className="flex-1 px-4 py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-lg text-sm font-semibold disabled:opacity-70 flex items-center justify-center gap-2">
               {loading ? <Loader2 className="w-4 h-4 animate-spin"/> : null}
               {loading ? 'Đang lưu...' : 'Lưu'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+function ChangePasswordModal({ customer, onClose }: { customer: Customer; onClose: () => void }) {
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [done, setDone] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (password.length < 8) { setError('Mật khẩu phải có ít nhất 8 ký tự'); return; }
+    setLoading(true); setError('');
+    const res = await changeCustomerPasswordAction(customer.id, password);
+    setLoading(false);
+    if (!res.success) { setError(res.error || 'Lỗi'); return; }
+    setDone(true);
+    setTimeout(onClose, 1200);
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm">
+        <div className="flex justify-between items-center p-5 border-b">
+          <h2 className="text-base font-bold text-slate-800">Đổi mật khẩu — {customer.fullName}</h2>
+          <button onClick={onClose} className="p-1.5 hover:bg-slate-100 rounded-lg"><X className="w-4 h-4"/></button>
+        </div>
+        <form onSubmit={handleSubmit} className="p-5 space-y-4">
+          {error && <div className="bg-red-50 text-red-600 text-sm p-3 rounded-lg border border-red-100">{error}</div>}
+          {done && <div className="bg-green-50 text-green-700 text-sm p-3 rounded-lg border border-green-100">Đã đổi mật khẩu thành công!</div>}
+          <div>
+            <label className="block text-sm font-semibold text-slate-700 mb-1">Mật khẩu mới *</label>
+            <input required type="password" minLength={8} value={password} onChange={e => setPassword(e.target.value)}
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-green-500/20 focus:border-green-500 outline-none text-sm" placeholder="Tối thiểu 8 ký tự"/>
+          </div>
+          <div className="flex gap-3">
+            <button type="button" onClick={onClose} className="flex-1 px-4 py-2 border border-slate-200 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50">Hủy</button>
+            <button type="submit" disabled={loading || done}
+              className="flex-1 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-lg text-sm font-semibold disabled:opacity-70 flex items-center justify-center gap-2">
+              {loading ? <Loader2 className="w-4 h-4 animate-spin"/> : null}
+              {loading ? 'Đang lưu...' : 'Đặt mật khẩu'}
             </button>
           </div>
         </form>
@@ -130,6 +188,7 @@ export default function AdminCustomersPage() {
   const [showCreate, setShowCreate] = useState(false);
   const [editTarget, setEditTarget] = useState<Customer | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Customer | null>(null);
+  const [changePwTarget, setChangePwTarget] = useState<Customer | null>(null);
   const [modalLoading, setModalLoading] = useState(false);
   const [modalError, setModalError] = useState('');
   const [deleteLoading, setDeleteLoading] = useState(false);
@@ -165,7 +224,7 @@ export default function AdminCustomersPage() {
     finally { setToggling(null); }
   };
 
-  const handleCreate = async (form: FormData) => {
+  const handleCreate = async (form: CreateFormData) => {
     setModalLoading(true); setModalError('');
     const res = await createCustomerAction(form);
     setModalLoading(false);
@@ -204,7 +263,7 @@ export default function AdminCustomersPage() {
     <div>
       {/* Modals */}
       {showCreate && (
-        <CustomerModal title="Thêm khách hàng mới" initial={emptyForm}
+        <CustomerModal title="Thêm khách hàng mới" initial={emptyCreateForm} isCreate
           loading={modalLoading} error={modalError}
           onClose={() => { setShowCreate(false); setModalError(''); }}
           onSubmit={handleCreate}/>
@@ -215,6 +274,9 @@ export default function AdminCustomersPage() {
           loading={modalLoading} error={modalError}
           onClose={() => { setEditTarget(null); setModalError(''); }}
           onSubmit={handleUpdate}/>
+      )}
+      {changePwTarget && (
+        <ChangePasswordModal customer={changePwTarget} onClose={() => setChangePwTarget(null)}/>
       )}
       {deleteTarget && (
         <DeleteConfirm name={deleteTarget.fullName}
@@ -322,8 +384,12 @@ export default function AdminCustomersPage() {
                   <td className="p-4 text-center">
                     <div className="flex items-center justify-center gap-1">
                       <button onClick={() => openEdit(c)}
-                        className="p-1.5 rounded-lg hover:bg-blue-50 text-blue-600 transition-colors" title="Sửa">
+                        className="p-1.5 rounded-lg hover:bg-blue-50 text-blue-600 transition-colors" title="Sửa thông tin">
                         <Pencil className="w-4 h-4"/>
+                      </button>
+                      <button onClick={() => setChangePwTarget(c)}
+                        className="p-1.5 rounded-lg hover:bg-amber-50 text-amber-600 transition-colors" title="Đổi mật khẩu">
+                        <KeyRound className="w-4 h-4"/>
                       </button>
                       <button onClick={() => setDeleteTarget(c)}
                         className="p-1.5 rounded-lg hover:bg-red-50 text-red-500 transition-colors" title="Xóa">

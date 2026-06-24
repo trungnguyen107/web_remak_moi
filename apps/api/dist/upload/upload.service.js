@@ -41,13 +41,16 @@ var __importStar = (this && this.__importStar) || (function () {
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UploadService = void 0;
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const path = __importStar(require("path"));
 const fs = __importStar(require("fs"));
-const sharp = __importStar(require("sharp"));
+const sharp_1 = __importDefault(require("sharp"));
 let UploadService = class UploadService {
     config;
     uploadDir;
@@ -55,7 +58,16 @@ let UploadService = class UploadService {
     constructor(config) {
         this.config = config;
         this.uploadDir = path.join(process.cwd(), 'uploads');
-        const webPublicBase = config.get('WEB_PUBLIC_DIR', path.join(process.cwd(), '..', 'apps', 'web', 'public'));
+        let webPublicBase = config.get('WEB_PUBLIC_DIR');
+        if (!webPublicBase) {
+            const cwd = process.cwd();
+            if (fs.existsSync(path.join(cwd, '..', 'web', 'public'))) {
+                webPublicBase = path.join(cwd, '..', 'web', 'public');
+            }
+            else {
+                webPublicBase = path.join(cwd, 'apps', 'web', 'public');
+            }
+        }
         this.webPublicUploadDir = path.join(webPublicBase, 'uploads');
         for (const dir of [this.uploadDir, this.webPublicUploadDir]) {
             if (!fs.existsSync(dir)) {
@@ -65,7 +77,7 @@ let UploadService = class UploadService {
     }
     async processAndSave(file) {
         const filename = `${Date.now()}-${Math.round(Math.random() * 1e6)}.webp`;
-        const buffer = await sharp(file.buffer)
+        const buffer = await (0, sharp_1.default)(file.buffer)
             .resize({ width: 1200, withoutEnlargement: true })
             .webp({ quality: 82 })
             .toBuffer();

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Package, RefreshCw, ShoppingCart, X, MapPin, MessageSquare, CreditCard, CheckCircle2, Circle, XCircle, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
@@ -213,7 +213,7 @@ function OrderDetailModal({ order, onClose, onCancel }: {
 
           {/* Zalo CTA */}
           <a
-            href="https://zalo.me/84938993665"
+            href="https://zalo.me/746953828635673162"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full py-3 px-4 bg-[#0068FF] hover:bg-[#0052cc] text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-all text-sm"

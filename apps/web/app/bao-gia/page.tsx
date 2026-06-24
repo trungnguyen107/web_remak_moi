@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCartStore } from '../store/cartStore';
 import { useState, useRef } from 'react';
@@ -88,7 +88,7 @@ export default function QuotePage() {
           
           <div className="flex flex-col gap-3">
             <a 
-              href="https://zalo.me/84938993665" 
+              href="https://zalo.me/746953828635673162" 
               target="_blank" 
               rel="noopener noreferrer"
               className="w-full py-3.5 px-4 bg-[#0068FF] hover:bg-[#0052cc] text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg"
@@ -276,10 +276,21 @@ export default function QuotePage() {
               ) : (
                 <>
                   <ul className="space-y-4 max-h-[400px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-slate-200">
-                    {items.map((item) => (
+                    {items.map((item) => {
+                      let imgSrc = item.image || 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=600&auto=format&fit=crop';
+                      if (typeof item.image === 'string' && item.image.startsWith('[')) {
+                        try {
+                          const parsed = JSON.parse(item.image);
+                          if (Array.isArray(parsed) && parsed.length > 0) {
+                            imgSrc = parsed[0];
+                          }
+                        } catch { /* ignore */ }
+                      }
+                      
+                      return (
                       <li key={item.id} className="flex gap-4 p-3 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-100 transition-colors">
                         <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0 border border-slate-200">
-                          <Image src={item.image} alt={item.name} fill className="object-cover" />
+                          <Image src={imgSrc} alt={item.name} fill className="object-cover" />
                         </div>
                         <div className="flex-1 min-w-0 flex flex-col justify-center">
                           <h3 className="font-bold text-slate-800 text-sm line-clamp-2 leading-snug">{item.name}</h3>
@@ -315,7 +326,7 @@ export default function QuotePage() {
                           </div>
                         </div>
                       </li>
-                    ))}
+                    )})}
                   </ul>
                   <div className="mt-4 pt-4 border-t border-slate-100 flex justify-center">
                     <Link href="/" className="text-sm font-semibold text-brand-orange hover:text-orange-600 flex items-center gap-1 transition-colors bg-orange-50 px-4 py-2 rounded-lg hover:bg-orange-100">

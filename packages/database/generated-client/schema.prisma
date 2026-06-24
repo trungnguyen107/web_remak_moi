@@ -84,6 +84,7 @@ model blog_posts {
   excerpt            String?          @db.VarChar(500)
   content            String
   featured_image_url String?          @db.VarChar(500)
+  images             Json?
   category_id        Int?
   author_id          Int
   status             String?          @default("draft") @db.VarChar(50)
@@ -229,21 +230,21 @@ model customers {
   referral_code        String?                @unique @db.VarChar(50)
   referred_by          Int?
   is_active            Boolean?               @default(true)
+  created_at           DateTime?              @default(now()) @db.Timestamp(6)
+  updated_at           DateTime?              @default(now()) @db.Timestamp(6)
   email_verified_at    DateTime?              @db.Timestamp(6)
   last_login_at        DateTime?              @db.Timestamp(6)
   login_provider       String?                @default("local") @db.VarChar(30)
-  created_at           DateTime?              @default(now()) @db.Timestamp(6)
-  updated_at           DateTime?              @default(now()) @db.Timestamp(6)
   analytics_events     analytics_events[]
   customer_addresses   customer_addresses[]
   customer_wallet      customer_wallet?
   customer_wishlist    customer_wishlist[]
   customers            customers?             @relation("customersTocustomers", fields: [referred_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
   other_customers      customers[]            @relation("customersTocustomers")
-  orders               orders[]
-  shopping_carts       shopping_carts[]
-  refresh_tokens       refresh_tokens[]       @relation("CustomerRefreshTokens")
   order_status_history order_status_history[]
+  orders               orders[]
+  refresh_tokens       refresh_tokens[]       @relation("CustomerRefreshTokens")
+  shopping_carts       shopping_carts[]
 
   @@index([email], map: "idx_customers_email")
   @@index([phone], map: "idx_customers_phone")
@@ -404,17 +405,18 @@ model orders {
   shipping_status      String?                @default("not_shipped") @db.VarChar(50)
   notes                String?
   admin_notes          String?
+  erp_quotation_id     String?                @db.VarChar(50)
   discount_code_id     Int?
   assigned_to          Int?
   created_at           DateTime?              @default(now()) @db.Timestamp(6)
   updated_at           DateTime?              @default(now()) @db.Timestamp(6)
   order_items          order_items[]
+  order_status_history order_status_history[]
   users                users?                 @relation(fields: [assigned_to], references: [id], onDelete: NoAction, onUpdate: NoAction)
   customers            customers              @relation(fields: [customer_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
   discount_codes       discount_codes?        @relation(fields: [discount_code_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
   payments             payments?
   shipments            shipments?
-  order_status_history order_status_history[]
 
   @@index([customer_id], map: "idx_orders_customer_id")
   @@index([order_number], map: "idx_orders_order_number")
@@ -422,17 +424,16 @@ model orders {
 }
 
 model order_status_history {
-  id              Int       @id @default(autoincrement())
+  id              Int        @id @default(autoincrement())
   order_id        Int
-  status          String    @db.VarChar(50)
+  status          String     @db.VarChar(50)
   notes           String?
-  created_by_user Int?      @map("created_by_user")
-  created_by_cust Int?      @map("created_by_customer")
-  created_at      DateTime? @default(now()) @db.Timestamp(6)
-
-  orders    orders     @relation(fields: [order_id], references: [id], onDelete: Cascade)
-  users     users?     @relation(fields: [created_by_user], references: [id], onDelete: NoAction)
-  customers customers? @relation(fields: [created_by_cust], references: [id], onDelete: NoAction)
+  created_by_user Int?       @map("created_by_user")
+  created_by_cust Int?       @map("created_by_customer")
+  created_at      DateTime?  @default(now()) @db.Timestamp(6)
+  customers       customers? @relation(fields: [created_by_cust], references: [id], onDelete: NoAction)
+  users           users?     @relation(fields: [created_by_user], references: [id], onDelete: NoAction)
+  orders          orders     @relation(fields: [order_id], references: [id], onDelete: Cascade)
 
   @@index([order_id], map: "idx_order_status_history_order_id")
 }
@@ -509,6 +510,7 @@ model product_variants {
   product_id         Int
   name               String?       @db.VarChar(255)
   sku                String?       @unique @db.VarChar(100)
+  erp_item_code      String?       @db.VarChar(100)
   variant_attributes Json?
   price              Decimal?      @db.Decimal(15, 2)
   stock_quantity     Int?
@@ -525,6 +527,7 @@ model product_variants {
 model products {
   id                  Int                   @id @default(autoincrement())
   sku                 String                @unique @db.VarChar(100)
+  erp_item_code       String?               @db.VarChar(100)
   name                String                @db.VarChar(255)
   slug                String                @unique @db.VarChar(255)
   description         String
@@ -568,6 +571,7 @@ model products {
   @@index([is_featured], map: "idx_products_is_featured")
   @@index([sku], map: "idx_products_sku")
   @@index([slug], map: "idx_products_slug")
+  @@index([erp_item_code], map: "idx_products_erp_item_code")
 }
 
 model promotions {
@@ -752,24 +756,48 @@ model users {
   last_login_at        DateTime?              @db.Timestamp(6)
   created_at           DateTime?              @default(now()) @db.Timestamp(6)
   updated_at           DateTime?              @default(now()) @db.Timestamp(6)
+  admin_two_factor     admin_two_factor?
   audit_logs           audit_logs[]
   blog_posts           blog_posts[]
   contact_messages     contact_messages[]
   discount_codes       discount_codes[]
   flash_sales          flash_sales[]
   news_articles        news_articles[]
+  order_status_history order_status_history[]
   orders               orders[]
   promotions           promotions[]
+  refresh_tokens       refresh_tokens[]       @relation("UserRefreshTokens")
   tools                tools[]
   user_permissions     user_permissions[]
-  refresh_tokens       refresh_tokens[]       @relation("UserRefreshTokens")
-  admin_two_factor     admin_two_factor?
-  order_status_history order_status_history[]
+  pages                pages[]
   roles                roles                  @relation(fields: [role_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
   @@index([email], map: "idx_users_email")
   @@index([role_id], map: "idx_users_role_id")
   @@index([username], map: "idx_users_username")
+}
+
+model projects {
+  id             Int       @id @default(autoincrement())
+  title          String    @db.VarChar(255)
+  slug           String    @unique @db.VarChar(255)
+  excerpt        String?
+  content        String?
+  featured_image String?   @db.VarChar(500)
+  images         String?
+  client_name    String?   @db.VarChar(255)
+  location       String?   @db.VarChar(255)
+  category       String?   @db.VarChar(100)
+  status         String    @default("published") @db.VarChar(20)
+  view_count     Int       @default(0)
+  sort_order     Int       @default(0)
+  completed_at   DateTime? @db.Date
+  created_at     DateTime? @default(now()) @db.Timestamp(6)
+  updated_at     DateTime? @updatedAt @db.Timestamp(6)
+
+  @@index([slug], map: "idx_projects_slug")
+  @@index([status], map: "idx_projects_status")
+  @@index([category], map: "idx_projects_category")
 }
 
 model wallet_transactions {
@@ -796,24 +824,20 @@ model website_stats {
   created_at      DateTime? @default(now()) @db.Timestamp(6)
 }
 
-// ─────────────────────────────────────────────────────────────
-// AUTH TABLES
-// ─────────────────────────────────────────────────────────────
-
 /// JWT refresh tokens — cho phép revoke token khi logout hoặc phát hiện bất thường
 model refresh_tokens {
   id          Int        @id @default(autoincrement())
-  token_hash  String     @unique @db.VarChar(128) // SHA-256 của raw token
-  user_type   String     @db.VarChar(20) // 'user' | 'customer'
-  user_id     Int? // FK → users (admin/staff)
-  customer_id Int? // FK → customers (B2B)
-  device_info String?    @db.VarChar(500) // User-Agent
+  token_hash  String     @unique @db.VarChar(128)
+  user_type   String     @db.VarChar(20)
+  user_id     Int?
+  customer_id Int?
+  device_info String?    @db.VarChar(500)
   ip_address  String?    @db.VarChar(45)
   expires_at  DateTime   @db.Timestamp(6)
-  revoked_at  DateTime?  @db.Timestamp(6) // null = còn hiệu lực
+  revoked_at  DateTime?  @db.Timestamp(6)
   created_at  DateTime?  @default(now()) @db.Timestamp(6)
-  users       users?     @relation("UserRefreshTokens", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
   customers   customers? @relation("CustomerRefreshTokens", fields: [customer_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  users       users?     @relation("UserRefreshTokens", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@index([user_type, user_id], map: "idx_rt_user")
   @@index([user_type, customer_id], map: "idx_rt_customer")
@@ -824,10 +848,10 @@ model refresh_tokens {
 model login_attempts {
   id             Int       @id @default(autoincrement())
   email          String    @db.VarChar(255)
-  user_type      String    @db.VarChar(20) // 'user' | 'customer'
+  user_type      String    @db.VarChar(20)
   ip_address     String    @db.VarChar(45)
   success        Boolean   @default(false)
-  failure_reason String?   @db.VarChar(100) // 'bad_password' | 'not_found' | 'inactive' | ...
+  failure_reason String?   @db.VarChar(100)
   user_agent     String?   @db.VarChar(500)
   created_at     DateTime? @default(now()) @db.Timestamp(6)
 
@@ -840,8 +864,8 @@ model login_attempts {
 model admin_two_factor {
   id           Int       @id @default(autoincrement())
   user_id      Int       @unique
-  secret       String    @db.VarChar(255) // mã hóa TOTP secret (AES)
-  backup_codes Json // mảng mã dự phòng đã hash
+  secret       String    @db.VarChar(255)
+  backup_codes Json
   is_enabled   Boolean   @default(false)
   enabled_at   DateTime? @db.Timestamp(6)
   created_at   DateTime? @default(now()) @db.Timestamp(6)
@@ -853,10 +877,26 @@ model material_formulas {
   id            Int      @id @default(autoincrement())
   material_name String   @db.VarChar(255)
   material_code String   @unique @db.VarChar(100)
-  coefficient   Float    @db.DoublePrecision
+  coefficient   Float
   unit          String   @db.VarChar(50)
   description   String?
   is_active     Boolean  @default(true)
   created_at    DateTime @default(now()) @db.Timestamp(6)
   updated_at    DateTime @default(now()) @db.Timestamp(6)
+}
+
+model pages {
+  id               Int       @id @default(autoincrement())
+  title            String    @db.VarChar(255)
+  slug             String    @unique @db.VarChar(255)
+  puck_data        Json?
+  status           String?   @default("draft") @db.VarChar(50)
+  meta_title       String?   @db.VarChar(160)
+  meta_description String?   @db.VarChar(160)
+  author_id        Int?
+  created_at       DateTime? @default(now()) @db.Timestamp(6)
+  updated_at       DateTime? @default(now()) @db.Timestamp(6)
+  users            users?    @relation(fields: [author_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([slug], map: "idx_pages_slug")
 }

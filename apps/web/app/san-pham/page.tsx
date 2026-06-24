@@ -1,9 +1,8 @@
 import Link from 'next/link';
-import { ChevronRight, SlidersHorizontal, Home } from 'lucide-react';
+import { ChevronRight, SlidersHorizontal, Home, Search } from 'lucide-react';
 import ProductCard from '../components/ui/ProductCard';
 import { getProducts } from '../../lib/api/products';
 import { getCategories } from '../../lib/api/categories';
-import SolutionsSection from '../components/home/SolutionsSection';
 import { getTranslation } from '../i18n/server';
 
 export const revalidate = 0;
@@ -16,6 +15,10 @@ const CATEGORY_ICONS: Record<string, string> = {
   'bao-on-lanh': '❄️',
   'tieu-am': '🎵',
   'chong-chay': '🔥',
+  // legacy slugs (old seed)
+  'vat-lieu-cach-am': '🔇',
+  'vat-lieu-cach-nhiet': '🌡️',
+  'tam-tieu-am': '🎵',
 };
 
 export default async function ProductsPage({
@@ -29,15 +32,17 @@ export default async function ProductsPage({
   const q = sp.q as string | undefined;
   const page = Math.max(1, parseInt((sp.page as string) || '1', 10));
 
-  const [productsResult, categoriesResult] = await Promise.allSettled([
+  const [productsResult, categoriesResult, settingsRes] = await Promise.allSettled([
     getProducts({ category, q, page, limit: PAGE_SIZE }),
     getCategories(),
+    fetch('http://localhost:4000/api/settings', { cache: 'no-store' }).then(r => r.ok ? r.json() : {}),
   ]);
 
   const data = productsResult.status === 'fulfilled'
     ? productsResult.value
     : { data: [], meta: { total: 0, totalPages: 0, page: 1, limit: PAGE_SIZE } };
   const categories = categoriesResult.status === 'fulfilled' ? categoriesResult.value : [];
+  const siteSettings = settingsRes.status === 'fulfilled' ? settingsRes.value : {};
   
   if (productsResult.status === 'rejected') {
     console.error('productsResult rejected:', productsResult.reason);
@@ -75,62 +80,57 @@ export default async function ProductsPage({
       ? activeCategory.name
       : 'Tất cả sản phẩm';
 
-  const SOLUTION_CATS = [
-    { label: 'Cách Âm', slug: 'cach-am', image: 'https://www.tieuam.com/images/products/webp/rockwool-slab-thumb_1509763245.jpg', emoji: '🔇' },
-    { label: 'Cách Nhiệt', slug: 'cach-nhiet', image: 'https://www.tieuam.com/images/products/2021/04/18/resized/cement-xps-thumb_1618748259.jpg', emoji: '🌡️' },
-    { label: 'Tiêu Âm', slug: 'tieu-am', image: 'https://www.tieuam.com/images/products/2021/05/01/resized/pop_thumb_1619883493.jpg', emoji: '🎵' },
-    { label: 'Bảo Ôn Lạnh', slug: 'bao-on-lanh', image: 'https://www.tieuam.com/images/products/2016/06/24/resized/mut-phang_thumb_1466732490.jpg', emoji: '❄️' },
+  const DEFAULT_SOLUTION_CATS = [
+    { label: 'Cách Âm', slug: 'cach-am', emoji: '🔇' },
+    { label: 'Cách Nhiệt', slug: 'cach-nhiet', emoji: '🌡️' },
+    { label: 'Tiêu Âm', slug: 'tieu-am', emoji: '🎵' },
+    { label: 'Bảo Ôn Lạnh', slug: 'bao-on-lanh', emoji: '❄️' },
+    { label: 'Chống Cháy', slug: 'chong-chay', emoji: '🔥' },
   ];
+  let SOLUTION_CATS = DEFAULT_SOLUTION_CATS;
+  if (siteSettings?.solution_cats) {
+    try {
+      const parsed = typeof siteSettings.solution_cats === 'string'
+        ? JSON.parse(siteSettings.solution_cats)
+        : siteSettings.solution_cats;
+      if (Array.isArray(parsed) && parsed.length > 0) SOLUTION_CATS = parsed;
+    } catch {}
+  }
 
   return (
     <main className="min-h-screen bg-slate-50 dark:bg-[#020617]">
 
-      {/* Solution category strip */}
-      <div className="bg-white dark:bg-[#0f172a] border-b border-slate-100 dark:border-slate-800">
-        <div className="container mx-auto px-4 max-w-7xl py-4">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {SOLUTION_CATS.map((sol) => (
-              <Link
-                key={sol.slug}
-                href={catHref(sol.slug)}
-                className={`group relative rounded-xl overflow-hidden h-20 flex items-end transition-all ${category === sol.slug ? 'ring-2 ring-emerald-500 ring-offset-1' : ''}`}
-              >
-                <div className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                  style={{ backgroundImage: `url("${sol.image}")` }} />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                <div className="relative z-10 px-3 py-2.5 flex items-center gap-2 w-full">
-                  <span className="text-base">{sol.emoji}</span>
-                  <span className="text-white font-bold text-sm leading-tight">{sol.label}</span>
-                  {category === sol.slug && (
-                    <span className="ml-auto bg-emerald-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full uppercase">Active</span>
-                  )}
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </div>
 
-      {/* Breadcrumb bar */}
-      <div className="bg-white dark:bg-[#0f172a] border-b border-slate-100 dark:border-slate-800">
-        <div className="container mx-auto px-4 max-w-7xl py-2.5">
-          <nav className="flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
-            <Link href="/" className="hover:text-emerald-600 dark:hover:text-emerald-400 flex items-center gap-1">
-              <Home className="w-3.5 h-3.5" /> Trang chủ
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <Link href="/san-pham" className="hover:text-emerald-600 dark:hover:text-emerald-400">Sản phẩm</Link>
-            {activeCategory && (
-              <>
-                <ChevronRight className="w-3.5 h-3.5" />
-                <span className="text-slate-800 dark:text-slate-200 font-medium">{activeCategory.name}</span>
-              </>
-            )}
-          </nav>
-        </div>
-      </div>
 
       <div className="container mx-auto px-4 max-w-7xl py-6">
+
+        {/* Category pill strip */}
+        <div className="flex gap-2 overflow-x-auto pb-2 mb-6 scrollbar-none">
+          <Link
+            href={catHref()}
+            className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${
+              !category
+                ? 'bg-emerald-600 text-white shadow-sm'
+                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-500'
+            }`}
+          >
+            🏷️ Tất cả
+          </Link>
+          {SOLUTION_CATS.map(cat => (
+            <Link
+              key={cat.slug}
+              href={catHref(cat.slug)}
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${
+                category === cat.slug
+                  ? 'bg-emerald-600 text-white shadow-sm'
+                  : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-500'
+              }`}
+            >
+              {cat.emoji} {cat.label}
+            </Link>
+          ))}
+        </div>
+
         <div className="flex gap-6">
 
           {/* ── Sidebar ────────────────────────────────────────────────── */}
@@ -138,14 +138,17 @@ export default async function ProductsPage({
             {/* Search */}
             <form method="GET" action="/san-pham" className="mb-4">
               {category && <input type="hidden" name="category" value={category} />}
-              <div className="relative">
+              <div className="relative flex items-center">
                 <input
                   type="text"
                   name="q"
                   defaultValue={q}
                   placeholder="Tìm sản phẩm..."
-                  className="w-full pl-3 pr-4 py-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-lg text-sm focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-500"
+                  className="w-full pl-3 pr-10 py-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-lg text-sm focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-500"
                 />
+                <button type="submit" className="absolute right-2 text-slate-400 hover:text-emerald-600 transition-colors">
+                  <Search className="w-4 h-4" />
+                </button>
               </div>
             </form>
 
@@ -303,18 +306,6 @@ export default async function ProductsPage({
           </div>
         </div>
       </div>
-
-      {/* ════════════════════════════════════════════════
-          SOLUTIONS SECTION (Tư vấn giải pháp)
-      ════════════════════════════════════════════════ */}
-      <SolutionsSection 
-        texts={{
-          consulting: t('sol_consulting'),
-          heading: t('sol_heading'),
-          desc: t('sol_desc'),
-          details: t('sol_details')
-        }}
-      />
     </main>
   );
 }
